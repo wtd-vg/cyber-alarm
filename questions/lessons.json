@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "updated": "2026-12-15T20:00:00+07:00",
+ "lessons": [
+  {
+   "id": "d20261215-01",
+   "date": "2026-12-15",
+   "topic": "malware",
+   "title": "Sâu NemesIIS và lỗ hổng ASP.NET",
+   "body": "Ngày 15/12/2026, ESET công bố một con sâu tự lây lan tên NemesIIS (tác giả gọi là NemesIIS Autohunt). Nó khai thác `CVE-2026-142748`, lỗi chèn mã trong cơ chế biên dịch động của ASP.NET, điểm CVSS 9.8. Chỉ cần gửi một yêu cầu HTTP có đường dẫn được chế tạo đặc biệt, kẻ tấn công chạy được mã tuỳ ý mà không cần đăng nhập. Nạn nhân là máy chủ web Microsoft IIS chạy ứng dụng ASP.NET. Vì là sâu (worm), sau khi chiếm một máy nó tự lây sang máy chủ khác mà không cần người điều khiển.\n\nCISA đã đưa lỗi này vào danh mục KEV, tức danh sách các lỗ hổng đang bị khai thác thực tế, và ghi nhận có chiến dịch ransomware sử dụng. Việc cần làm: cài bản vá của Microsoft ngay, rà nhật ký IIS tìm yêu cầu có đường dẫn bất thường, và tách khỏi Internet những máy chưa vá được.",
+   "source": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+   "questions": [
+    {
+     "q": "Sâu NemesIIS khai thác lỗ hổng có mã CVE nào?",
+     "answers": [
+      "CVE-2026-142748",
+      "2026-142748"
+     ],
+     "hint": "Mã có dạng CVE-năm-số, nằm ngay đoạn đầu bài.",
+     "explain": "CVE-2026-142748 là lỗi chèn mã trong biên dịch động của ASP.NET, CVSS 9.8, khai thác được mà không cần xác thực."
+    },
+    {
+     "q": "Danh mục của CISA liệt kê các lỗ hổng đang bị khai thác thực tế viết tắt là gì?",
+     "answers": [
+      "KEV"
+     ],
+     "hint": "Ba chữ cái, viết tắt của Known Exploited Vulnerabilities.",
+     "explain": "KEV (Known Exploited Vulnerabilities) là danh sách lỗ hổng đã có bằng chứng bị khai thác, nên được ưu tiên vá trước."
+    }
+   ]
+  },
+  {
+   "id": "d20261215-02",
+   "date": "2026-12-15",
+   "topic": "dfir",
+   "title": "Chiến dịch Dystopia đánh sập ransomware Akira",
+   "body": "Ngày 9/12/2026, cảnh sát nhiều nước phối hợp trong chiến dịch mang tên Dystopia để đánh sập hạ tầng của nhóm ransomware Akira. Họ thu giữ hơn 300 máy chủ và tên miền cùng khoảng 3 triệu euro, và bắt một người Ukraine 25 tuổi tại Romania.\n\nAkira hoạt động theo mô hình ransomware-as-a-service (RaaS): nhóm lõi viết mã độc và vận hành trang rò rỉ dữ liệu, còn các affiliate đột nhập vào mạng nạn nhân rồi chia tiền chuộc. Đánh sập máy chủ không xoá được mã độc đã nằm sẵn trong mạng nạn nhân, nên đội DFIR vẫn phải tìm dấu vết như tài khoản VPN bị lạm dụng, công cụ điều khiển từ xa lạ và việc xoá shadow copy. Cùng tuần đó, một nghi phạm vận hành ransomware Kazu cũng bị bắt ở Maroc.",
+   "source": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+   "questions": [
+    {
+     "q": "Chiến dịch quốc tế đánh sập hạ tầng Akira có tên gì?",
+     "answers": [
+      "Dystopia"
+     ],
+     "hint": "Một từ tiếng Anh, nghĩa là xã hội phản địa đàng.",
+     "explain": "Dystopia là tên chiến dịch phối hợp ngày 9/12/2026, thu giữ hơn 300 máy chủ và tên miền của Akira."
+    },
+    {
+     "q": "Mô hình cho thuê ransomware, nơi affiliate đột nhập rồi chia tiền chuộc, viết tắt là gì?",
+     "answers": [
+      "RaaS",
+      "ransomware-as-a-service"
+     ],
+     "hint": "Bốn chữ cái, giống cách gọi SaaS của phần mềm.",
+     "explain": "RaaS (ransomware-as-a-service): nhóm lõi cung cấp mã độc và hạ tầng, affiliate tấn công và ăn chia tiền chuộc."
+    }
+   ]
+  },
+  {
+   "id": "d20261215-03",
+   "date": "2026-12-15",
+   "topic": "web",
+   "title": "Vite dev server bị khai thác trước khi có CVE",
+   "body": "`CVE-2026-140097` (CVSS 9.1) là lỗ hổng chạy mã từ xa không cần xác thực trong Vite, công cụ build JavaScript rất phổ biến. Lỗi nằm ở dev server: hai module ảo `__vite-browser-external` và `__vite-optional-peer-dep` không mã hoá đúng dữ liệu đầu ra, nên kẻ tấn công gửi định danh module được chế tạo đặc biệt để chèn và chạy mã.\n\nTheo SecurityWeek, lỗ hổng bị khai thác trước cả khi có mã CVE, và CISA đã thêm nó vào KEV ngày 11/12. Các bản đã vá: 6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7 (và vite-plus 1.5.1). Bài học: dev server chỉ dùng khi lập trình, đừng mở nó ra Internet bằng `--host` trên máy chủ thật, và cập nhật phụ thuộc trong `package.json` thường xuyên.",
+   "source": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/",
+   "questions": [
+    {
+     "q": "Lỗ hổng của Vite nằm ở thành phần nào (hai từ tiếng Anh)?",
+     "answers": [
+      "dev server",
+      "devserver"
+     ],
+     "hint": "Máy chủ chạy khi lập trình viên đang code.",
+     "explain": "Lỗi nằm ở Vite dev server, thứ lẽ ra chỉ chạy trên máy lập trình viên nhưng đôi khi bị mở ra Internet."
+    },
+    {
+     "q": "Dự án đang dùng Vite nhánh 6.x cần nâng lên bản nào?",
+     "answers": [
+      "6.4.6"
+     ],
+     "hint": "Xem danh sách các bản đã vá trong bài.",
+     "explain": "6.4.6 là bản vá cho nhánh 6.x; các nhánh 7 và 8 có bản vá riêng (7.3.8, 8.1.7, 8.2.5, 8.3.7)."
+    }
+   ]
+  }
+ ]
+}
