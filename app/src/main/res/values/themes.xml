@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="night">#14173A</color>
+    <color name="surface">#1D2150</color>
+    <color name="signal">#FFB547</color>
+    <color name="text">#F1F2FF</color>
+    <color name="muted">#9EA4D2</color>
+
+    <!-- Nền chàm đêm, màu nhấn hổ phách cho công tắc, con trỏ, dialog -->
+    <style name="CyberTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:colorBackground">@color/night</item>
+        <item name="android:colorPrimary">@color/night</item>
+        <item name="android:colorPrimaryDark">@color/night</item>
+        <item name="android:colorAccent">@color/signal</item>
+        <item name="android:colorControlActivated">@color/signal</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:statusBarColor">@color/night</item>
+        <item name="android:navigationBarColor">@color/night</item>
+        <item name="android:alertDialogTheme">@style/CyberDialog</item>
+        <item name="android:timePickerDialogTheme">@style/CyberDialog</item>
+    </style>
+
+    <style name="CyberDialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorBackground">@color/surface</item>
+        <item name="android:colorPrimary">@color/surface</item>
+        <item name="android:colorAccent">@color/signal</item>
+        <item name="android:colorControlActivated">@color/signal</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+    </style>
+</resources>

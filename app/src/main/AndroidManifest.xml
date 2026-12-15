@@ -20,7 +20,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="Cyber Alarm"
-        android:theme="@android:style/Theme.Material.NoActionBar">
+        android:theme="@style/CyberTheme">
 
         <activity
             android:name=".MainActivity"

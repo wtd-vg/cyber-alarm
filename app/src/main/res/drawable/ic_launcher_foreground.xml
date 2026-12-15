@@ -6,16 +6,16 @@
     android:viewportHeight="108">
     <!-- Khiên -->
     <path
-        android:fillColor="#22D3EE"
+        android:fillColor="#FFB547"
         android:pathData="M54,26 L76,34 L76,52 C76,66 66,77 54,82 C42,77 32,66 32,52 L32,34 Z" />
     <!-- Mặt đồng hồ -->
     <path
-        android:fillColor="#0B1220"
+        android:fillColor="#14173A"
         android:pathData="M41,53 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0" />
     <!-- Kim đồng hồ -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#22D3EE"
+        android:strokeColor="#FFB547"
         android:strokeWidth="3"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"

@@ -50,14 +50,15 @@ public final class StatsStore {
     public static String summary(Context c) {
         SharedPreferences sp = p(c);
         int wakes = sp.getInt("wakes", 0);
-        if (wakes == 0) return "Chưa có lần dậy nào. Bấm \"Thử báo thức\" để làm quen trước.";
+        if (wakes == 0) return "Chưa có buổi sáng nào. Lần thử báo thức không được tính.";
         int answered = sp.getInt("answered", 0);
         int correct = sp.getInt("correct", 0);
         int pct = answered == 0 ? 0 : Math.round(100f * correct / answered);
-        return "🔥 Chuỗi " + sp.getInt("dayStreak", 0) + " ngày (kỷ lục " + sp.getInt("bestStreak", 0) + ")"
-                + "\n✅ " + wakes + " lần dậy · đúng " + pct + "% (" + correct + "/" + answered + " câu)"
-                + "\n⏱ Lần gần nhất tỉnh sau " + formatDur(sp.getLong("lastSeconds", 0))
-                + (sp.getInt("missed", 0) > 0 ? "\n😴 Ngủ quên: " + sp.getInt("missed", 0) + " lần" : "");
+        int missed = sp.getInt("missed", 0);
+        return "Dậy đúng giờ " + sp.getInt("dayStreak", 0) + " ngày liền, kỷ lục " + sp.getInt("bestStreak", 0) + " ngày."
+                + "\n" + wakes + " buổi sáng, trả lời đúng " + correct + " trên " + answered + " câu (" + pct + "%)."
+                + "\nSáng gần nhất tỉnh sau " + formatDur(sp.getLong("lastSeconds", 0)) + "."
+                + (missed > 0 ? "\nNgủ quên " + missed + " lần." : "");
     }
 
     static String formatDur(long s) {

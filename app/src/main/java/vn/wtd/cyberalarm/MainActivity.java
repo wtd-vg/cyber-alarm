@@ -44,8 +44,8 @@ public class MainActivity extends Activity {
         // Android 15+ bắt vẽ tràn dưới thanh trạng thái: chừa chỗ cho thanh trạng thái và thanh điều hướng
         sv.setFitsSystemWindows(true);
         root = Ui.vbox(this);
-        int pad = Ui.dp(this, 18);
-        root.setPadding(pad, Ui.dp(this, 28), pad, Ui.dp(this, 40));
+        int pad = Ui.dp(this, 22);
+        root.setPadding(pad, Ui.dp(this, 20), pad, Ui.dp(this, 48));
         sv.addView(root, new FrameLayout.LayoutParams(-1, -2));
         setContentView(sv);
         AlarmScheduler.scheduleAll(this);
@@ -67,119 +67,148 @@ public class MainActivity extends Activity {
 
     private void render() {
         root.removeAllViews();
-        root.addView(Ui.text(this, "Cyber Alarm", 28, Ui.TEXT, true));
-        root.addView(Ui.text(this, "Báo thức chỉ tắt khi bạn trả lời đúng " + AlarmActivity.NEED
-                + " câu an ninh mạng liên tiếp.", 14, Ui.MUTED, false), Ui.lp(-1, -2, Ui.dp(this, 4)));
+        root.addView(Ui.text(this, "Cyber Alarm", 16, Ui.MUTED, 500));
 
-        // Báo thức tiếp theo
+        // Giờ báo thức kế tiếp: thứ to nhất trên màn hình
         long next = AlarmScheduler.nextAny(this);
-        LinearLayout nextCard = card();
-        nextCard.addView(Ui.text(this, "BÁO THỨC TIẾP THEO", 12, Ui.ACCENT, true));
-        nextCard.addView(Ui.text(this, next < 0 ? "Chưa bật báo thức nào" : formatNext(next), 22, Ui.TEXT, true),
-                Ui.lp(-1, -2, Ui.dp(this, 6)));
-        root.addView(nextCard, Ui.lp(-1, -2, Ui.dp(this, 18)));
+        TextView big = Ui.clock(this, next < 0 ? "--:--" : new SimpleDateFormat("HH:mm", Locale.US).format(new Date(next)), 92);
+        if (next < 0) big.setTextColor(Ui.LINE);
+        root.addView(big, Ui.lp(-1, -2, Ui.dp(this, 18)));
+        root.addView(Ui.text(this, next < 0 ? "Chưa bật báo thức nào."
+                : "Báo thức tiếp theo: " + dayName(next) + ", còn " + untilLabel(next) + ".", 16, Ui.MUTED, 400),
+                Ui.lp(-1, -2, Ui.dp(this, 2)));
 
-        // Danh sách báo thức
-        LinearLayout header = new LinearLayout(this);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        header.addView(Ui.text(this, "Báo thức", 20, Ui.TEXT, true), new LinearLayout.LayoutParams(0, -2, 1f));
-        Button add = Ui.button(this, "+ Thêm", Ui.ACCENT, 0, Ui.BG);
-        add.setOnClickListener(v -> editAlarm(null));
-        header.addView(add, new LinearLayout.LayoutParams(-2, -2));
-        root.addView(header, Ui.lp(-1, -2, Ui.dp(this, 22)));
-
-        List<Alarm> alarms = AlarmStore.load(this);
-        if (alarms.isEmpty()) {
-            root.addView(Ui.text(this, "Bấm \"+ Thêm\" để đặt báo thức đầu tiên.", 14, Ui.MUTED, false),
-                    Ui.lp(-1, -2, Ui.dp(this, 10)));
-        }
-        for (Alarm a : alarms) root.addView(alarmRow(a), Ui.lp(-1, -2, Ui.dp(this, 10)));
-        if (!alarms.isEmpty()) {
-            root.addView(Ui.text(this, "Chạm để sửa · giữ lâu để xoá", 12, Ui.MUTED, false),
-                    Ui.lp(-1, -2, Ui.dp(this, 6)));
-        }
-
-        Button test = Ui.button(this, "🔔 Thử báo thức sau 10 giây", Ui.CARD, Ui.ACCENT, Ui.TEXT);
+        TextView test = Ui.secondary(this, "Thử báo thức sau 10 giây", Ui.SIGNAL);
         test.setOnClickListener(v -> {
             AlarmScheduler.testIn(this, 10);
             Toast.makeText(this, "Khoá màn hình đi, 10 giây nữa sẽ reo", Toast.LENGTH_LONG).show();
         });
-        root.addView(test, Ui.lp(-1, -2, Ui.dp(this, 14)));
+        root.addView(test, Ui.lp(-1, -2, Ui.dp(this, 22)));
 
-        // Cài đặt để chắc chắn reo
-        root.addView(Ui.text(this, "Để báo thức chắc chắn reo", 20, Ui.TEXT, true), Ui.lp(-1, -2, Ui.dp(this, 26)));
-        LinearLayout setup = card();
-        addCheck(setup, "Thông báo", notifOk(), this::openNotif);
-        addCheck(setup, "Báo thức đúng giờ", AlarmScheduler.canExact(this), this::openExact);
-        addCheck(setup, "Hiện toàn màn hình", fsiOk(), this::openFsi);
-        addCheck(setup, "Hiện trên ứng dụng khác", Settings.canDrawOverlays(this), this::openOverlay);
-        addCheck(setup, "Không tối ưu pin", batteryOk(), this::openBattery);
-        if (isXiaomi()) {
-            setup.addView(Ui.text(this, "RIÊNG XIAOMI / REDMI / POCO", 12, Ui.WARN, true), Ui.lp(-1, -2, Ui.dp(this, 18)));
-            addManual(setup, "Bật Tự khởi động", this::openMiuiAutostart);
-            addManual(setup, "Quyền khác: Hiện trên màn hình khoá, Mở cửa sổ mới khi chạy nền", this::openMiuiPerms);
-            setup.addView(Ui.text(this,
-                    "• Tiết kiệm pin của app: chọn \"Không hạn chế\" (Cài đặt → Ứng dụng → Cyber Alarm).\n"
-                            + "• Mở đa nhiệm, giữ thẻ Cyber Alarm → bấm biểu tượng ổ khoá để MIUI không tắt app.",
-                    14, Ui.MUTED, false), Ui.lp(-1, -2, Ui.dp(this, 10)));
+        // Danh sách báo thức
+        LinearLayout header = Ui.hbox(this);
+        header.addView(Ui.text(this, "Báo thức", 22, Ui.TEXT, 500), Ui.weight(0));
+        TextView add = Ui.chip(this, "Thêm", true);
+        add.setOnClickListener(v -> editAlarm(null));
+        header.addView(add);
+        root.addView(header, Ui.lp(-1, -2, Ui.dp(this, 40)));
+
+        List<Alarm> alarms = AlarmStore.load(this);
+        LinearLayout list = block();
+        if (alarms.isEmpty()) {
+            TextView empty = Ui.text(this, "Chưa có báo thức nào. Bấm Thêm để đặt giờ dậy.", 15, Ui.MUTED, 400);
+            int p = Ui.dp(this, 18);
+            empty.setPadding(p, p, p, p);
+            list.addView(empty);
         }
-        root.addView(setup, Ui.lp(-1, -2, Ui.dp(this, 10)));
+        for (int i = 0; i < alarms.size(); i++) {
+            if (i > 0) list.addView(Ui.divider(this), hairline());
+            list.addView(alarmRow(alarms.get(i)));
+        }
+        root.addView(list, Ui.lp(-1, -2, Ui.dp(this, 14)));
+        if (!alarms.isEmpty()) {
+            root.addView(Ui.text(this, "Chạm để sửa, giữ lâu để xoá.", 13, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 8)));
+        }
+
+        // Quyền cần có để báo thức reo
+        root.addView(Ui.text(this, "Để báo thức chắc chắn reo", 22, Ui.TEXT, 500), Ui.lp(-1, -2, Ui.dp(this, 40)));
+        boolean[] ok = {notifOk(), AlarmScheduler.canExact(this), fsiOk(), Settings.canDrawOverlays(this), batteryOk()};
+        int missing = 0;
+        for (boolean b : ok) if (!b) missing++;
+        LinearLayout setup = block();
+        int p = Ui.dp(this, 18);
+        setup.setPadding(p, Ui.dp(this, 16), p, Ui.dp(this, 8));
+        setup.addView(Ui.text(this, missing == 0 ? "Đã bật đủ 5 quyền." : "Còn " + missing + " quyền chưa bật.",
+                15, missing == 0 ? Ui.GOOD : Ui.SIGNAL, 600));
+        addCheck(setup, "Thông báo", ok[0], this::openNotif);
+        addCheck(setup, "Báo thức đúng giờ", ok[1], this::openExact);
+        addCheck(setup, "Hiện toàn màn hình", ok[2], this::openFsi);
+        addCheck(setup, "Hiện trên ứng dụng khác", ok[3], this::openOverlay);
+        addCheck(setup, "Không tối ưu pin", ok[4], this::openBattery);
+        if (isXiaomi()) {
+            setup.addView(Ui.divider(this), hairlineAt(Ui.dp(this, 10)));
+            setup.addView(Ui.text(this, "Riêng Xiaomi, Redmi, POCO", 15, Ui.TEXT, 600), Ui.lp(-1, -2, Ui.dp(this, 16)));
+            setup.addView(Ui.text(this, "App không tự kiểm tra được mấy mục này, bạn bật tay một lần.",
+                    14, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 4)));
+            addManual(setup, "Tự khởi động", this::openMiuiAutostart);
+            addManual(setup, "Hiện trên màn hình khoá, mở cửa sổ mới khi chạy nền", this::openMiuiPerms);
+            setup.addView(Ui.text(this,
+                    "Tiết kiệm pin của app: chọn Không hạn chế.\n"
+                            + "Mở đa nhiệm, giữ thẻ Cyber Alarm rồi bấm ổ khoá để máy không tự tắt app.",
+                    14, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 14)));
+            setup.setPadding(p, Ui.dp(this, 16), p, Ui.dp(this, 18));
+        }
+        root.addView(setup, Ui.lp(-1, -2, Ui.dp(this, 14)));
 
         // Câu hỏi
         QuestionBank qb = new QuestionBank(this);
-        LinearLayout qcard = card();
-        qcard.addView(Ui.text(this, "CÂU HỎI", 12, Ui.ACCENT, true));
-        long lf = DailyFetcher.lastFetch(this);
-        String fetched = lf == 0 ? "chưa tải"
-                : "cập nhật " + new SimpleDateFormat("HH:mm dd/MM", Locale.US).format(new Date(lf));
-        qcard.addView(Ui.text(this, "📚 Kho có sẵn: " + qb.bankSize() + " câu\n🆕 Câu mới từ tin tức: "
-                + qb.dailySize() + " (" + fetched + ")\n📕 Câu từng trả lời sai: " + qb.wrongCount(),
-                15, Ui.TEXT, false), Ui.lp(-1, -2, Ui.dp(this, 6)));
-        Button refresh = Ui.button(this, "Tải câu hỏi mới", Ui.CARD, Ui.BORDER, Ui.ACCENT);
+        LinearLayout qHeader = Ui.hbox(this);
+        qHeader.addView(Ui.text(this, "Câu hỏi", 22, Ui.TEXT, 500), Ui.weight(0));
+        TextView refresh = Ui.chip(this, "Tải câu mới", false);
         refresh.setOnClickListener(v -> {
-            Toast.makeText(this, "Đang tải…", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Đang tải câu mới…", Toast.LENGTH_SHORT).show();
             new Thread(() -> {
                 int n = DailyFetcher.fetch(getApplicationContext());
                 runOnUiThread(() -> {
-                    Toast.makeText(this, n > 0 ? "Đã có " + n + " câu mới" : "Chưa tải được, thử lại sau",
+                    Toast.makeText(this, n > 0 ? "Đã tải " + n + " câu mới" : "Chưa tải được, kiểm tra mạng rồi thử lại",
                             Toast.LENGTH_SHORT).show();
                     if (!isFinishing()) render();
                 });
             }).start();
         });
-        qcard.addView(refresh, Ui.lp(-1, -2, Ui.dp(this, 12)));
-        root.addView(qcard, Ui.lp(-1, -2, Ui.dp(this, 18)));
+        qHeader.addView(refresh);
+        root.addView(qHeader, Ui.lp(-1, -2, Ui.dp(this, 40)));
+
+        long lf = DailyFetcher.lastFetch(this);
+        StringBuilder qs = new StringBuilder();
+        qs.append(qb.bankSize()).append(" câu có sẵn trong app, dùng được cả khi mất mạng.\n");
+        qs.append(qb.dailySize()).append(" câu mới soạn từ tin an ninh mạng");
+        qs.append(lf == 0 ? ", chưa tải lần nào." : ", tải lúc "
+                + new SimpleDateFormat("HH:mm 'ngày' dd/MM", Locale.US).format(new Date(lf)) + ".");
+        int wrong = qb.wrongCount();
+        if (wrong > 0) qs.append("\n").append(wrong).append(" câu từng trả lời sai sẽ được hỏi lại.");
+        root.addView(Ui.text(this, qs.toString(), 15, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 10)));
 
         // Thành tích
-        LinearLayout st = card();
-        st.addView(Ui.text(this, "THÀNH TÍCH", 12, Ui.ACCENT, true));
-        st.addView(Ui.text(this, StatsStore.summary(this), 15, Ui.TEXT, false), Ui.lp(-1, -2, Ui.dp(this, 6)));
-        root.addView(st, Ui.lp(-1, -2, Ui.dp(this, 12)));
+        root.addView(Ui.text(this, "Thành tích", 22, Ui.TEXT, 500), Ui.lp(-1, -2, Ui.dp(this, 40)));
+        root.addView(Ui.text(this, StatsStore.summary(this), 15, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 10)));
 
-        root.addView(Ui.text(this, "Phiên bản " + versionName(), 12, Ui.MUTED, false), Ui.lp(-1, -2, Ui.dp(this, 18)));
+        root.addView(Ui.text(this, "Phiên bản " + versionName(), 13, Ui.LINE, 400), Ui.lp(-1, -2, Ui.dp(this, 40)));
     }
 
-    private LinearLayout card() {
+    /** Khối nền nổi cho nhóm nội dung có thao tác. */
+    private LinearLayout block() {
         LinearLayout c = Ui.vbox(this);
-        int p = Ui.dp(this, 16);
-        c.setPadding(p, p, p, p);
-        c.setBackground(Ui.rounded(this, Ui.CARD, Ui.BORDER, 16));
+        c.setBackground(Ui.rounded(this, Ui.SURFACE, 0, 22));
         return c;
     }
 
+    private LinearLayout.LayoutParams hairline() {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(this, 1)));
+        lp.leftMargin = Ui.dp(this, 18);
+        lp.rightMargin = Ui.dp(this, 18);
+        return lp;
+    }
+
+    private LinearLayout.LayoutParams hairlineAt(int top) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(this, 1)));
+        lp.topMargin = top;
+        return lp;
+    }
+
     private View alarmRow(Alarm a) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        int p = Ui.dp(this, 16);
-        row.setPadding(p, p, p, p);
-        row.setBackground(Ui.rounded(this, Ui.CARD, a.enabled ? Ui.ACCENT : Ui.BORDER, 16));
+        LinearLayout row = Ui.hbox(this);
+        int p = Ui.dp(this, 18);
+        row.setPadding(p, Ui.dp(this, 14), Ui.dp(this, 12), Ui.dp(this, 16));
+        row.setBackground(Ui.pressable(this, Ui.SURFACE, 0, 22));
 
         LinearLayout texts = Ui.vbox(this);
-        texts.addView(Ui.text(this, a.timeLabel(), 32, a.enabled ? Ui.TEXT : Ui.MUTED, true));
-        texts.addView(Ui.text(this, a.daysLabel(), 14, Ui.MUTED, false));
-        row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView time = Ui.clock(this, a.timeLabel(), 44);
+        time.setTypeface(Ui.face(300));
+        time.setTextColor(a.enabled ? Ui.TEXT : Ui.MUTED);
+        texts.addView(time);
+        texts.addView(daysRow(a), Ui.lp(-2, -2, Ui.dp(this, 6)));
+        row.addView(texts, Ui.weight(0));
 
         Switch sw = new Switch(this);
         sw.setChecked(a.enabled);
@@ -209,6 +238,24 @@ public class MainActivity extends Activity {
             return true;
         });
         return row;
+    }
+
+    /** Bảy ô thứ trong tuần, ô sáng là ngày báo thức lặp lại. */
+    private View daysRow(Alarm a) {
+        if (a.days == 0) return Ui.text(this, "Một lần", 14, Ui.MUTED, 400);
+        LinearLayout r = Ui.hbox(this);
+        String[] names = {"2", "3", "4", "5", "6", "7", "CN"};
+        for (int i = 0; i < 7; i++) {
+            boolean on = (a.days & (1 << i)) != 0;
+            TextView d = Ui.text(this, names[i], 13, on ? (a.enabled ? Ui.SIGNAL : Ui.MUTED) : Ui.LINE, on ? 600 : 400);
+            d.setGravity(Gravity.CENTER);
+            d.setIncludeFontPadding(false);
+            if (on) d.setBackground(Ui.rounded(this, a.enabled ? Ui.SIGNAL_BG : Ui.BG, 0, 8));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(this, 30), Ui.dp(this, 26));
+            if (i > 0) lp.leftMargin = Ui.dp(this, 4);
+            r.addView(d, lp);
+        }
+        return r;
     }
 
     private void editAlarm(Alarm existing) {
@@ -257,41 +304,46 @@ public class MainActivity extends Activity {
         long h = mins / 60;
         long m = mins % 60;
         if (h == 0) return m + " phút";
+        if (m == 0) return h + " giờ";
         return h + " giờ " + m + " phút";
     }
 
-    private String formatNext(long t) {
-        String[] names = {"Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"};
+    /** "hôm nay", "ngày mai" hoặc tên thứ. */
+    private String dayName(long t) {
         Calendar c = Calendar.getInstance();
         c.setTimeInMillis(t);
-        String d = names[c.get(Calendar.DAY_OF_WEEK) - 1];
-        return d + " " + new SimpleDateFormat("HH:mm", Locale.US).format(new Date(t)) + "\n(còn " + untilLabel(t) + ")";
+        Calendar today = Calendar.getInstance();
+        int diff = c.get(Calendar.DAY_OF_YEAR) - today.get(Calendar.DAY_OF_YEAR);
+        if (c.get(Calendar.YEAR) != today.get(Calendar.YEAR)) diff = diff < 0 ? 1 : diff; // qua năm mới
+        if (diff == 0) return "hôm nay";
+        if (diff == 1) return "ngày mai";
+        String[] names = {"Chủ nhật", "thứ 2", "thứ 3", "thứ 4", "thứ 5", "thứ 6", "thứ 7"};
+        return names[c.get(Calendar.DAY_OF_WEEK) - 1];
     }
 
     private void addCheck(LinearLayout parent, String label, boolean ok, Runnable fix) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.addView(Ui.text(this, (ok ? "✅  " : "⚠️  ") + label, 15, ok ? Ui.TEXT : Ui.WARN, false),
-                new LinearLayout.LayoutParams(0, -2, 1f));
-        if (!ok) {
-            Button b = Ui.button(this, "Bật", Ui.WARN, 0, Ui.BG);
-            b.setPadding(Ui.dp(this, 14), Ui.dp(this, 6), Ui.dp(this, 14), Ui.dp(this, 6));
+        LinearLayout row = Ui.hbox(this);
+        row.setMinimumHeight(Ui.dp(this, 48));
+        row.addView(Ui.text(this, label, 16, ok ? Ui.MUTED : Ui.TEXT, 400), Ui.weight(0));
+        if (ok) {
+            row.addView(Ui.text(this, "Đã bật", 14, Ui.GOOD, 500));
+        } else {
+            TextView b = Ui.chip(this, "Bật", true);
             b.setOnClickListener(v -> fix.run());
-            row.addView(b, new LinearLayout.LayoutParams(-2, -2));
+            row.addView(b);
         }
-        parent.addView(row, Ui.lp(-1, -2, parent.getChildCount() == 0 ? 0 : Ui.dp(this, 8)));
+        parent.addView(row, Ui.lp(-1, -2, Ui.dp(this, 6)));
     }
 
     private void addManual(LinearLayout parent, String label, Runnable open) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.addView(Ui.text(this, "👉  " + label, 15, Ui.TEXT, false), new LinearLayout.LayoutParams(0, -2, 1f));
-        Button b = Ui.button(this, "Mở", Ui.CARD, Ui.ACCENT, Ui.ACCENT);
-        b.setPadding(Ui.dp(this, 14), Ui.dp(this, 6), Ui.dp(this, 14), Ui.dp(this, 6));
+        LinearLayout row = Ui.hbox(this);
+        row.setMinimumHeight(Ui.dp(this, 48));
+        LinearLayout.LayoutParams w = Ui.weight(0);
+        w.rightMargin = Ui.dp(this, 12);
+        row.addView(Ui.text(this, label, 16, Ui.TEXT, 400), w);
+        TextView b = Ui.chip(this, "Mở", false);
         b.setOnClickListener(v -> open.run());
-        row.addView(b, new LinearLayout.LayoutParams(-2, -2));
+        row.addView(b);
         parent.addView(row, Ui.lp(-1, -2, Ui.dp(this, 8)));
     }
 

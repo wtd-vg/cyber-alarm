@@ -1,26 +1,35 @@
 package vn.wtd.cyberalarm;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
 import android.util.TypedValue;
-import android.widget.Button;
+import android.view.Gravity;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** Màu và hàm dựng giao diện dùng chung (giao diện tối). */
+/**
+ * Màu và hàm dựng giao diện dùng chung.
+ * Bảng màu "giờ xanh trước bình minh": nền chàm đêm, màu nhấn hổ phách như đèn báo thức.
+ */
 final class Ui {
-    static final int BG = 0xFF0B1220;
-    static final int CARD = 0xFF111A2E;
-    static final int TEXT = 0xFFE5E7EB;
-    static final int MUTED = 0xFF94A3B8;
-    static final int ACCENT = 0xFF22D3EE;
-    static final int GOOD = 0xFF22C55E;
-    static final int BAD = 0xFFEF4444;
-    static final int WARN = 0xFFF59E0B;
-    static final int BORDER = 0xFF1F2A44;
-    static final int GOOD_BG = 0xFF0F2A1C;
-    static final int BAD_BG = 0xFF2A1215;
+    static final int BG = 0xFF14173A;        // chàm đêm
+    static final int SURFACE = 0xFF1D2150;   // khối nổi
+    static final int LINE = 0xFF2E3369;      // đường kẻ, ô trống
+    static final int TEXT = 0xFFF1F2FF;
+    static final int MUTED = 0xFF9EA4D2;
+    static final int SIGNAL = 0xFFFFB547;    // hổ phách: hành động chính, trạng thái cần chú ý
+    static final int ON_SIGNAL = 0xFF2A1C02; // chữ trên nền hổ phách
+    static final int SIGNAL_BG = 0xFF3A3243; // nền hổ phách rất nhạt trên chàm
+    static final int GOOD = 0xFF5BE3A4;
+    static final int GOOD_BG = 0xFF183F45;
+    static final int BAD = 0xFFFF6B7A;
+    static final int BAD_BG = 0xFF3D1F45;
 
     private Ui() { }
 
@@ -28,13 +37,28 @@ final class Ui {
         return Math.round(v * c.getResources().getDisplayMetrics().density);
     }
 
-    static TextView text(Context c, String s, float sp, int color, boolean bold) {
+    /** Họ sans của hệ thống với độ đậm tuỳ ý (100–900) từ Android 9; máy cũ hơn chỉ có thường/đậm. */
+    static Typeface face(int weight) {
+        if (Build.VERSION.SDK_INT >= 28) return Typeface.create(Typeface.SANS_SERIF, weight, false);
+        return weight >= 600 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT;
+    }
+
+    static TextView text(Context c, String s, float sp, int color, int weight) {
         TextView t = new TextView(c);
         t.setText(s);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
-        t.setLineSpacing(0, 1.15f);
+        t.setTypeface(face(weight));
+        t.setLineSpacing(0, sp >= 24 ? 1.1f : 1.3f);
+        t.setIncludeFontPadding(sp < 40);
+        return t;
+    }
+
+    /** Số giờ cỡ lớn: nét mảnh, chữ số đều nhau để giờ không nhảy khi đổi phút. */
+    static TextView clock(Context c, String s, float sp) {
+        TextView t = text(c, s, sp, TEXT, 200);
+        t.setFontFeatureSettings("tnum");
+        t.setLetterSpacing(-0.03f);
         return t;
     }
 
@@ -46,16 +70,50 @@ final class Ui {
         return g;
     }
 
-    static Button button(Context c, String s, int fill, int stroke, int textColor) {
-        Button b = new Button(c);
-        b.setText(s);
-        b.setAllCaps(false);
-        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        b.setTextColor(textColor);
-        b.setBackground(rounded(c, fill, stroke, 14));
-        b.setPadding(dp(c, 16), dp(c, 14), dp(c, 16), dp(c, 14));
-        b.setStateListAnimator(null);
+    /** Nền có hiệu ứng gợn khi chạm. */
+    static Drawable pressable(Context c, int fill, int stroke, float radiusDp) {
+        return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF),
+                rounded(c, fill, stroke, radiusDp), rounded(c, 0xFFFFFFFF, 0, radiusDp));
+    }
+
+    /** Nút chính: nền hổ phách, chữ tối. */
+    static TextView primary(Context c, String s) {
+        TextView b = button(c, s, SIGNAL, 0, ON_SIGNAL);
+        b.setTypeface(face(600));
         return b;
+    }
+
+    /** Nút phụ: viền, nền trong suốt. */
+    static TextView secondary(Context c, String s, int color) {
+        return button(c, s, 0x00000000, color, color);
+    }
+
+    static TextView button(Context c, String s, int fill, int stroke, int textColor) {
+        TextView b = text(c, s, 16, textColor, 500);
+        b.setGravity(Gravity.CENTER);
+        b.setMinHeight(dp(c, 52));
+        b.setPadding(dp(c, 18), dp(c, 12), dp(c, 18), dp(c, 12));
+        b.setBackground(pressable(c, fill, stroke, 26));
+        b.setClickable(true);
+        b.setFocusable(true);
+        return b;
+    }
+
+    /** Nút nhỏ dạng viên thuốc, dùng trong hàng danh sách. */
+    static TextView chip(Context c, String s, boolean filled) {
+        TextView b = text(c, s, 14, filled ? ON_SIGNAL : SIGNAL, 600);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(dp(c, 16), dp(c, 8), dp(c, 16), dp(c, 8));
+        b.setBackground(pressable(c, filled ? SIGNAL : 0x00000000, filled ? 0 : SIGNAL, 20));
+        b.setClickable(true);
+        b.setFocusable(true);
+        return b;
+    }
+
+    static View divider(Context c) {
+        View v = new View(c);
+        v.setBackgroundColor(LINE);
+        return v;
     }
 
     static LinearLayout vbox(Context c) {
@@ -64,8 +122,21 @@ final class Ui {
         return l;
     }
 
+    static LinearLayout hbox(Context c) {
+        LinearLayout l = new LinearLayout(c);
+        l.setOrientation(LinearLayout.HORIZONTAL);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        return l;
+    }
+
     static LinearLayout.LayoutParams lp(int w, int h, int topMarginPx) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, h);
+        p.topMargin = topMarginPx;
+        return p;
+    }
+
+    static LinearLayout.LayoutParams weight(int topMarginPx) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 1f);
         p.topMargin = topMarginPx;
         return p;
     }
