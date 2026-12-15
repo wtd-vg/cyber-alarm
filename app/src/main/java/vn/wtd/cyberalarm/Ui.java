@@ -2,15 +2,24 @@ package vn.wtd.cyberalarm;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.BackgroundColorSpan;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.TypefaceSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 /**
@@ -30,6 +39,7 @@ final class Ui {
     static final int GOOD_BG = 0xFF183F45;
     static final int BAD = 0xFFFF6B7A;
     static final int BAD_BG = 0xFF3D1F45;
+    static final int CODE = 0xFFFFD596;      // chữ code trong bài đọc
 
     private Ui() { }
 
@@ -60,6 +70,23 @@ final class Ui {
         t.setFontFeatureSettings("tnum");
         t.setLetterSpacing(-0.03f);
         return t;
+    }
+
+    /** Đoạn văn có code: phần giữa hai dấu ` hiện bằng font monospace, màu hổ phách nhạt trên nền nổi. */
+    static CharSequence rich(String s) {
+        SpannableStringBuilder b = new SpannableStringBuilder();
+        String[] parts = s.split("`", -1);
+        for (int i = 0; i < parts.length; i++) {
+            int start = b.length();
+            b.append(parts[i]);
+            if (i % 2 == 1 && !parts[i].isEmpty()) {
+                int end = b.length();
+                b.setSpan(new TypefaceSpan("monospace"), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                b.setSpan(new ForegroundColorSpan(CODE), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                b.setSpan(new BackgroundColorSpan(SURFACE), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+        }
+        return b;
     }
 
     static GradientDrawable rounded(Context c, int fill, int stroke, float radiusDp) {
@@ -108,6 +135,32 @@ final class Ui {
         b.setClickable(true);
         b.setFocusable(true);
         return b;
+    }
+
+    /**
+     * Trang cuộn được, chừa chỗ cho thanh trạng thái, thanh điều hướng và bàn phím.
+     * Padding đặt ở khung ngoài nên ScrollView co lại khi bàn phím hiện, và tự cuộn tới ô đang nhập.
+     */
+    static FrameLayout page(Context c, LinearLayout content, ScrollView[] outScroll) {
+        FrameLayout frame = new FrameLayout(c);
+        frame.setBackgroundColor(BG);
+        frame.setOnApplyWindowInsetsListener((v, insets) -> {
+            if (Build.VERSION.SDK_INT >= 30) {
+                Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
+            } else {
+                v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                        insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+            }
+            return insets;
+        });
+        ScrollView sv = new ScrollView(c);
+        sv.setFillViewport(true);
+        sv.addView(content, new FrameLayout.LayoutParams(-1, -2));
+        frame.addView(sv, new FrameLayout.LayoutParams(-1, -1));
+        if (outScroll != null) outScroll[0] = sv;
+        return frame;
     }
 
     static View divider(Context c) {

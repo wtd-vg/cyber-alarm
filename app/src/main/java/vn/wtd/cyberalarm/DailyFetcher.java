@@ -10,14 +10,14 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
-/** Tải câu hỏi mới (Claude soạn mỗi đêm) từ repo GitHub về máy. */
+/** Tải bài học mới (Claude soạn mỗi đêm từ tin trong ngày) từ repo GitHub về máy. */
 public final class DailyFetcher {
     public static final String URL_DAILY =
-            "https://raw.githubusercontent.com/wtd-vg/cyber-alarm/main/questions/daily.json";
+            "https://raw.githubusercontent.com/wtd-vg/cyber-alarm/main/questions/lessons.json";
 
     private DailyFetcher() { }
 
-    /** Chạy trên luồng nền. Trả về số câu tải được, hoặc -1 nếu lỗi. */
+    /** Chạy trên luồng nền. Trả về số bài tải được, hoặc -1 nếu lỗi (giữ nguyên bản đã lưu). */
     public static synchronized int fetch(Context ctx) {
         HttpURLConnection c = null;
         try {
@@ -30,13 +30,13 @@ public final class DailyFetcher {
             try (InputStream in = c.getInputStream()) {
                 data = QuestionBank.readAll(in);
             }
-            int n = QuestionBank.parse(new String(data, StandardCharsets.UTF_8), new ArrayList<>(), true);
+            int n = LessonBank.parse(new String(data, StandardCharsets.UTF_8), new ArrayList<>(), true);
             if (n <= 0) return -1;
-            File tmp = new File(ctx.getFilesDir(), QuestionBank.DAILY_FILE + ".tmp");
+            File tmp = new File(ctx.getFilesDir(), LessonBank.DAILY_FILE + ".tmp");
             try (FileOutputStream out = new FileOutputStream(tmp)) {
                 out.write(data);
             }
-            File dst = new File(ctx.getFilesDir(), QuestionBank.DAILY_FILE);
+            File dst = new File(ctx.getFilesDir(), LessonBank.DAILY_FILE);
             if (!tmp.renameTo(dst)) return -1;
             ctx.getSharedPreferences("fetch", Context.MODE_PRIVATE).edit()
                     .putLong("last", System.currentTimeMillis())

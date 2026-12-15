@@ -39,6 +39,7 @@
             android:taskAffinity="vn.wtd.cyberalarm.ringing"
             android:excludeFromRecents="true"
             android:showWhenLocked="true"
+            android:windowSoftInputMode="adjustResize|stateHidden"
             android:turnScreenOn="true" />
 
         <service

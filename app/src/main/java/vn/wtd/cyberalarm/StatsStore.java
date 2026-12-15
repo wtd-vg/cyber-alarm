@@ -56,7 +56,7 @@ public final class StatsStore {
         int pct = answered == 0 ? 0 : Math.round(100f * correct / answered);
         int missed = sp.getInt("missed", 0);
         return "Dậy đúng giờ " + sp.getInt("dayStreak", 0) + " ngày liền, kỷ lục " + sp.getInt("bestStreak", 0) + " ngày."
-                + "\n" + wakes + " buổi sáng, trả lời đúng " + correct + " trên " + answered + " câu (" + pct + "%)."
+                + "\n" + wakes + " buổi sáng, đúng ngay lần đầu " + correct + " trên " + answered + " câu (" + pct + "%)."
                 + "\nSáng gần nhất tỉnh sau " + formatDur(sp.getLong("lastSeconds", 0)) + "."
                 + (missed > 0 ? "\nNgủ quên " + missed + " lần." : "");
     }

@@ -160,7 +160,7 @@ public class AlarmService extends Service {
         return new Notification.Builder(this, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
                 .setContentTitle("Dậy thôi! ⏰")
-                .setContentText("Trả lời đúng " + AlarmActivity.NEED + " câu liên tiếp để tắt báo thức")
+                .setContentText("Làm xong " + AlarmActivity.PARTS + " phần đọc và gõ đáp án để tắt báo thức")
                 .setCategory(Notification.CATEGORY_ALARM)
                 .setOngoing(true)
                 .setAutoCancel(false)

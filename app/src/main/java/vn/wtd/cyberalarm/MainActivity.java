@@ -39,15 +39,10 @@ public class MainActivity extends Activity {
                 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
         }
-        ScrollView sv = new ScrollView(this);
-        sv.setBackgroundColor(Ui.BG);
-        // Android 15+ bắt vẽ tràn dưới thanh trạng thái: chừa chỗ cho thanh trạng thái và thanh điều hướng
-        sv.setFitsSystemWindows(true);
         root = Ui.vbox(this);
         int pad = Ui.dp(this, 22);
         root.setPadding(pad, Ui.dp(this, 20), pad, Ui.dp(this, 48));
-        sv.addView(root, new FrameLayout.LayoutParams(-1, -2));
-        setContentView(sv);
+        setContentView(Ui.page(this, root, null));
         AlarmScheduler.scheduleAll(this);
     }
 
@@ -140,17 +135,17 @@ public class MainActivity extends Activity {
         }
         root.addView(setup, Ui.lp(-1, -2, Ui.dp(this, 14)));
 
-        // Câu hỏi
-        QuestionBank qb = new QuestionBank(this);
+        // Bài học
+        LessonBank lb = new LessonBank(this);
         LinearLayout qHeader = Ui.hbox(this);
-        qHeader.addView(Ui.text(this, "Câu hỏi", 22, Ui.TEXT, 500), Ui.weight(0));
-        TextView refresh = Ui.chip(this, "Tải câu mới", false);
+        qHeader.addView(Ui.text(this, "Bài học", 22, Ui.TEXT, 500), Ui.weight(0));
+        TextView refresh = Ui.chip(this, "Tải bài mới", false);
         refresh.setOnClickListener(v -> {
-            Toast.makeText(this, "Đang tải câu mới…", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Đang tải bài mới…", Toast.LENGTH_SHORT).show();
             new Thread(() -> {
                 int n = DailyFetcher.fetch(getApplicationContext());
                 runOnUiThread(() -> {
-                    Toast.makeText(this, n > 0 ? "Đã tải " + n + " câu mới" : "Chưa tải được, kiểm tra mạng rồi thử lại",
+                    Toast.makeText(this, n > 0 ? "Đã tải " + n + " bài mới" : "Chưa có bài mới hoặc mất mạng, thử lại sau",
                             Toast.LENGTH_SHORT).show();
                     if (!isFinishing()) render();
                 });
@@ -161,12 +156,14 @@ public class MainActivity extends Activity {
 
         long lf = DailyFetcher.lastFetch(this);
         StringBuilder qs = new StringBuilder();
-        qs.append(qb.bankSize()).append(" câu có sẵn trong app, dùng được cả khi mất mạng.\n");
-        qs.append(qb.dailySize()).append(" câu mới soạn từ tin an ninh mạng");
+        qs.append("Mỗi sáng làm ").append(AlarmActivity.PARTS)
+                .append(" phần: đọc một bài ngắn rồi gõ đáp án, đáp án nằm ngay trong bài.\n");
+        qs.append(lb.bankSize()).append(" bài có sẵn trong app, dùng được cả khi mất mạng.\n");
+        qs.append(lb.dailySize()).append(" bài mới soạn từ tin an ninh mạng");
         qs.append(lf == 0 ? ", chưa tải lần nào." : ", tải lúc "
                 + new SimpleDateFormat("HH:mm 'ngày' dd/MM", Locale.US).format(new Date(lf)) + ".");
-        int wrong = qb.wrongCount();
-        if (wrong > 0) qs.append("\n").append(wrong).append(" câu từng trả lời sai sẽ được hỏi lại.");
+        int review = lb.reviewCount();
+        if (review > 0) qs.append("\n").append(review).append(" bài từng gõ sai sẽ được ôn lại.");
         root.addView(Ui.text(this, qs.toString(), 15, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 10)));
 
         // Thành tích
