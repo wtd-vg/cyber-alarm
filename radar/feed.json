@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-15T22:20:02+07:00",
+ "updated": "2026-12-15T22:32:12+07:00",
  "items": [
   {
    "id": "97523fa24044",
@@ -69,6 +69,71 @@
    ],
    "urgent": true,
    "score": 92
+  },
+  {
+   "id": "0d43a4ebc4ef",
+   "cat": "job",
+   "region": "vn",
+   "title": "Nhân viên giám sát ATTT (SOC Tier 1) tại Viettel Cyber Security (Hà Nội)",
+   "summary": "Tin thứ hai của VCS cho SOC Tier 1: xử lý cảnh báo SOC, rà soát thành phần mã độc trên SIEM, SOAR, EDR, WAF. Yêu cầu từ 1 năm xử lý cảnh báo SOC, ưu tiên CEH hoặc Security+. Hạn nộp 30/01/2027.",
+   "org": "Viettel Cyber Security (VCS)",
+   "url": "https://www.topcv.vn/viec-lam/nhan-vien-giam-sat-an-toan-thong-tin-soc-tier-1/2378656.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-30",
+   "event_date": null,
+   "location": "Hà Nội, TP.HCM",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "malware"
+   ],
+   "urgent": true,
+   "score": 92
+  },
+  {
+   "id": "b7081fa88bd0",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Analyst tại CMC Cyber Security (Hà Nội)",
+   "summary": "Giám sát 24/7 theo ca, phân tích sơ bộ và tiền xử lý sự cố, báo cáo cho khách hàng. Yêu cầu từ 1 năm kinh nghiệm, dùng SIEM, EDR, NDR, đọc log, phân tích IOC/IOA theo MITRE ATT&CK. Hạn nộp 10/01/2027.",
+   "org": "CMC Cyber Security",
+   "url": "https://www.topcv.vn/viec-lam/soc-analyst/2377884.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-10",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team"
+   ],
+   "urgent": true,
+   "score": 90
+  },
+  {
+   "id": "3b8783463a25",
+   "cat": "job",
+   "region": "vn",
+   "title": "Thực tập sinh Embedded & IoT Security tại Vietsol (Hà Nội)",
+   "summary": "Dựng bench test thiết bị embedded, hỗ trợ team pentest lấy firmware, phân tích tĩnh bằng binwalk, Ghidra, fuzz. Nhận sinh viên năm 3 trở lên hoặc mới tốt nghiệp, biết Linux, Python/Bash, UART/SPI. Hạn nộp 09/01/2027.",
+   "org": "Vietsol",
+   "url": "https://www.topcv.vn/viec-lam/embedded-iot-security-intern/2377126.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-09",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "intern",
+   "tags": [
+    "pentest",
+    "reverse",
+    "linux"
+   ],
+   "urgent": true,
+   "score": 90
   },
   {
    "id": "e111889984ce",
@@ -158,6 +223,50 @@
    "score": 72
   },
   {
+   "id": "ea789cf16428",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Analyst Tier 1 tại Viettel Cyber Security (Hà Nội)",
+   "summary": "Giám sát SOC, đọc log, phân loại cảnh báo trên SIEM, SOAR, EDR. Yêu cầu 3–6 tháng kinh nghiệm vận hành SOC, biết scripting cơ bản là lợi thế. Làm ở Hà Nội hoặc TP.HCM. Hạn nộp 07/01/2027.",
+   "org": "Viettel Cyber Security (VCS)",
+   "url": "https://www.topcv.vn/viec-lam/soc-analyst-tier-1/2319306.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-07",
+   "event_date": null,
+   "location": "Hà Nội, TP.HCM",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 94
+  },
+  {
+   "id": "fbb3d4d676d9",
+   "cat": "job",
+   "region": "vn",
+   "title": "Kỹ sư ATTT (Pentest) tại Viettel Solutions (Hà Nội)",
+   "summary": "Pentest hạ tầng nội bộ, DMZ, hệ thống internet-facing, đánh giá AD, VPN, cloud. Yêu cầu tối thiểu 1 năm ATTT, biết Kerberoasting, Pass-the-Hash, dùng Nmap, Metasploit, Mimikatz. Hạn nộp 15/01/2027.",
+   "org": "Viettel Solutions",
+   "url": "https://www.topcv.vn/viec-lam/ky-su-an-toan-thong-tin-pentest-danh-gia-kiem-thu-attt-he-thong/2329103.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-15",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "red-team",
+    "windows",
+    "linux"
+   ],
+   "urgent": false,
+   "score": 92
+  },
+  {
    "id": "ad66ea54e06b",
    "cat": "job",
    "region": "vn",
@@ -176,6 +285,29 @@
     "soc",
     "blue-team",
     "osint"
+   ],
+   "urgent": false,
+   "score": 90
+  },
+  {
+   "id": "61318582400a",
+   "cat": "job",
+   "region": "vn",
+   "title": "Junior Security Engineer tại AvePoint Việt Nam (Hà Nội, Đà Nẵng)",
+   "summary": "Pentest, review mã, vận hành SIEM, kiểm tra bảo mật cloud, red team nội bộ và xử lý sự cố. Yêu cầu dưới 1 năm kinh nghiệm, tốt nghiệp đại học, tiếng Anh giao tiếp thành thạo. Hạn nộp 19/12/2026.",
+   "org": "AvePoint Việt Nam",
+   "url": "https://www.topcv.vn/viec-lam/junior-security-engineer/2362093.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-19",
+   "event_date": null,
+   "location": "Hà Nội, Đà Nẵng",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "soc",
+    "cloud",
+    "red-team"
    ],
    "urgent": false,
    "score": 90
@@ -203,6 +335,136 @@
    "score": 88
   },
   {
+   "id": "11276fd7bf85",
+   "cat": "job",
+   "region": "vn",
+   "title": "Pentester (tiêu đề ghi Fresher) tại BlueCyber (Hà Nội)",
+   "summary": "Pentest Web, Mobile, API, viết báo cáo, phân tích mã nguồn. Tiêu đề ghi Fresher nhưng yêu cầu tối thiểu 1 năm pentest hoặc security assessment, biết Burp Suite, SQLmap, Metasploit. Hạn nộp 06/01/2027.",
+   "org": "BlueCyber",
+   "url": "https://www.topcv.vn/viec-lam/fresher-nhan-vien-kiem-thu-xam-nhap-bao-mat-pentester/2313133.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-06",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "web"
+   ],
+   "urgent": false,
+   "score": 88
+  },
+  {
+   "id": "d24cd4ae30c6",
+   "cat": "job",
+   "region": "vn",
+   "title": "Kỹ sư kiểm thử bảo mật (Pentest) tại CMC Telecom (Hà Nội)",
+   "summary": "Đánh giá, kiểm thử tìm lỗ hổng trên thiết bị mạng, máy chủ và ứng dụng, đề xuất khắc phục. Yêu cầu 1 năm kinh nghiệm, biết vận hành Windows/Linux, kỹ thuật bypass và khai thác. Hạn nộp 31/01/2027.",
+   "org": "CMC Telecom",
+   "url": "https://www.topcv.vn/brand/cmctelecom/tuyen-dung/ky-su-kiem-thu-bao-mat-pentest-j2357806.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "linux",
+    "windows"
+   ],
+   "urgent": false,
+   "score": 88
+  },
+  {
+   "id": "9314ae76520a",
+   "cat": "job",
+   "region": "vn",
+   "title": "Phân tích bảo mật (Purple Team) tại VNCERT/CC (Hà Nội)",
+   "summary": "Xây dựng kịch bản, tập luật phát hiện sự cố, viết cấu hình thu thập log và parser. Yêu cầu trên 6 tháng kinh nghiệm purple team hoặc giám sát an ninh mạng, hiểu MITRE ATT&CK. Hạn nộp 04/01/2027.",
+   "org": "VNCERT/CC",
+   "url": "https://www.topcv.vn/viec-lam/phan-tich-bao-mat-purple-team/2095939.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-04",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "red-team"
+   ],
+   "urgent": false,
+   "score": 88
+  },
+  {
+   "id": "91440513e62c",
+   "cat": "job",
+   "region": "vn",
+   "title": "Offensive Security Engineer tại 3AS (Hà Nội)",
+   "summary": "Pentest và red team cho web, mobile, API, mạng, cloud, viết báo cáo, review mã nguồn, tự động hoá bằng AI. Yêu cầu 1 năm kinh nghiệm. Đơn vị đăng là Công ty CP Đầu tư Công nghệ & Đổi mới Việt. Hạn nộp 31/12/2026.",
+   "org": "3AS (Công ty CP Đầu tư Công nghệ & Đổi mới Việt)",
+   "url": "https://www.topcv.vn/viec-lam/offensive-security-engineer/2362499.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "red-team",
+    "web",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 88
+  },
+  {
+   "id": "77c96160e3b7",
+   "cat": "job",
+   "region": "vn",
+   "title": "Nhân viên Red Team tại VNPAY (Hà Nội)",
+   "summary": "Giả lập tấn công chuyên sâu vào hệ thống, ứng dụng, hỗ trợ SOC tạo cảnh báo và điều tra sự cố. Yêu cầu từ 2 năm ở Red Team hoặc tương đương, có kinh nghiệm khai thác lỗ hổng. Hạn nộp 01/01/2027.",
+   "org": "VNPAY",
+   "url": "https://www.topcv.vn/brand/thanhtoanvietnam/tuyen-dung/nhan-vien-an-ninh-tan-cong-redteam-j2371004.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-01",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "red-team",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 86
+  },
+  {
+   "id": "51f99f596e15",
+   "cat": "job",
+   "region": "vn",
+   "title": "Kiểm thử bảo mật (Pentest) tại Viettel IDC (Hà Nội)",
+   "summary": "Đánh giá black/white/gray box cho web, mobile, máy chủ, mạng, chứng minh khai thác và kiểm tra lại sau khi vá. Yêu cầu từ 2 năm ở vị trí tương tự, nắm OWASP Top 10. Hạn nộp 06/01/2027.",
+   "org": "Viettel IDC",
+   "url": "https://www.topcv.vn/viec-lam/kiem-thu-bao-mat-pentest/2112142.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-06",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "web"
+   ],
+   "urgent": false,
+   "score": 82
+  },
+  {
    "id": "6c01c4b3516c",
    "cat": "talent",
    "region": "intl",
@@ -222,6 +484,28 @@
    "urgent": false,
    "score": 80,
    "image": "https://ctftime.org/media/cache/fb/e2/fbe23ada5a5f145a0a53afa9affa4a0a.png"
+  },
+  {
+   "id": "0bc7a7d70a26",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Analyst Tier 2 tại VNCERT/CC (Hà Nội)",
+   "summary": "Phân tích sâu case từ Tier 1, tương quan log SIEM, EDR/XDR, threat hunting. Yêu cầu từ 2 năm trong SOC, có thể xét ứng viên 1 năm nếu chứng minh được năng lực. Hạn nộp 30/12/2026.",
+   "org": "VNCERT/CC",
+   "url": "https://www.topcv.vn/viec-lam/soc-analyst-tier-2/2344468.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-30",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 80
   },
   {
    "id": "765dd1da5ce5",
