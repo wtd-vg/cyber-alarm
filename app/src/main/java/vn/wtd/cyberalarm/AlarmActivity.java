@@ -53,20 +53,14 @@ public class AlarmActivity extends Activity {
     private final List<Integer> historyState = new ArrayList<>();
     private int part = 0;
     private Lesson lesson;
-    private int[] wrong;
-    private boolean[] done;
     private int partWrong = 0;
     private int questionsDone = 0;
     private int firstTry = 0;
     private boolean solved = false;
 
-    private ScrollView scroll;
+    private LessonReader reader;
     private TextView clock;
-    private final List<LinearLayout> tracks = new ArrayList<>();
-    private LinearLayout partBox;
-    private EditText[] inputs;
-    private TextView[] sendBtns;
-    private LinearLayout[] feedbacks;
+    private final List<View> tracks = new ArrayList<>();
     private TextView nextBtn;
     private TextView swapBtn;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -93,7 +87,6 @@ public class AlarmActivity extends Activity {
             return;
         }
         bank = new LessonBank(this);
-        buildUi();
         startPart();
         handler.post(clockTick);
     }
@@ -152,118 +145,78 @@ public class AlarmActivity extends Activity {
         LinearLayout content = Ui.vbox(this);
         int pad = Ui.dp(this, 22);
         content.setPadding(pad, Ui.dp(this, 12), pad, Ui.dp(this, 28));
-        // Giữ tiêu điểm ở đây để bàn phím không tự bật lên che bài đọc
         content.setFocusableInTouchMode(true);
         return content;
     }
 
-    private void buildUi() {
-        LinearLayout root = newContent();
-        ScrollView[] out = new ScrollView[1];
-        View page = Ui.page(this, root, out);
-        scroll = out[0];
-
-        clock = Ui.clock(this, "", 52);
-        root.addView(clock);
-        root.addView(Ui.text(this, "Làm xong " + PARTS + " phần để tắt chuông: đọc bài, rồi gõ đáp án. Đáp án nằm ngay trong bài.",
-                15, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 2)));
-
-        // Ba thanh tiến độ, mỗi thanh một phần, đầy dần theo số câu đã đúng
+    /** Đầu trang: phần đang làm, giờ hiện tại, ba vạch tiến độ (mỗi vạch một phần, đầy dần theo số câu đúng). */
+    private View header() {
+        LinearLayout h = Ui.vbox(this);
         LinearLayout row = Ui.hbox(this);
+        row.addView(Ui.text(this, "Phần " + (part + 1) + " trên " + PARTS, 15, Ui.TEXT, 700), Ui.weight(0));
+        clock = Ui.text(this, new SimpleDateFormat("HH:mm", Locale.US).format(new Date()), 15, Ui.TEXT, 600);
+        clock.setFontFeatureSettings("tnum");
+        row.addView(clock);
+        h.addView(row);
+
+        LinearLayout bars = Ui.hbox(this);
+        tracks.clear();
         for (int i = 0; i < PARTS; i++) {
             LinearLayout track = new LinearLayout(this);
-            track.setBackground(Ui.rounded(this, Ui.LINE, 0, 5));
+            track.setBackground(Ui.rounded(this, 0x33FFFFFF, 0, 3));
             track.setWeightSum(1);
             View fill = new View(this);
-            fill.setBackground(Ui.rounded(this, Ui.SIGNAL, 0, 5));
+            fill.setBackground(Ui.rounded(this, Ui.SIGNAL, 0, 3));
             track.addView(fill, new LinearLayout.LayoutParams(0, -1, 0));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Ui.dp(this, 10), 1f);
-            if (i > 0) lp.leftMargin = Ui.dp(this, 8);
-            row.addView(track, lp);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Ui.dp(this, 5), 1f);
+            if (i > 0) lp.leftMargin = Ui.dp(this, 6);
+            bars.addView(track, lp);
             tracks.add(track);
         }
-        root.addView(row, Ui.lp(-1, -2, Ui.dp(this, 16)));
-
-        partBox = Ui.vbox(this);
-        root.addView(partBox, Ui.lp(-1, -2, Ui.dp(this, 30)));
-        setContentView(page);
+        h.addView(bars, Ui.lp(-1, -2, Ui.dp(this, 12)));
+        if (part == 0) {
+            h.addView(Ui.text(this, "Đọc hết bài rồi gõ đáp án, đáp án nằm ngay trong bài. Xong " + PARTS
+                    + " phần thì chuông tắt.", 14, 0xB3FFFFFF, 400), Ui.lp(-1, -2, Ui.dp(this, 12)));
+        }
+        return h;
     }
 
     private void startPart() {
         lesson = bank.next(used, topics);
         if (lesson == null) {
             // Dữ liệu bài học hỏng: không để người dùng kẹt
-            partBox.removeAllViews();
-            partBox.addView(Ui.text(this, "Không đọc được bài học nào. Bấm nút dưới để tắt báo thức.", 18, Ui.BAD, 500));
+            LinearLayout box = newContent();
+            box.addView(Ui.text(this, "Không đọc được bài học nào. Bấm nút dưới để tắt báo thức.", 18, Ui.BAD, 500),
+                    Ui.lp(-1, -2, Ui.dp(this, 40)));
             TextView off = Ui.primary(this, "Tắt báo thức");
             off.setOnClickListener(v -> onSolved());
-            partBox.addView(off, Ui.lp(-1, -2, Ui.dp(this, 20)));
+            box.addView(off, Ui.lp(-1, -2, Ui.dp(this, 20)));
+            setContentView(Ui.page(this, box, null));
             return;
         }
         used.add(lesson.id);
         topics.add(lesson.topic);
-        wrong = new int[lesson.items.length];
-        done = new boolean[lesson.items.length];
         partWrong = 0;
-        renderPart();
-        updateTracks();
-        scroll.post(() -> scroll.scrollTo(0, 0));
-    }
+        reader = new LessonReader(this, lesson, topicLabel(lesson), header(), new LessonReader.Host() {
+            @Override public void onActive() {
+                AlarmService.userActive();
+            }
 
-    private void renderPart() {
-        partBox.removeAllViews();
-        partBox.addView(Ui.text(this, "Phần " + (part + 1) + "/" + PARTS + ", " + topicLabel(lesson), 14, Ui.SIGNAL, 600));
-        partBox.addView(Ui.text(this, lesson.title, 24, Ui.TEXT, 500), Ui.lp(-1, -2, Ui.dp(this, 6)));
-        TextView body = Ui.text(this, "", 16.5f, Ui.TEXT, 400);
-        body.setText(Ui.rich(lesson.body));
-        body.setLineSpacing(0, 1.38f);
-        partBox.addView(body, Ui.lp(-1, -2, Ui.dp(this, 14)));
-        if (lesson.source != null) {
-            partBox.addView(Ui.text(this, "Nguồn: " + host(lesson.source), 13, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 10)));
-        }
-        partBox.addView(Ui.divider(this), new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(this, 1))) {{
-            topMargin = Ui.dp(AlarmActivity.this, 24);
-        }});
+            @Override public void onAnswered(int k, boolean first) {
+                questionsDone++;
+                if (first) firstTry++;
+                updateTracks();
+            }
 
-        int n = lesson.items.length;
-        inputs = new EditText[n];
-        sendBtns = new TextView[n];
-        feedbacks = new LinearLayout[n];
-        for (int k = 0; k < n; k++) {
-            final int idx = k;
-            Lesson.Item it = lesson.items[k];
-            partBox.addView(Ui.text(this, "Câu " + (k + 1), 13, Ui.MUTED, 600), Ui.lp(-1, -2, Ui.dp(this, k == 0 ? 20 : 26)));
-            partBox.addView(Ui.text(this, it.q, 17, Ui.TEXT, 500), Ui.lp(-1, -2, Ui.dp(this, 4)));
+            @Override public void onWrong(int k, int count) {
+                partWrong++;
+                if (count >= 4) swapBtn.setVisibility(View.VISIBLE);
+            }
 
-            LinearLayout inputRow = Ui.hbox(this);
-            EditText e = answerField(LessonBank.mask(it.answers[0]));
-            e.setOnEditorActionListener((v, actionId, ev) -> {
-                submit(idx);
-                return true;
-            });
-            e.addTextChangedListener(new TextWatcher() {
-                @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
-                @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
-                @Override public void afterTextChanged(Editable s) {
-                    AlarmService.userActive();
-                    if (!done[idx]) e.setBackground(fieldBg(e.hasFocus() ? Ui.SIGNAL : Ui.LINE));
-                }
-            });
-            inputRow.addView(e, Ui.weight(0));
-            TextView send = Ui.chip(this, "Gửi", true);
-            send.setOnClickListener(v -> submit(idx));
-            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-2, -2);
-            slp.leftMargin = Ui.dp(this, 10);
-            inputRow.addView(send, slp);
-            partBox.addView(inputRow, Ui.lp(-1, -2, Ui.dp(this, 12)));
-
-            LinearLayout fb = Ui.vbox(this);
-            fb.setVisibility(View.GONE);
-            partBox.addView(fb, Ui.lp(-1, -2, Ui.dp(this, 10)));
-            inputs[k] = e;
-            sendBtns[k] = send;
-            feedbacks[k] = fb;
-        }
+            @Override public void onAllAnswered(boolean clean) {
+                partDone();
+            }
+        });
 
         nextBtn = Ui.primary(this, "");
         nextBtn.setVisibility(View.GONE);
@@ -271,91 +224,15 @@ public class AlarmActivity extends Activity {
             part++;
             startPart();
         });
-        partBox.addView(nextBtn, Ui.lp(-1, -2, Ui.dp(this, 28)));
-
-        swapBtn = Ui.secondary(this, "Đổi bài khác", Ui.MUTED);
+        reader.footer().addView(nextBtn, Ui.lp(-1, -2, Ui.dp(this, 8)));
+        swapBtn = Ui.secondary(this, "Đổi bài khác", 0xD9FFFFFF);
         swapBtn.setVisibility(View.GONE);
         swapBtn.setOnClickListener(v -> swapLesson());
-        partBox.addView(swapBtn, Ui.lp(-1, -2, Ui.dp(this, 12)));
-    }
+        reader.footer().addView(swapBtn, Ui.lp(-1, -2, Ui.dp(this, 12)));
 
-    private EditText answerField(String mask) {
-        EditText e = new EditText(this);
-        e.setSingleLine(true);
-        e.setTextSize(17);
-        e.setTextColor(Ui.TEXT);
-        e.setHintTextColor(Ui.MUTED);
-        e.setHint(mask);
-        e.setTypeface(Typeface.MONOSPACE);
-        // Tắt gợi ý và tự sửa của bàn phím: đáp án là thuật ngữ, tự sửa chỉ làm sai thêm
-        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-                | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-        e.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
-        e.setPadding(Ui.dp(this, 14), Ui.dp(this, 12), Ui.dp(this, 14), Ui.dp(this, 12));
-        e.setBackground(fieldBg(Ui.LINE));
-        e.setOnFocusChangeListener((v, f) -> {
-            if (v.isEnabled()) v.setBackground(fieldBg(f ? Ui.SIGNAL : Ui.LINE));
-        });
-        return e;
-    }
-
-    private android.graphics.drawable.Drawable fieldBg(int stroke) {
-        return Ui.rounded(this, Ui.SURFACE, stroke, 14);
-    }
-
-    private void submit(int k) {
-        if (solved || lesson == null || done[k]) return;
-        Lesson.Item it = lesson.items[k];
-        String in = inputs[k].getText().toString();
-        if (LessonBank.normalize(in).isEmpty()) return;
-        AlarmService.userActive();
-        if (LessonBank.matches(it, in)) {
-            done[k] = true;
-            questionsDone++;
-            if (wrong[k] == 0) firstTry++;
-            EditText e = inputs[k];
-            e.setText(it.answers[0]);
-            e.setEnabled(false);
-            e.setTextColor(Ui.GOOD);
-            e.setBackground(Ui.rounded(this, Ui.GOOD_BG, Ui.GOOD, 14));
-            sendBtns[k].setVisibility(View.GONE);
-            showFeedback(k, true, "Đúng.", it.explain);
-            updateTracks();
-            int nextOpen = -1;
-            for (int i = 0; i < done.length; i++) if (!done[i]) { nextOpen = i; break; }
-            if (nextOpen < 0) partDone();
-            else inputs[nextOpen].requestFocus();
-        } else {
-            wrong[k]++;
-            partWrong++;
-            inputs[k].setBackground(fieldBg(Ui.BAD));
-            ObjectAnimator.ofFloat(inputs[k], "translationX", 0, 16, -16, 10, -10, 5, -5, 0).setDuration(360).start();
-            StringBuilder help = new StringBuilder("Đọc lại bài rồi thử tiếp.");
-            if (wrong[k] >= 2 && it.hint != null) help.append("\nGợi ý: ").append(it.hint);
-            if (wrong[k] >= (it.hint != null ? 3 : 2)) {
-                help.append("\nĐáp án bắt đầu bằng \"").append(prefix(it.answers[0])).append("\".");
-            }
-            showFeedback(k, false, "Chưa đúng (lần " + wrong[k] + ").", help.toString());
-            if (wrong[k] >= 4) swapBtn.setVisibility(View.VISIBLE);
-        }
-    }
-
-    /** Phần đầu của đáp án tới hết chữ/số đầu tiên, ví dụ "-sS" → "-s", "/etc/shadow" → "/e". */
-    private static String prefix(String a) {
-        for (int i = 0; i < a.length(); i++) {
-            if (Character.isLetterOrDigit(a.charAt(i))) return a.substring(0, i + 1);
-        }
-        return a.substring(0, Math.min(1, a.length()));
-    }
-
-    private void showFeedback(int k, boolean ok, String head, String body) {
-        LinearLayout fb = feedbacks[k];
-        fb.removeAllViews();
-        fb.addView(Ui.text(this, head, 15, ok ? Ui.GOOD : Ui.BAD, 600));
-        if (body != null && !body.isEmpty()) {
-            fb.addView(Ui.text(this, body, 15, ok ? Ui.MUTED : Ui.TEXT, 400), Ui.lp(-1, -2, Ui.dp(this, 2)));
-        }
-        fb.setVisibility(View.VISIBLE);
+        setContentView(reader.view());
+        reader.view().requestApplyInsets();
+        updateTracks();
     }
 
     private void partDone() {
@@ -373,7 +250,7 @@ public class AlarmActivity extends Activity {
             nextBtn.setText("Sang phần " + (part + 2));
             nextBtn.setVisibility(View.VISIBLE);
         }
-        scroll.post(() -> scroll.smoothScrollTo(0, partBox.getTop() + nextBtn.getBottom() - scroll.getHeight() + Ui.dp(this, 80)));
+        reader.scrollToEnd();
     }
 
     /** Bỏ bài đang làm (sau nhiều lần gõ sai), đổi sang bài khác cho phần này. */
@@ -391,13 +268,9 @@ public class AlarmActivity extends Activity {
         for (int i = 0; i < tracks.size(); i++) {
             float frac;
             if (i < part) frac = 1f;
-            else if (i > part || done == null) frac = 0f;
-            else {
-                int d = 0;
-                for (boolean b : done) if (b) d++;
-                frac = done.length == 0 ? 0f : (float) d / done.length;
-            }
-            View fill = tracks.get(i).getChildAt(0);
+            else if (i > part || reader == null) frac = 0f;
+            else frac = reader.total() == 0 ? 0f : (float) reader.answered() / reader.total();
+            View fill = ((LinearLayout) tracks.get(i)).getChildAt(0);
             LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) fill.getLayoutParams();
             lp.weight = frac;
             fill.setLayoutParams(lp);
@@ -409,16 +282,6 @@ public class AlarmActivity extends Activity {
         InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
         if (f != null && imm != null) imm.hideSoftInputFromWindow(f.getWindowToken(), 0);
         if (f != null) f.clearFocus();
-    }
-
-    private static String host(String url) {
-        try {
-            String h = Uri.parse(url).getHost();
-            if (h == null) return url;
-            return h.startsWith("www.") ? h.substring(4) : h;
-        } catch (Exception e) {
-            return url;
-        }
     }
 
     static String topicName(String topic) {
@@ -478,8 +341,8 @@ public class AlarmActivity extends Activity {
         List<RadarItem> due = RadarStore.briefDeadlines(this, all, top);
 
         LinearLayout head = Ui.hbox(this);
-        head.addView(Ui.text(this, "Bản tin sáng", 22, Ui.TEXT, 500), Ui.weight(0));
-        TextView radar = Ui.chip(this, "Mở Radar", false);
+        head.addView(Ui.text(this, "Bản tin sáng", 22, Ui.TEXT, 800), Ui.weight(0));
+        TextView radar = Ui.chip(this, "Mở feed", false);
         radar.setOnClickListener(v -> openRadar());
         head.addView(radar);
         box.addView(head, Ui.lp(-1, -2, Ui.dp(this, 36)));
@@ -496,8 +359,8 @@ public class AlarmActivity extends Activity {
         if (!top.isEmpty()) {
             LinearLayout list = briefList();
             for (int i = 0; i < top.size(); i++) {
-                if (i > 0) list.addView(Ui.divider(this), briefLine());
-                list.addView(briefRow(top.get(i), false));
+                if (i > 0) list.addView(new View(this), briefLine());
+                list.addView(briefRow(top.get(i), false), new LinearLayout.LayoutParams(-1, Ui.dp(this, 150)));
             }
             box.addView(list, Ui.lp(-1, -2, Ui.dp(this, 12)));
         }
@@ -505,64 +368,84 @@ public class AlarmActivity extends Activity {
             box.addView(Ui.text(this, "Hạn chót 3 ngày tới", 17, Ui.TEXT, 600), Ui.lp(-1, -2, Ui.dp(this, 22)));
             LinearLayout list = briefList();
             for (int i = 0; i < due.size(); i++) {
-                if (i > 0) list.addView(Ui.divider(this), briefLine());
-                list.addView(briefRow(due.get(i), true));
+                if (i > 0) list.addView(new View(this), briefLine());
+                list.addView(briefRow(due.get(i), true), new LinearLayout.LayoutParams(-1, Ui.dp(this, 150)));
             }
             box.addView(list, Ui.lp(-1, -2, Ui.dp(this, 10)));
         }
     }
 
     private LinearLayout briefList() {
-        LinearLayout l = Ui.vbox(this);
-        l.setBackground(Ui.rounded(this, Ui.SURFACE, 0, 20));
-        l.setClipToOutline(true);
-        return l;
+        return Ui.vbox(this);
     }
 
     private LinearLayout.LayoutParams briefLine() {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(this, 1)));
-        lp.leftMargin = Ui.dp(this, 16);
-        lp.rightMargin = Ui.dp(this, 16);
-        return lp;
+        return new LinearLayout.LayoutParams(-1, Ui.dp(this, 10));
     }
 
+    /** Thẻ tin nhỏ kiểu allin: ảnh bài gốc (hoặc nền tranh theo loại tin), chữ trắng đậm ở dưới. */
     private View briefRow(RadarItem it, boolean deadlineFirst) {
-        LinearLayout row = Ui.vbox(this);
-        row.setBackground(Ui.pressable(this, Ui.SURFACE, 0, 20));
-        row.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
-        row.setClickable(true);
-        row.setOnClickListener(v -> openUrl(it.url, it.id));
+        android.widget.FrameLayout card = new android.widget.FrameLayout(this);
+        card.setBackground(Ui.rounded(this, Ui.SURFACE, 0, 22));
+        card.setClipToOutline(true);
+        card.setClickable(true);
+        card.setForeground(Ui.pressable(this, 0x00000000, 0, 22));
+        card.setOnClickListener(v -> openUrl(it.url, it.id));
 
+        java.io.File img = RadarStore.imageFile(this, it.id);
+        android.graphics.Bitmap bm = img.exists() ? RadarActivity.decode(img, 720) : null;
+        if (bm != null) {
+            android.widget.ImageView iv = new android.widget.ImageView(this);
+            iv.setImageBitmap(bm);
+            iv.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+            card.addView(iv, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        } else {
+            View bg = new View(this);
+            bg.setBackground(Ui.art(this, it.cat));
+            card.addView(bg, new android.widget.FrameLayout.LayoutParams(-1, -1));
+            android.widget.ImageView pat = new android.widget.ImageView(this);
+            pat.setImageResource(Ui.pattern(it.cat));
+            card.addView(pat, new android.widget.FrameLayout.LayoutParams(Ui.dp(this, 170), Ui.dp(this, 170),
+                    Gravity.TOP | Gravity.END));
+        }
+        View scrim = new View(this);
+        scrim.setBackground(Ui.scrimBottom());
+        card.addView(scrim, new android.widget.FrameLayout.LayoutParams(-1, -1));
+
+        LinearLayout text = Ui.vbox(this);
+        text.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
         LinearLayout labels = Ui.hbox(this);
         if (it.urgent) {
-            labels.addView(Ui.text(this, "Gấp", 13, Ui.BAD, 700));
-            View gap = new View(this);
-            labels.addView(gap, new LinearLayout.LayoutParams(Ui.dp(this, 10), 1));
+            labels.addView(Ui.onPhoto(this, "Gấp", 13, Ui.BAD, 800));
+            labels.addView(new View(this), new LinearLayout.LayoutParams(Ui.dp(this, 10), 1));
         }
-        labels.addView(Ui.text(this, it.catLabel(), 13, it.catColor(), 600));
+        labels.addView(Ui.onPhoto(this, it.catLabel(), 13, it.catColor(), 700));
         if (RadarStore.isSaved(this, it.id)) {
-            View gap = new View(this);
-            labels.addView(gap, new LinearLayout.LayoutParams(Ui.dp(this, 10), 1));
-            labels.addView(Ui.text(this, "Đã lưu", 13, Ui.SIGNAL, 600));
+            labels.addView(new View(this), new LinearLayout.LayoutParams(Ui.dp(this, 10), 1));
+            labels.addView(Ui.onPhoto(this, "Đã lưu", 13, Ui.SIGNAL, 700));
         }
-        row.addView(labels);
-
-        TextView title = Ui.text(this, it.title, 16, Ui.TEXT, 500);
+        text.addView(labels);
+        TextView title = Ui.onPhoto(this, it.title, 18, Ui.TEXT, 800);
         title.setMaxLines(3);
         title.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        row.addView(title, Ui.lp(-1, -2, Ui.dp(this, 4)));
+        title.setLineSpacing(0, 1.1f);
+        text.addView(title, Ui.lp(-1, -2, Ui.dp(this, 4)));
         String dl = it.deadlineLabel();
         if (deadlineFirst && dl != null) {
-            row.addView(Ui.text(this, dl, 13, it.deadlineColor(), 600), Ui.lp(-1, -2, Ui.dp(this, 4)));
+            text.addView(Ui.onPhoto(this, dl, 13, it.deadlineColor() == Ui.MUTED ? 0xCCFFFFFF : it.deadlineColor(), 700),
+                    Ui.lp(-1, -2, Ui.dp(this, 4)));
         } else {
-            row.addView(Ui.text(this, it.shortMeta(), 13, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 4)));
+            text.addView(Ui.onPhoto(this, it.shortMeta(), 13, 0xCCFFFFFF, 500), Ui.lp(-1, -2, Ui.dp(this, 4)));
         }
-        return row;
+        card.addView(text, new android.widget.FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+        card.setMinimumHeight(Ui.dp(this, 150));
+        card.setLayoutParams(new LinearLayout.LayoutParams(-1, Ui.dp(this, 150)));
+        return card;
     }
 
     private void openRadar() {
         afterUnlock(() -> {
-            startActivity(new Intent(this, RadarActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             finish();
         });
     }
@@ -598,11 +481,11 @@ public class AlarmActivity extends Activity {
         LinearLayout box = newContent();
         View page = Ui.page(this, box, null);
 
-        box.addView(Ui.text(this, "Chào buổi sáng.", 36, Ui.TEXT, 300), Ui.lp(-1, -2, Ui.dp(this, 16)));
+        box.addView(Ui.headline(this, "Chào buổi sáng.", 38), Ui.lp(-1, -2, Ui.dp(this, 20)));
         box.addView(Ui.text(this, "Tỉnh sau " + StatsStore.formatDur(secs) + ". Đúng ngay lần đầu " + firstTry
                 + " trên " + questionsDone + " câu.", 16, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 6)));
         morningBrief(box);
-        box.addView(Ui.text(this, "Ôn lại sáng nay", 22, Ui.TEXT, 500), Ui.lp(-1, -2, Ui.dp(this, 40)));
+        box.addView(Ui.text(this, "Ôn lại sáng nay", 22, Ui.TEXT, 800), Ui.lp(-1, -2, Ui.dp(this, 40)));
 
         for (int i = 0; i < history.size(); i++) {
             Lesson l = history.get(i);
@@ -631,7 +514,7 @@ public class AlarmActivity extends Activity {
             }
             if (l.source != null) {
                 final String url = l.source;
-                TextView link = Ui.text(this, "Đọc bài gốc trên " + host(url), 14, Ui.SIGNAL, 600);
+                TextView link = Ui.text(this, "Đọc bài gốc trên " + LessonReader.hostOf(url), 14, Ui.SIGNAL, 600);
                 link.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 8));
                 link.setOnClickListener(v -> openUrl(url, null));
                 body.addView(link, Ui.lp(-2, -2, Ui.dp(this, 4)));

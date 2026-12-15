@@ -69,11 +69,17 @@
         </receiver>
 
         <!-- Radar Cyber -->
+        <!-- Lối vào cũ của Radar: chuyển thẳng sang feed ở màn chính -->
         <activity
             android:name=".RadarActivity"
             android:exported="false"
-            android:launchMode="singleTop"
-            android:windowSoftInputMode="stateHidden" />
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <!-- Đọc bài học từ feed -->
+        <activity
+            android:name=".LessonActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
 
         <receiver
             android:name=".RadarReceiver"

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="night">#14173A</color>
-    <color name="surface">#1D2150</color>
+    <color name="night">#0B0B10</color>
+    <color name="surface">#17171F</color>
     <color name="signal">#FFB547</color>
-    <color name="text">#F1F2FF</color>
-    <color name="muted">#9EA4D2</color>
+    <color name="text">#F5F5FA</color>
+    <color name="muted">#A3A3B8</color>
 
-    <!-- Nền chàm đêm, màu nhấn hổ phách cho công tắc, con trỏ, dialog -->
+    <!-- Nền gần đen để ảnh và chữ nổi lên (học theo allin), màu nhấn hổ phách cho công tắc, con trỏ, dialog -->
     <style name="CyberTheme" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/night</item>
         <item name="android:colorBackground">@color/night</item>
@@ -16,8 +16,8 @@
         <item name="android:colorControlActivated">@color/signal</item>
         <item name="android:textColorPrimary">@color/text</item>
         <item name="android:textColorSecondary">@color/muted</item>
-        <item name="android:statusBarColor">@color/night</item>
-        <item name="android:navigationBarColor">@color/night</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:alertDialogTheme">@style/CyberDialog</item>
         <item name="android:timePickerDialogTheme">@style/CyberDialog</item>
     </style>

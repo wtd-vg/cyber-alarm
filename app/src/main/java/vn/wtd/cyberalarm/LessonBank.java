@@ -148,6 +148,25 @@ public class LessonBank {
         return bank.get(Math.floorMod(day * 7, bank.size()));
     }
 
+    /** Tìm bài theo id (bài mới trước, rồi tới kho). */
+    public Lesson find(String id) {
+        if (id == null) return null;
+        for (Lesson l : all()) if (id.equals(l.id)) return l;
+        return null;
+    }
+
+    /** Bài để xen vào feed: tối đa n bài mới nhất trong ngày; chưa có bài mới thì lấy bài giới thiệu. */
+    public List<Lesson> forFeed(int n) {
+        List<Lesson> out = new ArrayList<>(daily);
+        out.sort((x, y) -> (y.date == null ? "" : y.date).compareTo(x.date == null ? "" : x.date));
+        if (out.size() > n) out = new ArrayList<>(out.subList(0, n));
+        if (out.isEmpty()) {
+            Lesson f = featured();
+            if (f != null) out.add(f);
+        }
+        return out;
+    }
+
     private List<Lesson> all() {
         List<Lesson> a = new ArrayList<>(daily);
         a.addAll(bank);
