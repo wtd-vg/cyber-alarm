@@ -17,20 +17,22 @@ Những gì người dùng đã chốt:
 - Không quét Facebook (phải đăng nhập, cào FB vi phạm điều khoản).
 - Widget: trộn cả 3 loại thẻ, co giãn 4x4 tới 4x2, nền đổi sắc theo giờ, dùng ảnh từ bài gốc.
 - Giao diện không dùng emoji, nhãn VIẾT HOA hay mũi tên "→" (người dùng chê "phèn").
+- **Giao diện học theo app allin** (app đọc kiến thức của Việt Nam): mở app là feed toàn màn hình, ảnh hoặc nền tranh tràn màn hình, tiêu đề chữ đậm lớn, nút tròn kính mờ xếp dọc bên phải; báo thức nằm trong bảng trượt lên; đọc bài từng đoạn (đoạn đang đọc sáng, đoạn khác mờ). Người dùng chê bản trước "dở" nên đừng quay về kiểu danh sách khối.
 
 ## Trạng thái (15/12/2026)
 
 - Repo public `wtd-vg/cyber-alarm`. Mỗi lần push code vào main, Actions build và đăng Release `v1.0.N`.
   - Link cố định: `https://github.com/wtd-vg/cyber-alarm/releases/latest/download/CyberAlarm.apk`
   - Workflow bỏ qua `**.md`, `questions/**`, `radar/**`, nên push dữ liệu không build lại. Cần build tay thì chạy `gh workflow run build.yml`.
-- **v1.0.7**: có Radar, widget, bản tin sáng. Build xanh, **chưa thử trên máy**.
+- **v1.0.8**: giao diện kiểu allin (feed, bảng báo thức, đọc từng đoạn). Build xanh, **chưa thử trên máy**.
+- **v1.0.7**: có Radar, widget, bản tin sáng. Build xanh, chưa thử trên máy.
 - **v1.0.5**: luồng bài học đã cài lên máy nhưng chưa thử hết vòng.
 - `radar/feed.json`: 39 tin thật lấy ngày 15/12. `questions/lessons.json`: 3 bài từ tin 15/12.
 - **Lịch chạy mỗi giờ người dùng tự nhờ Claude chat tạo**, dùng `radar/AGENT_PROMPT.md`. Đừng tự tạo lịch.
 
 ## Việc còn lại
 
-1. Thử v1.0.7 trên điện thoại: Radar có dữ liệu, chip lọc chạy, "Thử báo" bắn thông báo, "Thử báo thức sau 10 giây" → giải xong thấy bản tin sáng, widget hiện đủ 3 loại thẻ và co giãn được.
+1. Thử v1.0.8 trên điện thoại: feed vuốt từng trang mượt, tab lọc chạy, ảnh tin hiện đúng, bảng báo thức mở/đóng được, "Thử báo" bắn thông báo, "Thử báo thức sau 10 giây" thì đọc từng đoạn, gõ đáp án, giải xong thấy bản tin sáng; widget hiện đủ 3 loại thẻ và co giãn được.
 2. Hỏi người dùng có xoá kho trắc nghiệm cũ không: `QuestionBank` (chỉ còn dùng `readAll`), `assets/questions.json`, `tools/bank_*.py`, `build_questions.py`, `validate.py`, `questions/daily.json`. Xoá file phải hỏi trước.
 3. Bảo mật keystore (tuỳ chọn): `app/cyberalarm.keystore` (mật khẩu `cyberalarm`) nằm trong repo public, ai cũng ký được bản "cập nhật" giả. Có thể base64 vào GitHub Secret rồi giải mã trong workflow. **Không bao giờ đổi hay tạo lại keystore**: đổi khoá là không cài đè được bản cũ.
 
@@ -75,18 +77,21 @@ Java thuần, không thư viện ngoài, giao diện dựng bằng code (trừ w
 
 | File | Vai trò |
 |---|---|
-| `Ui` | Bảng màu (chàm đêm, hổ phách), hàm dựng view, `page()` xử lý thanh hệ thống và bàn phím, `rich()` tô code |
-| `MainActivity` | Giờ báo thức kế tiếp, danh sách báo thức, khối Radar, checklist quyền (có mục riêng cho HyperOS), bài học, thành tích |
+| `Ui` | Bảng màu (gần đen, hổ phách), hàm dựng view, `page()` xử lý thanh hệ thống và bàn phím, `rich()` tô code; kiểu allin: `headline()`, `glass()`, `bubble()`, `roundButton()`, `art()` nền tranh theo loại tin, `scrimBottom()` |
+| `MainActivity` | Feed toàn màn hình (tin Radar xen bài học, thẻ đặt báo thức đầu tiên, thẻ cuối), tab lọc, nút giờ báo thức, dòng cảnh báo thiếu quyền; bảng trượt lên chứa danh sách báo thức, checklist quyền (có mục riêng cho HyperOS), cài đặt Radar, bài học, thành tích |
+| `FeedPager` | ScrollView dọc bắt dính từng trang cao bằng màn hình, vuốt một lần sang đúng một trang |
+| `LessonReader` | Đọc bài từng đoạn rồi hiện câu hỏi gõ đáp án, tô xanh đáp án đúng trong bài; dùng chung cho báo thức và `LessonActivity` |
+| `LessonActivity` | Đọc bài học mở từ feed, không tính điểm |
 | `AlarmScheduler`, `BootReceiver` | `setAlarmClock`; đặt lại sau khởi động; `scheduleAll` cũng lên lịch job tải, nhắc 8h và làm mới widget |
 | `AlarmReceiver` → `AlarmService` | Chuông to dần trong foreground service, rung, mở lại `AlarmActivity` nếu bị thoát |
-| `AlarmActivity` | 3 phần đọc bài và gõ đáp án; chặn Back và phím âm lượng; màn tổng kết có **bản tin sáng** |
+| `AlarmActivity` | 3 phần, mỗi phần một `LessonReader`; chặn Back và phím âm lượng; màn tổng kết có **bản tin sáng** dạng thẻ ảnh |
 | `Lesson`, `LessonBank` | Bài học: kho cài sẵn + bài mới; chọn bài (ôn lại ~30%, bài mới chưa gặp, kho chưa gặp, cũ nhất) |
 | `DailyFetcher` | Tải `questions/lessons.json` |
 | `FetchJobService` | Job mỗi giờ khi có mạng: tải bài học và Radar, làm mới widget (job id 4243; job 4 giờ cũ id 4242 bị huỷ) |
 | `RadarItem`, `RadarStore` | Model tin; bản feed đã lưu, đã đọc, đã lưu, đã báo, lần đầu thấy, cài đặt; chọn tin cho bản tin sáng |
 | `RadarFetcher` | Tải feed (ghi file tạm rồi đổi tên, lỗi thì giữ bản cũ), tải ảnh của 16 tin đầu vào `files/radar_img/` |
 | `RadarNotifier`, `RadarReceiver` | Kênh "Radar gấp" (gộp 1 thông báo mỗi lần tải, mỗi tin báo 1 lần, im lặng 23h–7h) và "Nhắc hạn chót" (8h sáng) |
-| `RadarActivity` | Màn Radar: chip lọc, thẻ tin, lưu, đánh dấu đã đọc, cài đặt thông báo |
+| `RadarActivity` | Lối vào cũ (thông báo, widget trỏ tới): chỉ chuyển sang feed ở `MainActivity`, kèm id tin cần mở. Giữ hàm `decode()` ảnh |
 | `CyberWidget`, `CyberWidgetService`, `WidgetCards` | Widget StackView; chọn bố cục theo chiều cao (4x2, 4x3, 4x4); nền theo giờ trong `res/drawable/wbg_*`, hoạ tiết `wp_*` |
 | `WidgetImageProvider` | Cho launcher đọc ảnh tin (chỉ đọc, tên file đúng 12 ký tự hex) |
 | `WidgetOpenActivity` | Trung chuyển khi chạm thẻ: mở bài gốc hoặc màn hình chính |

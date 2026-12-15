@@ -2,7 +2,11 @@
 
 Báo thức Android cho dân an ninh mạng, kèm Radar tin tức và việc làm.
 
+**Giao diện học theo allin:** mở app là vào thẳng feed toàn màn hình. Mỗi trang là một tin Radar hoặc một bài học: ảnh bài gốc (hoặc nền tranh theo loại tin) tràn màn hình, tiêu đề chữ đậm lớn, bong bóng hạn chót và địa điểm, nút Lưu, Đọc, Gửi xếp dọc bên phải. Vuốt lên để sang trang sau. Nút đồng hồ ở góc trên mở bảng báo thức trượt lên, gồm danh sách báo thức, quyền cần bật, cài đặt Radar, bài học và thành tích.
+
 **Báo thức kiểu lab:** muốn tắt chuông phải làm xong 3 phần. Mỗi phần là một bài đọc ngắn, kèm 2 câu hỏi phải gõ đúng đáp án (giống TryHackMe). Đáp án luôn nằm ngay trong bài, không có nút báo lại.
+
+- Bài đọc từng đoạn: đoạn đang đọc sáng rõ, đoạn khác mờ đi, chạm để đọc tiếp. Đọc hết mới hiện câu hỏi. Gõ đúng câu nào thì chữ đáp án trong bài được tô nền xanh.
 
 - 35 bài có sẵn trong app (web, mạng, pentest, SOC, DFIR, CTF, mật mã, reverse, malware, Linux, cloud), dùng được cả khi mất mạng.
 - Mỗi tối có thêm 3–5 bài mới soạn từ tin an ninh mạng trong ngày (`questions/lessons.json`). App tự tải về, nên tin hôm nay thành bài báo thức sáng mai.
@@ -11,7 +15,7 @@ Báo thức Android cho dân an ninh mạng, kèm Radar tin tức và việc là
 
 **Radar Cyber:** theo dõi 5 mục ở Việt Nam và quốc tế: tuyển dụng (thực tập, fresher, junior), tin tức, săn tài năng (CTF, cuộc thi, học bổng, bug bounty), khoá học, hội thảo và sự kiện.
 
-- Lọc theo mục, Việt Nam hay quốc tế, chưa đọc, đã lưu. Tin có hạn chót hiện số ngày còn lại.
+- Tab trên cùng: Cho bạn (tin chưa đọc lên trước, xen bài học), từng mục, Việt Nam, Quốc tế, Đã lưu. Xem một tin quá 1,5 giây thì tính là đã đọc. Tin có hạn chót hiện số ngày còn lại.
 - Tin gấp được báo ngay: việc hợp với bạn vừa đăng, hạn chót còn dưới 3 ngày, lỗ hổng đang bị khai thác. Từ 23h đến 7h máy không kêu.
 - Tin đã lưu được nhắc lúc 8h sáng, trước hạn chót 1 ngày.
 - Tắt chuông xong sẽ thấy **bản tin sáng**: 5 tin đáng đọc nhất từ tối qua và các hạn chót trong 3 ngày tới.
@@ -22,8 +26,8 @@ Báo thức Android cho dân an ninh mạng, kèm Radar tin tức và việc là
 
 1. Trên điện thoại, mở: **https://github.com/wtd-vg/cyber-alarm/releases/latest/download/CyberAlarm.apk**
 2. Mở file vừa tải. Khi được hỏi, cho phép trình duyệt "Cài ứng dụng không rõ nguồn gốc".
-3. Mở app, cho phép gửi thông báo. Trong mục "Để báo thức chắc chắn reo", bấm từng mục chưa bật cho tới khi đủ 5 quyền.
-4. Bấm **Thử báo thức sau 10 giây**, khoá màn hình rồi chờ chuông reo.
+3. Mở app, cho phép gửi thông báo. Bấm nút đồng hồ ở góc trên (hoặc dòng đỏ "Còn … quyền chưa bật"), trong mục "Để báo thức chắc chắn reo" bấm từng mục chưa bật cho tới khi đủ 5 quyền.
+4. Trong bảng đó bấm **Thử báo thức sau 10 giây**, khoá màn hình rồi chờ chuông reo.
 5. Thêm widget: giữ tay lên chỗ trống trên màn hình chính, chọn **Tiện ích** (Widgets), tìm Cyber Alarm và kéo ra.
 
 Cài bản mới thì làm lại bước 1 và 2: app được cài đè, giữ nguyên báo thức và dữ liệu.
