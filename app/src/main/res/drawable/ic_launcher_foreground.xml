@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Khiên -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M54,26 L76,34 L76,52 C76,66 66,77 54,82 C42,77 32,66 32,52 L32,34 Z" />
+    <!-- Mặt đồng hồ -->
+    <path
+        android:fillColor="#0B1220"
+        android:pathData="M41,53 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0" />
+    <!-- Kim đồng hồ -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M54,45 L54,54 L60,58" />
+</vector>

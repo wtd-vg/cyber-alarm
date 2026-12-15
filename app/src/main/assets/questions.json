@@ -1,0 +1,1981 @@
+{
+ "version": 1,
+ "questions": [
+  {
+   "id": "b001",
+   "topic": "web",
+   "q": "Stored XSS khác reflected XSS ở điểm nào?",
+   "options": [
+    "Mã độc được lưu trên server và chạy với mọi người mở trang",
+    "Chỉ chạy trên trình duyệt của kẻ tấn công",
+    "Bắt buộc nạn nhân bấm link có payload trong URL",
+    "Chỉ xảy ra khi cookie có cờ HttpOnly"
+   ],
+   "answer": 0,
+   "explain": "Stored XSS lưu payload (bình luận, hồ sơ…) nên ai mở trang cũng dính, như con worm trong lab xsite. Reflected XSS mới cần nạn nhân mở link chứa payload."
+  },
+  {
+   "id": "b002",
+   "topic": "web",
+   "q": "Cờ cookie nào ngăn JavaScript đọc cookie qua document.cookie?",
+   "options": [
+    "HttpOnly",
+    "Secure",
+    "SameSite=None",
+    "Path=/"
+   ],
+   "answer": 0,
+   "explain": "HttpOnly chặn JavaScript đọc cookie, giảm hậu quả khi bị XSS đánh cắp phiên. Secure chỉ bắt gửi qua HTTPS; SameSite hạn chế gửi cookie từ trang khác."
+  },
+  {
+   "id": "b003",
+   "topic": "web",
+   "q": "Biện pháp chính để chống CSRF là gì?",
+   "options": [
+    "Token bí mật gắn theo phiên, kiểm tra ở mọi request thay đổi dữ liệu",
+    "Băm mật khẩu bằng bcrypt",
+    "Chuyển toàn bộ trang sang HTTPS",
+    "Ẩn form bằng CSS"
+   ],
+   "answer": 0,
+   "explain": "CSRF lợi dụng việc trình duyệt tự gửi cookie. Token bí mật mà trang kẻ tấn công không đoán được (như __elgg_ts/__elgg_token trong lab xforge) sẽ chặn request giả. HTTPS không ngăn được CSRF."
+  },
+  {
+   "id": "b004",
+   "topic": "web",
+   "q": "Cookie phiên đặt SameSite=Strict giúp gì?",
+   "options": [
+    "Trình duyệt không gửi cookie khi request xuất phát từ trang khác",
+    "Mã hoá nội dung cookie",
+    "Cookie tự hết hạn khi đóng tab",
+    "Chặn hoàn toàn XSS"
+   ],
+   "answer": 0,
+   "explain": "SameSite=Strict khiến cookie chỉ đi kèm request phát sinh từ chính trang đó, nên là lớp chống CSRF rất mạnh. Nó không mã hoá cookie và không chặn XSS."
+  },
+  {
+   "id": "b005",
+   "topic": "web",
+   "q": "Payload ' OR '1'='1 trong form đăng nhập hoạt động vì sao?",
+   "options": [
+    "Làm điều kiện WHERE luôn đúng nên bỏ qua bước kiểm tra mật khẩu",
+    "Làm sập máy chủ cơ sở dữ liệu",
+    "Mã hoá câu truy vấn SQL",
+    "Đổi mật khẩu tài khoản admin"
+   ],
+   "answer": 0,
+   "explain": "Chuỗi được ghép thẳng vào câu SQL, biến điều kiện thành luôn đúng, nên truy vấn trả về bản ghi và ứng dụng tưởng đăng nhập hợp lệ."
+  },
+  {
+   "id": "b006",
+   "topic": "web",
+   "q": "Cách chống SQL injection hiệu quả nhất?",
+   "options": [
+    "Dùng prepared statement (truy vấn tham số hoá)",
+    "Tự lọc dấu nháy bằng hàm replace",
+    "Ẩn thông báo lỗi của cơ sở dữ liệu",
+    "Chuyển form từ GET sang POST"
+   ],
+   "answer": 0,
+   "explain": "Prepared statement tách hẳn dữ liệu khỏi câu lệnh nên input không bao giờ thành mã SQL. Lọc thủ công dễ bị lách; giấu lỗi chỉ gây khó chứ không vá; GET hay POST không liên quan."
+  },
+  {
+   "id": "b007",
+   "topic": "web",
+   "q": "Time-based blind SQL injection dò dữ liệu bằng cách nào?",
+   "options": [
+    "Chèn lệnh làm chậm có điều kiện (như SLEEP) rồi đo thời gian phản hồi",
+    "Đọc thông báo lỗi cơ sở dữ liệu hiện trên trang",
+    "Xem kết quả truy vấn in thẳng ra trang",
+    "Brute-force mật khẩu đăng nhập"
+   ],
+   "answer": 0,
+   "explain": "Khi trang không hiện kết quả hay lỗi, kẻ tấn công hỏi kiểu \"nếu ký tự đầu là a thì chờ 5 giây\". Trang phản hồi chậm nghĩa là điều kiện đúng."
+  },
+  {
+   "id": "b008",
+   "topic": "web",
+   "q": "IDOR là lỗ hổng gì?",
+   "options": [
+    "Xem được dữ liệu của người khác chỉ bằng đổi ID trong request vì server không kiểm tra quyền",
+    "Tràn bộ đệm trên stack",
+    "Đầu độc bộ nhớ đệm DNS",
+    "Chèn script vào trang web"
+   ],
+   "answer": 0,
+   "explain": "Ví dụ /invoice?id=1001 đổi thành 1002 là xem được hoá đơn người khác. Gốc rễ là thiếu kiểm tra phân quyền phía server cho từng đối tượng."
+  },
+  {
+   "id": "b009",
+   "topic": "web",
+   "q": "SSRF cho phép kẻ tấn công làm gì?",
+   "options": [
+    "Bắt server gửi request tới địa chỉ họ chọn, kể cả mạng nội bộ",
+    "Chạy JavaScript trên trình duyệt nạn nhân",
+    "Giả mạo chữ ký JWT",
+    "Đọc cookie có cờ HttpOnly"
+   ],
+   "answer": 0,
+   "explain": "Server trở thành \"người đưa thư\" cho kẻ tấn công, chạm được vào dịch vụ nội bộ vốn không lộ ra Internet."
+  },
+  {
+   "id": "b010",
+   "topic": "web",
+   "q": "Vì sao 169.254.169.254 hay là mục tiêu khi khai thác SSRF trên cloud?",
+   "options": [
+    "Đó là dịch vụ metadata, có thể lộ credential tạm của máy chủ",
+    "Đó là DNS công cộng của Google",
+    "Đó là IP mặc định của router gia đình",
+    "Đó là địa chỉ broadcast của mạng"
+   ],
+   "answer": 0,
+   "explain": "Trên AWS, GCP, Azure, địa chỉ này trả về thông tin máy và có thể cả khoá truy cập tạm. Vì vậy bản vá SSRF thường chặn dải link-local này."
+  },
+  {
+   "id": "b011",
+   "topic": "web",
+   "q": "Path traversal với ../../etc/passwd khai thác điều gì?",
+   "options": [
+    "Server ghép đường dẫn file từ input mà không chuẩn hoá và kiểm tra",
+    "Lỗi xác thực hai lớp",
+    "CORS cấu hình sai",
+    "Cookie thiếu cờ Secure"
+   ],
+   "answer": 0,
+   "explain": "Dãy ../ đưa đường dẫn ra khỏi thư mục cho phép. Cách vá: chuẩn hoá đường dẫn, chỉ cho phép danh sách file hoặc thư mục xác định."
+  },
+  {
+   "id": "b012",
+   "topic": "web",
+   "q": "Header Content-Security-Policy chủ yếu giảm rủi ro gì?",
+   "options": [
+    "XSS, bằng cách giới hạn nguồn script được phép chạy",
+    "SQL injection",
+    "Brute-force đăng nhập",
+    "DDoS"
+   ],
+   "answer": 0,
+   "explain": "CSP cho trình duyệt biết script, ảnh, iframe… chỉ được tải từ đâu, nên script chèn vào trang bị chặn. Nó là lớp phòng thủ thêm, không thay việc mã hoá đầu ra."
+  },
+  {
+   "id": "b013",
+   "topic": "web",
+   "q": "Server chấp nhận JWT có alg là \"none\" thì sao?",
+   "options": [
+    "Kẻ tấn công tự tạo token không chữ ký và mạo danh người dùng bất kỳ",
+    "Token được mã hoá mạnh hơn",
+    "Token hết hạn ngay lập tức",
+    "Không ảnh hưởng gì"
+   ],
+   "answer": 0,
+   "explain": "\"none\" nghĩa là không có chữ ký, nên ai cũng sửa payload được, ví dụ đổi role thành admin. Server phải cố định thuật toán được chấp nhận."
+  },
+  {
+   "id": "b014",
+   "topic": "web",
+   "q": "Phần payload của JWT thông thường (JWS) có bí mật không?",
+   "options": [
+    "Không, chỉ là Base64URL nên ai cũng đọc được; chữ ký chỉ chống sửa",
+    "Có, được mã hoá AES",
+    "Có, chỉ server đọc được",
+    "Chỉ bí mật khi dùng HS256"
+   ],
+   "answer": 0,
+   "explain": "Dán JWT vào bất kỳ công cụ giải Base64 là đọc được nội dung. Đừng nhét mật khẩu hay dữ liệu nhạy cảm vào JWT."
+  },
+  {
+   "id": "b015",
+   "topic": "web",
+   "q": "Lỗ hổng upload file nguy hiểm nhất khi nào?",
+   "options": [
+    "Upload được file .php (web shell) vào thư mục mà server thực thi",
+    "Upload được ảnh dung lượng lớn",
+    "Upload được file PDF",
+    "Tên file có dấu cách"
+   ],
+   "answer": 0,
+   "explain": "Web shell được thực thi là kẻ tấn công chạy lệnh trên server. Cần kiểm tra loại file phía server, đổi tên file và lưu ngoài thư mục được thực thi."
+  },
+  {
+   "id": "b016",
+   "topic": "web",
+   "q": "Nhập \"8.8.8.8; id\" vào chức năng ping của web và thấy kết quả lệnh id. Đây là lỗi gì?",
+   "options": [
+    "Command injection: input bị ghép thẳng vào lệnh shell",
+    "Lỗi phân giải DNS",
+    "Reflected XSS",
+    "CSRF"
+   ],
+   "answer": 0,
+   "explain": "Dấu ; kết thúc lệnh ping và chạy tiếp lệnh id. Cách vá: không gọi shell với input người dùng, hoặc truyền tham số dạng mảng và kiểm tra chặt."
+  },
+  {
+   "id": "b017",
+   "topic": "web",
+   "q": "XXE (XML External Entity) xảy ra ở đâu?",
+   "options": [
+    "Bộ phân tích XML cho phép khai báo entity ngoài nên đọc được file nội bộ",
+    "Trình duyệt chạy JavaScript lạ",
+    "Cookie phiên bị lộ",
+    "Câu truy vấn SQL ghép chuỗi"
+   ],
+   "answer": 0,
+   "explain": "Entity kiểu SYSTEM \"file:///etc/passwd\" khiến parser đọc file và chèn vào kết quả. Cách vá: tắt DTD và external entity trong parser."
+  },
+  {
+   "id": "b018",
+   "topic": "web",
+   "q": "Cấu hình CORS nào nguy hiểm nhất?",
+   "options": [
+    "Phản chiếu mọi Origin gửi tới và cho phép credentials",
+    "Chỉ cho phép đúng domain của mình",
+    "Không gửi header CORS nào",
+    "Chỉ cho phép phương thức GET"
+   ],
+   "answer": 0,
+   "explain": "Khi đó bất kỳ trang độc hại nào cũng đọc được phản hồi kèm cookie của người dùng đã đăng nhập. Hãy dùng danh sách origin cố định."
+  },
+  {
+   "id": "b019",
+   "topic": "web",
+   "q": "Open redirect thường bị lợi dụng để làm gì?",
+   "options": [
+    "Phishing: link trông như của trang uy tín nhưng chuyển sang trang giả",
+    "Đọc file /etc/passwd",
+    "Leo thang đặc quyền trên Linux",
+    "Giải mã lưu lượng HTTPS"
+   ],
+   "answer": 0,
+   "explain": "Ví dụ bank.vn/login?next=https://trang-gia.com. Nạn nhân thấy tên miền thật nên tin, rồi bị đưa sang trang lừa."
+  },
+  {
+   "id": "b020",
+   "topic": "web",
+   "q": "Cách lưu mật khẩu người dùng đúng là gì?",
+   "options": [
+    "Băm bằng hàm chậm có salt như bcrypt hoặc Argon2",
+    "Băm MD5 không salt",
+    "Mã hoá AES với khoá để trong code",
+    "Lưu dạng Base64"
+   ],
+   "answer": 0,
+   "explain": "Hàm băm chậm có salt làm việc bẻ hàng loạt cực tốn kém. MD5 quá nhanh; AES giải được nếu lộ khoá; Base64 chỉ là cách viết lại, ai cũng giải được."
+  },
+  {
+   "id": "b021",
+   "topic": "web",
+   "q": "Burp Suite Repeater dùng để làm gì?",
+   "options": [
+    "Sửa và gửi lại một request nhiều lần để xem phản hồi thay đổi ra sao",
+    "Quét cổng mạng",
+    "Bẻ khoá Wi-Fi WPA2",
+    "Phân tích file PCAP"
+   ],
+   "answer": 0,
+   "explain": "Repeater là chỗ thử tay từng payload. Intruder mới là phần tự động gửi hàng loạt."
+  },
+  {
+   "id": "b022",
+   "topic": "web",
+   "q": "Cookie bên thứ ba theo dõi bạn qua nhiều trang web bằng cách nào?",
+   "options": [
+    "Cùng một domain quảng cáo được nhúng ở nhiều trang, đọc lại cùng cookie để nối lịch sử duyệt web",
+    "Đọc trực tiếp lịch sử của trình duyệt",
+    "Cài phần mềm gián điệp vào máy",
+    "Xem địa chỉ MAC của máy"
+   ],
+   "answer": 0,
+   "explain": "Mỗi trang nhúng quảng cáo đều khiến trình duyệt gửi cookie của domain quảng cáo kèm Referer, nên nó ghép được bạn đã đi qua những đâu (đúng như lab privacy-webtrack)."
+  },
+  {
+   "id": "b023",
+   "topic": "web",
+   "q": "Header Referer có thể làm lộ gì khi bạn bấm sang trang khác?",
+   "options": [
+    "URL trang trước, có thể chứa token hoặc tham số nhạy cảm",
+    "Mật khẩu Wi-Fi",
+    "Khoá riêng TLS của server",
+    "Địa chỉ MAC"
+   ],
+   "answer": 0,
+   "explain": "Nếu URL chứa token đặt lại mật khẩu hay mã phiên, trang đích sẽ thấy qua Referer. Dùng Referrer-Policy để hạn chế."
+  },
+  {
+   "id": "b024",
+   "topic": "web",
+   "q": "DOM-based XSS khác stored và reflected XSS ở chỗ nào?",
+   "options": [
+    "Lỗi nằm ở JavaScript phía client đưa dữ liệu không an toàn vào DOM, có thể không qua server",
+    "Luôn được lưu trong cơ sở dữ liệu",
+    "Chỉ xảy ra với trang viết bằng PHP",
+    "Cần quyền admin mới khai thác được"
+   ],
+   "answer": 0,
+   "explain": "Ví dụ code lấy location.hash rồi gán vào innerHTML. Payload sau dấu # thậm chí không được gửi lên server."
+  },
+  {
+   "id": "b025",
+   "topic": "network",
+   "q": "Bắt tay 3 bước của TCP theo đúng thứ tự là?",
+   "options": [
+    "SYN → SYN-ACK → ACK",
+    "ACK → SYN → FIN",
+    "SYN → ACK → RST",
+    "FIN → ACK → SYN"
+   ],
+   "answer": 0,
+   "explain": "Client gửi SYN, server đáp SYN-ACK, client xác nhận ACK, rồi kết nối mới mở."
+  },
+  {
+   "id": "b026",
+   "topic": "network",
+   "q": "DNS mặc định dùng cổng nào?",
+   "options": [
+    "53",
+    "25",
+    "110",
+    "389"
+   ],
+   "answer": 0,
+   "explain": "Truy vấn thường đi qua UDP 53; TCP 53 dùng cho phản hồi lớn và zone transfer. 25 là SMTP, 110 là POP3, 389 là LDAP."
+  },
+  {
+   "id": "b027",
+   "topic": "network",
+   "q": "Giao thức ARP làm nhiệm vụ gì?",
+   "options": [
+    "Tìm địa chỉ MAC ứng với một địa chỉ IP trong mạng LAN",
+    "Phân giải tên miền ra IP",
+    "Cấp địa chỉ IP động",
+    "Mã hoá gói tin"
+   ],
+   "answer": 0,
+   "explain": "Máy hỏi \"ai giữ IP 192.168.1.1?\" và nhận về MAC. ARP không có xác thực nên dễ bị giả mạo."
+  },
+  {
+   "id": "b028",
+   "topic": "network",
+   "q": "ARP spoofing trong mạng LAN cho phép kẻ tấn công làm gì?",
+   "options": [
+    "Đứng giữa (MITM) bằng cách giả làm MAC của gateway",
+    "Đổi bản ghi DNS trên toàn Internet",
+    "Bẻ khoá SSH",
+    "Tăng băng thông mạng"
+   ],
+   "answer": 0,
+   "explain": "Nạn nhân gửi gói cho gateway nhưng thực ra tới máy kẻ tấn công, nên họ nghe lén hoặc sửa được lưu lượng. Chống bằng Dynamic ARP Inspection, ARP tĩnh, mã hoá."
+  },
+  {
+   "id": "b029",
+   "topic": "network",
+   "q": "Subnet /26 có bao nhiêu địa chỉ host dùng được?",
+   "options": [
+    "62",
+    "64",
+    "30",
+    "126"
+   ],
+   "answer": 0,
+   "explain": "2^(32−26) = 64 địa chỉ, trừ địa chỉ mạng và broadcast còn 62."
+  },
+  {
+   "id": "b030",
+   "topic": "network",
+   "q": "Dải nào KHÔNG phải mạng riêng (private) theo RFC 1918?",
+   "options": [
+    "172.32.0.0/16",
+    "10.0.0.0/8",
+    "172.16.0.0/12",
+    "192.168.0.0/16"
+   ],
+   "answer": 0,
+   "explain": "172.16.0.0/12 chỉ kéo dài từ 172.16 đến 172.31, nên 172.32.x.x là IP công khai. Bẫy hay gặp trong đề thi."
+  },
+  {
+   "id": "b031",
+   "topic": "network",
+   "q": "Cổng 3389 thường là dịch vụ gì?",
+   "options": [
+    "RDP (Remote Desktop)",
+    "SMB",
+    "MySQL",
+    "SNMP"
+   ],
+   "answer": 0,
+   "explain": "RDP phơi ra Internet là mục tiêu brute-force ưa thích. SMB là 445, MySQL 3306, SNMP 161/UDP."
+  },
+  {
+   "id": "b032",
+   "topic": "network",
+   "q": "SMB của Windows chạy trên cổng nào?",
+   "options": [
+    "445",
+    "3306",
+    "161",
+    "1433"
+   ],
+   "answer": 0,
+   "explain": "SMB dùng TCP 445, gắn với các vụ lớn như EternalBlue/WannaCry. 3306 là MySQL, 1433 là MS SQL."
+  },
+  {
+   "id": "b033",
+   "topic": "network",
+   "q": "Đặc điểm của UDP so với TCP là gì?",
+   "options": [
+    "Không thiết lập kết nối, không đảm bảo thứ tự hay gửi lại",
+    "Có bắt tay 3 bước",
+    "Luôn mã hoá dữ liệu",
+    "Chậm hơn vì có kiểm soát tắc nghẽn"
+   ],
+   "answer": 0,
+   "explain": "UDP gửi luôn, nhanh, hợp cho DNS, game, gọi video. Nó cũng dễ bị giả mạo IP nguồn, nên hay bị dùng cho tấn công khuếch đại."
+  },
+  {
+   "id": "b034",
+   "topic": "network",
+   "q": "NAT giúp gì cho mạng gia đình?",
+   "options": [
+    "Nhiều máy dùng IP riêng chia sẻ chung một IP công khai",
+    "Mã hoá toàn bộ lưu lượng",
+    "Phân giải tên miền",
+    "Diệt mã độc"
+   ],
+   "answer": 0,
+   "explain": "Router dịch địa chỉ riêng sang IP công khai. NAT vô tình chặn kết nối chiều vào, nhưng không phải là firewall thật."
+  },
+  {
+   "id": "b035",
+   "topic": "network",
+   "q": "VLAN dùng để làm gì?",
+   "options": [
+    "Chia một switch vật lý thành nhiều mạng logic tách biệt",
+    "Tăng tốc Wi-Fi",
+    "Mã hoá dữ liệu trên dây",
+    "Thay thế router"
+   ],
+   "answer": 0,
+   "explain": "Mỗi VLAN là một miền broadcast riêng, giúp tách mạng khách khỏi mạng nội bộ. Muốn đi giữa các VLAN phải qua thiết bị tầng 3."
+  },
+  {
+   "id": "b036",
+   "topic": "network",
+   "q": "Lệnh ping dùng giao thức nào?",
+   "options": [
+    "ICMP (Echo Request/Echo Reply)",
+    "TCP",
+    "UDP cổng 53",
+    "ARP"
+   ],
+   "answer": 0,
+   "explain": "Ping gửi ICMP Echo Request và chờ Echo Reply. Nhiều firewall chặn ICMP nên ping không thấy chưa chắc máy đã tắt."
+  },
+  {
+   "id": "b037",
+   "topic": "network",
+   "q": "Trường TTL trong gói IP dùng để làm gì?",
+   "options": [
+    "Giới hạn số hop: mỗi router giảm 1, về 0 thì gói bị huỷ",
+    "Thời gian giữ cookie",
+    "Mã kiểm tra lỗi",
+    "Độ ưu tiên QoS"
+   ],
+   "answer": 0,
+   "explain": "TTL chống gói chạy vòng mãi. Traceroute lợi dụng TTL tăng dần để lộ từng router trên đường đi."
+  },
+  {
+   "id": "b038",
+   "topic": "network",
+   "q": "DHCP starvation là kiểu tấn công gì?",
+   "options": [
+    "Xin hết IP trong pool bằng nhiều MAC giả, khiến máy thật không nhận được IP",
+    "Đầu độc bộ nhớ đệm DNS",
+    "Giả mạo ARP",
+    "Bẻ khoá Wi-Fi WPA2"
+   ],
+   "answer": 0,
+   "explain": "Sau khi làm cạn pool, kẻ tấn công thường dựng DHCP giả để cấp gateway và DNS độc. Chống bằng DHCP snooping và port security."
+  },
+  {
+   "id": "b039",
+   "topic": "network",
+   "q": "Router hoạt động ở tầng nào của mô hình OSI?",
+   "options": [
+    "Tầng 3 (Network)",
+    "Tầng 2 (Data Link)",
+    "Tầng 4 (Transport)",
+    "Tầng 7 (Application)"
+   ],
+   "answer": 0,
+   "explain": "Router định tuyến theo địa chỉ IP, tức tầng 3. Switch thường làm ở tầng 2 theo địa chỉ MAC."
+  },
+  {
+   "id": "b040",
+   "topic": "network",
+   "q": "Switch quyết định chuyển frame đi cổng nào dựa vào gì?",
+   "options": [
+    "Địa chỉ MAC",
+    "Địa chỉ IP",
+    "Số cổng TCP",
+    "Tên miền"
+   ],
+   "answer": 0,
+   "explain": "Switch học bảng MAC theo cổng. MAC flooding làm tràn bảng này để switch phát tán mọi frame như hub."
+  },
+  {
+   "id": "b041",
+   "topic": "network",
+   "q": "DNS zone transfer (AXFR) để mở cho mọi người gây ra hậu quả gì?",
+   "options": [
+    "Lộ toàn bộ bản ghi của tên miền, gồm subdomain và IP nội bộ",
+    "DNS chạy nhanh hơn",
+    "Mã hoá truy vấn DNS",
+    "Chặn được email giả mạo"
+   ],
+   "answer": 0,
+   "explain": "Đây là mỏ vàng recon. Thử bằng: dig axfr @ns1.example.com example.com. Chỉ nên cho phép tới DNS phụ."
+  },
+  {
+   "id": "b042",
+   "topic": "network",
+   "q": "DNS cache poisoning là gì?",
+   "options": [
+    "Đưa bản ghi giả vào bộ nhớ đệm của DNS resolver để dẫn người dùng tới IP sai",
+    "Xoá bộ nhớ đệm của trình duyệt",
+    "Đổi cổng của dịch vụ DNS",
+    "DDoS vào máy chủ DNS"
+   ],
+   "answer": 0,
+   "explain": "Mọi người dùng resolver đó đều bị đưa tới trang giả. DNSSEC và cổng nguồn ngẫu nhiên giúp chống lại."
+  },
+  {
+   "id": "b043",
+   "topic": "network",
+   "q": "Filter Wireshark nào chỉ hiện các HTTP request POST?",
+   "options": [
+    "http.request.method == \"POST\"",
+    "tcp.port == 22",
+    "ip.src == POST",
+    "dns.qry.name == \"POST\""
+   ],
+   "answer": 0,
+   "explain": "Display filter lọc theo trường giao thức. Mẹo: lọc POST để tìm form đăng nhập gửi dữ liệu không mã hoá."
+  },
+  {
+   "id": "b044",
+   "topic": "network",
+   "q": "Cổng 22 mặc định là dịch vụ gì?",
+   "options": [
+    "SSH",
+    "Telnet",
+    "FTP",
+    "SMTP"
+   ],
+   "answer": 0,
+   "explain": "SSH là 22, Telnet 23, FTP 21, SMTP 25. Telnet và FTP gửi mật khẩu dạng rõ, bắt gói là đọc được."
+  },
+  {
+   "id": "b045",
+   "topic": "pentest",
+   "q": "nmap -sS là kiểu quét gì?",
+   "options": [
+    "SYN scan (half-open): gửi SYN, không hoàn tất bắt tay",
+    "Quét cổng UDP",
+    "Dò phiên bản dịch vụ",
+    "Chỉ ping để tìm máy đang bật"
+   ],
+   "answer": 0,
+   "explain": "Nhận SYN-ACK là cổng mở; nmap gửi RST thay vì ACK nên kết nối không hoàn tất. Cần quyền root vì phải tự dựng gói."
+  },
+  {
+   "id": "b046",
+   "topic": "pentest",
+   "q": "Tham số -sV của nmap dùng để làm gì?",
+   "options": [
+    "Dò phiên bản dịch vụ đang chạy trên cổng mở",
+    "Quét ẩn danh qua Tor",
+    "Chỉ quét cổng UDP",
+    "Tắt dò hệ điều hành"
+   ],
+   "answer": 0,
+   "explain": "Biết chính xác \"Apache 2.4.49\" thì mới tra được CVE tương ứng. -O mới là dò hệ điều hành, -sU là quét UDP."
+  },
+  {
+   "id": "b047",
+   "topic": "pentest",
+   "q": "Cổng ở trạng thái \"filtered\" trong nmap nghĩa là gì?",
+   "options": [
+    "Có firewall chặn nên nmap không xác định được cổng mở hay đóng",
+    "Cổng đang mở",
+    "Cổng đã đóng",
+    "Dịch vụ trên cổng bị lỗi"
+   ],
+   "answer": 0,
+   "explain": "Gói thăm dò bị chặn hoặc không có phản hồi. \"closed\" là máy trả RST, tức máy sống nhưng không có dịch vụ ở cổng đó."
+  },
+  {
+   "id": "b048",
+   "topic": "pentest",
+   "q": "Reverse shell khác bind shell ở điểm nào?",
+   "options": [
+    "Máy nạn nhân chủ động kết nối ngược về máy kẻ tấn công, dễ vượt firewall chặn chiều vào",
+    "Máy nạn nhân mở cổng và chờ kẻ tấn công kết nối tới",
+    "Không cần kết nối mạng",
+    "Chỉ chạy được trên Windows"
+   ],
+   "answer": 0,
+   "explain": "Firewall thường chặn kết nối vào nhưng thả kết nối ra, nên reverse shell hay dùng hơn. Mô tả \"mở cổng chờ\" chính là bind shell."
+  },
+  {
+   "id": "b049",
+   "topic": "pentest",
+   "q": "Việc nào phải làm TRƯỚC khi bắt đầu một bài pentest?",
+   "options": [
+    "Có văn bản cho phép và phạm vi (scope) rõ ràng",
+    "Cài bản Kali mới nhất",
+    "Bật VPN",
+    "Chọn làm ngoài giờ hành chính"
+   ],
+   "answer": 0,
+   "explain": "Không có giấy phép thì pentest là tấn công trái phép. Scope ghi rõ được đụng vào IP, domain nào, thời gian nào, kỹ thuật nào bị cấm."
+  },
+  {
+   "id": "b050",
+   "topic": "pentest",
+   "q": "File có bit SUID thuộc root trên Linux nguy hiểm vì sao?",
+   "options": [
+    "Nó chạy với quyền root dù ai gọi, lạm dụng được là leo thang đặc quyền",
+    "Không ai chạy được file đó",
+    "File bị ẩn khỏi lệnh ls",
+    "File tự động bị xoá khi khởi động lại"
+   ],
+   "answer": 0,
+   "explain": "Nếu binary SUID cho phép chạy lệnh hay đọc file tuỳ ý (tra GTFOBins), bạn có root. passwd là SUID hợp lệ; find hay vim mang SUID là lỗi cấu hình."
+  },
+  {
+   "id": "b051",
+   "topic": "pentest",
+   "q": "Lệnh nào tìm các file SUID trên Linux?",
+   "options": [
+    "find / -perm -4000 -type f 2>/dev/null",
+    "chmod 777 /",
+    "ls -la /root",
+    "ps aux | grep suid"
+   ],
+   "answer": 0,
+   "explain": "-perm -4000 lọc file có bit SUID; 2>/dev/null bỏ các lỗi không có quyền đọc. Đây là bước kinh điển khi leo thang đặc quyền."
+  },
+  {
+   "id": "b052",
+   "topic": "pentest",
+   "q": "Lệnh sudo -l dùng để làm gì?",
+   "options": [
+    "Xem người dùng hiện tại được chạy lệnh nào bằng sudo",
+    "Đăng nhập thẳng vào root",
+    "Xoá log của sudo",
+    "Đổi mật khẩu người dùng"
+   ],
+   "answer": 0,
+   "explain": "Thấy dòng như (root) NOPASSWD: /usr/bin/vim là gần như có root rồi, vì vim mở được shell."
+  },
+  {
+   "id": "b053",
+   "topic": "pentest",
+   "q": "Kerberoasting nhắm vào cái gì?",
+   "options": [
+    "Lấy vé dịch vụ (TGS) của tài khoản có SPN rồi bẻ offline để ra mật khẩu",
+    "Đánh cắp cookie trình duyệt",
+    "Bẻ khoá Wi-Fi doanh nghiệp",
+    "Đầu độc bảng ARP"
+   ],
+   "answer": 0,
+   "explain": "Bất kỳ user domain nào cũng xin được TGS; phần vé mã hoá bằng hash mật khẩu của service account. Mật khẩu yếu là bẻ được."
+  },
+  {
+   "id": "b054",
+   "topic": "pentest",
+   "q": "Pass-the-Hash cho phép kẻ tấn công làm gì?",
+   "options": [
+    "Xác thực NTLM bằng hash mà không cần biết mật khẩu gốc",
+    "Giải ngược hash MD5 ra mật khẩu",
+    "Tạo chứng chỉ TLS giả",
+    "Tắt Kerberos trong domain"
+   ],
+   "answer": 0,
+   "explain": "Với NTLM, chỉ cần hash là đủ để chứng minh danh tính. Vì vậy lấy được hash admin là đi ngang khắp mạng được."
+  },
+  {
+   "id": "b055",
+   "topic": "pentest",
+   "q": "Mimikatz nổi tiếng với việc gì?",
+   "options": [
+    "Trích mật khẩu, hash và vé Kerberos từ bộ nhớ tiến trình LSASS",
+    "Quét cổng mạng",
+    "Fuzz thư mục web",
+    "Phân tích file PCAP"
+   ],
+   "answer": 0,
+   "explain": "Phòng thủ: bật Credential Guard, LSA Protection, hạn chế quyền debug, theo dõi truy cập vào lsass.exe."
+  },
+  {
+   "id": "b056",
+   "topic": "pentest",
+   "q": "Gobuster hay ffuf thường dùng để làm gì?",
+   "options": [
+    "Dò thư mục, file ẩn hoặc subdomain bằng wordlist",
+    "Bẻ khoá Wi-Fi WPA2",
+    "Dịch ngược file thực thi",
+    "Tạo payload reverse shell"
+   ],
+   "answer": 0,
+   "explain": "Ví dụ: ffuf -u https://site/FUZZ -w wordlist.txt. Hay lộ /backup, /admin, .git và file cấu hình bị quên."
+  },
+  {
+   "id": "b057",
+   "topic": "pentest",
+   "q": "Trong payload reverse_tcp của msfvenom, LHOST là gì?",
+   "options": [
+    "IP máy kẻ tấn công để nạn nhân kết nối về",
+    "IP máy nạn nhân",
+    "Cổng của web server",
+    "Tên miền của mục tiêu"
+   ],
+   "answer": 0,
+   "explain": "L là local, tức phía người nghe. LPORT là cổng bạn mở listener. RHOST mới là máy mục tiêu."
+  },
+  {
+   "id": "b058",
+   "topic": "pentest",
+   "q": "Hydra là công cụ gì?",
+   "options": [
+    "Brute-force đăng nhập trực tuyến cho nhiều giao thức (SSH, FTP, form HTTP…)",
+    "Quét lỗ hổng web tự động",
+    "Bắt gói tin mạng",
+    "Dịch ngược binary"
+   ],
+   "answer": 0,
+   "explain": "Hydra thử trực tiếp vào dịch vụ đang chạy nên chậm và dễ bị khoá hoặc phát hiện. Hashcat và John mới là bẻ hash offline."
+  },
+  {
+   "id": "b059",
+   "topic": "pentest",
+   "q": "Hashcat chế độ -m 1000 là loại hash nào?",
+   "options": [
+    "NTLM",
+    "MD5",
+    "SHA-256",
+    "bcrypt"
+   ],
+   "answer": 0,
+   "explain": "Một vài mode hay gặp: 0 = MD5, 1000 = NTLM, 1400 = SHA-256, 1800 = sha512crypt, 3200 = bcrypt."
+  },
+  {
+   "id": "b060",
+   "topic": "pentest",
+   "q": "Google dork site:example.com filetype:pdf dùng để làm gì?",
+   "options": [
+    "Tìm file PDF của domain đó đã được Google lập chỉ mục (OSINT)",
+    "Tấn công DDoS vào example.com",
+    "Đọc file trực tiếp trên server",
+    "Quét cổng của example.com"
+   ],
+   "answer": 0,
+   "explain": "Recon thụ động: không chạm vào mục tiêu. File PDF hay lộ tên nhân viên, username, phiên bản phần mềm trong metadata."
+  },
+  {
+   "id": "b061",
+   "topic": "pentest",
+   "q": "Subdomain takeover xảy ra khi nào?",
+   "options": [
+    "CNAME trỏ tới dịch vụ bên ngoài đã bị xoá, kẻ tấn công đăng ký lại tài nguyên đó",
+    "Máy chủ DNS bị DDoS",
+    "Chứng chỉ TLS hết hạn",
+    "Cookie thiếu cờ HttpOnly"
+   ],
+   "answer": 0,
+   "explain": "Ví dụ shop.example.com CNAME tới một bucket S3 đã xoá. Ai tạo lại bucket cùng tên là phục vụ nội dung dưới tên miền thật."
+  },
+  {
+   "id": "b062",
+   "topic": "pentest",
+   "q": "crt.sh giúp ích gì cho bước recon?",
+   "options": [
+    "Tra nhật ký Certificate Transparency để tìm subdomain từng được cấp chứng chỉ",
+    "Quét cổng mở",
+    "Bẻ mật khẩu",
+    "Phân tích mã độc"
+   ],
+   "answer": 0,
+   "explain": "Mọi chứng chỉ công khai đều được ghi log. Tìm %.example.com là ra nhiều subdomain mà không phải chạm vào mục tiêu."
+  },
+  {
+   "id": "b063",
+   "topic": "pentest",
+   "q": "LinPEAS và WinPEAS dùng để làm gì?",
+   "options": [
+    "Tự động dò cấu hình sai giúp leo thang đặc quyền trên máy đã vào được",
+    "Quét mạng Wi-Fi xung quanh",
+    "Tạo trang phishing",
+    "Mã hoá ổ đĩa"
+   ],
+   "answer": 0,
+   "explain": "Chúng liệt kê SUID, sudo, cron, dịch vụ ghi được, mật khẩu trong file… và tô màu các điểm đáng chú ý."
+  },
+  {
+   "id": "b064",
+   "topic": "pentest",
+   "q": "Cron job chạy bằng root gọi một script mà user thường sửa được. Hậu quả là gì?",
+   "options": [
+    "Sửa script là được chạy lệnh với quyền root",
+    "Không sao vì cron chỉ chạy một lần",
+    "Script sẽ bị hệ thống khoá lại",
+    "Chỉ ảnh hưởng tới log"
+   ],
+   "answer": 0,
+   "explain": "Đây là đường leo thang đặc quyền phổ biến. Xem /etc/crontab, /etc/cron.d và quyền ghi của file được gọi."
+  },
+  {
+   "id": "b065",
+   "topic": "soc",
+   "q": "Windows Event ID 4625 là gì?",
+   "options": [
+    "Đăng nhập thất bại",
+    "Đăng nhập thành công",
+    "Tạo tiến trình mới",
+    "Xoá nhật ký"
+   ],
+   "answer": 0,
+   "explain": "4625 = đăng nhập thất bại, 4624 = thành công, 4688 = tạo tiến trình, 1102 = nhật ký Security bị xoá."
+  },
+  {
+   "id": "b066",
+   "topic": "soc",
+   "q": "Windows Event ID 4624 là gì?",
+   "options": [
+    "Đăng nhập thành công",
+    "Đăng nhập thất bại",
+    "Tài khoản bị khoá",
+    "Tạo người dùng mới"
+   ],
+   "answer": 0,
+   "explain": "Đi kèm Logon Type: 2 là đăng nhập tại chỗ, 3 là qua mạng, 10 là RDP. Logon Type giúp phân biệt hoạt động bình thường với đáng ngờ."
+  },
+  {
+   "id": "b067",
+   "topic": "soc",
+   "q": "Vì sao Event ID 1102 đáng báo động?",
+   "options": [
+    "Nhật ký Security vừa bị xoá, dấu hiệu kẻ tấn công xoá dấu vết",
+    "Máy vừa khởi động lại",
+    "Windows vừa cập nhật",
+    "Đồng hồ hệ thống vừa đổi"
+   ],
+   "answer": 0,
+   "explain": "Hiếm có lý do hợp lệ để xoá log Security. Nên chuyển log sang SIEM liên tục để xoá trên máy cũng không mất."
+  },
+  {
+   "id": "b068",
+   "topic": "soc",
+   "q": "Rất nhiều 4625 từ một IP, ngay sau đó là một 4624 thành công. Điều này gợi ý gì?",
+   "options": [
+    "Brute-force hoặc password spraying có thể đã thành công",
+    "Máy người dùng hết pin",
+    "Người dùng vừa đổi mật khẩu",
+    "Phần mềm đang tự cập nhật"
+   ],
+   "answer": 0,
+   "explain": "Chuỗi thất bại rồi thành công là mẫu kinh điển. Cần xác minh với người dùng, khoá tài khoản và xem phiên đăng nhập đó đã làm gì."
+  },
+  {
+   "id": "b069",
+   "topic": "soc",
+   "q": "Password spraying khác brute-force ở điểm nào?",
+   "options": [
+    "Thử vài mật khẩu phổ biến trên rất nhiều tài khoản để tránh bị khoá",
+    "Thử rất nhiều mật khẩu cho một tài khoản",
+    "Dùng hash thay cho mật khẩu",
+    "Chỉ nhắm vào tài khoản admin"
+   ],
+   "answer": 0,
+   "explain": "Mỗi tài khoản chỉ sai một hai lần nên không chạm ngưỡng khoá. Dấu hiệu: nhiều username khác nhau thất bại từ cùng một nguồn."
+  },
+  {
+   "id": "b070",
+   "topic": "soc",
+   "q": "SIEM làm gì?",
+   "options": [
+    "Thu thập, chuẩn hoá và tương quan log từ nhiều nguồn để phát hiện và cảnh báo",
+    "Chặn gói tin như firewall",
+    "Diệt virus trên từng máy",
+    "Mã hoá ổ đĩa"
+   ],
+   "answer": 0,
+   "explain": "Ví dụ Splunk, Elastic, Wazuh. Sức mạnh nằm ở việc ghép sự kiện từ firewall, AD, EDR… thành một câu chuyện."
+  },
+  {
+   "id": "b071",
+   "topic": "soc",
+   "q": "IOC (Indicator of Compromise) là gì?",
+   "options": [
+    "Dấu hiệu xâm nhập như hash file độc, IP hay domain C2",
+    "Chính sách mật khẩu của công ty",
+    "Một phần mềm diệt virus",
+    "Mức độ ưu tiên của ticket"
+   ],
+   "answer": 0,
+   "explain": "IOC giúp săn tìm trên các máy khác. Hash và IP dễ bị đổi; hành vi (TTP) khó đổi hơn nên giá trị phát hiện cao hơn."
+  },
+  {
+   "id": "b072",
+   "topic": "soc",
+   "q": "False positive trong SOC là gì?",
+   "options": [
+    "Cảnh báo bật lên nhưng thực tế không có tấn công",
+    "Tấn công thật nhưng không bị phát hiện",
+    "Cảnh báo đúng về một vụ tấn công",
+    "Log bị mất trên đường gửi"
+   ],
+   "answer": 0,
+   "explain": "Tấn công thật mà không bị phát hiện là false negative, nguy hiểm hơn. Quá nhiều false positive gây \"mệt mỏi cảnh báo\"."
+  },
+  {
+   "id": "b073",
+   "topic": "soc",
+   "q": "Theo NIST SP 800-61, giai đoạn ngay sau \"Phát hiện và phân tích\" là gì?",
+   "options": [
+    "Ngăn chặn, loại bỏ và khôi phục",
+    "Chuẩn bị",
+    "Rút kinh nghiệm sau sự cố",
+    "Thông cáo báo chí"
+   ],
+   "answer": 0,
+   "explain": "Bốn giai đoạn: Chuẩn bị → Phát hiện và phân tích → Ngăn chặn, loại bỏ, khôi phục → Hoạt động sau sự cố."
+  },
+  {
+   "id": "b074",
+   "topic": "soc",
+   "q": "EDR khác antivirus truyền thống ở điểm nào?",
+   "options": [
+    "Ghi nhận hành vi trên máy liên tục để phát hiện và điều tra, không chỉ dựa vào chữ ký",
+    "Chỉ quét file theo chữ ký đã biết",
+    "Chỉ chạy được trên server",
+    "Thay thế hoàn toàn firewall"
+   ],
+   "answer": 0,
+   "explain": "EDR lưu cây tiến trình, kết nối mạng, thay đổi registry… nên điều tra được \"chuyện gì đã xảy ra\" và cô lập máy từ xa."
+  },
+  {
+   "id": "b075",
+   "topic": "soc",
+   "q": "Sysmon Event ID 1 ghi lại thông tin gì?",
+   "options": [
+    "Tạo tiến trình, kèm dòng lệnh, hash và tiến trình cha",
+    "Kết nối mạng",
+    "Nạp driver",
+    "Truy vấn DNS"
+   ],
+   "answer": 0,
+   "explain": "Sysmon 1 là tạo tiến trình, 3 là kết nối mạng, 6 là nạp driver, 22 là truy vấn DNS. Dòng lệnh đầy đủ là thứ quý nhất khi điều tra."
+  },
+  {
+   "id": "b076",
+   "topic": "soc",
+   "q": "WINWORD.EXE sinh ra tiến trình con powershell.exe. Đây là dấu hiệu gì?",
+   "options": [
+    "Macro Office độc đang chạy lệnh, rất đáng nghi",
+    "Hoạt động bình thường của Word",
+    "Office đang tự cập nhật",
+    "Lỗi phông chữ"
+   ],
+   "answer": 0,
+   "explain": "Word hầu như không bao giờ cần gọi PowerShell. Quan hệ cha–con bất thường là một trong những cách phát hiện hiệu quả nhất."
+  },
+  {
+   "id": "b077",
+   "topic": "soc",
+   "q": "PowerShell chạy với tham số -enc (EncodedCommand) thường đáng nghi vì sao?",
+   "options": [
+    "Lệnh được mã hoá Base64 để che nội dung, rất hay gặp trong malware",
+    "Chạy nhanh hơn bình thường",
+    "Bắt buộc khi chạy bằng quyền admin",
+    "Chỉ chạy được trên Linux"
+   ],
+   "answer": 0,
+   "explain": "Giải Base64 (dạng UTF-16LE) là đọc được lệnh thật, thường là tải và chạy payload. Bật Script Block Logging (Event 4104) để thấy nội dung."
+  },
+  {
+   "id": "b078",
+   "topic": "soc",
+   "q": "SPF kiểm tra điều gì?",
+   "options": [
+    "IP gửi thư có được domain cho phép gửi thay mình hay không",
+    "Nội dung thư có virus hay không",
+    "Chữ ký số trên thư",
+    "Người nhận có tồn tại hay không"
+   ],
+   "answer": 0,
+   "explain": "Domain công bố danh sách máy chủ được phép gửi trong bản ghi TXT. SPF kiểm tra domain ở envelope sender, chưa chắc khớp với From mà người đọc thấy."
+  },
+  {
+   "id": "b079",
+   "topic": "soc",
+   "q": "DKIM dùng để làm gì?",
+   "options": [
+    "Ký số thư bằng khoá của domain gửi, chứng minh thư không bị sửa và đúng nguồn",
+    "Chặn spam bằng danh sách đen",
+    "Mã hoá toàn bộ email",
+    "Kiểm tra IP máy gửi"
+   ],
+   "answer": 0,
+   "explain": "Máy chủ ký các header và nội dung; người nhận lấy khoá công khai qua DNS để kiểm. DMARC dựa trên SPF/DKIM và kiểm tra khớp với From."
+  },
+  {
+   "id": "b080",
+   "topic": "soc",
+   "q": "Chính sách DMARC p=reject nghĩa là gì?",
+   "options": [
+    "Thư không qua kiểm tra DMARC sẽ bị từ chối",
+    "Chấp nhận mọi thư",
+    "Đưa thư lỗi vào thư mục spam",
+    "Chỉ gửi báo cáo, không làm gì thư"
+   ],
+   "answer": 0,
+   "explain": "Ba mức: none (chỉ theo dõi), quarantine (cho vào spam), reject (từ chối hẳn). Thường tăng dần từ none lên reject."
+  },
+  {
+   "id": "b081",
+   "topic": "soc",
+   "q": "\"Beaconing\" trong log mạng là gì?",
+   "options": [
+    "Máy nội bộ liên lạc với cùng một địa chỉ ngoài theo chu kỳ đều đặn, dấu hiệu của C2",
+    "Người dùng xem video trực tuyến",
+    "Máy in báo hết giấy",
+    "Wi-Fi tự quét sóng"
+   ],
+   "answer": 0,
+   "explain": "Malware \"gọi về nhà\" đều đặn, ví dụ mỗi 60 giây, để nhận lệnh. Phân tích khoảng thời gian giữa các kết nối giúp lộ ra mẫu này."
+  },
+  {
+   "id": "b082",
+   "topic": "soc",
+   "q": "Lateral movement là gì?",
+   "options": [
+    "Kẻ tấn công di chuyển từ máy đã chiếm sang máy khác trong mạng",
+    "Leo thang lên quyền root trên cùng một máy",
+    "Đưa dữ liệu ra ngoài",
+    "Gửi email phishing"
+   ],
+   "answer": 0,
+   "explain": "Thường dùng PsExec, WMI, RDP, Pass-the-Hash. Phân đoạn mạng và giới hạn quyền admin cục bộ giúp chặn."
+  },
+  {
+   "id": "b083",
+   "topic": "soc",
+   "q": "MITRE ATT&CK là gì?",
+   "options": [
+    "Kho kiến thức về chiến thuật và kỹ thuật tấn công quan sát được ngoài thực tế",
+    "Một phần mềm SIEM",
+    "Một chuẩn mã hoá",
+    "Tên một nhóm APT"
+   ],
+   "answer": 0,
+   "explain": "Mỗi kỹ thuật có mã như T1059 (Command and Scripting Interpreter). SOC dùng để đo độ phủ phát hiện và nói chung một ngôn ngữ."
+  },
+  {
+   "id": "b084",
+   "topic": "soc",
+   "q": "\"Living off the land\" (LOLBins) nghĩa là gì?",
+   "options": [
+    "Dùng công cụ có sẵn của hệ thống (certutil, powershell, wmic…) để tấn công, khó bị phát hiện",
+    "Cài mã độc tự viết",
+    "Tấn công vật lý vào trung tâm dữ liệu",
+    "Thuê botnet để DDoS"
+   ],
+   "answer": 0,
+   "explain": "Ví dụ certutil -urlcache -f http://… để tải file. Phát hiện bằng hành vi và dòng lệnh, không phải bằng chữ ký file."
+  },
+  {
+   "id": "b085",
+   "topic": "dfir",
+   "q": "Khi thu thập bằng chứng số, nên lấy theo thứ tự nào?",
+   "options": [
+    "RAM trước, ổ đĩa sau",
+    "Ổ đĩa trước, RAM sau",
+    "Log in giấy trước",
+    "Thứ tự không quan trọng"
+   ],
+   "answer": 0,
+   "explain": "Dữ liệu càng dễ mất càng lấy trước (RFC 3227). Tắt máy là mất RAM, gồm tiến trình, kết nối, khoá giải mã."
+  },
+  {
+   "id": "b086",
+   "topic": "dfir",
+   "q": "Chain of custody là gì?",
+   "options": [
+    "Hồ sơ ghi lại ai giữ hay chạm vào bằng chứng, khi nào, để bảo đảm giá trị pháp lý",
+    "Danh sách IOC",
+    "Quy trình sao lưu dữ liệu",
+    "Một loại blockchain"
+   ],
+   "answer": 0,
+   "explain": "Đứt chuỗi lưu giữ là bằng chứng có thể bị bác ở toà."
+  },
+  {
+   "id": "b087",
+   "topic": "dfir",
+   "q": "Vì sao phải tính hash (SHA-256) cho ảnh đĩa vừa thu được?",
+   "options": [
+    "Chứng minh bằng chứng không bị thay đổi sau khi thu thập",
+    "Để nén file nhỏ lại",
+    "Để mã hoá dữ liệu",
+    "Để đọc nhanh hơn"
+   ],
+   "answer": 0,
+   "explain": "Hash lúc thu và lúc phân tích phải trùng nhau. Luôn làm việc trên bản sao, không đụng vào bản gốc."
+  },
+  {
+   "id": "b088",
+   "topic": "dfir",
+   "q": "Volatility dùng để phân tích cái gì?",
+   "options": [
+    "Bản dump bộ nhớ RAM",
+    "Gói tin mạng",
+    "Log web server",
+    "Ảnh chụp màn hình"
+   ],
+   "answer": 0,
+   "explain": "Từ RAM tìm được tiến trình ẩn, kết nối mạng, mã chèn vào tiến trình khác, thậm chí mật khẩu."
+  },
+  {
+   "id": "b089",
+   "topic": "dfir",
+   "q": "Write blocker dùng trong trường hợp nào?",
+   "options": [
+    "Đọc ổ đĩa bằng chứng mà không ghi bất cứ gì vào nó",
+    "Xoá dữ liệu an toàn",
+    "Mã hoá ổ đĩa",
+    "Tăng tốc độ sao chép"
+   ],
+   "answer": 0,
+   "explain": "Chỉ cắm ổ vào là hệ điều hành đã có thể ghi metadata. Write blocker chặn mọi lệnh ghi để giữ nguyên bằng chứng."
+  },
+  {
+   "id": "b090",
+   "topic": "dfir",
+   "q": "File Prefetch trên Windows cho điều tra viên biết điều gì?",
+   "options": [
+    "Chương trình nào đã chạy và thời điểm chạy gần đây",
+    "Mật khẩu của người dùng",
+    "Lịch sử duyệt web",
+    "Danh sách mạng Wi-Fi"
+   ],
+   "answer": 0,
+   "explain": "Nằm ở C:\\Windows\\Prefetch. Kể cả khi malware đã bị xoá, prefetch vẫn có thể chứng minh nó từng chạy."
+  },
+  {
+   "id": "b091",
+   "topic": "dfir",
+   "q": "Phân tích timeline giúp gì trong điều tra sự cố?",
+   "options": [
+    "Sắp sự kiện theo thời gian để tái dựng chuỗi tấn công",
+    "Tăng dung lượng ổ đĩa",
+    "Giải mã file bị mã hoá",
+    "Phân loại email"
+   ],
+   "answer": 0,
+   "explain": "Gộp mốc thời gian từ file, log, registry… cho thấy kẻ tấn công vào lúc nào, làm gì trước, làm gì sau."
+  },
+  {
+   "id": "b092",
+   "topic": "dfir",
+   "q": "Timestomping là gì?",
+   "options": [
+    "Kẻ tấn công sửa mốc thời gian của file để che dấu vết",
+    "Đồng bộ đồng hồ hệ thống",
+    "Tạo timeline điều tra",
+    "Nén file log"
+   ],
+   "answer": 0,
+   "explain": "Trên NTFS có thể đối chiếu $STANDARD_INFORMATION với $FILE_NAME trong MFT để lộ mốc thời gian bị sửa."
+  },
+  {
+   "id": "b093",
+   "topic": "dfir",
+   "q": "File .pcap chứa gì?",
+   "options": [
+    "Gói tin mạng đã bắt được",
+    "Nội dung bộ nhớ RAM",
+    "Registry của Windows",
+    "Ảnh của ổ đĩa"
+   ],
+   "answer": 0,
+   "explain": "Mở bằng Wireshark hoặc tcpdump. Dùng Follow TCP Stream để đọc lại cả phiên trao đổi."
+  },
+  {
+   "id": "b094",
+   "topic": "dfir",
+   "q": "Khoá registry ...\\CurrentVersion\\Run quan trọng khi điều tra vì sao?",
+   "options": [
+    "Malware hay đặt vào đây để tự chạy mỗi lần đăng nhập (persistence)",
+    "Đây là nơi lưu mật khẩu Wi-Fi",
+    "Đây là nơi lưu lịch sử in",
+    "Đây là nơi chứa khoá BitLocker"
+   ],
+   "answer": 0,
+   "explain": "Cùng với Scheduled Tasks, Services, Startup folder, đây là các điểm persistence phải kiểm đầu tiên."
+  },
+  {
+   "id": "b095",
+   "topic": "crypto",
+   "q": "Hash khác mã hoá ở điểm cốt lõi nào?",
+   "options": [
+    "Hash là một chiều, không giải ngược; mã hoá giải được bằng khoá",
+    "Hash cần khoá bí mật",
+    "Mã hoá không đảo ngược được",
+    "Hai thứ này giống nhau"
+   ],
+   "answer": 0,
+   "explain": "Hash dùng kiểm tra toàn vẹn và lưu mật khẩu; mã hoá dùng giữ bí mật dữ liệu cần đọc lại."
+  },
+  {
+   "id": "b096",
+   "topic": "crypto",
+   "q": "Base64 thực chất là gì?",
+   "options": [
+    "Một cách biểu diễn dữ liệu dạng chữ (encoding), ai cũng giải được",
+    "Thuật toán mã hoá đối xứng",
+    "Hàm băm",
+    "Chữ ký số"
+   ],
+   "answer": 0,
+   "explain": "Base64 không có khoá, nên không bảo vệ được gì. Thấy chuỗi lạ kết thúc bằng = hoặc == thì thử giải Base64 trước."
+  },
+  {
+   "id": "b097",
+   "topic": "crypto",
+   "q": "Mã hoá đối xứng có đặc điểm gì?",
+   "options": [
+    "Dùng cùng một khoá để mã hoá và giải mã",
+    "Dùng cặp khoá công khai và bí mật",
+    "Không cần khoá",
+    "Là hash có salt"
+   ],
+   "answer": 0,
+   "explain": "AES là ví dụ tiêu biểu: nhanh, hợp với dữ liệu lớn. Khó khăn là chia sẻ khoá an toàn, việc này thường do RSA hoặc Diffie-Hellman lo."
+  },
+  {
+   "id": "b098",
+   "topic": "crypto",
+   "q": "A muốn gửi thư bí mật cho B bằng RSA. A mã hoá bằng khoá nào?",
+   "options": [
+    "Khoá công khai của B",
+    "Khoá bí mật của A",
+    "Khoá bí mật của B",
+    "Khoá công khai của A"
+   ],
+   "answer": 0,
+   "explain": "Chỉ B có khoá bí mật để giải. Ngược lại, khi ký số thì người gửi dùng khoá bí mật của chính mình."
+  },
+  {
+   "id": "b099",
+   "topic": "crypto",
+   "q": "Khi ký số, người gửi dùng khoá nào?",
+   "options": [
+    "Khoá bí mật của mình; người nhận kiểm tra bằng khoá công khai",
+    "Khoá công khai của người nhận",
+    "Một mật khẩu dùng chung",
+    "Hàm băm không có khoá"
+   ],
+   "answer": 0,
+   "explain": "Chỉ chủ khoá bí mật mới tạo được chữ ký, còn ai cũng kiểm tra được. Điều này đảm bảo tính xác thực và chống chối bỏ."
+  },
+  {
+   "id": "b100",
+   "topic": "crypto",
+   "q": "Salt trong băm mật khẩu có tác dụng gì?",
+   "options": [
+    "Cùng một mật khẩu cho ra hash khác nhau, vô hiệu hoá rainbow table",
+    "Làm băm nhanh hơn",
+    "Cho phép giải ngược hash",
+    "Mã hoá cơ sở dữ liệu"
+   ],
+   "answer": 0,
+   "explain": "Salt ngẫu nhiên cho từng người dùng, lưu cạnh hash, không cần giữ bí mật. Kẻ tấn công phải bẻ riêng từng tài khoản."
+  },
+  {
+   "id": "b101",
+   "topic": "crypto",
+   "q": "Vì sao AES chế độ ECB bị coi là yếu?",
+   "options": [
+    "Khối rõ giống nhau cho ra khối mã giống nhau, lộ cấu trúc dữ liệu",
+    "Khoá quá ngắn",
+    "Không giải mã được",
+    "Chạy quá chậm"
+   ],
+   "answer": 0,
+   "explain": "Ví dụ nổi tiếng là \"chim cánh cụt ECB\": mã hoá ảnh vẫn nhìn ra hình. Nên dùng GCM hoặc CBC có IV ngẫu nhiên."
+  },
+  {
+   "id": "b102",
+   "topic": "crypto",
+   "q": "Mã Caesar dịch 3 ký tự: \"KHOOR\" giải ra chữ gì?",
+   "options": [
+    "HELLO",
+    "WORLD",
+    "CYBER",
+    "ALARM"
+   ],
+   "answer": 0,
+   "explain": "Lùi mỗi chữ 3 vị trí: K→H, H→E, O→L, O→L, R→O. Chỉ có 25 khoá nên thử hết là ra."
+  },
+  {
+   "id": "b103",
+   "topic": "crypto",
+   "q": "XOR một giá trị với cùng một khoá hai lần cho ra gì?",
+   "options": [
+    "Giá trị ban đầu",
+    "Toàn bit 0",
+    "Toàn bit 1",
+    "Giá trị bị đảo ngược"
+   ],
+   "answer": 0,
+   "explain": "A ⊕ K ⊕ K = A. Đây là lý do mã hoá và giải mã XOR giống nhau. Trong CTF, biết một đoạn bản rõ là XOR ra được khoá."
+  },
+  {
+   "id": "b104",
+   "topic": "crypto",
+   "q": "Trao đổi khoá Diffie-Hellman dùng để làm gì?",
+   "options": [
+    "Hai bên thống nhất một khoá bí mật chung qua kênh không an toàn",
+    "Ký số tài liệu",
+    "Băm mật khẩu",
+    "Nén dữ liệu"
+   ],
+   "answer": 0,
+   "explain": "Người nghe lén thấy hết các giá trị trao đổi nhưng không tính được khoá chung. Nó không tự xác thực, nên cần chứng chỉ để chống MITM."
+  },
+  {
+   "id": "b105",
+   "topic": "crypto",
+   "q": "Vì sao không nên dùng MD5 cho chữ ký và chứng chỉ?",
+   "options": [
+    "Đã tìm được va chạm: hai dữ liệu khác nhau cho cùng một hash",
+    "MD5 quá chậm",
+    "Hash MD5 quá dài",
+    "MD5 cần khoá bí mật"
+   ],
+   "answer": 0,
+   "explain": "Va chạm cho phép làm hai tài liệu cùng hash, ký một cái là dùng được cho cái kia. SHA-1 cũng đã bị phá va chạm."
+  },
+  {
+   "id": "b106",
+   "topic": "crypto",
+   "q": "Perfect Forward Secrecy (PFS) trong TLS nghĩa là gì?",
+   "options": [
+    "Lộ khoá bí mật dài hạn của server sau này cũng không giải mã được phiên cũ",
+    "Chứng chỉ không bao giờ hết hạn",
+    "Mọi phiên dùng chung một khoá",
+    "Không cần chứng chỉ"
+   ],
+   "answer": 0,
+   "explain": "Mỗi phiên dùng khoá tạm sinh bằng (EC)DHE rồi bỏ. TLS 1.3 bắt buộc có PFS."
+  },
+  {
+   "id": "b107",
+   "topic": "ctf",
+   "q": "Chuỗi kết thúc bằng \"==\" thường là dạng mã hoá gì?",
+   "options": [
+    "Base64 (ký tự đệm)",
+    "Hex",
+    "ROT13",
+    "Mã Morse"
+   ],
+   "answer": 0,
+   "explain": "Base64 thêm = để đệm cho đủ bội số 4 ký tự. Lệnh nhanh: echo 'chuỗi' | base64 -d."
+  },
+  {
+   "id": "b108",
+   "topic": "ctf",
+   "q": "\"68656c6c6f\" là chữ \"hello\" viết ở dạng nào?",
+   "options": [
+    "Hex",
+    "Base64",
+    "Nhị phân",
+    "URL encoding"
+   ],
+   "answer": 0,
+   "explain": "Mỗi cặp hex là một byte: 68 = h, 65 = e, 6c = l, 6f = o. Giải bằng: echo 68656c6c6f | xxd -r -p."
+  },
+  {
+   "id": "b109",
+   "topic": "ctf",
+   "q": "Chạy lệnh strings trên một file binary hay ảnh để làm gì?",
+   "options": [
+    "In ra các chuỗi ký tự đọc được, hay lộ flag hoặc gợi ý",
+    "Giải nén file",
+    "Sửa nội dung file",
+    "Chạy file"
+   ],
+   "answer": 0,
+   "explain": "Bước đầu tiên với bài forensics hay reverse. Kết hợp grep, ví dụ: strings file | grep -i flag."
+  },
+  {
+   "id": "b110",
+   "topic": "ctf",
+   "q": "Steganography là gì?",
+   "options": [
+    "Giấu dữ liệu bên trong một file khác như ảnh, âm thanh",
+    "Mã hoá toàn bộ ổ cứng",
+    "Nén file",
+    "Ký số tài liệu"
+   ],
+   "answer": 0,
+   "explain": "Công cụ hay dùng: steghide, zsteg (giấu ở bit LSB của PNG), exiftool, và xem phổ âm thanh."
+  },
+  {
+   "id": "b111",
+   "topic": "ctf",
+   "q": "File bắt đầu bằng các byte 89 50 4E 47 là loại file gì?",
+   "options": [
+    "PNG",
+    "JPEG",
+    "PDF",
+    "ZIP"
+   ],
+   "answer": 0,
+   "explain": "Magic bytes: PNG 89 50 4E 47, JPEG FF D8 FF, PDF 25 50 44 46 (%PDF), ZIP 50 4B 03 04. Đuôi file có thể giả, magic bytes thì khó."
+  },
+  {
+   "id": "b112",
+   "topic": "ctf",
+   "q": "File bắt đầu bằng 50 4B 03 04 (\"PK\") là loại gì?",
+   "options": [
+    "ZIP (docx, apk, jar cũng là ZIP)",
+    "PNG",
+    "ELF",
+    "GIF"
+   ],
+   "answer": 0,
+   "explain": "Đổi đuôi .docx hay .apk thành .zip là giải nén được để xem bên trong."
+  },
+  {
+   "id": "b113",
+   "topic": "ctf",
+   "q": "binwalk dùng để làm gì?",
+   "options": [
+    "Tìm và trích các file hoặc dữ liệu nhúng bên trong một file",
+    "Quét cổng",
+    "Bẻ hash",
+    "Dịch ngược APK"
+   ],
+   "answer": 0,
+   "explain": "binwalk -e file.png sẽ tách ra ZIP hay ảnh khác giấu ở cuối file. Rất hay gặp trong bài forensics và firmware."
+  },
+  {
+   "id": "b114",
+   "topic": "ctf",
+   "q": "Áp ROT13 hai lần lên một đoạn chữ thì được gì?",
+   "options": [
+    "Đúng đoạn chữ ban đầu",
+    "Một đoạn chữ khác hẳn",
+    "Chuỗi Base64",
+    "Chuỗi rỗng"
+   ],
+   "answer": 0,
+   "explain": "Bảng chữ cái có 26 chữ, dịch 13 hai lần là 26, quay về chỗ cũ."
+  },
+  {
+   "id": "b115",
+   "topic": "reverse",
+   "q": "Ghidra là gì?",
+   "options": [
+    "Bộ công cụ dịch ngược (disassembler và decompiler) mã nguồn mở do NSA phát hành",
+    "Trình quét lỗ hổng web",
+    "Sandbox chạy malware",
+    "Công cụ bắt gói tin"
+   ],
+   "answer": 0,
+   "explain": "Miễn phí, hỗ trợ nhiều kiến trúc, có decompiler ra mã giống C. Cài trên Kali: sudo apt install ghidra."
+  },
+  {
+   "id": "b116",
+   "topic": "reverse",
+   "q": "Disassembler khác decompiler thế nào?",
+   "options": [
+    "Disassembler ra mã assembly; decompiler cố dựng lại mã giống C",
+    "Hai thứ giống hệt nhau",
+    "Decompiler ra mã máy",
+    "Disassembler khôi phục đúng 100% mã nguồn gốc"
+   ],
+   "answer": 0,
+   "explain": "Không công cụ nào khôi phục được đúng mã nguồn gốc: tên biến và chú thích đã mất khi biên dịch."
+  },
+  {
+   "id": "b117",
+   "topic": "reverse",
+   "q": "Định dạng file thực thi trên Linux là gì?",
+   "options": [
+    "ELF",
+    "PE",
+    "Mach-O",
+    "DEX"
+   ],
+   "answer": 0,
+   "explain": "ELF trên Linux, PE (.exe, .dll) trên Windows, Mach-O trên macOS, DEX là bytecode Android. Lệnh file cho biết định dạng."
+  },
+  {
+   "id": "b118",
+   "topic": "reverse",
+   "q": "File .exe và .dll của Windows thuộc định dạng nào?",
+   "options": [
+    "PE (Portable Executable)",
+    "ELF",
+    "Mach-O",
+    "DEX"
+   ],
+   "answer": 0,
+   "explain": "Header PE bắt đầu bằng \"MZ\". Bảng import cho biết chương trình gọi API nào, gợi ý nó làm gì."
+  },
+  {
+   "id": "b119",
+   "topic": "reverse",
+   "q": "Trên Linux x86-64 (System V), tham số thứ nhất của hàm nằm ở thanh ghi nào?",
+   "options": [
+    "RDI",
+    "RAX",
+    "RSP",
+    "RIP"
+   ],
+   "answer": 0,
+   "explain": "Thứ tự: RDI, RSI, RDX, RCX, R8, R9. Windows x64 thì khác: RCX, RDX, R8, R9."
+  },
+  {
+   "id": "b120",
+   "topic": "reverse",
+   "q": "Thanh ghi RIP (hoặc EIP) chứa gì?",
+   "options": [
+    "Địa chỉ lệnh sắp được thực thi",
+    "Giá trị trả về của hàm",
+    "Đỉnh ngăn xếp",
+    "Bộ đếm vòng lặp"
+   ],
+   "answer": 0,
+   "explain": "Chiếm được RIP là điều khiển luồng chương trình, đó là mục tiêu của khai thác tràn bộ đệm."
+  },
+  {
+   "id": "b121",
+   "topic": "reverse",
+   "q": "Trên x86-64, giá trị trả về của hàm thường nằm ở thanh ghi nào?",
+   "options": [
+    "RAX",
+    "RBX",
+    "RCX",
+    "RSP"
+   ],
+   "answer": 0,
+   "explain": "Khi đọc assembly, xem RAX ngay sau lệnh call để biết hàm trả về gì, ví dụ kết quả strcmp."
+  },
+  {
+   "id": "b122",
+   "topic": "reverse",
+   "q": "Cặp lệnh \"cmp eax, ebx\" rồi \"jne\" nghĩa là gì?",
+   "options": [
+    "So sánh hai giá trị, nhảy nếu chúng khác nhau",
+    "Nhảy nếu hai giá trị bằng nhau",
+    "Cộng hai thanh ghi",
+    "Gọi một hàm"
+   ],
+   "answer": 0,
+   "explain": "Trong crackme, chỗ so sánh mật khẩu thường là cmp hoặc test rồi je/jne. Đọc kỹ đoạn này là hiểu điều kiện đúng."
+  },
+  {
+   "id": "b123",
+   "topic": "reverse",
+   "q": "Tràn bộ đệm trên stack kiểu cổ điển ghi đè cái gì để chiếm luồng thực thi?",
+   "options": [
+    "Địa chỉ trả về (return address)",
+    "Biến toàn cục",
+    "File log",
+    "Registry"
+   ],
+   "answer": 0,
+   "explain": "Khi hàm ret, CPU nhảy tới địa chỉ đã bị ghi đè. Các lớp chống hiện đại: canary, NX, ASLR."
+  },
+  {
+   "id": "b124",
+   "topic": "reverse",
+   "q": "Stack canary chống lại điều gì?",
+   "options": [
+    "Phát hiện tràn bộ đệm trên stack trước khi hàm trả về",
+    "SQL injection",
+    "XSS",
+    "Brute-force mật khẩu"
+   ],
+   "answer": 0,
+   "explain": "Một giá trị ngẫu nhiên đặt trước return address; bị ghi đè là chương trình dừng ngay (stack smashing detected)."
+  },
+  {
+   "id": "b125",
+   "topic": "reverse",
+   "q": "ASLR là gì?",
+   "options": [
+    "Ngẫu nhiên hoá địa chỉ của stack, heap và thư viện mỗi lần chạy",
+    "Mã hoá toàn bộ bộ nhớ",
+    "Chặn thực thi mã trên stack",
+    "Kiểm tra chữ ký file"
+   ],
+   "answer": 0,
+   "explain": "Kẻ tấn công không biết trước địa chỉ để nhảy tới, nên thường phải tìm lỗi rò rỉ địa chỉ trước."
+  },
+  {
+   "id": "b126",
+   "topic": "reverse",
+   "q": "NX (hay DEP) ngăn điều gì?",
+   "options": [
+    "Thực thi mã trên vùng nhớ dữ liệu như stack",
+    "Đọc file",
+    "Kết nối mạng",
+    "Ghi log"
+   ],
+   "answer": 0,
+   "explain": "Shellcode đặt trên stack không chạy được nữa, nên kẻ tấn công chuyển sang ROP: xâu chuỗi đoạn mã có sẵn."
+  },
+  {
+   "id": "b127",
+   "topic": "reverse",
+   "q": "Packer như UPX làm gì với file thực thi?",
+   "options": [
+    "Nén hoặc che mã thật, chỉ giải ra khi chạy, gây khó phân tích tĩnh",
+    "Ký số file",
+    "Làm chương trình chạy nhanh hơn",
+    "Sửa lỗi trong chương trình"
+   ],
+   "answer": 0,
+   "explain": "Dấu hiệu: ít import, entropy cao, tên section lạ như UPX0. Với UPX thường chỉ cần upx -d để giải."
+  },
+  {
+   "id": "b128",
+   "topic": "reverse",
+   "q": "Công cụ nào dịch ngược APK Android về mã Java đọc được?",
+   "options": [
+    "jadx",
+    "Wireshark",
+    "Nmap",
+    "Hashcat"
+   ],
+   "answer": 0,
+   "explain": "jadx-gui mở APK là xem được mã và AndroidManifest.xml. apktool hợp hơn khi cần sửa rồi đóng gói lại."
+  },
+  {
+   "id": "b129",
+   "topic": "malware",
+   "q": "Ransomware điển hình làm gì?",
+   "options": [
+    "Mã hoá dữ liệu của nạn nhân rồi đòi tiền chuộc",
+    "Đào tiền ảo",
+    "Chỉ hiện quảng cáo",
+    "Chỉ đánh cắp cookie"
+   ],
+   "answer": 0,
+   "explain": "Phòng thủ tốt nhất là bản sao lưu offline đã thử khôi phục, cùng vá lỗi và quản lý quyền truy cập."
+  },
+  {
+   "id": "b130",
+   "topic": "malware",
+   "q": "\"Double extortion\" trong ransomware là gì?",
+   "options": [
+    "Vừa mã hoá dữ liệu vừa doạ công bố dữ liệu đã đánh cắp",
+    "Mã hoá dữ liệu hai lần",
+    "Đòi tiền chuộc hai lần",
+    "Tấn công hai công ty cùng lúc"
+   ],
+   "answer": 0,
+   "explain": "Có bản sao lưu cũng không thoát, vì dữ liệu đã bị đưa ra ngoài. Theo dõi lưu lượng ra bất thường là quan trọng."
+  },
+  {
+   "id": "b131",
+   "topic": "malware",
+   "q": "Trojan khác worm ở điểm nào?",
+   "options": [
+    "Trojan giả làm phần mềm hợp lệ và cần người dùng chạy; worm tự lây qua mạng",
+    "Hai loại giống nhau",
+    "Worm cần người dùng chạy mới lây",
+    "Trojan tự nhân bản qua mạng"
+   ],
+   "answer": 0,
+   "explain": "WannaCry là worm (lây qua SMB). Phần mềm crack kèm mã độc là trojan."
+  },
+  {
+   "id": "b132",
+   "topic": "malware",
+   "q": "C2 (Command and Control) là gì?",
+   "options": [
+    "Máy chủ kẻ tấn công dùng để điều khiển các máy bị nhiễm",
+    "Phần mềm diệt virus",
+    "Một loại firewall",
+    "Một trình duyệt web"
+   ],
+   "answer": 0,
+   "explain": "Chặn và phát hiện kết nối C2 (qua DNS, proxy, beaconing) là cắt đứt khả năng điều khiển của kẻ tấn công."
+  },
+  {
+   "id": "b133",
+   "topic": "malware",
+   "q": "Phân tích tĩnh (static analysis) malware là gì?",
+   "options": [
+    "Xem xét file mà không chạy nó: hash, strings, import, disassemble",
+    "Chạy mẫu trong sandbox để xem hành vi",
+    "Gửi mẫu cho người khác chạy thử",
+    "Cài lên máy thật để thử"
+   ],
+   "answer": 0,
+   "explain": "Chạy trong sandbox để quan sát là phân tích động. Thường làm tĩnh trước, an toàn và nhanh."
+  },
+  {
+   "id": "b134",
+   "topic": "malware",
+   "q": "Sandbox dùng để làm gì?",
+   "options": [
+    "Chạy mẫu trong môi trường cô lập để quan sát hành vi",
+    "Lưu trữ malware lâu dài",
+    "Mã hoá malware",
+    "Tăng tốc malware"
+   ],
+   "answer": 0,
+   "explain": "Ví dụ ANY.RUN, CAPE. Malware tinh vi có thể phát hiện máy ảo và giả vờ vô hại."
+  },
+  {
+   "id": "b135",
+   "topic": "malware",
+   "q": "Vì sao nên phân tích malware trong máy ảo tách mạng (host-only)?",
+   "options": [
+    "Tránh malware lây ra ngoài hoặc liên lạc với C2 thật",
+    "Để chạy nhanh hơn",
+    "Vì malware chỉ chạy được trên máy ảo",
+    "Vì luật bắt buộc"
+   ],
+   "answer": 0,
+   "explain": "Chụp snapshot trước khi chạy để quay lại trạng thái sạch. Muốn giả lập Internet thì dùng INetSim hoặc FakeNet."
+  },
+  {
+   "id": "b136",
+   "topic": "malware",
+   "q": "YARA dùng để làm gì?",
+   "options": [
+    "Viết luật nhận diện malware theo chuỗi, byte và điều kiện",
+    "Quét cổng mạng",
+    "Bắt gói tin",
+    "Dịch ngược APK"
+   ],
+   "answer": 0,
+   "explain": "Một luật YARA gồm strings và condition, ví dụ \"có chuỗi X và kích thước dưới 1 MB\". Dùng để săn mẫu cùng họ."
+  },
+  {
+   "id": "b137",
+   "topic": "malware",
+   "q": "VirusTotal cho bạn biết điều gì?",
+   "options": [
+    "Kết quả quét file, URL hay hash bởi nhiều engine diệt virus",
+    "Vị trí GPS của kẻ tấn công",
+    "Mật khẩu bị lộ của bạn",
+    "Lỗ hổng của website"
+   ],
+   "answer": 0,
+   "explain": "Lưu ý: file tải lên có thể bị người khác xem. Với tài liệu nhạy cảm, chỉ tra theo hash."
+  },
+  {
+   "id": "b138",
+   "topic": "malware",
+   "q": "Keylogger là gì?",
+   "options": [
+    "Phần mềm ghi lại phím người dùng gõ để đánh cắp mật khẩu",
+    "Công cụ mã hoá bàn phím",
+    "Bàn phím ảo an toàn",
+    "Công cụ chống phishing"
+   ],
+   "answer": 0,
+   "explain": "Xác thực đa yếu tố (MFA) làm mật khẩu bị đánh cắp kém giá trị hơn nhiều."
+  },
+  {
+   "id": "b139",
+   "topic": "malware",
+   "q": "Fileless malware là gì?",
+   "options": [
+    "Mã độc chạy chủ yếu trong bộ nhớ hoặc qua công cụ hệ thống, ít để lại file trên đĩa",
+    "Mã độc không có tên",
+    "Mã độc chỉ lây qua USB",
+    "Mã độc đã bị xoá"
+   ],
+   "answer": 0,
+   "explain": "Thường dùng PowerShell, WMI, registry để chạy. Phân tích RAM và log hành vi là cách bắt được."
+  },
+  {
+   "id": "b140",
+   "topic": "malware",
+   "q": "Tấn công chuỗi cung ứng (supply chain) là gì?",
+   "options": [
+    "Chèn mã độc vào phần mềm, thư viện hay bản cập nhật hợp lệ mà nạn nhân tin dùng",
+    "Tấn công vào kho hàng",
+    "DDoS nhà cung cấp mạng",
+    "Phishing qua SMS"
+   ],
+   "answer": 0,
+   "explain": "Ví dụ SolarWinds, gói npm độc. Ghim phiên bản, kiểm tra chữ ký và theo dõi thư viện phụ thuộc giúp giảm rủi ro."
+  },
+  {
+   "id": "b141",
+   "topic": "linux",
+   "q": "chmod 755 file nghĩa là gì?",
+   "options": [
+    "Chủ file đọc, ghi, chạy; nhóm và người khác đọc, chạy",
+    "Ai cũng có toàn quyền",
+    "Chỉ chủ file đọc được",
+    "Không ai chạy được file"
+   ],
+   "answer": 0,
+   "explain": "7 = rwx (4+2+1), 5 = r-x (4+1). 777 mới là ai cũng toàn quyền, gần như luôn là cấu hình sai."
+  },
+  {
+   "id": "b142",
+   "topic": "linux",
+   "q": "Hash mật khẩu người dùng trên Linux nằm ở file nào?",
+   "options": [
+    "/etc/shadow",
+    "/etc/passwd",
+    "/etc/hosts",
+    "/var/log/auth.log"
+   ],
+   "answer": 0,
+   "explain": "/etc/passwd ai cũng đọc được nên hash được chuyển sang /etc/shadow, chỉ root đọc. Shadow mà đọc được là lỗi nghiêm trọng."
+  },
+  {
+   "id": "b143",
+   "topic": "linux",
+   "q": "Trên Debian/Ubuntu, log đăng nhập SSH thường nằm ở đâu?",
+   "options": [
+    "/var/log/auth.log",
+    "/etc/ssh/sshd_config",
+    "/var/www/html",
+    "/tmp/ssh.log"
+   ],
+   "answer": 0,
+   "explain": "Xem nhanh lần thất bại: grep \"Failed password\" /var/log/auth.log. Bản RHEL/CentOS dùng /var/log/secure."
+  },
+  {
+   "id": "b144",
+   "topic": "linux",
+   "q": "Lệnh nào xem các cổng đang lắng nghe kèm tiến trình?",
+   "options": [
+    "ss -tlnp",
+    "ls -la",
+    "chmod +x",
+    "cat /etc/passwd"
+   ],
+   "answer": 0,
+   "explain": "-t TCP, -l đang lắng nghe, -n hiện số, -p hiện tiến trình. Bản cũ hơn là netstat -tlnp."
+  },
+  {
+   "id": "b145",
+   "topic": "linux",
+   "q": "Dòng PermitRootLogin no trong sshd_config có tác dụng gì?",
+   "options": [
+    "Cấm đăng nhập SSH trực tiếp bằng tài khoản root",
+    "Đổi cổng SSH",
+    "Tắt dịch vụ SSH",
+    "Bắt buộc đăng nhập bằng mật khẩu"
+   ],
+   "answer": 0,
+   "explain": "Nên kết hợp PasswordAuthentication no để chỉ dùng SSH key, cộng thêm fail2ban."
+  },
+  {
+   "id": "b146",
+   "topic": "linux",
+   "q": "Lệnh grep -r \"password\" /var/www làm gì?",
+   "options": [
+    "Tìm chuỗi \"password\" trong mọi file của thư mục web, kể cả thư mục con",
+    "Đổi mật khẩu",
+    "Xoá file chứa mật khẩu",
+    "Mã hoá thư mục"
+   ],
+   "answer": 0,
+   "explain": "Cách nhanh để tìm mật khẩu cứng trong file cấu hình, ví dụ wp-config.php. Thêm -i để không phân biệt hoa thường."
+  },
+  {
+   "id": "b147",
+   "topic": "linux",
+   "q": "Vì sao kẻ tấn công hay dùng thư mục /tmp?",
+   "options": [
+    "Ai cũng ghi được nên dễ thả công cụ hoặc payload",
+    "Nó có quyền root",
+    "Nó không bao giờ bị xoá",
+    "Nó được mã hoá"
+   ],
+   "answer": 0,
+   "explain": "Gắn /tmp với noexec làm khó việc chạy file thả vào đó. Khi điều tra, /tmp và /dev/shm là chỗ phải xem."
+  },
+  {
+   "id": "b148",
+   "topic": "linux",
+   "q": "Chèn một thư mục ghi được lên đầu biến PATH có thể dẫn tới gì?",
+   "options": [
+    "Chạy nhầm chương trình giả cùng tên (PATH hijacking)",
+    "Mất kết nối mạng",
+    "Đổi múi giờ",
+    "Hết RAM"
+   ],
+   "answer": 0,
+   "explain": "Nếu script chạy bằng root gọi \"tar\" mà không ghi đường dẫn đầy đủ, một file tar giả đặt trước trong PATH sẽ được chạy với quyền root."
+  },
+  {
+   "id": "b149",
+   "topic": "linux",
+   "q": "Lệnh id cho biết gì?",
+   "options": [
+    "UID, GID và các nhóm của người dùng hiện tại",
+    "Địa chỉ IP",
+    "Phiên bản kernel",
+    "Các tiến trình đang chạy"
+   ],
+   "answer": 0,
+   "explain": "Nằm trong nhóm docker, lxd hay disk thường tương đương có root. Luôn chạy id ngay khi vào được máy."
+  },
+  {
+   "id": "b150",
+   "topic": "linux",
+   "q": "Lệnh uname -a cho biết gì?",
+   "options": [
+    "Thông tin kernel và hệ điều hành",
+    "Người dùng hiện tại",
+    "Các cổng đang mở",
+    "Lịch sử lệnh"
+   ],
+   "answer": 0,
+   "explain": "Biết phiên bản kernel để tra lỗ hổng leo thang đặc quyền cục bộ (như Dirty Pipe), nhưng exploit kernel có thể làm sập máy."
+  },
+  {
+   "id": "b151",
+   "topic": "linux",
+   "q": "File ~/.bash_history có giá trị gì khi pentest hay điều tra?",
+   "options": [
+    "Lịch sử lệnh đã gõ, có thể lộ mật khẩu hoặc hành động",
+    "Cấu hình mạng",
+    "Hash mật khẩu",
+    "Khoá SSH"
+   ],
+   "answer": 0,
+   "explain": "Người ta hay gõ nhầm mật khẩu vào dòng lệnh hoặc truyền nó làm tham số. Kẻ tấn công cũng hay xoá file này để giấu vết."
+  },
+  {
+   "id": "b152",
+   "topic": "linux",
+   "q": "Cron dùng để làm gì?",
+   "options": [
+    "Chạy lệnh theo lịch định kỳ",
+    "Quản lý người dùng",
+    "Xem log hệ thống",
+    "Cấu hình mạng"
+   ],
+   "answer": 0,
+   "explain": "Cú pháp: phút giờ ngày tháng thứ lệnh. Malware hay thêm cron job để tự chạy lại, nên kiểm crontab -l và /etc/cron.*."
+  }
+ ]
+}
