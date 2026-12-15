@@ -42,6 +42,16 @@ public final class StatsStore {
                 .apply();
     }
 
+    /** Chuỗi ngày dậy đúng giờ còn hiệu lực: lần dậy gần nhất là hôm nay hoặc hôm qua. */
+    public static int currentStreak(Context c) {
+        SharedPreferences sp = p(c);
+        String last = sp.getString("lastWakeDay", "");
+        Calendar y = Calendar.getInstance();
+        y.add(Calendar.DAY_OF_YEAR, -1);
+        boolean alive = last.equals(day(System.currentTimeMillis())) || last.equals(day(y.getTimeInMillis()));
+        return alive ? sp.getInt("dayStreak", 0) : 0;
+    }
+
     public static void recordMissed(Context c) {
         SharedPreferences sp = p(c);
         sp.edit().putInt("missed", sp.getInt("missed", 0) + 1).putInt("dayStreak", 0).apply();

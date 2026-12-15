@@ -135,6 +135,19 @@ public class LessonBank {
         return review.getAll().size();
     }
 
+    /** Bài để giới thiệu trên widget: bài mới nhất trong ngày, không có thì một bài kho đổi theo ngày. */
+    public Lesson featured() {
+        Lesson best = null;
+        for (Lesson l : daily) {
+            String d = l.date == null ? "" : l.date;
+            if (best == null || d.compareTo(best.date == null ? "" : best.date) > 0) best = l;
+        }
+        if (best != null) return best;
+        if (bank.isEmpty()) return null;
+        int day = (int) (System.currentTimeMillis() / 86_400_000L);
+        return bank.get(Math.floorMod(day * 7, bank.size()));
+    }
+
     private List<Lesson> all() {
         List<Lesson> a = new ArrayList<>(daily);
         a.addAll(bank);

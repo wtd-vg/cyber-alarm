@@ -108,7 +108,7 @@ Mỗi tin là một object, **đủ tất cả các trường** (trường khôn
 - **deadline**: hạn nộp hoặc hạn đăng ký. **event_date**: ngày bắt đầu sự kiện hoặc cuộc thi, tính theo giờ VN (CTFtime ghi giờ UTC, nhớ cộng 7 tiếng).
 - **level**: chỉ dùng cho `job`. Tin ghi "nhận sinh viên mới tốt nghiệp" thì là `fresher`, "1–2 năm" là `junior`, còn lại là `null`.
 - **tags**: 1–8 nhãn chữ thường không dấu, dùng gạch nối: `pentest`, `red-team`, `soc`, `blue-team`, `dfir`, `ctf`, `malware`, `reverse`, `web`, `cloud`, `kev`, `ransomware`, `bug-bounty`, `phishing`, `linux`, `windows`, `ai`…
-- **image** (không bắt buộc): link https tới ảnh đại diện của bài (ảnh đầu bài hoặc og:image), chỉ nhận **jpg, png, webp** (không dùng svg, gif hay ảnh base64). Widget trên màn hình chính dùng ảnh này. Không thấy ảnh thì bỏ trường, app sẽ tự vẽ hoạ tiết.
+- **image** (không bắt buộc): link https tới ảnh đại diện của bài (ảnh đầu bài hoặc og:image), chỉ nhận **jpg, png, webp** (không dùng svg, gif hay ảnh base64). Widget trên màn hình chính dùng ảnh này làm nền tràn thẻ, nên chỉ lấy **ảnh ngang, rộng từ khoảng 600px**: ảnh minh hoạ bài báo, ảnh sự kiện. Không lấy logo, icon, avatar (app bỏ ảnh hẹp hơn 480px). Với tin score ≥ 60 mà nguồn không ghi sẵn ảnh, mở trang bài bằng WebFetch để tìm og:image. Không thấy ảnh phù hợp thì bỏ trường, app sẽ tự vẽ hoạ tiết.
 - **Bỏ trùng**: cùng một sự việc mà nhiều nguồn đưa tin thì giữ một tin, chọn nguồn chi tiết nhất, nhắc nguồn kia trong summary nếu cần. Tin đã có trong feed thì chỉ sửa khi có thông tin mới (ví dụ hạn nộp).
 
 **Chấm score (0–100)** theo mức hợp với người dùng:

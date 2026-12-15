@@ -465,6 +465,131 @@ public class AlarmActivity extends Activity {
         AlarmService.stop(this);
         hideKeyboard();
         showSummary(secs);
+        CyberWidget.refresh(getApplicationContext());
+    }
+
+    /**
+     * Bản tin sáng: tối đa 5 tin quan trọng nhất từ 18h tối qua (gồm cả tin gấp bị giữ lại trong giờ yên lặng)
+     * và các hạn chót trong 3 ngày tới. Đây là đoạn kết của buổi sáng, nên chỉ đưa thứ đáng đọc nhất.
+     */
+    private void morningBrief(LinearLayout box) {
+        List<RadarItem> all = RadarStore.load(this);
+        List<RadarItem> top = RadarStore.briefTop(this, all);
+        List<RadarItem> due = RadarStore.briefDeadlines(this, all, top);
+
+        LinearLayout head = Ui.hbox(this);
+        head.addView(Ui.text(this, "Bản tin sáng", 22, Ui.TEXT, 500), Ui.weight(0));
+        TextView radar = Ui.chip(this, "Mở Radar", false);
+        radar.setOnClickListener(v -> openRadar());
+        head.addView(radar);
+        box.addView(head, Ui.lp(-1, -2, Ui.dp(this, 36)));
+
+        if (top.isEmpty() && due.isEmpty()) {
+            String s = all.isEmpty() ? "Radar chưa có tin trên máy. Mở Radar khi có mạng để tải lần đầu."
+                    : "Từ tối qua tới giờ chưa có tin mới. Radar cập nhật mỗi giờ từ 7h.";
+            box.addView(Ui.text(this, s, 15, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 8)));
+            return;
+        }
+        box.addView(Ui.text(this, top.isEmpty() ? "Không có tin mới từ tối qua." : "Đáng đọc nhất từ tối qua.",
+                15, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 4)));
+
+        if (!top.isEmpty()) {
+            LinearLayout list = briefList();
+            for (int i = 0; i < top.size(); i++) {
+                if (i > 0) list.addView(Ui.divider(this), briefLine());
+                list.addView(briefRow(top.get(i), false));
+            }
+            box.addView(list, Ui.lp(-1, -2, Ui.dp(this, 12)));
+        }
+        if (!due.isEmpty()) {
+            box.addView(Ui.text(this, "Hạn chót 3 ngày tới", 17, Ui.TEXT, 600), Ui.lp(-1, -2, Ui.dp(this, 22)));
+            LinearLayout list = briefList();
+            for (int i = 0; i < due.size(); i++) {
+                if (i > 0) list.addView(Ui.divider(this), briefLine());
+                list.addView(briefRow(due.get(i), true));
+            }
+            box.addView(list, Ui.lp(-1, -2, Ui.dp(this, 10)));
+        }
+    }
+
+    private LinearLayout briefList() {
+        LinearLayout l = Ui.vbox(this);
+        l.setBackground(Ui.rounded(this, Ui.SURFACE, 0, 20));
+        l.setClipToOutline(true);
+        return l;
+    }
+
+    private LinearLayout.LayoutParams briefLine() {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Math.max(1, Ui.dp(this, 1)));
+        lp.leftMargin = Ui.dp(this, 16);
+        lp.rightMargin = Ui.dp(this, 16);
+        return lp;
+    }
+
+    private View briefRow(RadarItem it, boolean deadlineFirst) {
+        LinearLayout row = Ui.vbox(this);
+        row.setBackground(Ui.pressable(this, Ui.SURFACE, 0, 20));
+        row.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
+        row.setClickable(true);
+        row.setOnClickListener(v -> openUrl(it.url, it.id));
+
+        LinearLayout labels = Ui.hbox(this);
+        if (it.urgent) {
+            labels.addView(Ui.text(this, "Gấp", 13, Ui.BAD, 700));
+            View gap = new View(this);
+            labels.addView(gap, new LinearLayout.LayoutParams(Ui.dp(this, 10), 1));
+        }
+        labels.addView(Ui.text(this, it.catLabel(), 13, it.catColor(), 600));
+        if (RadarStore.isSaved(this, it.id)) {
+            View gap = new View(this);
+            labels.addView(gap, new LinearLayout.LayoutParams(Ui.dp(this, 10), 1));
+            labels.addView(Ui.text(this, "Đã lưu", 13, Ui.SIGNAL, 600));
+        }
+        row.addView(labels);
+
+        TextView title = Ui.text(this, it.title, 16, Ui.TEXT, 500);
+        title.setMaxLines(3);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        row.addView(title, Ui.lp(-1, -2, Ui.dp(this, 4)));
+        String dl = it.deadlineLabel();
+        if (deadlineFirst && dl != null) {
+            row.addView(Ui.text(this, dl, 13, it.deadlineColor(), 600), Ui.lp(-1, -2, Ui.dp(this, 4)));
+        } else {
+            row.addView(Ui.text(this, it.shortMeta(), 13, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 4)));
+        }
+        return row;
+    }
+
+    private void openRadar() {
+        afterUnlock(() -> {
+            startActivity(new Intent(this, RadarActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            finish();
+        });
+    }
+
+    /** Mở bài gốc; máy đang khoá thì xin mở khoá trước, trình duyệt không hiện trên màn khoá. */
+    private void openUrl(String url, String radarId) {
+        if (radarId != null) RadarStore.setRead(this, radarId, true);
+        afterUnlock(() -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            } catch (Exception ignored) {
+            }
+        });
+    }
+
+    private void afterUnlock(Runnable r) {
+        android.app.KeyguardManager km = getSystemService(android.app.KeyguardManager.class);
+        if (km != null && km.isKeyguardLocked()) {
+            km.requestDismissKeyguard(this, new android.app.KeyguardManager.KeyguardDismissCallback() {
+                @Override
+                public void onDismissSucceeded() {
+                    r.run();
+                }
+            });
+        } else {
+            r.run();
+        }
     }
 
     private void showSummary(long secs) {
@@ -476,7 +601,8 @@ public class AlarmActivity extends Activity {
         box.addView(Ui.text(this, "Chào buổi sáng.", 36, Ui.TEXT, 300), Ui.lp(-1, -2, Ui.dp(this, 16)));
         box.addView(Ui.text(this, "Tỉnh sau " + StatsStore.formatDur(secs) + ". Đúng ngay lần đầu " + firstTry
                 + " trên " + questionsDone + " câu.", 16, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 6)));
-        box.addView(Ui.text(this, "Ôn lại sáng nay", 22, Ui.TEXT, 500), Ui.lp(-1, -2, Ui.dp(this, 36)));
+        morningBrief(box);
+        box.addView(Ui.text(this, "Ôn lại sáng nay", 22, Ui.TEXT, 500), Ui.lp(-1, -2, Ui.dp(this, 40)));
 
         for (int i = 0; i < history.size(); i++) {
             Lesson l = history.get(i);
@@ -507,12 +633,7 @@ public class AlarmActivity extends Activity {
                 final String url = l.source;
                 TextView link = Ui.text(this, "Đọc bài gốc trên " + host(url), 14, Ui.SIGNAL, 600);
                 link.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 8));
-                link.setOnClickListener(v -> {
-                    try {
-                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-                    } catch (Exception ignored) {
-                    }
-                });
+                link.setOnClickListener(v -> openUrl(url, null));
                 body.addView(link, Ui.lp(-2, -2, Ui.dp(this, 4)));
             }
             LinearLayout.LayoutParams blp = Ui.weight(0);

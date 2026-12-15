@@ -1,0 +1,158 @@
+package vn.wtd.cyberalarm;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+
+/** Một tin trong radar/feed.json (xem tools/validate_radar.py cho schema đầy đủ). */
+final class RadarItem {
+    static final long NONE = Long.MIN_VALUE;
+
+    String id, cat, region, title, summary, org, url, source, published, deadline, eventDate, location, level, image;
+    String[] tags = new String[0];
+    boolean urgent;
+    int score;
+
+    /** Trả về null nếu tin thiếu trường bắt buộc hoặc link không phải https. */
+    static RadarItem from(JSONObject o) {
+        RadarItem it = new RadarItem();
+        it.id = str(o, "id");
+        it.cat = str(o, "cat");
+        it.title = str(o, "title");
+        it.url = str(o, "url");
+        if (it.id == null || it.title == null || it.url == null || !it.url.startsWith("https://")) return null;
+        if (it.cat == null) it.cat = "news";
+        it.region = str(o, "region");
+        it.summary = str(o, "summary");
+        it.org = str(o, "org");
+        it.source = str(o, "source");
+        it.published = date(o, "published");
+        it.deadline = date(o, "deadline");
+        it.eventDate = date(o, "event_date");
+        it.location = str(o, "location");
+        it.level = str(o, "level");
+        String img = str(o, "image");
+        it.image = img != null && img.startsWith("https://") ? img : null;
+        it.urgent = o.optBoolean("urgent", false);
+        it.score = Math.max(0, Math.min(100, o.optInt("score", 0)));
+        JSONArray t = o.optJSONArray("tags");
+        if (t != null) {
+            it.tags = new String[t.length()];
+            for (int i = 0; i < t.length(); i++) it.tags[i] = t.optString(i, "");
+        }
+        return it;
+    }
+
+    /** JSON null và chuỗi rỗng đều thành null (optString trả về "null" cho JSON null). */
+    static String str(JSONObject o, String key) {
+        if (!o.has(key) || o.isNull(key)) return null;
+        String s = o.optString(key, "").trim();
+        return s.isEmpty() ? null : s;
+    }
+
+    private static String date(JSONObject o, String key) {
+        String s = str(o, key);
+        if (s == null) return null;
+        try {
+            LocalDate.parse(s);
+            return s;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** Số ngày từ hôm nay tới ngày iso (âm nếu đã qua), hoặc NONE nếu không có ngày. */
+    static long daysUntil(String iso) {
+        if (iso == null) return NONE;
+        try {
+            return ChronoUnit.DAYS.between(LocalDate.now(), LocalDate.parse(iso));
+        } catch (Exception e) {
+            return NONE;
+        }
+    }
+
+    /** "2026-12-26" -> "26/12" */
+    static String dm(String iso) {
+        return iso == null || iso.length() < 10 ? "" : iso.substring(8, 10) + "/" + iso.substring(5, 7);
+    }
+
+    String catLabel() {
+        switch (cat) {
+            case "job": return "Việc làm";
+            case "talent": return "Săn tài năng";
+            case "event": return "Sự kiện";
+            case "course": return "Khoá học";
+            default: return "Tin tức";
+        }
+    }
+
+    int catColor() {
+        switch (cat) {
+            case "job": return Ui.GOOD;
+            case "talent": return Ui.SIGNAL;
+            case "event": return 0xFF9DB4FF;
+            case "course": return 0xFFC8A8FF;
+            default: return Ui.MUTED;
+        }
+    }
+
+    String levelLabel() {
+        if (level == null) return null;
+        switch (level) {
+            case "intern": return "Thực tập";
+            case "fresher": return "Fresher";
+            case "junior": return "Junior";
+            default: return null;
+        }
+    }
+
+    /** "hôm nay", "hôm qua", "3 ngày trước" theo ngày đăng. */
+    String ageLabel() {
+        long d = daysUntil(published);
+        if (d == NONE) return "";
+        if (d >= 0) return "hôm nay";
+        if (d == -1) return "hôm qua";
+        return (-d) + " ngày trước";
+    }
+
+    /** Nhãn hạn chót, hoặc null nếu tin không có hạn. */
+    String deadlineLabel() {
+        long d = daysUntil(deadline);
+        if (d == NONE) return null;
+        if (d < 0) return "Đã hết hạn";
+        if (d == 0) return "Hết hạn hôm nay";
+        if (d == 1) return "Hạn chót ngày mai";
+        return "Còn " + d + " ngày, hạn " + dm(deadline);
+    }
+
+    /** Đỏ khi còn ≤ 1 ngày, hổ phách khi ≤ 3 ngày, còn lại màu phụ. */
+    int deadlineColor() {
+        long d = daysUntil(deadline);
+        if (d == NONE || d < 0) return Ui.MUTED;
+        if (d <= 1) return Ui.BAD;
+        if (d <= 3) return Ui.SIGNAL;
+        return Ui.MUTED;
+    }
+
+    String eventLabel() {
+        long d = daysUntil(eventDate);
+        if (d == NONE) return null;
+        if (d < 0) return "Đã diễn ra " + dm(eventDate);
+        if (d == 0) return "Diễn ra hôm nay";
+        if (d == 1) return "Diễn ra ngày mai";
+        return "Diễn ra " + dm(eventDate) + (d <= 7 ? ", còn " + d + " ngày" : "");
+    }
+
+    /** Một dòng ngắn: nguồn và hạn/ngày diễn ra, dùng cho widget và bản tin sáng. */
+    String shortMeta() {
+        StringBuilder b = new StringBuilder(source != null ? source : catLabel());
+        String dl = deadlineLabel();
+        String ev = eventLabel();
+        if (dl != null && daysUntil(deadline) >= 0) b.append(", ").append(Character.toLowerCase(dl.charAt(0))).append(dl.substring(1));
+        else if (ev != null && daysUntil(eventDate) >= 0) b.append(", ").append(Character.toLowerCase(ev.charAt(0))).append(ev.substring(1));
+        else if (!ageLabel().isEmpty()) b.append(", ").append(ageLabel());
+        return b.toString();
+    }
+}

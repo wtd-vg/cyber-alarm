@@ -63,6 +63,8 @@ public final class AlarmScheduler {
     public static void scheduleAll(Context ctx) {
         for (Alarm a : AlarmStore.load(ctx)) schedule(ctx, a);
         FetchJobService.ensureScheduled(ctx);
+        RadarNotifier.scheduleMorningCheck(ctx);
+        CyberWidget.refresh(ctx);
     }
 
     /** Thời điểm báo thức gần nhất đang bật, hoặc -1 nếu không có. */

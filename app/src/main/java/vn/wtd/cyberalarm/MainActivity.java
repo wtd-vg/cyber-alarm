@@ -50,10 +50,14 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         render();
-        if (System.currentTimeMillis() - DailyFetcher.lastFetch(this) > 30L * 60 * 1000) {
+        long now = System.currentTimeMillis();
+        boolean lessons = now - DailyFetcher.lastFetch(this) > 30L * 60 * 1000;
+        boolean radar = now - RadarStore.lastFetch(this) > 30L * 60 * 1000;
+        if (lessons || radar) {
             new Thread(() -> {
-                int n = DailyFetcher.fetch(getApplicationContext());
-                if (n > 0) runOnUiThread(() -> {
+                int n = lessons ? DailyFetcher.fetch(getApplicationContext()) : 0;
+                int r = radar ? RadarFetcher.fetch(getApplicationContext()) : -1;
+                if (n > 0 || r >= 0) runOnUiThread(() -> {
                     if (!isFinishing()) render();
                 });
             }).start();
@@ -104,6 +108,9 @@ public class MainActivity extends Activity {
             root.addView(list, Ui.lp(-1, -2, Ui.dp(this, 14)));
             root.addView(Ui.text(this, "Chạm để sửa, giữ lâu để xoá.", 13, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 8)));
         }
+
+        // Radar: số tin chưa đọc và tin đáng chú ý nhất, chạm để mở
+        root.addView(radarBlock(), Ui.lp(-1, -2, Ui.dp(this, 40)));
 
         // Quyền cần có để báo thức reo
         root.addView(Ui.text(this, "Để báo thức chắc chắn reo", 22, Ui.TEXT, 500), Ui.lp(-1, -2, Ui.dp(this, 40)));
@@ -171,6 +178,55 @@ public class MainActivity extends Activity {
         root.addView(Ui.text(this, StatsStore.summary(this), 15, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 10)));
 
         root.addView(Ui.text(this, "Phiên bản " + versionName(), 13, Ui.LINE, 400), Ui.lp(-1, -2, Ui.dp(this, 40)));
+        CyberWidget.refresh(this);
+    }
+
+    private View radarBlock() {
+        List<RadarItem> items = RadarStore.load(this);
+        java.util.Set<String> read = RadarStore.set(this, "read");
+        int unread = 0, urgent = 0;
+        RadarItem top = null;
+        for (RadarItem it : items) {
+            if (read.contains(it.id)) continue;
+            unread++;
+            if (it.urgent) urgent++;
+            if (top == null) top = it;
+        }
+        LinearLayout b = Ui.vbox(this);
+        b.setBackground(Ui.pressable(this, Ui.SURFACE, 0, 22));
+        int p = Ui.dp(this, 18);
+        b.setPadding(p, Ui.dp(this, 16), p, Ui.dp(this, 16));
+        b.setClickable(true);
+        b.setOnClickListener(v -> startActivity(new Intent(this, RadarActivity.class)));
+
+        LinearLayout head = Ui.hbox(this);
+        head.addView(Ui.text(this, "Radar", 22, Ui.TEXT, 500), Ui.weight(0));
+        if (unread > 0) {
+            TextView badge = Ui.text(this, unread + " chưa đọc", 13, Ui.ON_SIGNAL, 700);
+            badge.setBackground(Ui.rounded(this, Ui.SIGNAL, 0, 14));
+            badge.setPadding(Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 10), Ui.dp(this, 4));
+            head.addView(badge);
+        }
+        b.addView(head);
+
+        if (top == null) {
+            String s = items.isEmpty()
+                    ? "Việc làm, CTF, sự kiện, khoá học và tin an ninh mạng, cập nhật mỗi giờ. Chạm để tải lần đầu."
+                    : "Đọc hết rồi. Tin mới về mỗi giờ từ 7h đến 23h.";
+            b.addView(Ui.text(this, s, 15, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 6)));
+        } else {
+            if (urgent > 0) {
+                b.addView(Ui.text(this, urgent + " tin gấp đang chờ", 14, Ui.BAD, 600), Ui.lp(-1, -2, Ui.dp(this, 4)));
+            }
+            b.addView(Ui.text(this, top.catLabel(), 13, top.catColor(), 600), Ui.lp(-1, -2, Ui.dp(this, 14)));
+            TextView t = Ui.text(this, top.title, 17, Ui.TEXT, 500);
+            t.setMaxLines(3);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            b.addView(t, Ui.lp(-1, -2, Ui.dp(this, 2)));
+            b.addView(Ui.text(this, top.shortMeta(), 13, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 4)));
+        }
+        b.addView(Ui.text(this, "Mở Radar", 15, Ui.SIGNAL, 600), Ui.lp(-1, -2, Ui.dp(this, 14)));
+        return b;
     }
 
     /** Khối nền nổi cho nhóm nội dung có thao tác. */
