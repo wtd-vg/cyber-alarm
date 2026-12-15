@@ -4,89 +4,99 @@ Trả lời người dùng bằng **tiếng Việt**, thân mật, đi thẳng v
 
 ## App này là gì
 
-Báo thức Android kiểu Alarmy: muốn tắt chuông phải **trả lời đúng 3 câu an ninh mạng liên tiếp** (sai một câu là đếm lại), **không có snooze**.
+1. **Báo thức kiểu lab** (thay cho trắc nghiệm cũ): muốn tắt chuông phải làm xong **3 phần**. Mỗi phần là một bài đọc ngắn kèm **2 câu phải gõ đáp án**, giống TryHackMe. Đáp án luôn nằm trong bài. Không có snooze.
+2. **Radar Cyber**: tin tuyển dụng, tin tức, săn tài năng, khoá học, sự kiện an ninh mạng ở VN và quốc tế. Có thông báo tin gấp và bản tin sáng sau khi tắt chuông.
+3. **Widget kiểu Locket** trên màn hình chính: chồng thẻ vuốt lật, trộn tin Radar có ảnh, bài học hôm nay và giờ báo thức.
 
 Những gì người dùng đã chốt:
-- 3 câu đúng liên tiếp, không snooze.
-- Câu hỏi = kho offline cài sẵn (152 câu) + câu mới mỗi ngày soạn từ tin an ninh mạng, app tự tải về.
-- Độ khó vừa, bám tin tức. Chủ đề quan tâm: pentest/red team, SOC/blue team/DFIR, CTF, malware/reverse.
+- 3 phần, mỗi phần 2 câu gõ đáp án, không snooze.
+- Chủ đề quan tâm: pentest/red team, SOC/blue team/DFIR, CTF, malware/reverse.
+- Lọc việc làm: thực tập, fresher, junior; Hà Nội/miền Bắc hoặc remote/nước ngoài.
+- Nội dung mới do tác vụ Claude trên cloud soạn (không dùng API key riêng).
+- **Bỏ Telegram**: tin gấp báo bằng thông báo ngay trong app (kênh "Radar gấp"), không cần bot, repo riêng hay secrets.
+- Không quét Facebook (phải đăng nhập, cào FB vi phạm điều khoản).
+- Widget: trộn cả 3 loại thẻ, co giãn 4x4 tới 4x2, nền đổi sắc theo giờ, dùng ảnh từ bài gốc.
+- Giao diện không dùng emoji, nhãn VIẾT HOA hay mũi tên "→" (người dùng chê "phèn").
 
-## Trạng thái hiện tại (15/12/2026)
+## Trạng thái (15/12/2026)
 
-- ✅ Code xong: Java thuần, không thư viện ngoài, AGP 8.7.3, compileSdk 35, minSdk 26. Đã soát cú pháp bằng javac, **CHƯA từng build với Android SDK**, nên lần build đầu có thể còn lỗi cần sửa.
-- ✅ Kho 152 câu: nguồn ở `tools/bank_*.py`, chạy `python3 tools/build_questions.py` để tạo `app/src/main/assets/questions.json`. Mọi câu đều qua `tools/validate.py`.
-- ✅ `questions/daily.json`: 6 câu mẫu từ tin ngày 15/12.
-- ✅ Workflow `.github/workflows/build.yml`: mỗi lần push vào main sẽ build APK release và đăng lên GitHub Releases. Link cố định: `https://github.com/wtd-vg/cyber-alarm/releases/latest/download/CyberAlarm.apk`
-- ⏳ **Repo GitHub chưa có.** Đây là việc đầu tiên phải làm.
+- Repo public `wtd-vg/cyber-alarm`. Mỗi lần push code vào main, Actions build và đăng Release `v1.0.N`.
+  - Link cố định: `https://github.com/wtd-vg/cyber-alarm/releases/latest/download/CyberAlarm.apk`
+  - Workflow bỏ qua `**.md`, `questions/**`, `radar/**`, nên push dữ liệu không build lại. Cần build tay thì chạy `gh workflow run build.yml`.
+- **v1.0.7**: có Radar, widget, bản tin sáng. Build xanh, **chưa thử trên máy**.
+- **v1.0.5**: luồng bài học đã cài lên máy nhưng chưa thử hết vòng.
+- `radar/feed.json`: 39 tin thật lấy ngày 15/12. `questions/lessons.json`: 3 bài từ tin 15/12.
+- **Lịch chạy mỗi giờ người dùng tự nhờ Claude chat tạo**, dùng `radar/AGENT_PROMPT.md`. Đừng tự tạo lịch.
 
-## Việc tiếp theo, theo thứ tự
+## Việc còn lại
 
-1. **Tạo repo và đẩy code** (repo phải Public, vì app tải `daily.json` qua raw.githubusercontent.com mà không đăng nhập):
-   ```bash
-   gh auth status
-   gh repo create wtd-vg/cyber-alarm --public --source . --push
-   ```
-2. **Theo dõi build**, sửa lỗi cho tới khi xanh:
-   ```bash
-   gh run watch
-   gh run view --log-failed
-   ```
-   Không có Android SDK trên máy thì cứ sửa → push → đọc log. Nếu máy có Android SDK (thư mục `~/.android` đã có) thì build tại chỗ cho nhanh: `gradle assembleRelease`.
-3. **Tải APK và thử**:
-   ```bash
-   gh release download --pattern CyberAlarm.apk --clobber
-   ```
-   Có thể thử trên giả lập MuMu (máy có cài) bằng `adb connect 127.0.0.1:7555` rồi `adb install -r CyberAlarm.apk`. Hoặc cắm điện thoại Xiaomi, bật USB debugging.
-   Kiểm tra: đặt báo thức → bấm "Thử báo thức sau 10 giây" → khoá màn hình → phải reo và hiện quiz; Back và nút âm lượng không tắt được; trả lời đúng 3 câu liên tiếp thì tắt.
-4. **Tác vụ soạn câu mới mỗi đêm** (chưa làm): tạo một scheduled task của Claude (hoặc GitHub Action có Anthropic API key) chạy khoảng 22:00 giờ VN, làm các bước:
-   - Tìm tin an ninh mạng trong ngày (The Hacker News, BleepingComputer, khonggianmang.vn, CTFtime…).
-   - Soạn khoảng 8–10 câu tiếng Việt mức vừa theo đúng schema bên dưới. Đáp án đúng đặt ở `answer`; app tự đảo thứ tự nên **không** dùng đáp án kiểu "tất cả đều đúng" hay "đáp án A".
-   - Giữ các câu của 7 ngày gần nhất, xoá câu cũ hơn.
-   - Chạy `python3 tools/validate.py questions/daily.json --daily`; có lỗi thì sửa, không push file lỗi.
-   - Commit rồi push lên main. Workflow build bỏ qua thư mục `questions/**`, nên push câu hỏi không build lại APK.
-5. **Tăng cường bảo mật (tuỳ chọn)**: `app/cyberalarm.keystore` (mật khẩu `cyberalarm`) đang nằm trong repo public, nghĩa là ai cũng ký được bản APK "cập nhật" giả. Rủi ro thấp với app cá nhân. Muốn chặt hơn: base64 keystore vào GitHub Secret, giải mã ra trong workflow, đọc mật khẩu từ biến môi trường, rồi xoá keystore khỏi repo. **Phải giữ nguyên keystore hiện tại**, đổi khoá là không cài đè được bản cũ.
+1. Thử v1.0.7 trên điện thoại: Radar có dữ liệu, chip lọc chạy, "Thử báo" bắn thông báo, "Thử báo thức sau 10 giây" → giải xong thấy bản tin sáng, widget hiện đủ 3 loại thẻ và co giãn được.
+2. Hỏi người dùng có xoá kho trắc nghiệm cũ không: `QuestionBank` (chỉ còn dùng `readAll`), `assets/questions.json`, `tools/bank_*.py`, `build_questions.py`, `validate.py`, `questions/daily.json`. Xoá file phải hỏi trước.
+3. Bảo mật keystore (tuỳ chọn): `app/cyberalarm.keystore` (mật khẩu `cyberalarm`) nằm trong repo public, ai cũng ký được bản "cập nhật" giả. Có thể base64 vào GitHub Secret rồi giải mã trong workflow. **Không bao giờ đổi hay tạo lại keystore**: đổi khoá là không cài đè được bản cũ.
 
-## Schema `questions/daily.json`
+## Thử trên điện thoại
+
+- Máy: Redmi K80 Ultra, HyperOS, Android SDK 37. Máy tính chỉ có adb: `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe`. Không có Android SDK để build tại chỗ, và MuMu đã gỡ.
+- `adb install` cần bật "Cài đặt qua USB" (`getprop persist.security.adbinstall` phải là 1).
+- **Riêng tư:** trước khi mở app hay chụp màn hình, kiểm tra máy có đang được dùng không (`dumpsys activity activities | grep topResumedActivity`). Người dùng đang dùng app khác thì hỏi trước, không bấm mù. Ảnh chụp lỡ dính nội dung riêng thì xoá ngay.
+- Python trên Windows cần `PYTHONUTF8=1` (không dùng cùng `-I`, vì `-I` bỏ qua biến môi trường).
+
+## Dữ liệu
+
+### `questions/lessons.json` (bài học mới, giữ 7 ngày)
 
 ```json
 {
   "version": 1,
   "updated": "2026-12-15T22:00:00+07:00",
-  "questions": [
-    {
-      "id": "d20261215-01",
-      "date": "2026-12-15",
-      "topic": "web|network|pentest|soc|dfir|ctf|crypto|reverse|malware|linux|news",
-      "q": "Câu hỏi (≤ 320 ký tự)",
-      "options": ["2–6 đáp án, mỗi đáp án ≤ 140 ký tự"],
-      "answer": 0,
-      "explain": "Giải thích ngắn, không nhắc chữ cái A/B/C/D",
-      "source": "https://link-bai-goc hoặc null"
-    }
-  ]
+  "lessons": [{
+    "id": "d20261215-01",
+    "date": "2026-12-15",
+    "topic": "web|network|pentest|soc|dfir|ctf|crypto|reverse|malware|linux|news|cloud",
+    "title": "5–90 ký tự",
+    "body": "300–1800 ký tự, code đặt giữa hai dấu `",
+    "source": "https://... hoặc null",
+    "questions": [{"q": "10–220 ký tự", "answers": ["đáp án chuẩn", "cách viết khác"], "hint": "không chứa đáp án hoặc null", "explain": "≥ 20 ký tự"}]
+  }]
 }
 ```
 
+Kiểm tra: `python3 tools/validate_lessons.py questions/lessons.json --daily`. Đáp án đầu tiên phải có trong body sau khi chuẩn hoá. Hàm `norm()` trong script phải giống hệt `LessonBank.normalize()` trong app. Kho bài cài sẵn: sửa `tools/lessons_bank.py` rồi chạy `tools/build_lessons.py`.
+
+### `radar/feed.json` (tối đa 300 tin, giữ 30 ngày)
+
+Schema và cách ghi từng trường nằm trong `radar/AGENT_PROMPT.md`. Kiểm tra và tự sửa bằng `python3 tools/validate_radar.py radar/feed.json --fix`. `id` là 12 ký tự hex đầu của sha1(URL chuẩn hoá). Trường `image` không bắt buộc: ảnh ngang, rộng từ khoảng 600px, chỉ jpg/png/webp. App bỏ ảnh hẹp hơn 480px.
+
+Công cụ phụ: `tools/radar_new.py` in tin mới kể từ lần tóm tắt trước (cho email 7h/21h). `tools/kev_recent.py` lấy lỗ hổng KEV mới từ bản sao trên GitHub, vì cisa.gov chặn truy cập tự động.
+
 ## Kiến trúc app (`app/src/main/java/vn/wtd/cyberalarm/`)
+
+Java thuần, không thư viện ngoài, giao diện dựng bằng code (trừ widget phải dùng layout XML). AGP 8.7.3, compileSdk 35, minSdk 26.
 
 | File | Vai trò |
 |---|---|
-| `MainActivity` | Danh sách báo thức, nút thử 10 giây, checklist quyền (có mục riêng cho MIUI/HyperOS), thống kê |
-| `AlarmScheduler` | `AlarmManager.setAlarmClock`, đặt lại sau reboot (`BootReceiver`) |
-| `AlarmReceiver` → `AlarmService` | Foreground service: chuông to dần (STREAM_ALARM, tự đẩy âm lượng lên max), rung, mở lại `AlarmActivity` mỗi giây nếu người dùng thoát ra |
-| `AlarmActivity` | Màn hình quiz: chặn Back và phím âm lượng, chạm màn hình thì hạ chuông 15 giây để đọc câu, xong thì hiện màn ôn lại |
-| `QuestionBank` | Chọn câu: khoảng 35% hỏi lại câu từng sai → câu mới chưa gặp → câu kho chưa gặp → câu gặp lâu nhất; đảo thứ tự đáp án |
-| `DailyFetcher` + `FetchJobService` | Tải `daily.json` mỗi 4 giờ và khi mở app |
-| `StatsStore` | Chuỗi ngày dậy đúng giờ, tỉ lệ đúng |
+| `Ui` | Bảng màu (chàm đêm, hổ phách), hàm dựng view, `page()` xử lý thanh hệ thống và bàn phím, `rich()` tô code |
+| `MainActivity` | Giờ báo thức kế tiếp, danh sách báo thức, khối Radar, checklist quyền (có mục riêng cho HyperOS), bài học, thành tích |
+| `AlarmScheduler`, `BootReceiver` | `setAlarmClock`; đặt lại sau khởi động; `scheduleAll` cũng lên lịch job tải, nhắc 8h và làm mới widget |
+| `AlarmReceiver` → `AlarmService` | Chuông to dần trong foreground service, rung, mở lại `AlarmActivity` nếu bị thoát |
+| `AlarmActivity` | 3 phần đọc bài và gõ đáp án; chặn Back và phím âm lượng; màn tổng kết có **bản tin sáng** |
+| `Lesson`, `LessonBank` | Bài học: kho cài sẵn + bài mới; chọn bài (ôn lại ~30%, bài mới chưa gặp, kho chưa gặp, cũ nhất) |
+| `DailyFetcher` | Tải `questions/lessons.json` |
+| `FetchJobService` | Job mỗi giờ khi có mạng: tải bài học và Radar, làm mới widget (job id 4243; job 4 giờ cũ id 4242 bị huỷ) |
+| `RadarItem`, `RadarStore` | Model tin; bản feed đã lưu, đã đọc, đã lưu, đã báo, lần đầu thấy, cài đặt; chọn tin cho bản tin sáng |
+| `RadarFetcher` | Tải feed (ghi file tạm rồi đổi tên, lỗi thì giữ bản cũ), tải ảnh của 16 tin đầu vào `files/radar_img/` |
+| `RadarNotifier`, `RadarReceiver` | Kênh "Radar gấp" (gộp 1 thông báo mỗi lần tải, mỗi tin báo 1 lần, im lặng 23h–7h) và "Nhắc hạn chót" (8h sáng) |
+| `RadarActivity` | Màn Radar: chip lọc, thẻ tin, lưu, đánh dấu đã đọc, cài đặt thông báo |
+| `CyberWidget`, `CyberWidgetService`, `WidgetCards` | Widget StackView; chọn bố cục theo chiều cao (4x2, 4x3, 4x4); nền theo giờ trong `res/drawable/wbg_*`, hoạ tiết `wp_*` |
+| `WidgetImageProvider` | Cho launcher đọc ảnh tin (chỉ đọc, tên file đúng 12 ký tự hex) |
+| `WidgetOpenActivity` | Trung chuyển khi chạm thẻ: mở bài gốc hoặc màn hình chính |
+| `StatsStore` | Chuỗi ngày dậy đúng giờ, tỉ lệ đúng ngay lần đầu |
 
-Giới hạn đã biết: không chặn được Buộc dừng / gỡ app / tắt nguồn. Chuông tự dừng sau 60 phút để an toàn. Mở activity từ nền trên MIUI cần quyền "Hiện trên ứng dụng khác" và "Mở cửa sổ mới khi chạy trong nền".
+Giới hạn đã biết: không chặn được Buộc dừng, gỡ app hay tắt nguồn. Chuông tự dừng sau 60 phút để an toàn. Mở activity từ nền trên HyperOS cần quyền "Hiện trên ứng dụng khác" và "Mở cửa sổ mới khi chạy trong nền".
 
-## Dự án khác đang chờ: Radar Cyber (chưa bắt đầu code)
+## Nguồn tin của Radar
 
-Theo dõi tin an ninh mạng VN và quốc tế (tuyển dụng, tin tức, săn tài năng/CTF, khoá học, hội thảo). Người dùng đã chốt:
-- Claude chạy theo lịch, mỗi giờ từ 7h đến 23h. Còn nhiều hạn mức nên không cần tiết kiệm.
-- Email tóm tắt lúc 7h và 21h.
-- Tin gấp gửi Telegram qua GitHub: Claude ghi vào repo `radar-cyber` (private), GitHub Action đọc secrets `TELEGRAM_BOT_TOKEN` và `TELEGRAM_CHAT_ID` rồi gửi.
-- Lọc tuyển dụng: thực tập, fresher, junior; Hà Nội/miền Bắc hoặc remote/nước ngoài.
-- Facebook không quét được (cần đăng nhập, cào FB vi phạm điều khoản).
-- Người dùng đã được hướng dẫn tạo bot Telegram và repo, nhưng chưa xác nhận đã làm xong.
+Danh sách đầy đủ và trạng thái từng nguồn nằm trong `radar/AGENT_PROMPT.md`. Kiểm tra ngày 15/12/2026:
+- Đọc tốt: RSS The Hacker News, SecurityWeek, The Record, bản sao KEV trên GitHub, VietNamNet và VnExpress mục công nghệ, CTFtime, JobOKO, VietnamWorks (một phần), trang tuyển dụng Bkav, CyStack, VSEC, WhiteHub, blog TryHackMe, SANS, BSides, We Work Remotely, RemoteOK.
+- Trang dựng bằng JS, đọc ra rỗng: VNCERT, antoanthongtin.vn, tuyển dụng Viettel, Viettel Cyber Security, NCA, sự kiện HTB và OWASP. Tìm qua WebSearch thay thế.
+- Chặn hoặc không truy cập được: BleepingComputer, cisa.gov, ITviec, TopCV, Glints, JobsGO, VinCSS (403); TopDev; khonggianmang.vn, ncsc.gov.vn, career.fpt.com (DNS hoặc từ chối kết nối); securitybootcamp.vn (lỗi TLS).

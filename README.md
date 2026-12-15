@@ -1,37 +1,66 @@
-# Cyber Alarm ⏰🛡️
+# Cyber Alarm
 
-Báo thức Android kiểu Alarmy cho dân an ninh mạng: **chỉ tắt được khi trả lời đúng 3 câu liên tiếp**, không có nút báo lại.
+Báo thức Android cho dân an ninh mạng, kèm Radar tin tức và việc làm.
 
-- 152 câu có sẵn trong app (web, mạng, pentest, SOC, DFIR, CTF, mật mã, reverse, malware, Linux), chạy cả khi mất mạng.
-- Mỗi đêm có thêm câu mới soạn từ tin an ninh mạng trong ngày (`questions/daily.json`), app tự tải về.
-- Câu trả lời sai sẽ được hỏi lại vào các buổi sau.
-- Chuông to dần, nút Back và nút âm lượng không tắt được; thoát ra màn hình chính thì app tự mở lại (khi đã cấp quyền "Hiện trên ứng dụng khác").
+**Báo thức kiểu lab:** muốn tắt chuông phải làm xong 3 phần. Mỗi phần là một bài đọc ngắn, kèm 2 câu hỏi phải gõ đúng đáp án (giống TryHackMe). Đáp án luôn nằm ngay trong bài, không có nút báo lại.
+
+- 35 bài có sẵn trong app (web, mạng, pentest, SOC, DFIR, CTF, mật mã, reverse, malware, Linux, cloud), dùng được cả khi mất mạng.
+- Mỗi tối có thêm 3–5 bài mới soạn từ tin an ninh mạng trong ngày (`questions/lessons.json`). App tự tải về, nên tin hôm nay thành bài báo thức sáng mai.
+- Gõ sai nhiều thì hiện gợi ý, sau đó lộ dần chữ đầu của đáp án. Bài phải gõ sai sẽ được ôn lại vào các buổi sau.
+- Chuông to dần. Nút Back và nút âm lượng không tắt được chuông. Thoát ra màn hình chính thì app tự mở lại, nếu đã cấp quyền "Hiện trên ứng dụng khác".
+
+**Radar Cyber:** theo dõi 5 mục ở Việt Nam và quốc tế: tuyển dụng (thực tập, fresher, junior), tin tức, săn tài năng (CTF, cuộc thi, học bổng, bug bounty), khoá học, hội thảo và sự kiện.
+
+- Lọc theo mục, Việt Nam hay quốc tế, chưa đọc, đã lưu. Tin có hạn chót hiện số ngày còn lại.
+- Tin gấp được báo ngay: việc hợp với bạn vừa đăng, hạn chót còn dưới 3 ngày, lỗ hổng đang bị khai thác. Từ 23h đến 7h máy không kêu.
+- Tin đã lưu được nhắc lúc 8h sáng, trước hạn chót 1 ngày.
+- Tắt chuông xong sẽ thấy **bản tin sáng**: 5 tin đáng đọc nhất từ tối qua và các hạn chót trong 3 ngày tới.
+
+**Widget màn hình chính:** chồng thẻ lớn, vuốt để lật như ảnh trên Locket. Thẻ gồm tin Radar có ảnh bài gốc, bài học hôm nay, giờ báo thức kế tiếp kèm chuỗi ngày dậy đúng giờ. Màu nền đổi theo giờ trong ngày. Mặc định vuông 4x4, kéo nhỏ còn 4x2 thì thẻ tự gọn lại.
 
 ## Cài đặt
 
 1. Trên điện thoại, mở: **https://github.com/wtd-vg/cyber-alarm/releases/latest/download/CyberAlarm.apk**
-2. Mở file vừa tải, cho phép "Cài ứng dụng không rõ nguồn gốc" khi được hỏi.
-3. Mở app, bấm từng nút **Bật** trong mục "Để báo thức chắc chắn reo" cho tới khi tất cả có dấu ✅.
-4. Bấm **Thử báo thức sau 10 giây**, khoá màn hình, chờ nó reo.
+2. Mở file vừa tải. Khi được hỏi, cho phép trình duyệt "Cài ứng dụng không rõ nguồn gốc".
+3. Mở app, cho phép gửi thông báo. Trong mục "Để báo thức chắc chắn reo", bấm từng mục chưa bật cho tới khi đủ 5 quyền.
+4. Bấm **Thử báo thức sau 10 giây**, khoá màn hình rồi chờ chuông reo.
+5. Thêm widget: giữ tay lên chỗ trống trên màn hình chính, chọn **Tiện ích** (Widgets), tìm Cyber Alarm và kéo ra.
+
+Cài bản mới thì làm lại bước 1 và 2: app được cài đè, giữ nguyên báo thức và dữ liệu.
 
 ### Riêng Xiaomi / Redmi / POCO (HyperOS, MIUI)
 
-MIUI rất hay tự tắt app chạy nền. Bắt buộc làm đủ:
+HyperOS rất hay tự tắt app chạy nền. Phải bật đủ các mục sau, nếu không chuông có thể không reo:
 
 - **Tự khởi động**: bật cho Cyber Alarm (nút "Mở" trong app).
 - **Quyền khác**: bật "Hiện trên màn hình khoá" và "Mở cửa sổ mới khi chạy trong nền".
 - **Tiết kiệm pin**: chọn **Không hạn chế**.
 - **Khoá app trong đa nhiệm**: mở đa nhiệm, giữ thẻ Cyber Alarm, bấm biểu tượng ổ khoá.
+- **Thông báo**: Cài đặt → Thông báo → Cyber Alarm → bật kênh "Radar gấp", cho phép hiện trên màn hình khoá và hiện dạng nổi.
+
+Cài qua USB bằng `adb install` thì phải bật thêm "Cài đặt qua USB" trong Tuỳ chọn nhà phát triển.
 
 ## Giới hạn
 
 App không chặn được việc vào Cài đặt bấm **Buộc dừng**, gỡ app hay tắt nguồn (muốn vậy phải root). Để an toàn, chuông tự dừng sau 60 phút.
+
+## Dữ liệu cập nhật thế nào
+
+Một tác vụ Claude chạy trên cloud mỗi giờ từ 7h đến 23h, làm theo `radar/AGENT_PROMPT.md`:
+
+1. Tìm tin mới từ các nguồn đã kiểm tra, ghi vào `radar/feed.json`, chạy `tools/validate_radar.py` rồi push.
+2. Lượt 7h và 21h viết thêm bản tóm tắt (gửi qua email).
+3. Lượt 22h soạn bài học mới vào `questions/lessons.json`, chạy `tools/validate_lessons.py --daily`.
+
+App tải cả hai file qua raw.githubusercontent.com mỗi giờ và mỗi lần mở app. Mất mạng hay file mới bị hỏng thì app dùng bản đã lưu lần trước. Push dữ liệu không làm build lại APK.
 
 ## Cấu trúc
 
 | Thư mục | Nội dung |
 |---|---|
 | `app/` | Mã nguồn Android (Java thuần, không thư viện ngoài) |
-| `questions/daily.json` | Câu mới mỗi ngày |
-| `tools/` | Kho câu hỏi gốc và script kiểm tra (`python3 tools/validate.py questions/daily.json --daily`) |
+| `questions/lessons.json` | Bài học mới mỗi ngày, giữ 7 ngày gần nhất |
+| `radar/feed.json` | Tin Radar, tối đa 300 tin, giữ 30 ngày |
+| `radar/AGENT_PROMPT.md` | Hướng dẫn đầy đủ cho tác vụ cập nhật mỗi giờ |
+| `tools/` | Kho bài gốc (`lessons_bank.py` → `build_lessons.py`) và các script kiểm tra |
 | `.github/workflows/build.yml` | GitHub Actions tự build APK mỗi lần đổi code |
