@@ -49,7 +49,7 @@ final class Ui {
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color);
         t.setTypeface(face(weight));
-        t.setLineSpacing(0, sp >= 24 ? 1.1f : 1.3f);
+        t.setLineSpacing(0, sp >= 24 ? 1.1f : 1.22f);
         t.setIncludeFontPadding(sp < 40);
         return t;
     }

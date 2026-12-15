@@ -71,12 +71,19 @@ public class MainActivity extends Activity {
 
         // Giờ báo thức kế tiếp: thứ to nhất trên màn hình
         long next = AlarmScheduler.nextAny(this);
-        TextView big = Ui.clock(this, next < 0 ? "--:--" : new SimpleDateFormat("HH:mm", Locale.US).format(new Date(next)), 92);
-        if (next < 0) big.setTextColor(Ui.LINE);
-        root.addView(big, Ui.lp(-1, -2, Ui.dp(this, 18)));
-        root.addView(Ui.text(this, next < 0 ? "Chưa bật báo thức nào."
-                : "Báo thức tiếp theo: " + dayName(next) + ", còn " + untilLabel(next) + ".", 16, Ui.MUTED, 400),
-                Ui.lp(-1, -2, Ui.dp(this, 2)));
+        List<Alarm> alarms = AlarmStore.load(this);
+        if (next < 0) {
+            boolean none = alarms.isEmpty();
+            root.addView(Ui.text(this, none ? "Chưa đặt giờ dậy" : "Đang tắt hết báo thức", 40, Ui.TEXT, 300),
+                    Ui.lp(-1, -2, Ui.dp(this, 28)));
+            root.addView(Ui.text(this, none ? "Bấm Thêm để đặt báo thức đầu tiên."
+                    : "Bật công tắc một báo thức bên dưới.", 16, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 6)));
+        } else {
+            TextView big = Ui.clock(this, new SimpleDateFormat("HH:mm", Locale.US).format(new Date(next)), 92);
+            root.addView(big, Ui.lp(-1, -2, Ui.dp(this, 18)));
+            root.addView(Ui.text(this, "Báo thức tiếp theo: " + dayName(next) + ", còn " + untilLabel(next) + ".",
+                    16, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 2)));
+        }
 
         TextView test = Ui.secondary(this, "Thử báo thức sau 10 giây", Ui.SIGNAL);
         test.setOnClickListener(v -> {
@@ -93,20 +100,13 @@ public class MainActivity extends Activity {
         header.addView(add);
         root.addView(header, Ui.lp(-1, -2, Ui.dp(this, 40)));
 
-        List<Alarm> alarms = AlarmStore.load(this);
-        LinearLayout list = block();
-        if (alarms.isEmpty()) {
-            TextView empty = Ui.text(this, "Chưa có báo thức nào. Bấm Thêm để đặt giờ dậy.", 15, Ui.MUTED, 400);
-            int p = Ui.dp(this, 18);
-            empty.setPadding(p, p, p, p);
-            list.addView(empty);
-        }
-        for (int i = 0; i < alarms.size(); i++) {
-            if (i > 0) list.addView(Ui.divider(this), hairline());
-            list.addView(alarmRow(alarms.get(i)));
-        }
-        root.addView(list, Ui.lp(-1, -2, Ui.dp(this, 14)));
         if (!alarms.isEmpty()) {
+            LinearLayout list = block();
+            for (int i = 0; i < alarms.size(); i++) {
+                if (i > 0) list.addView(Ui.divider(this), hairline());
+                list.addView(alarmRow(alarms.get(i)));
+            }
+            root.addView(list, Ui.lp(-1, -2, Ui.dp(this, 14)));
             root.addView(Ui.text(this, "Chạm để sửa, giữ lâu để xoá.", 13, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 8)));
         }
 
