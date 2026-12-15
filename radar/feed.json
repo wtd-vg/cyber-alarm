@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-15T18:24:31+07:00",
+ "updated": "2026-12-15T22:20:02+07:00",
  "items": [
   {
    "id": "97523fa24044",
@@ -46,6 +46,29 @@
    ],
    "urgent": true,
    "score": 94
+  },
+  {
+   "id": "320813516779",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên Pentest tại MB Bank (Hà Nội, nhận junior)",
+   "summary": "Pentest web, API, thiết bị IoT/firmware và reverse engineering cho ngân hàng. Cần tối thiểu 1 năm pentest hoặc vượt bài kiểm tra thực hành tương đương, dùng thạo Burp Suite. Tin không ghi hạn nộp.",
+   "org": "MB Bank",
+   "url": "https://itviec.com/it-jobs/chuyen-vien-pentest-penetration-tester-mb-bank-4005",
+   "source": "ITviec",
+   "published": "2026-12-15",
+   "deadline": null,
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "web",
+    "reverse",
+    "iot"
+   ],
+   "urgent": true,
+   "score": 92
   },
   {
    "id": "e111889984ce",
@@ -113,6 +136,73 @@
    "image": "https://ctftime.org/media/cache/86/cf/86cf7bada7f970396355bfc901ad66c1.png"
   },
   {
+   "id": "cf7688fbd36e",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên giám sát an ninh thông tin tại Bảo Kim (Hà Nội)",
+   "summary": "Giám sát và xác minh cảnh báo từ SIEM, firewall, máy chủ, phối hợp SOC 24/7 để phân loại sự kiện có dấu hiệu tấn công. Yêu cầu 2 năm kinh nghiệm. Hạn nộp 17/12/2026.",
+   "org": "Công ty CP Thương mại Điện tử Bảo Kim",
+   "url": "https://www.topcv.vn/viec-lam/chuyen-vien-giam-sat-an-ninh-thong-tin/2360432.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-17",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "siem"
+   ],
+   "urgent": true,
+   "score": 72
+  },
+  {
+   "id": "ad66ea54e06b",
+   "cat": "job",
+   "region": "vn",
+   "title": "Cyber Threat Intelligence Analyst tại VNCERT/CC (Hà Nội)",
+   "summary": "Thu thập và phân tích IoC, theo dõi các chiến dịch APT, ransomware, mã độc mới và hỗ trợ SOC, DFIR. Yêu cầu dưới 1 năm kinh nghiệm, biết MITRE ATT&CK và công cụ OSINT. Hạn nộp 30/12/2026.",
+   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
+   "url": "https://www.topcv.vn/viec-lam/cyber-threat-intelligence-analyst/2344424.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-30",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "cti",
+    "soc",
+    "blue-team",
+    "osint"
+   ],
+   "urgent": false,
+   "score": 90
+  },
+  {
+   "id": "99c9131d6e8a",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Analyst Tier 1 tại VNCERT/CC (Hà Nội, Đà Nẵng, TP.HCM)",
+   "summary": "Giám sát cảnh báo SIEM 24/7, phân tích log Windows, Linux, firewall, EDR và threat hunting theo kế hoạch. Yêu cầu 1 năm kinh nghiệm SOC tier 1 hoặc tương tự. Hạn nộp 30/12/2026.",
+   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
+   "url": "https://www.topcv.vn/viec-lam/soc-analyst-tier-1/2344403.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-30",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "siem"
+   ],
+   "urgent": false,
+   "score": 88
+  },
+  {
    "id": "6c01c4b3516c",
    "cat": "talent",
    "region": "intl",
@@ -132,6 +222,28 @@
    "urgent": false,
    "score": 80,
    "image": "https://ctftime.org/media/cache/fb/e2/fbe23ada5a5f145a0a53afa9affa4a0a.png"
+  },
+  {
+   "id": "765dd1da5ce5",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên DFIR tại VNCERT/CC (Hà Nội, Đà Nẵng, TP.HCM)",
+   "summary": "Điều tra sự cố, thu thập và bảo toàn bằng chứng số từ máy chủ, máy trạm và hệ thống mạng theo quy trình ứng phó sự cố. Yêu cầu 2 năm kinh nghiệm. Hạn nộp 30/12/2026.",
+   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
+   "url": "https://www.topcv.vn/viec-lam/digital-forensics-incident-response-dfir/2344391.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-30",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "dfir",
+    "blue-team",
+    "forensics"
+   ],
+   "urgent": false,
+   "score": 78
   },
   {
    "id": "1bf810cf901b",
@@ -193,6 +305,27 @@
    "tags": [
     "ransomware",
     "dfir"
+   ],
+   "urgent": false,
+   "score": 72
+  },
+  {
+   "id": "ff03ecd6fdb3",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên vận hành giám sát ATTT tại MBV (Hà Nội)",
+   "summary": "Vận hành firewall, EDR, proxy, DLP, NAC và theo dõi cảnh báo từ hệ thống giám sát tập trung. Yêu cầu 1–3 năm kinh nghiệm vận hành an toàn thông tin hoặc SOC. Tin không ghi hạn nộp.",
+   "org": "Ngân hàng TNHH MTV Việt Nam Hiện Đại (MBV)",
+   "url": "https://itviec.com/it-jobs/chuyen-vien-van-hanh-giam-sat-attt-ngan-hang-tnhh-mtv-viet-nam-hien-dai-mbv-0052",
+   "source": "ITviec",
+   "published": "2026-12-07",
+   "deadline": null,
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team"
    ],
    "urgent": false,
    "score": 72
@@ -277,6 +410,28 @@
    "tags": [
     "web",
     "windows"
+   ],
+   "urgent": false,
+   "score": 70
+  },
+  {
+   "id": "051e049f74b0",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên kiểm thử xâm nhập tại MBV (Hà Nội)",
+   "summary": "Pentest máy chủ, hạ tầng mạng, web, API và ứng dụng mobile theo OWASP Top 10, API Top 10 và MASVS. Yêu cầu tối thiểu 2 năm kinh nghiệm pentest. Tin không ghi hạn nộp.",
+   "org": "Ngân hàng TNHH MTV Việt Nam Hiện Đại (MBV)",
+   "url": "https://itviec.com/it-jobs/chuyen-vien-kiem-thu-xam-nhap-pentest-ngan-hang-tnhh-mtv-viet-nam-hien-dai-mbv-4839",
+   "source": "ITviec",
+   "published": "2026-12-07",
+   "deadline": null,
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "web",
+    "mobile"
    ],
    "urgent": false,
    "score": 70
@@ -515,6 +670,27 @@
    "score": 55
   },
   {
+   "id": "21efcfd34c8e",
+   "cat": "news",
+   "region": "intl",
+   "title": "Woolworths mất khoảng 180 triệu đô la doanh thu sau hai vụ tấn công mạng",
+   "summary": "Theo thông báo gửi sàn ASX, sự cố thứ hai làm gián đoạn trung tâm phân phối và cửa hàng, website bán hàng phải tạm đóng. Một tác nhân tên KrimCo nhận đã tấn công và rao bán dữ liệu, Woolworths chưa xác nhận.",
+   "org": "Woolworths",
+   "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+   "source": "BleepingComputer",
+   "published": "2026-12-15",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach",
+    "ransomware"
+   ],
+   "urgent": false,
+   "score": 55
+  },
+  {
    "id": "bb2e0505b33b",
    "cat": "job",
    "region": "vn",
@@ -592,6 +768,28 @@
    "tags": [
     "cloud",
     "kubernetes"
+   ],
+   "urgent": false,
+   "score": 50
+  },
+  {
+   "id": "4ab0e34e5b5e",
+   "cat": "news",
+   "region": "intl",
+   "title": "Barnes & Noble lộ dữ liệu khách hàng qua nhà cung cấp Yotpo",
+   "summary": "Kẻ tấn công xâm nhập Yotpo, nền tảng đánh giá sản phẩm của bn.com, lấy được tên, thông tin liên hệ và chi tiết đơn hàng. Thông tin thanh toán không bị lộ; công ty cảnh báo email lừa đảo dùng chi tiết đơn hàng.",
+   "org": "Barnes & Noble",
+   "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
+   "source": "BleepingComputer",
+   "published": "2026-12-15",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach",
+    "supply-chain",
+    "phishing"
    ],
    "urgent": false,
    "score": 50
