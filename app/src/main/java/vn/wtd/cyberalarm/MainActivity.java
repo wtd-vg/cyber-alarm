@@ -41,6 +41,8 @@ public class MainActivity extends Activity {
         }
         ScrollView sv = new ScrollView(this);
         sv.setBackgroundColor(Ui.BG);
+        // Android 15+ bắt vẽ tràn dưới thanh trạng thái: chừa chỗ cho thanh trạng thái và thanh điều hướng
+        sv.setFitsSystemWindows(true);
         root = Ui.vbox(this);
         int pad = Ui.dp(this, 18);
         root.setPadding(pad, Ui.dp(this, 28), pad, Ui.dp(this, 40));

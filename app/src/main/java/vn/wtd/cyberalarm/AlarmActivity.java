@@ -127,7 +127,7 @@ public class AlarmActivity extends Activity {
         @Override
         public void run() {
             if (clock != null) clock.setText(new SimpleDateFormat("HH:mm", Locale.US).format(new Date()));
-            handler.postDelayed(this, 10000);
+            handler.postDelayed(this, 1000);
         }
     };
 
@@ -135,6 +135,8 @@ public class AlarmActivity extends Activity {
         int pad = Ui.dp(this, 20);
         scroll = new ScrollView(this);
         scroll.setBackgroundColor(Ui.BG);
+        // Android 15+ bắt vẽ tràn dưới thanh trạng thái: chừa chỗ cho thanh trạng thái và thanh điều hướng
+        scroll.setFitsSystemWindows(true);
         scroll.setFillViewport(true);
         root = Ui.vbox(this);
         root.setPadding(pad, Ui.dp(this, 36), pad, pad);
@@ -295,6 +297,7 @@ public class AlarmActivity extends Activity {
         int pad = Ui.dp(this, 20);
         ScrollView sv = new ScrollView(this);
         sv.setBackgroundColor(Ui.BG);
+        sv.setFitsSystemWindows(true);
         LinearLayout box = Ui.vbox(this);
         box.setPadding(pad, Ui.dp(this, 40), pad, pad);
         sv.addView(box, new FrameLayout.LayoutParams(-1, -2));
@@ -331,5 +334,6 @@ public class AlarmActivity extends Activity {
         done.setOnClickListener(v -> finish());
         box.addView(done, Ui.lp(-1, -2, Ui.dp(this, 20)));
         setContentView(sv);
+        sv.requestApplyInsets();
     }
 }
