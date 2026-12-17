@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-17T12:16:21+07:00",
+ "updated": "2026-12-17T20:46:36+07:00",
  "items": [
   {
    "id": "97523fa24044",
@@ -69,6 +69,29 @@
    ],
    "urgent": true,
    "score": 94
+  },
+  {
+   "id": "11e412859e0d",
+   "cat": "job",
+   "region": "vn",
+   "title": "Junior AppSec Engineer (pentest Web & API) tại Aladin (Hà Nội)",
+   "summary": "Kiểm thử bảo mật web và REST/GraphQL API theo OWASP Top 10, dùng Burp Suite/ZAP, hỗ trợ đánh giá mobile và mã nguồn. Cần 6 tháng–1,5 năm kinh nghiệm AppSec/pentest, nắm OAuth2, JWT. Hạn nộp 16/01/2027.",
+   "org": "Công ty Cổ phần Công nghệ Aladin",
+   "url": "https://www.topcv.vn/viec-lam/junior-appsec-engineer-pentest-web-api/2381827.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2027-01-16",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "appsec",
+    "pentest",
+    "web",
+    "api"
+   ],
+   "urgent": true,
+   "score": 93
   },
   {
    "id": "320813516779",
@@ -264,6 +287,29 @@
    "urgent": true,
    "score": 78,
    "image": "https://ctftime.org/media/cache/86/cf/86cf7bada7f970396355bfc901ad66c1.png"
+  },
+  {
+   "id": "077b59b0188f",
+   "cat": "job",
+   "region": "vn",
+   "title": "Kỹ sư bảo mật (Fresher) tại JPROTECH (Hà Đông, Hà Nội)",
+   "summary": "Cài đặt, vận hành hệ thống bảo mật (Database Firewall, IAM, Oracle Cloud Security) và hỗ trợ xử lý sự cố cho khách hàng. Nhận người dưới 1 năm kinh nghiệm, cần nền TCP/IP, firewall, Linux cơ bản, sẵn sàng đi công tác. Hạn nộp 15/01/2027.",
+   "org": "JPROTECH Technology JSC",
+   "url": "https://www.topcv.vn/viec-lam/ky-su-bao-mat-fresher/2123216.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2027-01-15",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "fresher",
+   "tags": [
+    "blue-team",
+    "database-security",
+    "iam",
+    "linux"
+   ],
+   "urgent": true,
+   "score": 72
   },
   {
    "id": "cf7688fbd36e",
@@ -1019,6 +1065,28 @@
    ],
    "urgent": false,
    "score": 60
+  },
+  {
+   "id": "bf908cb8f766",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên an ninh thông tin và bảo mật tại Tin học - Viễn thông Hàng không (Hà Nội)",
+   "summary": "Việc gộp hai mảng: xây dựng và giám sát tuân thủ chính sách ANTT, kèm triển khai hệ thống bảo mật, phòng chống mã độc. Cần 1 năm kinh nghiệm, TOEIC 450, có chứng nhận khoá học ANTT (CompTIA, EC-Council…). Hạn nộp 30/01/2027.",
+   "org": "Công ty Cổ phần Tin học - Viễn thông Hàng không",
+   "url": "https://www.topcv.vn/viec-lam/chuyen-vien-an-ninh-thong-tin-va-bao-mat/1107005.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2027-01-30",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "blue-team",
+    "malware",
+    "grc"
+   ],
+   "urgent": false,
+   "score": 58
   },
   {
    "id": "deb25dc11950",
