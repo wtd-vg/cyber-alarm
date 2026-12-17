@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-15T22:32:12+07:00",
+ "updated": "2026-12-17T12:16:21+07:00",
  "items": [
   {
    "id": "97523fa24044",
@@ -24,6 +24,29 @@
    ],
    "urgent": true,
    "score": 95
+  },
+  {
+   "id": "99641db4fb5d",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên ATTT (DFIR, phân tích mã độc) tại Viettel Solutions (Hà Nội)",
+   "summary": "Điều tra, xử lý sự cố ATTT (mã độc, APT, rò rỉ dữ liệu), thu thập chứng cứ số, phân tích mã độc, viết playbook. ITviec ghi nhận fresher nhưng yêu cầu tối thiểu 1 năm IR, forensics hoặc malware analysis, TOEIC 550+. Tin không ghi hạn nộp.",
+   "org": "Viettel Solutions (Viettel Group)",
+   "url": "https://itviec.com/it-jobs/viettel-solutions-an-toan-thong-tin-viettel-group-1110",
+   "source": "ITviec",
+   "published": "2026-12-16",
+   "deadline": null,
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "dfir",
+    "malware",
+    "reverse",
+    "blue-team"
+   ],
+   "urgent": true,
+   "score": 94
   },
   {
    "id": "498ea7d44201",
@@ -93,6 +116,27 @@
    "score": 92
   },
   {
+   "id": "0be528291670",
+   "cat": "job",
+   "region": "vn",
+   "title": "Đánh giá an toàn thông tin (quét lỗ hổng, pentest) tại ETC (Hà Nội)",
+   "summary": "Quét lỗ hổng định kỳ cho web, mobile, API và máy chủ theo OWASP, hỗ trợ pentest mức cơ bản đến trung bình dưới hướng dẫn của senior. Yêu cầu từ 1 năm kinh nghiệm, biết Java, Python hoặc JavaScript. Hạn nộp 31/12/2026.",
+   "org": "Công ty Cổ phần Hệ thống Công nghệ ETC",
+   "url": "https://www.topcv.vn/viec-lam/danh-gia-an-toan-thong-tin/2201790.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2026-12-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "web"
+   ],
+   "urgent": true,
+   "score": 90
+  },
+  {
    "id": "b7081fa88bd0",
    "cat": "job",
    "region": "vn",
@@ -136,27 +180,26 @@
    "score": 90
   },
   {
-   "id": "e111889984ce",
-   "cat": "news",
-   "region": "intl",
-   "title": "Lỗ hổng nghiêm trọng của Vite bị khai thác trước cả khi có mã CVE",
-   "summary": "CVE-2026-140097 (CVSS 9.1) cho phép chạy mã từ xa không cần đăng nhập trên dev server của Vite, CISA đã thêm vào KEV. Cập nhật lên 6.4.6, 7.3.8, 8.1.7, 8.2.5 hoặc 8.3.7.",
-   "org": "Vite",
-   "url": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/",
-   "source": "SecurityWeek",
-   "published": "2026-12-14",
-   "deadline": null,
+   "id": "63ac641e1070",
+   "cat": "job",
+   "region": "vn",
+   "title": "Penetration Tester tại Viettel Cyber Security (Hà Nội, onboard sau Tết)",
+   "summary": "Pentest web, API và đánh giá ATTT cho ứng dụng khách hàng, viết báo cáo CVSS kèm PoC. Yêu cầu 2–7 năm pentest, hiểu các lỗ hổng dẫn tới RCE, pentest blackbox. Hạn nộp 28/02/2027.",
+   "org": "Viettel Cyber Security (VCS)",
+   "url": "https://www.topcv.vn/viec-lam/penetration-tester-open-onboard-sau-tet/2380839.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2027-02-28",
    "event_date": null,
-   "location": null,
-   "level": null,
+   "location": "Hà Nội",
+   "level": "junior",
    "tags": [
+    "pentest",
     "web",
-    "kev",
-    "javascript"
+    "red-team"
    ],
    "urgent": true,
-   "score": 88,
-   "image": "https://www.securityweek.com/wp-content/uploads/2025/11/NPM-code-software-development.jpeg"
+   "score": 86
   },
   {
    "id": "9134d72be246",
@@ -178,6 +221,28 @@
    ],
    "urgent": true,
    "score": 85
+  },
+  {
+   "id": "b38706aeed32",
+   "cat": "job",
+   "region": "vn",
+   "title": "Cyber Security Officer (AppSec, Secure SDLC) tại Viettel Cyber Security (Hà Nội)",
+   "summary": "Xây dựng quy trình Secure SDLC, phân tích thay đổi hệ thống để tìm rủi ro và đề xuất yêu cầu bảo mật, theo dõi Security QA. Yêu cầu từ 2 năm AppSec, Secure SDLC hoặc pentest, nắm OWASP Top 10, đọc được mã nguồn. Hạn nộp 31/01/2027.",
+   "org": "Viettel Cyber Security (VCS)",
+   "url": "https://www.topcv.vn/viec-lam/cyber-security-officer-chuyen-vien-an-toan-thong-tin-noi-bo/2365744.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2027-01-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "appsec",
+    "web",
+    "pentest"
+   ],
+   "urgent": true,
+   "score": 82
   },
   {
    "id": "a5f77118fa51",
@@ -423,6 +488,29 @@
    "score": 88
   },
   {
+   "id": "e111889984ce",
+   "cat": "news",
+   "region": "intl",
+   "title": "Lỗ hổng nghiêm trọng của Vite bị khai thác trước cả khi có mã CVE",
+   "summary": "CVE-2026-140097 (CVSS 9.1) cho phép chạy mã từ xa không cần đăng nhập trên dev server của Vite, CISA đã thêm vào KEV. Cập nhật lên 6.4.6, 7.3.8, 8.1.7, 8.2.5 hoặc 8.3.7.",
+   "org": "Vite",
+   "url": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/",
+   "source": "SecurityWeek",
+   "published": "2026-12-14",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "kev",
+    "javascript"
+   ],
+   "urgent": false,
+   "score": 88,
+   "image": "https://www.securityweek.com/wp-content/uploads/2025/11/NPM-code-software-development.jpeg"
+  },
+  {
    "id": "77c96160e3b7",
    "cat": "job",
    "region": "vn",
@@ -508,6 +596,27 @@
    "score": 80
   },
   {
+   "id": "d162f500d141",
+   "cat": "job",
+   "region": "vn",
+   "title": "Kỹ sư bảo mật (pentest camera, IoT) tại GEIC (Hà Nội)",
+   "summary": "Pentest phần cứng camera và nền tảng phần mềm, triển khai mã hoá dữ liệu, bảo mật đường truyền và IAM. Yêu cầu tối thiểu 2 năm ATTT, có kinh nghiệm pentest phần mềm và thiết bị. Hạn nộp 02/01/2027.",
+   "org": "Công ty Cổ phần Thiết bị Công nghiệp GEIC",
+   "url": "https://www.topcv.vn/viec-lam/ky-su-bao-mat/2371861.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2027-01-02",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "iot"
+   ],
+   "urgent": false,
+   "score": 78
+  },
+  {
    "id": "765dd1da5ce5",
    "cat": "job",
    "region": "vn",
@@ -571,6 +680,27 @@
    ],
    "urgent": false,
    "score": 75
+  },
+  {
+   "id": "ffd89d00224d",
+   "cat": "job",
+   "region": "vn",
+   "title": "Nhân viên vận hành bảo mật (SO Engineer) tại Luvina (Hà Nội)",
+   "summary": "Giám sát, xử lý cảnh báo từ SIEM Wazuh, firewall, endpoint, kèm vận hành máy chủ và hỗ trợ người dùng phòng dự án. Yêu cầu tối thiểu 2 năm vận hành hệ thống hoặc mạng, đọc được log. Hạn nộp 20/12/2026.",
+   "org": "Công ty Cổ phần Phần mềm Luvina",
+   "url": "https://www.topcv.vn/viec-lam/nhan-vien-van-hanh-bao-mat-so-engineer/2363092.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2026-12-20",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 74
   },
   {
    "id": "1f785d376082",
