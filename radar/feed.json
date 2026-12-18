@@ -1,30 +1,7 @@
 {
  "version": 1,
- "updated": "2026-12-17T20:46:36+07:00",
+ "updated": "2026-12-18T20:47:32+07:00",
  "items": [
-  {
-   "id": "97523fa24044",
-   "cat": "news",
-   "region": "intl",
-   "title": "Sâu NemesIIS tự lây qua lỗ hổng ASP.NET, chiếm máy chủ IIS",
-   "summary": "ESET phát hiện sâu tự lan truyền khai thác CVE-2026-142748 (CVSS 9.8), lỗi chạy mã từ xa không cần đăng nhập trong ASP.NET. CISA đã đưa lỗi vào KEV và ghi nhận có ransomware dùng nó. Máy chủ IIS cần vá ngay.",
-   "org": "Microsoft",
-   "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
-   "source": "The Hacker News",
-   "published": "2026-12-15",
-   "deadline": null,
-   "event_date": null,
-   "location": null,
-   "level": null,
-   "tags": [
-    "malware",
-    "web",
-    "windows",
-    "kev"
-   ],
-   "urgent": true,
-   "score": 95
-  },
   {
    "id": "99641db4fb5d",
    "cat": "job",
@@ -44,28 +21,6 @@
     "malware",
     "reverse",
     "blue-team"
-   ],
-   "urgent": true,
-   "score": 94
-  },
-  {
-   "id": "498ea7d44201",
-   "cat": "job",
-   "region": "vn",
-   "title": "Cyber Security Intern tại Noventiq Việt Nam (Hà Nội)",
-   "summary": "Thực tập mảng red team: nghiên cứu vượt EDR, viết công cụ red team và phân tích malware. Cần Python tốt, biết C/C++ cơ bản. Hạn nộp 01/01/2027.",
-   "org": "Noventiq Vietnam",
-   "url": "https://vn.joboko.com/viec-lam-cyber-security-intern-hn-xvi6796583",
-   "source": "JobOKO",
-   "published": "2026-12-15",
-   "deadline": "2027-01-01",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "intern",
-   "tags": [
-    "pentest",
-    "red-team",
-    "malware"
    ],
    "urgent": true,
    "score": 94
@@ -94,51 +49,6 @@
    "score": 93
   },
   {
-   "id": "320813516779",
-   "cat": "job",
-   "region": "vn",
-   "title": "Chuyên viên Pentest tại MB Bank (Hà Nội, nhận junior)",
-   "summary": "Pentest web, API, thiết bị IoT/firmware và reverse engineering cho ngân hàng. Cần tối thiểu 1 năm pentest hoặc vượt bài kiểm tra thực hành tương đương, dùng thạo Burp Suite. Tin không ghi hạn nộp.",
-   "org": "MB Bank",
-   "url": "https://itviec.com/it-jobs/chuyen-vien-pentest-penetration-tester-mb-bank-4005",
-   "source": "ITviec",
-   "published": "2026-12-15",
-   "deadline": null,
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "pentest",
-    "web",
-    "reverse",
-    "iot"
-   ],
-   "urgent": true,
-   "score": 92
-  },
-  {
-   "id": "0d43a4ebc4ef",
-   "cat": "job",
-   "region": "vn",
-   "title": "Nhân viên giám sát ATTT (SOC Tier 1) tại Viettel Cyber Security (Hà Nội)",
-   "summary": "Tin thứ hai của VCS cho SOC Tier 1: xử lý cảnh báo SOC, rà soát thành phần mã độc trên SIEM, SOAR, EDR, WAF. Yêu cầu từ 1 năm xử lý cảnh báo SOC, ưu tiên CEH hoặc Security+. Hạn nộp 30/01/2027.",
-   "org": "Viettel Cyber Security (VCS)",
-   "url": "https://www.topcv.vn/viec-lam/nhan-vien-giam-sat-an-toan-thong-tin-soc-tier-1/2378656.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2027-01-30",
-   "event_date": null,
-   "location": "Hà Nội, TP.HCM",
-   "level": "junior",
-   "tags": [
-    "soc",
-    "blue-team",
-    "malware"
-   ],
-   "urgent": true,
-   "score": 92
-  },
-  {
    "id": "0be528291670",
    "cat": "job",
    "region": "vn",
@@ -155,49 +65,6 @@
    "tags": [
     "pentest",
     "web"
-   ],
-   "urgent": true,
-   "score": 90
-  },
-  {
-   "id": "b7081fa88bd0",
-   "cat": "job",
-   "region": "vn",
-   "title": "SOC Analyst tại CMC Cyber Security (Hà Nội)",
-   "summary": "Giám sát 24/7 theo ca, phân tích sơ bộ và tiền xử lý sự cố, báo cáo cho khách hàng. Yêu cầu từ 1 năm kinh nghiệm, dùng SIEM, EDR, NDR, đọc log, phân tích IOC/IOA theo MITRE ATT&CK. Hạn nộp 10/01/2027.",
-   "org": "CMC Cyber Security",
-   "url": "https://www.topcv.vn/viec-lam/soc-analyst/2377884.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2027-01-10",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "soc",
-    "blue-team"
-   ],
-   "urgent": true,
-   "score": 90
-  },
-  {
-   "id": "3b8783463a25",
-   "cat": "job",
-   "region": "vn",
-   "title": "Thực tập sinh Embedded & IoT Security tại Vietsol (Hà Nội)",
-   "summary": "Dựng bench test thiết bị embedded, hỗ trợ team pentest lấy firmware, phân tích tĩnh bằng binwalk, Ghidra, fuzz. Nhận sinh viên năm 3 trở lên hoặc mới tốt nghiệp, biết Linux, Python/Bash, UART/SPI. Hạn nộp 09/01/2027.",
-   "org": "Vietsol",
-   "url": "https://www.topcv.vn/viec-lam/embedded-iot-security-intern/2377126.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2027-01-09",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "intern",
-   "tags": [
-    "pentest",
-    "reverse",
-    "linux"
    ],
    "urgent": true,
    "score": 90
@@ -225,27 +92,6 @@
    "score": 86
   },
   {
-   "id": "9134d72be246",
-   "cat": "job",
-   "region": "vn",
-   "title": "SOC Analyst Tier 1 tại NTT DATA (Gia Lâm, Hà Nội)",
-   "summary": "Giám sát cảnh báo SIEM, phân loại rồi chuyển sự cố lên Tier 2/3 theo quy trình. Tin ghi 2–3 năm kinh nghiệm nhưng nhận cả sinh viên mới tốt nghiệp giỏi. Hạn nộp 26/12.",
-   "org": "NTT DATA",
-   "url": "https://vn.joboko.com/viec-lam-soc-analyst-tier-1-gia-lam-hanoi-xvi6800688",
-   "source": "JobOKO",
-   "published": "2026-12-15",
-   "deadline": "2026-12-26",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "soc",
-    "blue-team"
-   ],
-   "urgent": true,
-   "score": 85
-  },
-  {
    "id": "b38706aeed32",
    "cat": "job",
    "region": "vn",
@@ -266,6 +112,29 @@
    ],
    "urgent": true,
    "score": 82
+  },
+  {
+   "id": "b1a34b3cd0bf",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên bảo mật ATTT (SIEM, endpoint, pentest) tại Ngân hàng Bảo Việt (Hà Nội)",
+   "summary": "Vận hành SIEM, giám sát và xử lý sự cố ATTT, quản lý Endpoint Security (mã độc, thất thoát dữ liệu), đánh giá điểm yếu bằng pentest. Tin yêu cầu 2 năm kinh nghiệm, tiếng Anh trình độ C; hạn nộp 17/01/2027.",
+   "org": "Ngân hàng Bảo Việt",
+   "url": "https://www.topcv.vn/viec-lam/chuyen-vien-bao-mat-an-toan-thong-tin/2382563.html",
+   "source": "TopCV",
+   "published": "2026-12-18",
+   "deadline": "2027-01-17",
+   "event_date": null,
+   "location": "Hà Nội, Đắk Lắk",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "pentest",
+    "siem"
+   ],
+   "urgent": true,
+   "score": 80
   },
   {
    "id": "a5f77118fa51",
@@ -312,26 +181,49 @@
    "score": 72
   },
   {
-   "id": "cf7688fbd36e",
+   "id": "97523fa24044",
+   "cat": "news",
+   "region": "intl",
+   "title": "Sâu NemesIIS tự lây qua lỗ hổng ASP.NET, chiếm máy chủ IIS",
+   "summary": "ESET phát hiện sâu tự lan truyền khai thác CVE-2026-142748 (CVSS 9.8), lỗi chạy mã từ xa không cần đăng nhập trong ASP.NET. CISA đã đưa lỗi vào KEV và ghi nhận có ransomware dùng nó. Máy chủ IIS cần vá ngay.",
+   "org": "Microsoft",
+   "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+   "source": "The Hacker News",
+   "published": "2026-12-15",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "web",
+    "windows",
+    "kev"
+   ],
+   "urgent": false,
+   "score": 95
+  },
+  {
+   "id": "498ea7d44201",
    "cat": "job",
    "region": "vn",
-   "title": "Chuyên viên giám sát an ninh thông tin tại Bảo Kim (Hà Nội)",
-   "summary": "Giám sát và xác minh cảnh báo từ SIEM, firewall, máy chủ, phối hợp SOC 24/7 để phân loại sự kiện có dấu hiệu tấn công. Yêu cầu 2 năm kinh nghiệm. Hạn nộp 17/12/2026.",
-   "org": "Công ty CP Thương mại Điện tử Bảo Kim",
-   "url": "https://www.topcv.vn/viec-lam/chuyen-vien-giam-sat-an-ninh-thong-tin/2360432.html",
-   "source": "TopCV",
+   "title": "Cyber Security Intern tại Noventiq Việt Nam (Hà Nội)",
+   "summary": "Thực tập mảng red team: nghiên cứu vượt EDR, viết công cụ red team và phân tích malware. Cần Python tốt, biết C/C++ cơ bản. Hạn nộp 01/01/2027.",
+   "org": "Noventiq Vietnam",
+   "url": "https://vn.joboko.com/viec-lam-cyber-security-intern-hn-xvi6796583",
+   "source": "JobOKO",
    "published": "2026-12-15",
-   "deadline": "2026-12-17",
+   "deadline": "2027-01-01",
    "event_date": null,
    "location": "Hà Nội",
-   "level": "junior",
+   "level": "intern",
    "tags": [
-    "soc",
-    "blue-team",
-    "siem"
+    "pentest",
+    "red-team",
+    "malware"
    ],
-   "urgent": true,
-   "score": 72
+   "urgent": false,
+   "score": 94
   },
   {
    "id": "ea789cf16428",
@@ -355,6 +247,51 @@
    "score": 94
   },
   {
+   "id": "320813516779",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên Pentest tại MB Bank (Hà Nội, nhận junior)",
+   "summary": "Pentest web, API, thiết bị IoT/firmware và reverse engineering cho ngân hàng. Cần tối thiểu 1 năm pentest hoặc vượt bài kiểm tra thực hành tương đương, dùng thạo Burp Suite. Tin không ghi hạn nộp.",
+   "org": "MB Bank",
+   "url": "https://itviec.com/it-jobs/chuyen-vien-pentest-penetration-tester-mb-bank-4005",
+   "source": "ITviec",
+   "published": "2026-12-15",
+   "deadline": null,
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "web",
+    "reverse",
+    "iot"
+   ],
+   "urgent": false,
+   "score": 92
+  },
+  {
+   "id": "0d43a4ebc4ef",
+   "cat": "job",
+   "region": "vn",
+   "title": "Nhân viên giám sát ATTT (SOC Tier 1) tại Viettel Cyber Security (Hà Nội)",
+   "summary": "Tin thứ hai của VCS cho SOC Tier 1: xử lý cảnh báo SOC, rà soát thành phần mã độc trên SIEM, SOAR, EDR, WAF. Yêu cầu từ 1 năm xử lý cảnh báo SOC, ưu tiên CEH hoặc Security+. Hạn nộp 30/01/2027.",
+   "org": "Viettel Cyber Security (VCS)",
+   "url": "https://www.topcv.vn/viec-lam/nhan-vien-giam-sat-an-toan-thong-tin-soc-tier-1/2378656.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-30",
+   "event_date": null,
+   "location": "Hà Nội, TP.HCM",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "malware"
+   ],
+   "urgent": false,
+   "score": 92
+  },
+  {
    "id": "fbb3d4d676d9",
    "cat": "job",
    "region": "vn",
@@ -376,6 +313,49 @@
    ],
    "urgent": false,
    "score": 92
+  },
+  {
+   "id": "b7081fa88bd0",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Analyst tại CMC Cyber Security (Hà Nội)",
+   "summary": "Giám sát 24/7 theo ca, phân tích sơ bộ và tiền xử lý sự cố, báo cáo cho khách hàng. Yêu cầu từ 1 năm kinh nghiệm, dùng SIEM, EDR, NDR, đọc log, phân tích IOC/IOA theo MITRE ATT&CK. Hạn nộp 10/01/2027.",
+   "org": "CMC Cyber Security",
+   "url": "https://www.topcv.vn/viec-lam/soc-analyst/2377884.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-10",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 90
+  },
+  {
+   "id": "3b8783463a25",
+   "cat": "job",
+   "region": "vn",
+   "title": "Thực tập sinh Embedded & IoT Security tại Vietsol (Hà Nội)",
+   "summary": "Dựng bench test thiết bị embedded, hỗ trợ team pentest lấy firmware, phân tích tĩnh bằng binwalk, Ghidra, fuzz. Nhận sinh viên năm 3 trở lên hoặc mới tốt nghiệp, biết Linux, Python/Bash, UART/SPI. Hạn nộp 09/01/2027.",
+   "org": "Vietsol",
+   "url": "https://www.topcv.vn/viec-lam/embedded-iot-security-intern/2377126.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-09",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "intern",
+   "tags": [
+    "pentest",
+    "reverse",
+    "linux"
+   ],
+   "urgent": false,
+   "score": 90
   },
   {
    "id": "ad66ea54e06b",
@@ -578,6 +558,27 @@
    "score": 86
   },
   {
+   "id": "9134d72be246",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Analyst Tier 1 tại NTT DATA (Gia Lâm, Hà Nội)",
+   "summary": "Giám sát cảnh báo SIEM, phân loại rồi chuyển sự cố lên Tier 2/3 theo quy trình. Tin ghi 2–3 năm kinh nghiệm nhưng nhận cả sinh viên mới tốt nghiệp giỏi. Hạn nộp 26/12.",
+   "org": "NTT DATA",
+   "url": "https://vn.joboko.com/viec-lam-soc-analyst-tier-1-gia-lam-hanoi-xvi6800688",
+   "source": "JobOKO",
+   "published": "2026-12-15",
+   "deadline": "2026-12-26",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 85
+  },
+  {
    "id": "51f99f596e15",
    "cat": "job",
    "region": "vn",
@@ -747,6 +748,28 @@
    ],
    "urgent": false,
    "score": 74
+  },
+  {
+   "id": "cf7688fbd36e",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên giám sát an ninh thông tin tại Bảo Kim (Hà Nội)",
+   "summary": "Giám sát và xác minh cảnh báo từ SIEM, firewall, máy chủ, phối hợp SOC 24/7 để phân loại sự kiện có dấu hiệu tấn công. Yêu cầu 2 năm kinh nghiệm. Hạn nộp 17/12/2026.",
+   "org": "Công ty CP Thương mại Điện tử Bảo Kim",
+   "url": "https://www.topcv.vn/viec-lam/chuyen-vien-giam-sat-an-ninh-thong-tin/2360432.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-17",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "siem"
+   ],
+   "urgent": false,
+   "score": 72
   },
   {
    "id": "1f785d376082",
