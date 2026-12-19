@@ -1,30 +1,7 @@
 {
  "version": 1,
- "updated": "2026-12-18T20:47:32+07:00",
+ "updated": "2026-12-19T12:14:34+07:00",
  "items": [
-  {
-   "id": "99641db4fb5d",
-   "cat": "job",
-   "region": "vn",
-   "title": "Chuyên viên ATTT (DFIR, phân tích mã độc) tại Viettel Solutions (Hà Nội)",
-   "summary": "Điều tra, xử lý sự cố ATTT (mã độc, APT, rò rỉ dữ liệu), thu thập chứng cứ số, phân tích mã độc, viết playbook. ITviec ghi nhận fresher nhưng yêu cầu tối thiểu 1 năm IR, forensics hoặc malware analysis, TOEIC 550+. Tin không ghi hạn nộp.",
-   "org": "Viettel Solutions (Viettel Group)",
-   "url": "https://itviec.com/it-jobs/viettel-solutions-an-toan-thong-tin-viettel-group-1110",
-   "source": "ITviec",
-   "published": "2026-12-16",
-   "deadline": null,
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "dfir",
-    "malware",
-    "reverse",
-    "blue-team"
-   ],
-   "urgent": true,
-   "score": 94
-  },
   {
    "id": "11e412859e0d",
    "cat": "job",
@@ -47,6 +24,29 @@
    ],
    "urgent": true,
    "score": 93
+  },
+  {
+   "id": "1dc06b6d3322",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Analyst (tiêu đề ghi Lead) tại 3AS (Hà Nội)",
+   "summary": "Giám sát SIEM/EDR theo ca 24/7, phân loại cảnh báo, xử lý sự cố theo playbook, threat hunting và compromise assessment. Yêu cầu 1–3 năm SOC hoặc IT security, có xét sinh viên mới tốt nghiệp có lab hoặc CTF tốt. Hạn nộp 23/12/2026.",
+   "org": "3AS (Công ty CP Đầu tư Công nghệ & Đổi mới Việt)",
+   "url": "https://www.topcv.vn/viec-lam/soc-analyst-lead/2364102.html",
+   "source": "TopCV",
+   "published": "2026-12-19",
+   "deadline": "2026-12-23",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "fresher",
+   "tags": [
+    "soc",
+    "blue-team",
+    "dfir",
+    "ai"
+   ],
+   "urgent": true,
+   "score": 90
   },
   {
    "id": "0be528291670",
@@ -137,27 +137,6 @@
    "score": 80
   },
   {
-   "id": "a5f77118fa51",
-   "cat": "talent",
-   "region": "intl",
-   "title": "Synchrony Infosec University Hackathon 2026: thi cá nhân, hạn đăng ký 18/12",
-   "summary": "CTF online chỉ cho cá nhân, kéo dài từ 7h ngày 20/12/2026 đến 7h ngày 03/01/2027 (giờ VN). Hạn đăng ký 18/12.",
-   "org": null,
-   "url": "https://ctftime.org/event/3537",
-   "source": "CTFtime",
-   "published": "2026-12-15",
-   "deadline": "2026-12-18",
-   "event_date": "2026-12-20",
-   "location": null,
-   "level": null,
-   "tags": [
-    "ctf"
-   ],
-   "urgent": true,
-   "score": 78,
-   "image": "https://ctftime.org/media/cache/86/cf/86cf7bada7f970396355bfc901ad66c1.png"
-  },
-  {
    "id": "077b59b0188f",
    "cat": "job",
    "region": "vn",
@@ -202,6 +181,29 @@
    ],
    "urgent": false,
    "score": 95
+  },
+  {
+   "id": "99641db4fb5d",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên ATTT (DFIR, phân tích mã độc) tại Viettel Solutions (Hà Nội)",
+   "summary": "Điều tra, xử lý sự cố ATTT (mã độc, APT, rò rỉ dữ liệu), thu thập chứng cứ số, phân tích mã độc, viết playbook. ITviec ghi nhận fresher nhưng yêu cầu tối thiểu 1 năm IR, forensics hoặc malware analysis, TOEIC 550+. Tin không ghi hạn nộp.",
+   "org": "Viettel Solutions (Viettel Group)",
+   "url": "https://itviec.com/it-jobs/viettel-solutions-an-toan-thong-tin-viettel-group-1110",
+   "source": "ITviec",
+   "published": "2026-12-16",
+   "deadline": null,
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "dfir",
+    "malware",
+    "reverse",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 94
   },
   {
    "id": "498ea7d44201",
@@ -579,6 +581,28 @@
    "score": 85
   },
   {
+   "id": "c0a3318cf772",
+   "cat": "job",
+   "region": "vn",
+   "title": "Security Monitoring Engineer (SOC/SIEM, ELK) tại Bảo Kim (Hà Nội)",
+   "summary": "Giám sát, phân tích cảnh báo từ SIEM, firewall, máy chủ; phối hợp SOC thuê ngoài và săn tìm mối đe doạ. Cấp Junior, yêu cầu tối thiểu 2 năm SOC hoặc security monitoring, có kinh nghiệm SIEM (ưu tiên ELK). Tin không ghi hạn nộp.",
+   "org": "Công ty CP Thương mại Điện tử Bảo Kim",
+   "url": "https://itviec.com/it-jobs/security-monitoring-engineer-soc-siem-elk-firewall-cong-ty-co-phan-thuong-mai-dien-tu-bao-kim-0204",
+   "source": "ITviec",
+   "published": "2026-12-12",
+   "deadline": null,
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "siem"
+   ],
+   "urgent": false,
+   "score": 84
+  },
+  {
    "id": "51f99f596e15",
    "cat": "job",
    "region": "vn",
@@ -662,6 +686,27 @@
    ],
    "urgent": false,
    "score": 78
+  },
+  {
+   "id": "a5f77118fa51",
+   "cat": "talent",
+   "region": "intl",
+   "title": "Synchrony Infosec University Hackathon 2026: thi cá nhân, hạn đăng ký 18/12",
+   "summary": "CTF online chỉ cho cá nhân, kéo dài từ 7h ngày 20/12/2026 đến 7h ngày 03/01/2027 (giờ VN). Hạn đăng ký 18/12.",
+   "org": null,
+   "url": "https://ctftime.org/event/3537",
+   "source": "CTFtime",
+   "published": "2026-12-15",
+   "deadline": "2026-12-18",
+   "event_date": "2026-12-20",
+   "location": null,
+   "level": null,
+   "tags": [
+    "ctf"
+   ],
+   "urgent": false,
+   "score": 78,
+   "image": "https://ctftime.org/media/cache/86/cf/86cf7bada7f970396355bfc901ad66c1.png"
   },
   {
    "id": "765dd1da5ce5",
