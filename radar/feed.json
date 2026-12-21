@@ -1,7 +1,28 @@
 {
  "version": 1,
- "updated": "2026-12-21T15:43:30+07:00",
+ "updated": "2026-12-21T20:46:47+07:00",
  "items": [
+  {
+   "id": "39c7c5eb3fa9",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên vận hành bảo mật (giám sát SIEM) tại FPT Telecom (Hà Nội)",
+   "summary": "Giám sát an ninh mạng 24/7 qua SIEM, phân tích cảnh báo từ IDS/IPS, firewall, endpoint, xử lý ban đầu và phối hợp SOC Tier 2/3 theo playbook. Yêu cầu tốt nghiệp ngành ATTT, từ 6 tháng dùng công cụ giám sát (Splunk, SIEM, SOAR…). Hạn nộp 20/01/2027.",
+   "org": "FPT Telecom (Công ty CP Viễn thông FPT)",
+   "url": "https://www.topcv.vn/brand/fpt-telecom/tuyen-dung/chuyen-vien-van-hanh-bao-mat-j2383835.html",
+   "source": "TopCV",
+   "published": "2026-12-21",
+   "deadline": "2027-01-20",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team"
+   ],
+   "urgent": true,
+   "score": 92
+  },
   {
    "id": "1dc06b6d3322",
    "cat": "job",
