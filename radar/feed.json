@@ -1,30 +1,7 @@
 {
  "version": 1,
- "updated": "2026-12-19T12:14:34+07:00",
+ "updated": "2026-12-21T15:43:30+07:00",
  "items": [
-  {
-   "id": "11e412859e0d",
-   "cat": "job",
-   "region": "vn",
-   "title": "Junior AppSec Engineer (pentest Web & API) tại Aladin (Hà Nội)",
-   "summary": "Kiểm thử bảo mật web và REST/GraphQL API theo OWASP Top 10, dùng Burp Suite/ZAP, hỗ trợ đánh giá mobile và mã nguồn. Cần 6 tháng–1,5 năm kinh nghiệm AppSec/pentest, nắm OAuth2, JWT. Hạn nộp 16/01/2027.",
-   "org": "Công ty Cổ phần Công nghệ Aladin",
-   "url": "https://www.topcv.vn/viec-lam/junior-appsec-engineer-pentest-web-api/2381827.html",
-   "source": "TopCV",
-   "published": "2026-12-17",
-   "deadline": "2027-01-16",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "appsec",
-    "pentest",
-    "web",
-    "api"
-   ],
-   "urgent": true,
-   "score": 93
-  },
   {
    "id": "1dc06b6d3322",
    "cat": "job",
@@ -49,115 +26,27 @@
    "score": 90
   },
   {
-   "id": "0be528291670",
+   "id": "a67e5e3b00d6",
    "cat": "job",
    "region": "vn",
-   "title": "Đánh giá an toàn thông tin (quét lỗ hổng, pentest) tại ETC (Hà Nội)",
-   "summary": "Quét lỗ hổng định kỳ cho web, mobile, API và máy chủ theo OWASP, hỗ trợ pentest mức cơ bản đến trung bình dưới hướng dẫn của senior. Yêu cầu từ 1 năm kinh nghiệm, biết Java, Python hoặc JavaScript. Hạn nộp 31/12/2026.",
-   "org": "Công ty Cổ phần Hệ thống Công nghệ ETC",
-   "url": "https://www.topcv.vn/viec-lam/danh-gia-an-toan-thong-tin/2201790.html",
-   "source": "TopCV",
-   "published": "2026-12-17",
-   "deadline": "2026-12-31",
+   "title": "Chuyên viên an ninh bảo mật CNTT (Junior) tại ngân hàng VRB (Hà Nội)",
+   "summary": "Quản trị, giám sát và vận hành hệ thống bảo mật của VRB, đánh giá rủi ro ATTT, tham gia điều tra và xử lý sự cố an ninh mạng. Cần hiểu Firewall, IDS/IPS, SIEM, Endpoint Security và kỹ thuật kiểm thử, khai thác lỗ hổng; tiếng Anh B1. Tin không ghi hạn nộp.",
+   "org": "VRB",
+   "url": "https://itviec.com/it-jobs/chuyen-vien-chuyen-vien-an-ninh-bao-mat-cntt-security-vrb-1330",
+   "source": "ITviec",
+   "published": "2026-12-21",
+   "deadline": null,
    "event_date": null,
    "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "pentest",
-    "web"
-   ],
-   "urgent": true,
-   "score": 90
-  },
-  {
-   "id": "63ac641e1070",
-   "cat": "job",
-   "region": "vn",
-   "title": "Penetration Tester tại Viettel Cyber Security (Hà Nội, onboard sau Tết)",
-   "summary": "Pentest web, API và đánh giá ATTT cho ứng dụng khách hàng, viết báo cáo CVSS kèm PoC. Yêu cầu 2–7 năm pentest, hiểu các lỗ hổng dẫn tới RCE, pentest blackbox. Hạn nộp 28/02/2027.",
-   "org": "Viettel Cyber Security (VCS)",
-   "url": "https://www.topcv.vn/viec-lam/penetration-tester-open-onboard-sau-tet/2380839.html",
-   "source": "TopCV",
-   "published": "2026-12-17",
-   "deadline": "2027-02-28",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "pentest",
-    "web",
-    "red-team"
-   ],
-   "urgent": true,
-   "score": 86
-  },
-  {
-   "id": "b38706aeed32",
-   "cat": "job",
-   "region": "vn",
-   "title": "Cyber Security Officer (AppSec, Secure SDLC) tại Viettel Cyber Security (Hà Nội)",
-   "summary": "Xây dựng quy trình Secure SDLC, phân tích thay đổi hệ thống để tìm rủi ro và đề xuất yêu cầu bảo mật, theo dõi Security QA. Yêu cầu từ 2 năm AppSec, Secure SDLC hoặc pentest, nắm OWASP Top 10, đọc được mã nguồn. Hạn nộp 31/01/2027.",
-   "org": "Viettel Cyber Security (VCS)",
-   "url": "https://www.topcv.vn/viec-lam/cyber-security-officer-chuyen-vien-an-toan-thong-tin-noi-bo/2365744.html",
-   "source": "TopCV",
-   "published": "2026-12-17",
-   "deadline": "2027-01-31",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "appsec",
-    "web",
-    "pentest"
-   ],
-   "urgent": true,
-   "score": 82
-  },
-  {
-   "id": "b1a34b3cd0bf",
-   "cat": "job",
-   "region": "vn",
-   "title": "Chuyên viên bảo mật ATTT (SIEM, endpoint, pentest) tại Ngân hàng Bảo Việt (Hà Nội)",
-   "summary": "Vận hành SIEM, giám sát và xử lý sự cố ATTT, quản lý Endpoint Security (mã độc, thất thoát dữ liệu), đánh giá điểm yếu bằng pentest. Tin yêu cầu 2 năm kinh nghiệm, tiếng Anh trình độ C; hạn nộp 17/01/2027.",
-   "org": "Ngân hàng Bảo Việt",
-   "url": "https://www.topcv.vn/viec-lam/chuyen-vien-bao-mat-an-toan-thong-tin/2382563.html",
-   "source": "TopCV",
-   "published": "2026-12-18",
-   "deadline": "2027-01-17",
-   "event_date": null,
-   "location": "Hà Nội, Đắk Lắk",
    "level": "junior",
    "tags": [
     "soc",
     "blue-team",
-    "pentest",
-    "siem"
+    "dfir",
+    "pentest"
    ],
    "urgent": true,
-   "score": 80
-  },
-  {
-   "id": "077b59b0188f",
-   "cat": "job",
-   "region": "vn",
-   "title": "Kỹ sư bảo mật (Fresher) tại JPROTECH (Hà Đông, Hà Nội)",
-   "summary": "Cài đặt, vận hành hệ thống bảo mật (Database Firewall, IAM, Oracle Cloud Security) và hỗ trợ xử lý sự cố cho khách hàng. Nhận người dưới 1 năm kinh nghiệm, cần nền TCP/IP, firewall, Linux cơ bản, sẵn sàng đi công tác. Hạn nộp 15/01/2027.",
-   "org": "JPROTECH Technology JSC",
-   "url": "https://www.topcv.vn/viec-lam/ky-su-bao-mat-fresher/2123216.html",
-   "source": "TopCV",
-   "published": "2026-12-17",
-   "deadline": "2027-01-15",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "fresher",
-   "tags": [
-    "blue-team",
-    "database-security",
-    "iam",
-    "linux"
-   ],
-   "urgent": true,
-   "score": 72
+   "score": 86
   },
   {
    "id": "97523fa24044",
@@ -249,6 +138,29 @@
    "score": 94
   },
   {
+   "id": "11e412859e0d",
+   "cat": "job",
+   "region": "vn",
+   "title": "Junior AppSec Engineer (pentest Web & API) tại Aladin (Hà Nội)",
+   "summary": "Kiểm thử bảo mật web và REST/GraphQL API theo OWASP Top 10, dùng Burp Suite/ZAP, hỗ trợ đánh giá mobile và mã nguồn. Cần 6 tháng–1,5 năm kinh nghiệm AppSec/pentest, nắm OAuth2, JWT. Hạn nộp 16/01/2027.",
+   "org": "Công ty Cổ phần Công nghệ Aladin",
+   "url": "https://www.topcv.vn/viec-lam/junior-appsec-engineer-pentest-web-api/2381827.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2027-01-16",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "appsec",
+    "pentest",
+    "web",
+    "api"
+   ],
+   "urgent": false,
+   "score": 93
+  },
+  {
    "id": "320813516779",
    "cat": "job",
    "region": "vn",
@@ -315,6 +227,27 @@
    ],
    "urgent": false,
    "score": 92
+  },
+  {
+   "id": "0be528291670",
+   "cat": "job",
+   "region": "vn",
+   "title": "Đánh giá an toàn thông tin (quét lỗ hổng, pentest) tại ETC (Hà Nội)",
+   "summary": "Quét lỗ hổng định kỳ cho web, mobile, API và máy chủ theo OWASP, hỗ trợ pentest mức cơ bản đến trung bình dưới hướng dẫn của senior. Yêu cầu từ 1 năm kinh nghiệm, biết Java, Python hoặc JavaScript. Hạn nộp 31/12/2026.",
+   "org": "Công ty Cổ phần Hệ thống Công nghệ ETC",
+   "url": "https://www.topcv.vn/viec-lam/danh-gia-an-toan-thong-tin/2201790.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2026-12-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "web"
+   ],
+   "urgent": false,
+   "score": 90
   },
   {
    "id": "b7081fa88bd0",
@@ -539,6 +472,28 @@
    "image": "https://www.securityweek.com/wp-content/uploads/2025/11/NPM-code-software-development.jpeg"
   },
   {
+   "id": "63ac641e1070",
+   "cat": "job",
+   "region": "vn",
+   "title": "Penetration Tester tại Viettel Cyber Security (Hà Nội, onboard sau Tết)",
+   "summary": "Pentest web, API và đánh giá ATTT cho ứng dụng khách hàng, viết báo cáo CVSS kèm PoC. Yêu cầu 2–7 năm pentest, hiểu các lỗ hổng dẫn tới RCE, pentest blackbox. Hạn nộp 28/02/2027.",
+   "org": "Viettel Cyber Security (VCS)",
+   "url": "https://www.topcv.vn/viec-lam/penetration-tester-open-onboard-sau-tet/2380839.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2027-02-28",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "web",
+    "red-team"
+   ],
+   "urgent": false,
+   "score": 86
+  },
+  {
    "id": "77c96160e3b7",
    "cat": "job",
    "region": "vn",
@@ -603,6 +558,28 @@
    "score": 84
   },
   {
+   "id": "b38706aeed32",
+   "cat": "job",
+   "region": "vn",
+   "title": "Cyber Security Officer (AppSec, Secure SDLC) tại Viettel Cyber Security (Hà Nội)",
+   "summary": "Xây dựng quy trình Secure SDLC, phân tích thay đổi hệ thống để tìm rủi ro và đề xuất yêu cầu bảo mật, theo dõi Security QA. Yêu cầu từ 2 năm AppSec, Secure SDLC hoặc pentest, nắm OWASP Top 10, đọc được mã nguồn. Hạn nộp 31/01/2027.",
+   "org": "Viettel Cyber Security (VCS)",
+   "url": "https://www.topcv.vn/viec-lam/cyber-security-officer-chuyen-vien-an-toan-thong-tin-noi-bo/2365744.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2027-01-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "appsec",
+    "web",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 82
+  },
+  {
    "id": "51f99f596e15",
    "cat": "job",
    "region": "vn",
@@ -622,6 +599,29 @@
    ],
    "urgent": false,
    "score": 82
+  },
+  {
+   "id": "b1a34b3cd0bf",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên bảo mật ATTT (SIEM, endpoint, pentest) tại Ngân hàng Bảo Việt (Hà Nội)",
+   "summary": "Vận hành SIEM, giám sát và xử lý sự cố ATTT, quản lý Endpoint Security (mã độc, thất thoát dữ liệu), đánh giá điểm yếu bằng pentest. Tin yêu cầu 2 năm kinh nghiệm, tiếng Anh trình độ C; hạn nộp 17/01/2027.",
+   "org": "Ngân hàng Bảo Việt",
+   "url": "https://www.topcv.vn/viec-lam/chuyen-vien-bao-mat-an-toan-thong-tin/2382563.html",
+   "source": "TopCV",
+   "published": "2026-12-18",
+   "deadline": "2027-01-17",
+   "event_date": null,
+   "location": "Hà Nội, Đắk Lắk",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "pentest",
+    "siem"
+   ],
+   "urgent": false,
+   "score": 80
   },
   {
    "id": "6c01c4b3516c",
@@ -793,6 +793,29 @@
    ],
    "urgent": false,
    "score": 74
+  },
+  {
+   "id": "077b59b0188f",
+   "cat": "job",
+   "region": "vn",
+   "title": "Kỹ sư bảo mật (Fresher) tại JPROTECH (Hà Đông, Hà Nội)",
+   "summary": "Cài đặt, vận hành hệ thống bảo mật (Database Firewall, IAM, Oracle Cloud Security) và hỗ trợ xử lý sự cố cho khách hàng. Nhận người dưới 1 năm kinh nghiệm, cần nền TCP/IP, firewall, Linux cơ bản, sẵn sàng đi công tác. Hạn nộp 15/01/2027.",
+   "org": "JPROTECH Technology JSC",
+   "url": "https://www.topcv.vn/viec-lam/ky-su-bao-mat-fresher/2123216.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2027-01-15",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "fresher",
+   "tags": [
+    "blue-team",
+    "database-security",
+    "iam",
+    "linux"
+   ],
+   "urgent": false,
+   "score": 72
   },
   {
    "id": "cf7688fbd36e",
