@@ -56,8 +56,8 @@ App không chặn được việc vào Cài đặt bấm **Buộc dừng**, gỡ
 Một tác vụ Claude chạy trên cloud 3 lượt mỗi ngày (5h30, 12h30, 21h30), làm theo `radar/AGENT_PROMPT.md`:
 
 1. Tìm tin mới từ các nguồn đã kiểm tra, ghi vào `radar/feed.json`, chạy `tools/validate_radar.py` rồi push.
-2. Lượt 7h và 21h viết thêm bản tóm tắt (gửi qua email).
-3. Lượt 22h soạn bài học mới vào `questions/lessons.json`, chạy `tools/validate_lessons.py --daily`.
+2. Lượt 5h30 và 21h30 viết thêm bản tóm tắt các tin mới.
+3. Lượt 21h30 soạn bài học mới vào `questions/lessons.json`, chạy `tools/validate_lessons.py --daily`.
 
 App tải cả hai file qua raw.githubusercontent.com mỗi giờ và mỗi lần mở app. Mất mạng hay file mới bị hỏng thì app dùng bản đã lưu lần trước. Push dữ liệu không làm build lại APK.
 
