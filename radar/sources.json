@@ -1,0 +1,1478 @@
+{
+ "updated": "2026-12-22T12:45:48+07:00",
+ "status": {
+  "The Hacker News": 13,
+  "SecurityWeek": 10,
+  "The Record": 5,
+  "Help Net Security": 10,
+  "Krebs on Security": 1,
+  "SANS ISC": 3,
+  "Unit 42": 1,
+  "VnExpress Công nghệ": 0,
+  "VietNamNet Công nghệ": 0,
+  "BleepingComputer (Google News)": 41,
+  "Báo Việt Nam (Google News)": 100,
+  "We Work Remotely": 8,
+  "CTFtime": 16
+ },
+ "ctf": [
+  {
+   "title": "Operacion Carbon 2026",
+   "url": "https://ctftime.org/event/3540/",
+   "start": "2026-12-25T15:00+07:00",
+   "finish": "2026-12-28T05:59+07:00",
+   "format": "Jeopardy",
+   "weight": 0,
+   "onsite": false,
+   "restrictions": "Individual",
+   "text": "60-hour online CTF where all twelve challenges are AI security: LLMs, agents and AI applications as part of the vulnerability chain. Open to players from Spain. Platform in English and Spanish."
+  },
+  {
+   "title": "idktheCTF 2026",
+   "url": "https://ctftime.org/event/3429/",
+   "start": "2026-12-26T08:00+07:00",
+   "finish": "2026-12-28T11:59+07:00",
+   "format": "Jeopardy",
+   "weight": 0.0,
+   "onsite": false,
+   "restrictions": "Open",
+   "text": "Having had an EPIC run in 2026, idktheflag is proud to present our first CTF to wrap up the year! idktheCTF 2026 is an international, online Jeopardy-style cybersecurity competition open to participants of all skill levels, with no team size limit. OVER $39,800 IN ESTIMATED PRIZE VALUE! Compete acro"
+  },
+  {
+   "title": "BYPASS CTF 2026–27 Qualifiers",
+   "url": "https://ctftime.org/event/3548/",
+   "start": "2026-12-26T12:00+07:00",
+   "finish": "2026-12-28T00:00+07:00",
+   "format": "Jeopardy",
+   "weight": 0.0,
+   "onsite": false,
+   "restrictions": "Open",
+   "text": "BYPASS CTF 2026–27 is a cybersecurity Capture the Flag competition hosted by Army Institute of Technology (AIT), Pune, India. Round 1: Online qualifier — 36 hours, 26–27 December 2026. Worldwide online participation for solo competitors or teams of up to two. Jeopardy-style categories include web se"
+  },
+  {
+   "title": "pothloe CTF 2026",
+   "url": "https://ctftime.org/event/3516/",
+   "start": "2026-12-28T03:00+07:00",
+   "finish": "2026-12-30T03:00+07:00",
+   "format": "Jeopardy",
+   "weight": 0.0,
+   "onsite": false,
+   "restrictions": "Open",
+   "text": "TODO --- Infra sponsored by goo.gle/ctfsponsorship"
+  },
+  {
+   "title": "AutoReply CTF 2026",
+   "url": "https://ctftime.org/event/3547/",
+   "start": "2026-12-28T16:00+07:00",
+   "finish": "2026-12-29T16:00+07:00",
+   "format": "Jeopardy",
+   "weight": 0,
+   "onsite": false,
+   "restrictions": "Individual",
+   "text": "# AutoReply CTF 2026 AutoReply CTF is a 24 - hour Jeopardy-style cybersecurity competition designed to challenge participants' technical skills, creativity, and problem-solving abilities through a variety of engaging challenges. **Challenge Categories:** - Web Exploitation - Digital Forensics (DFIR)"
+  },
+  {
+   "title": "THE FINAL EXPLOIT CTF 2026- QUALIFIERS",
+   "url": "https://ctftime.org/event/3511/",
+   "start": "2026-12-29T19:00+07:00",
+   "finish": "2026-12-31T19:00+07:00",
+   "format": "Jeopardy",
+   "weight": 0.0,
+   "onsite": false,
+   "restrictions": "Open",
+   "text": "THE FINAL EXPLOIT CTF 2026 ━━━━━━━━━━━━━━━━━━━━━━━━ $5,000,000+ IN VOUCHERS & REWARDS Aiming to deliver the largest voucher pool in the history of CTF competitions, cybersecurity conferences, and hackathons worldwide. ━━━━━━━━━━━━━━━━━━━━━━━━ • $5 MILLION+ in exclusive rewards. • 100+ global sponsor"
+  },
+  {
+   "title": "GaianSpace Perihelion CTF 2027",
+   "url": "https://ctftime.org/event/3492/",
+   "start": "2027-01-03T01:00+07:00",
+   "finish": "2027-01-04T01:00+07:00",
+   "format": "Jeopardy",
+   "weight": 25.0,
+   "onsite": false,
+   "restrictions": "Open",
+   "text": "GaianSpace CTF, hosted by GaianSpace! Challenges to secure ground and space systems through Web, Pwn, Forensics, Reverse, Network, Crypto and more. Varied difficulties ensure fun for all skill levels. Hack the cosmos with us! Location: Online Event format: Jeopardy Event start datetime: 2027.01.02 6"
+  },
+  {
+   "title": "BearcatCTF 2027",
+   "url": "https://ctftime.org/event/3542/",
+   "start": "2027-01-07T00:00+07:00",
+   "finish": "2027-01-08T00:00+07:00",
+   "format": "Jeopardy",
+   "weight": 0.0,
+   "onsite": false,
+   "restrictions": "Open",
+   "text": "This is Cyber@UC's fourth year running this cybersecurity CTF competition and we are excited for what is planned this year. We have a range of challenges suitable for all skill levels. We encourage beginners as well as hardcore competitors to participate. The event is held online, but you can choose"
+  },
+  {
+   "title": "UofTCTF 2027",
+   "url": "https://ctftime.org/event/3508/",
+   "start": "2027-01-09T07:00+07:00",
+   "finish": "2027-01-11T07:00+07:00",
+   "format": "Jeopardy",
+   "weight": 50.0,
+   "onsite": false,
+   "restrictions": "Open",
+   "text": "UofTCTF 2027 is the annual capture-the-flag competition organized by the UofTCTF team. This year’s event will take place online from January 8, 2027, at 7:00 PM EST to January 10, 2027, at 7:00 PM EST. It will be a jeopardy-style CTF with classic categories like web, pwn, crypto, rev, forensics, and"
+  },
+  {
+   "title": "New Year CTF 2027",
+   "url": "https://ctftime.org/event/3549/",
+   "start": "2027-01-09T16:00+07:00",
+   "finish": "2027-01-10T16:00+07:00",
+   "format": "Jeopardy",
+   "weight": 29.68,
+   "onsite": false,
+   "restrictions": "Open",
+   "text": "The New Year's CTF 2027, organized by the Beavers0 team from Grodno State University in Belarus, is a competition that has already become a tradition for many. This year, for the first time, the competition will consist of two stages: the Jeopardy CTF (qualifying stage) and an offline incident respo"
+  },
+  {
+   "title": "JordanSec CTF 2027",
+   "url": "https://ctftime.org/event/3514/",
+   "start": "2027-01-15T19:00+07:00",
+   "finish": "2027-01-16T19:00+07:00",
+   "format": "Jeopardy",
+   "weight": 0.0,
+   "onsite": false,
+   "restrictions": "Open",
+   "text": "JordanSec CTF 2027 | Online Qualifiers Get ready for JordanSec CTF, an international cybersecurity competition organized by JordanSec, Jordan's #1 cybersecurity team. Experience challenging real-world scenarios, realistic attack simulations, and advanced challenges designed to push your skills to th"
+  },
+  {
+   "title": "Entropy CTF",
+   "url": "https://ctftime.org/event/3544/",
+   "start": "2027-01-16T19:00+07:00",
+   "finish": "2027-01-17T19:00+07:00",
+   "format": "Jeopardy",
+   "weight": 0.0,
+   "onsite": false,
+   "restrictions": "Open",
+   "text": "Entropy CTF is a Jeopardy-style, team-based Capture The Flag competition organized by Rare Byte Hub. It features challenges in web exploitation, cryptography, reverse engineering, forensics, miscellaneous and more, with difficulty levels ranging from beginner-friendly to advanced, so players of ever"
+  },
+  {
+   "title": "Black Owl 2027 - Parcours initié",
+   "url": "https://ctftime.org/event/3546/",
+   "start": "2027-01-16T19:30+07:00",
+   "finish": "2027-01-16T23:30+07:00",
+   "format": "Jeopardy",
+   "weight": 0.0,
+   "onsite": true,
+   "restrictions": "Open",
+   "text": "Black Owl is a 4-hour onsite Jeopardy CTF organized by Polybreach, the cybersecurity student association of Polytech Dijon (France). The 2027 edition is the third one and welcomes 250 players in teams of 4. Two tracks are available: Beginner and Advanced. Challenges cover web, crypto, forensics, rev"
+  },
+  {
+   "title": "QUESTCON CTF 2027",
+   "url": "https://ctftime.org/event/3545/",
+   "start": "2027-01-23T11:30+07:00",
+   "finish": "2027-01-24T11:30+07:00",
+   "format": "Jeopardy",
+   "weight": 0.0,
+   "onsite": false,
+   "restrictions": "Open",
+   "text": "ENTER THE QUEST. MASTER THE DIGITAL FRONTIER. QUESTCON CTF 2027 is a 24-hour international online Jeopardy-style Capture The Flag competition organized by the OWASP Student Chapter, PCCoE, Pune, India. The competition is open to cybersecurity enthusiasts worldwide, from beginners to experienced play"
+  },
+  {
+   "title": "SecurITy Challenge - VianuCTF 2026 Finals",
+   "url": "https://ctftime.org/event/3525/",
+   "start": "2027-01-23T16:00+07:00",
+   "finish": "2027-01-23T16:00+07:00",
+   "format": "Jeopardy",
+   "weight": 0,
+   "onsite": true,
+   "restrictions": "Individual",
+   "text": "This is the FINALS of the SecurITy Challenge – VianuCTF 2026. To qualify to the finals, participants need to be top30 in their category at the qualifiers: https://app.cyber-edu.co/competition/security-challenge-2026 SecurITy Challenge – VianuCTF 2026 is a cybersecurity competition for students, orga"
+  },
+  {
+   "title": "Rawstrix CTF 2027",
+   "url": "https://ctftime.org/event/3530/",
+   "start": "2027-01-26T11:30+07:00",
+   "finish": "2027-01-27T11:30+07:00",
+   "format": "Jeopardy",
+   "weight": 0.0,
+   "onsite": false,
+   "restrictions": "Open",
+   "text": "Rawstrix CTF 2027, Republic Day Edition. A free, international, 24-hour online Jeopardy CTF organised by Rawstrix (RAWSTRIX PRIVATE LIMITED), Ahmedabad, India. Solo or teams of up to 4, open to players from every country. Categories: web, pwn, crypto, reverse, forensics, OSINT, misc, stego, network,"
+  }
+ ],
+ "items": [
+  {
+   "source": "Help Net Security",
+   "title": "Product showcase: Certo AntiSpy checks for spyware and security slip-ups",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/product-showcase-certo-antispy/",
+   "published": "2026-12-22T12:30+07:00",
+   "text": "Certo AntiSpy, developed by Certo Software, is a mobile security app designed to identify potential signs of compromise, assess device settings and protect personal information. It is available for iOS, iPadOS and Android, with companion software for Windows PC and Mac that supports deeper scans of Apple devices. Device security scanning The Home screen provides access to two scanning options: Quick Scan and Deep Scan. My Quick Scan returned zero issues. Certo found no known … More → The post Product showcase: Certo AntiSpy checks for spyware and security slip-ups appeared first on Help Net Security .",
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/21141754/certo-antispy.webp"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Bài 3: Hành lang pháp lý tạo cơ sở vững chắc bảo vệ an ninh quốc gia - Vietnam.vn",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQaUJnbGZkci1sN0kwZHlUNURxbmtTQUFZTEJmWmNoNE0wdmdlSVJfN1F0Z19WdWxNSC12NXRNSHluU2stTHloSVRsd0RZRHB1VWtfbmpMMnlsazY3YnFoSHVTdTZzdDV0bERjYXBRbEpEQ3N4NVVFcnhFQ1RXdWFxRDFlN25HczByemhwdU1lMGx2TnNr?oc=5",
+   "published": "2026-12-22T12:13+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Help Net Security",
+   "title": "Cybersecurity jobs available right now: December 22, 2026",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/cybersecurity-jobs-available-right-now-december-22-2026/",
+   "published": "2026-12-22T12:00+07:00",
+   "text": "AI Red Teamer, Cybersecurity Handshake | USA | Remote – View job details As an AI Red Teamer, Cybersecurity, you will design adversarial prompts and evaluate AI model responses across the cyber kill chain, assessing technical accuracy, real-world exploitability, and potential harm. You will test dual-use boundaries, simulate attacker personas and multi-step attack scenarios, and develop cybersecurity-specific evaluation frameworks. Cyber Security Specialist Confidentiel | UAE | On-site – View job details As a Cyber Security … More → The post Cybersecurity jobs available right now: December 22, 2026 appeared first on Help Net Security .",
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2024/03/11140410/cybersecurity_jobs-4-1500.webp"
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "- BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbk1YVWx3TWd2WHRDaVBQczFyRjFTc200LU45YmxydHlOanBGaUw4MWltNFZxYlRzOWtpdEg1SEZDUjl4TGRYWDQ1b0E1RjgxY2l5blMwWnNMcFZJQjI0cWZKZXNmOVc0ek0xVXFsUWVaR21kTUpXS29Jank5Y2tkSUdPemVKWmpOOHc?oc=5",
+   "published": "2026-12-22T11:14+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Cục An ninh mạng lan tỏa tinh thần “Ba nhất” qua ngày hội hiến máu “Giọt máu nghĩa tình” - Viện Huyết học - Truyền máu Trung ương",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTmdsUkdHTkZhT21fNXRVQk93NFlWS0dfeVFSSlFveWFyeFNzMW5nWk5lVC1BaXFaOXlDd2FodndVcVNPVlpmdVZIZFc1bXZCRFFRZE5hME1oYTVGbXpNM3MxQVQxLVFWUWFOeURLMU9vazhDOTlidGpFdmVHXzZNeHFVTjJoVzFlNmx0UG4xT1ZEZ0k2ZV8xYTFZeGs1ZU83RXZMam9rNVlmamZZLXc?oc=5",
+   "published": "2026-12-22T11:09+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Bài cuối: Cộng đồng trách nhiệm trong xây dựng môi trường số lành mạnh - Vietnam.vn",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOaVl2ZWRma2NuWVFXRTZlNGMtNEN3SG44TkxOZGhqbmIzcTNseHoyTEJGMkVJaUVmZkdWVk92bTQ4VWl4cU1SNmtrNE1lUDFPNEU3bkRlZGI0TXV4UkgwTGs1eFYyVUZkd0xrRk03WnhkRG9ISTFONk5IdkxGWlBQY3kyMGZlMHpXb0FreG9hME1wb09yVy1n?oc=5",
+   "published": "2026-12-22T11:04+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "We Work Remotely",
+   "title": "Ping Identity: Staff Site Reliability Engineer",
+   "url": "https://weworkremotely.com/remote-jobs/ping-identity-staff-site-reliability-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
+   "published": "2026-12-22T11:00+07:00",
+   "text": "Headquarters: USA - Remote About Ping Identity: At Ping Identity, we believe in making digital experiences both secure and seamless for all users, without compromise. We call this digital freedom. And it's not just something we provide our customers. It's something that inspires our company. People don't come here to join a culture that's built on digital freedom. They come to cultivate it. Our intelligent, cloud identity platform lets people shop, work, bank, and interact wherever and however they want. Without friction. Without fear. While protecting digital identities is at the core of our technology, protecting individual identities is at the core of our culture. We champion every identi",
+   "image": "https://we-work-remotely.imgix.net/logos/0171/7558/logo.gif?ixlib=rails-4.0.0&w=50&h=50&dpr=2&fit=fill&auto=compress"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Gần 5.000 công cụ AI giả mạo phát tán mã độc, đánh cắp mật khẩu người dùng - VnReview",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOV3p5TzlJRm5BRFlITjlWc0x3Q21pZUk1bGJQX0oxU05lZThQTGJqdTNiUk5WUmRxWnNkbUNfdEFrR28ycnFLcGY2M1BLaGFkZXNpNE5IcEZteXNVZzBJX0x5QVJfam5qNVd2Y0FlYXo2Y3lLODRiMHFyQWkxVGZHQWxjUFcyZ1VNalNnVVBiMVZmUnZtcEhiMENnZUJJRHBoWkhObk9BYVpXUmdP?oc=5",
+   "published": "2026-12-22T10:54+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "CEO Microsoft chỉ trích \"các phòng thí nghiệm AI tạo ra khủng hoảng an ninh mạng để trục lợi\" - VnEconomy",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNVVVHc285RlVfcF9iMFB5VWdjVDJFTXR4Yy0xWWlwZzBWVXFUd041MHRNR2dkR2tNQkFUbzZLcUxoQUdDM21VakNaZnh5czNqZkdqbF9FSjVuc1BTTXNNWlpGd1RSYjdmV3lMTW9wQTFvdndidTBva19Dek1nYkFnNnpyWVI3Nm1UaDdtYndNU3VLV1hZZjdnVnd0ZHJWRHZ5Zm5aOTFzdDc0V2hVLTNOS1ZzYUROUTQ?oc=5",
+   "published": "2026-12-22T10:45+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Cơ quan Bưu chính Hoa Kỳ bị sự cố an ninh mạng - VnReview",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPT29hY0lBbGlmYmJ2ZnB5dmE2bHVpcEpVOU12VHRKbU1ZQ1lVSGJiNGFKNXBzbVVzRmo2akg0TkgtU0lRU19vU0RTWmo4VHhtYzN2c25rODZCZlBXUDRTVmJ4aHotaHU4VzZvSGJ6ZDk1cmxJM1MwOUdOOXY1MUo3aEozeG1LQ2Vp?oc=5",
+   "published": "2026-12-22T10:40+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Bỉ hứng làn sóng tấn công mạng dồn dập dịp cuối năm - Vietnam.vn",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE16MkpwWFRVVDRpWnlfN2lFdnBkYXZaU3VMREV2bzBtT3FaNUhndm1TeDVJUmZ6dDhmMmNyazM0WnI4WXJjS210SDNFTW8tUHczY09sM0tjVk03WkduSEFacjc3SWI0YVNvUjZYekJLVTF1SzFJWEhtUjgybDM2UW8?oc=5",
+   "published": "2026-12-22T10:18+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Tấn công mạng bằng AI gây quá tải lực lượng ứng cứu - Báo Công An Đà Nẵng",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSWxiOUp3ZGw5aktXeURyMW56bGVvbndTTVdVZjFLRkpZSkgxRGtESm95aTR5RXkyVUl3UTdkSHJfbk1STF90RVFOQlA3QnVJMTJMeVJjM3l6bURMcUFCUXliUUY3V2FaeFpUMFVoUDEzXzItOS1ETmJqaXVieVNlYjQyeHNhci1ob2JZODFlZEE?oc=5",
+   "published": "2026-12-22T10:12+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "ECB cảnh báo nguy cơ tấn công mạng gia tăng đối với các ngân hàng châu Âu - Báo Thanh Hóa",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUDMtN0NTd3k2V2owcEhUWlhCb2JCR29QVjBjekwxbTdUSEN1djA5NExXZlNvRmd2dDMzN184QVN6LXpjZ0RvR3Z0Tk1BQ1VsajJ5Tmt0Y0x1cEJzc0djYTJodWpNOW0zU2VsSmc5MUM5REM5TWRNN1JGZTU3RGprenRzT2ZOWkxZdXV2dU5xajFNYjU3Zk0xeldrcW54b2ZnSEZGNGI2YVAxVHM?oc=5",
+   "published": "2026-12-22T09:59+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "ECB cảnh báo sự cố mạng tại ngân hàng châu Âu tăng gấp đôi - 디지털투데이",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTjVjQkVOMHJnTlk3ck0wV3lKVFNndW40b3Q3VkJNSExTLXdveUFFNm15ZWZlNnlVaGZRbHdoUDM0SjE0Zlpaako5cDZ6VVVrNmhqTTJRRGJZNWh6NjNjNjBwUjlDTTdqaW1GWXA3djFiZkUyc09VYzF0U0VoNVlaSGlBbFZGT2dlSEotWFZBVnM3MU1ra3RzVFZjem9uTGUyYzR1SkZNRWY0YWxXY3dSX0lkVmVCcWp6bXZQd2gzQQ?oc=5",
+   "published": "2026-12-22T09:48+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Hơn 7,7 triệu lượt khách hàng được cảnh báo trước khi chuyển tiền - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYTQydmZUaUJVaDUwR3FjcTRkLXB4a3VKNzFEbTRBUUdtVUliY3UxSGtMWkN6UDkwaFpMSXpOQnFDa2pPTGJnNWswQjlvOEJGUjRSN0tEUHhYejlqT3A1RFZyQnNfTGdWQ2Q5TElwSzc0UG5jUUxwNUVFZE83WE1EeTJZLU5qVy1VbE54ZGF6YzI0eldOMFdWaw?oc=5",
+   "published": "2026-12-22T09:42+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Hacker News",
+   "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+   "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+   "published": "2026-12-22T09:39+07:00",
+   "text": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database. The iPhone maker said the issue was addressed by restricting",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "JPMorgan tạm dừng một số hoạt động công nghệ để ứng phó nguy cơ tấn công mạng sử dụng AI - 디지털투데이",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNckkzZnotdDhUVlVRX1poaWEzZldDYS04akZEMlFnb3FteUJidF9YZVFNd2xmRGMxODRSQ3NNZlVnenBjVVFTSjlTREEyVjRFZ1kyLWdnNDF5TWtON2J6elRRX1hQRGpJUEZxQzNzT0t3Z0UzRTFyeW80czM3S2toTmtYbXcxbkRYanlzcUZ2RUtoNEdQSnM4c21PZk1NRlRxb1FpMW9ya0MwTk0xRHc4MXRBUVM3MEJGaGMzX3Y1dWZEaGJJNEVpZXljR0Y0bHIwZUlUc1NvYw?oc=5",
+   "published": "2026-12-22T09:34+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Hacker News",
+   "title": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
+   "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+   "published": "2026-12-22T09:28+07:00",
+   "text": "Microsoft on Monday disclosed details of an artificial intelligence (AI)-assisted campaign that has targeted Ivanti's service principals and application integrations created under Entra ID tenants since December 19, 2026. The campaign is being tracked by the tech giant under the moniker Storm-3429. \"The activity involved unauthorized access and use of application credentials used to access",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0MEfBnWNIrrsV-37K-tak5zNSqgFcjuZDkrhgMDNXdJOuPWqxh3RlvP9KiJPPzam5OK-jobUdFuISO8OUhQfRqG1oZavkslNFBU34AZrAhOWb2_ooyhRmas9GXGUCqR-QHrESris9iFI7FPEDv3659mwgKtz9IuShC1eoldxh7vL32Yrgno4HUWm45Dgc/s1600/ivanti-hacks.jpg"
+  },
+  {
+   "source": "The Hacker News",
+   "title": "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
+   "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+   "published": "2026-12-22T09:26+07:00",
+   "text": "Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of \"unauthorized abuse\" of customer application secrets. \"As a precautionary measure, we have temporarily taken our platform offline while our technical teams investigate and assess unusual activity,\" Click said in an alert. \"We are treating this matter as a high priority and are working",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVToHsiF5fqHzUwWqm9qkXI7-5BjpvM8g0Bk1DUHMULhE2s3aXz2ndr0aGc71BuJRKn1mgWqOyasT0le3wG47iOdgDwccCC9Iiq8KX6eklJIRr83IGY2Fe76Ms0d_Y8nTYnq5kOIZPvj5K0qdlzJW8iNKiD4Fzn6h8HeBHPYmaTo5UnuDwHsFhyphenhyphenr0dQD-I/s1600/click-down.jpg"
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "- BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxQN193bWppWXVzX1R2Um1XZmxCNExRVXAtMk5hNkoxZ0o4TThpenpvSjdoU0dlYml0MTE0X2lDUWNGZ2MwS1hyMFJudHFCenN5SnJxcHZTeWVzY2JVRjQ3eTM1a3BTb0FHa25ySVFUeEZ1cVVZVWk1cTRMTEdKZGxWQTk0dkNwb3A2QU9MZWFaR3VCT2J4T05vTG9ocUVYODllVmlHemxubUxQRWFEeGdJMkk0OU42Y0VYdXlRSXlwSjRqNEd4TnI1ZnlJMlA5NjdtQW4wLUs0cHZEc0JKRWVrR29McHRKTnNoNTF0WGZYT2hycnNmcUtqWGtPcWNGMWNTSHV1Q0VUd1RNSlJtTGhLNHRXZmlQcnRNeWNrWDFuRFl2d2t5OXl6VW8tcUN2eVVXOGlhWEdWdENBeGZVbTZ5YTlNdnRCNWlIdjNaQ1NWWXd6UQ?oc=5",
+   "published": "2026-12-22T09:07+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "GPT-6.2 - AI chuyên phát hiện và khai thác lỗ hổng bảo mật - VnReview",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRVFvZ05BUExneWo3TzBHMFhiTjFCWEtEOFAxVVdfQnZPQm9XX0ZHOXFySlZObEFZU1FvdXpfa08wTHdValZZR1NXR1VFQ3RRaVFUMExodW5jOG5VWmFvWTZ0RXBvdmVvWjF1NXQwNExCRUFFaDFpZVFjLXVJbjNwa1IwZlFpUzJfOWxPV2hlcDF6ODhYbmc?oc=5",
+   "published": "2026-12-22T09:06+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "SANS ISC",
+   "title": "ISC Stormcast For Tuesday, December 22nd, 2026 https://isc.sans.edu/podcastdetail/10228, (Tue, Dec 22nd)",
+   "url": "https://isc.sans.edu/diary/rss/33646",
+   "published": "2026-12-22T09:00+07:00",
+   "text": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.",
+   "image": "https://isc.sans.edu/images/logos/isc/large.png"
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "- BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxQdVIyTjJiT01zT0ZKZXdtX2ZGZG5aNDgyWjdKaWtVQU9fRkxpV3g2d2RBZU5aSFdSQ0VfcmF5czFlVU8wZEFOMllYY1hoVzl1eV9uTkhwNXZlSkN5VTQyX3RtSklOdkpsSUJheDJIUk1ENEZja1V2aE5aaW1CMU53WTk4QV9WcGF3ZTZpMFZOYTV6YWtlZ0M3X1AwTmF0a3NzWmdMa1pkYVdkaTBIQnQzcDZNVWlUVWFGeEZXTjFhSzRBRmxDelFmWGEyNmlMVUhaOUZhTXIzYWNJNmhJenQxRHg0T2I4NDBWRDRLX1R5RlZvVXJVbHFEZXNVY2w3ZHpGZUIxSllpbkpCVi1mc0tTaWFKeVZJRmFUYmxDczZ5V3lSdDZjTHFTUkhrWWZ6dlMxdnprMjZ6VGNjXzRCZnhYdQ?oc=5",
+   "published": "2026-12-22T08:38+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "S2W bắt tay Microsoft tăng cường an ninh mạng bằng AI cho ngành tài chính - 디지털투데이",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNN2E2TmxRZXkzQWw3TnV1NXdVUVNpQUNfck1XZ0xtWlRtYVFDWVVLakc5UXF3U25aZ0RSVjBQOE9BYnotSEs3SGpsODBYTm9OM1lIajJIRDh4MHJ5WHZtMDRBM2h5aFhONVFjaWRpTXFrazAza2pYemd1ZHFIbTNwRENTVW1oQkJkNFdhZ0poMjVETm1rU0ZNVUMtS2FiOHZDMGFEb2YxMWVBNHpLcGhjekk5MnAtVjVSMkJvdjdqNnRvcWV1U1FuaW5WcHhjckthYlpHbGkxaEpWeEQzb2dDeDRvTQ?oc=5",
+   "published": "2026-12-22T08:22+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Tin tặc bị cáo buộc xâm nhập Lầu Năm Góc, NASA và hàng chục cơ quan Mỹ khác, theo các nhà nghiên cứu - CEO Economy",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQaTA2UGhJZm1icjBDR0gwYkR6eTJOLWVzUU8zRGRQWmdYZjNnazZrN1ZkQlZUWXEyeVNHWksxVnpUMnZyOGx6RXEwcXFnQmVXbUx5d1FuMXVMZlJfRXBCZWtVaUk1QzlMaFU3U0xaNzVOZENWLXJrTjdxY01NWWxsOTRveEZvdGFjM1J5RUlIRjctMkgwRGRJWU1OcjhWVUoyWUdMN0l1Zw?oc=5",
+   "published": "2026-12-22T08:10+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Với giá chưa bằng một tách cà phê: DeepSeek dẫn đầu bảng xếp hạng tấn công AI trong mô phỏng chiến tranh mạng - VnReview",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNQUNFdlp1U05tWUVxdkdTbjFfdjZIT2ZkcFZsWUJSSTJHaUZiTXR1VGN2MzhxNTF1dUFDYS1UWkFhOHhRMnk3ZGk1QkFycFJCNFZxd3g2Rk5TR0pDcW5VZ2RfdVRyMTM1aFBzUm00Yk5ieGtpcWMySXZEMldnMERfTWpBTEU0UzZrVW1KcTFSZWk5bVpUR1FoZWZxZmJQUjgybzZ0ekFOY2MyWjBnVHRvdlgtTGVIWkZnd2pDcUEtbzNtai1HTklraTEtR0RYdnU4NWloSFlhZldwUWM?oc=5",
+   "published": "2026-12-22T08:09+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Tấn công mạng sử dụng AI tăng gấp 91 lần, doanh nghiệp chuyển sang lưu dữ liệu ngoại tuyến - 디지털투데이",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQLVpRdG1LeUZ6V1BoQlJZTEh4SXp4YmYzWFBEckxGWkRPNmNaanFpMEQ2WXJXZC1YaC1ldVd1ZDBZbmR3OTljN0VvQVhMR2R1N1h0LTA0dGRkTDUwRkJzRzZtSzBVUF90OUFTX0o3WkFFT1VkSWhzeFJZNXRsUERCeGc1bjhTanM1RVVSczVCc2hSTWtPZEJ5UmlWdlVtOWxKbGxZdi1YaEtRTVpzZ1NNSUp6N1lIWFJzUTRyT0xUcWxrV21uQzdiUDBsWmpndw?oc=5",
+   "published": "2026-12-22T07:59+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Satya Nadella: Trả tiền phòng thủ cho các phòng lab AI chẳng khác nào “mua bình chữa cháy của kẻ phóng hỏa” - 디지털투데이",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPRXNFTnFmZ29OaHF0cGRic0pMbHgyMDUwXzBPeVVsNXJsaFpwVndjWXZ5TThfTXA5UWlXM1RSSTZheGNnZHZ4Q3V0SGFMVlluMEx3SXVEUWFtV3NiU3pRNnNYWWEyTEdFM3hqcUdnZWs3NmRXVWtsSmlsV01aWHNOS0sycWxlM0s4c2huTWwyM0NsMzV3S2JJeGxfaVlaRmRNRUhQNVZrTDNTekpkeFpINzlWREItX25B?oc=5",
+   "published": "2026-12-22T07:58+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "KB Financial Group triển khai mô hình an ninh mạng chuyên biệt của OpenAI - 디지털투데이",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNandzSGxqYUthbVZPNkFZM1FnRUNLNmtOa1lTR210aXhobDE3TFZvRE1ZTDNoTy1ZWm5LWXBuOXNlaWJ0bjVIcm0tWkZFNFF3TVlVLV9NLVozNEtYQ0l0STBFR2tDLWl5Sm9PNVF5dUdzQm9ZeFprLUF6WkNncF9SQ2plOWREdjJaaUFUZF9BVUxzSWl0SF9UV1N4NXR5S3ZlTDgtWTRlYzR4ZjUyR3hqTF93WHhaRmtTa1FDMjlKSncyQk5hUFRtM2ZyWEl5TEJ3Y0VFbndyREdHUElrbm8wQk5RVWQ3eV9ScjJJ?oc=5",
+   "published": "2026-12-22T07:25+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Lực lượng An ninh mạng: Tạo chuyển biến thực chất, rõ nét về xây dựng không gian mạng an toàn, lành mạnh - Báo Công an Thành Phố Hồ Chí Minh",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPTWZMN1NRMHlfSDNtYVo3bWVwbTRHcVlVSDY1RUpQTTNtaEctUDRZSW5qVGt1bG04T3lkQmFvNkJ5UWk4S3dqai1kU01ialZxc1BRaENTY2I5aUk0MHF2N25YNWhLNjgzX2pBVHBzWWFyeGIxbk1teDVPcG5ZZXJRYTM4bF9FNFNlTlNhQU9IdkFMaVd5RXFBQ0F1cERwaS1CcXNjUDJsMVNpU0pZZ2wtcjlud2ZCbUQ1clYtcTRESno4VDhGcm5NOEtySktXU18wNnhKMUtYMEp3ODB4NFE?oc=5",
+   "published": "2026-12-22T07:13+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Tác chiến không gian mạng và tầm nhìn chiến lược - Báo Nhân Dân điện tử",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOEFpQV83WG40dXJLQzJyYThMNDMyU0N2MHRWcXJXSlNaSzYyRDNsV1JsaDlycVVfd2xJWFFlZlNpVnhCU3NhT0wzZi04SGxXVVh3c2xRZDA2cFQ0MUhwSFZyLVZ2ajZGUWJQdnZYYUktQ0tYMHZDRHUyeWlDRWZldjdkZWNoODZRa1kwZQ?oc=5",
+   "published": "2026-12-22T06:46+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Ivanti tạm ngừng dịch vụ ITSM trên đám mây sau khi tin tặc dùng thông tin xác thực đánh cắp xâm nhập tài khoản Microsoft 365 của khách hàng - CEO Economy",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZGlnRG4ya0phR1kyaVRKUGdrWXhIYm40bTlRZEYzdHhHeUdiY0pTY2NjMjE5MFBpZkpweDhBSXZXUWZ5YUdUaWpLTXhFbXgxSXVBOWE0eEY4LXVrRGlPTjJxQzE4QzlDWU81SkVIa2NGRGpkU2JfQkY5VkFobUNhYzhZYVE4RGxMSVlDdjlEcDdBQkJ1WTRiRWZsYUN1WXkyNUswN2NQUQ?oc=5",
+   "published": "2026-12-22T06:28+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Krebs on Security",
+   "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+   "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+   "published": "2026-12-22T06:05+07:00",
+   "text": "The Department of Justice (DOJ) today unsealed an indictment against two French nationals wanted for alleged involvement with ShinyHunters, a prolific data theft and cyber extortion group. Meanwhile, the alleged leader of the cybercrime gang faced murder-for-hire charges in a Netherlands court today, where he was accused of plotting to kill one of the French suspects and a security researcher at Google.",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Yazio data breach exposes personal data of 26.5 million users - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPc1JJLXVkbFk2V0luUTMwTTRSRnJiVnpLVjhia0tvZm42cjRGNER4bGtiUWkyWFhWV2F1Y2Mxb0JTajJQSFh6b2RSRVo2UGozdG5VbVBpSnpjdUR0N3BxQ3FCZVNMZGNMOEdrT1VuV08wdXY5WDJybTd0T0E1U1ppQVlONWdfSGlXOTF1WkxKaXRTZHoyb080RHZZRUppUkt0eGxDLUVlQkFRN0Ri?oc=5",
+   "published": "2026-12-22T06:00+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Latest Yazio news - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1vNlQ0N1FaaXQ3cGkwbUgtbERhMkNZZkVhUVU3NE8tNURQbkpjWVNjcldIU1ZSNkt2MVB4SndmMzZOekwySUtyM1dSZzlWMWNNVGdYQXh3?oc=5",
+   "published": "2026-12-22T06:00+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Cơ quan an ninh mạng Séc cảnh báo leo thang nguy cơ tấn công mạng tích hợp AI - VOV.VN",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPaTlYYlhzdGJMMHVzZExSRXQwdldjV0FWNlpfSk5UTXpzRDdIeEFtSDRPX09yUTZZTHMzLWV2QzZ6T0o4VThvQXJYMUx3TUdQWXpNSDYwMGg1dUFLbmpqVHNZc2xObk51QXRUeVpHMXhuOHRqUmkyaFhwNmY2LWJCWWlqSkQ2dm5lRy0tb28wYTBlUDRIcEZNaGtFNDB4TmNBWWFqTHNtZTFVaV9ubEFuZlhNLUd5TkVNZDZ3WtIBvAFBVV95cUxPaTlYYlhzdGJMMHVzZExSRXQwdldjV0FWNlpfSk5UTXpzRDdIeEFtSDRPX09yUTZZTHMzLWV2QzZ6T0o4VThvQXJYMUx3TUdQWXpNSDYwMGg1dUFLbmpqVHNZc2xObk51QXRUeVpHMXhuOHRqUmkyaFhwNmY2LWJCWWlqSkQ2dm5lRy0tb28wYTBlUDRIcEZNaGtFNDB4TmNBWWFqTHNtZTFVaV9ubEFuZlhNLUd5TkVNZDZ3Wg?oc=5",
+   "published": "2026-12-22T05:48+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Nestlé xác nhận bị tấn công mạng sau khi nhóm tống tiền rò rỉ hơn 1 triệu tài khoản nhân viên và đối tác - CEO Economy",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOSklxZC15VEpnS2NYa1pWa2NqYTF2MTRaLU1uMWp0ZEtzc0g2MUIwbVlOVDNvaU5ZMkVjSjJrNUIwY0lZVkdYOEFOd20wU1V1MDBPQ2c2VnBzQ18wdmV6eFpXQzRUTV9WNXdiMmhGM21uQWxlOGYxczVsQmJ2aWZKWDZTYjc5bUpGTXlVN0V2SlZadi1SR0pnc2FZX0g0MXNPRjFtTkhuRQ?oc=5",
+   "published": "2026-12-22T05:35+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Ngành tài chính Hàn Quốc siết an ninh mạng, nâng chuẩn cho PG và AI - 디지털투데이",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeHh6UDEyNzA1Z0FvcFNtcGJrZV9tN3ZLU2xwSDJlenJHSFVKTFBCeG01ZHZVSm1uWG9DM1NZT3B0bzZ3V1FPcjAxMG0zWmVSZDJJRUloWWQ4aU9rNGY2Mk9jdnRVSHo3aXNIdTA1UXIwRDQ3S0tPNWI0bzhXWWU3Q0V0a3h1ZmFvanZSYWM2bW1LTUEzZXduLUxOMDEwSHVPYkJyVTEyYXkzX3pxdkIyaQ?oc=5",
+   "published": "2026-12-22T05:30+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Unit 42",
+   "title": "Breaking the Agentic Attack Lifecycle: Tactical Defense Against Agentic Offensive Frameworks",
+   "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+   "published": "2026-12-22T05:15+07:00",
+   "text": "We explore how attackers use AOFs to boost attack speed and effectiveness, analyzing key platforms and sharing defender mitigation strategies. The post Breaking the Agentic Attack Lifecycle: Tactical Defense Against Agentic Offensive Frameworks appeared first on Unit 42 .",
+   "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/03_Opinion_Category_1505x922-2.jpg"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "ECB khuyến cáo người dân tích trữ tiền mặt sau làn sóng tấn công mạng nhắm vào ngân hàng và cơ quan thuế châu Âu - CEO Economy",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQYVZRSExRemNHMG5DWVpQQnpLZ1hmb1ZBcGYycXFDTUE3Q3h2ZnRualJtUURQRndVX1llazItaEpyLTJoVUVFMmxKZExtcFFDemRNUW5mczlYWm93eHRtMmtpNlhPMk5JeklZTjRrUk1KUzJuLW5ZYVhiNlg5T1VHTVBtTnY3d01sYnA4M3FyX2NRY1ZEd1VIMTdWV1c3YXNRN0tQTWQxcw?oc=5",
+   "published": "2026-12-22T05:15+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "what audio software is your favorite? - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPTjl5UzMwajBFU29jVmw2V0QtaWwxYTdiaXlCSWpFSlFGNUppWHlvSjdNdHVfd1RhdU5ScTFxcU9TWlVibG9ac0JuaHVGbm9ldmlRZWFOV294RWdZbWo0b28tNjF1SFpjcUYySlB4bFcwYThqOG9iLWdHNnlQcGRUWFpRMEotZjQwRVJra2ZLUQ?oc=5",
+   "published": "2026-12-22T04:50+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Record",
+   "title": "US unseals indictment of two alleged members of ShinyHunters cybercrime group",
+   "url": "https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed",
+   "published": "2026-12-22T04:20+07:00",
+   "text": "Two men who already face prosecution in France for cybercrimes have been named in an unsealed U.S. indictment that details their participation in the ShinyHunters gang and the BreachForums forum.",
+   "image": "http://cms.therecord.media/uploads/doj_logo_green_code_f20ed46844.jpg"
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVUQxR2Q2TGthZVpmc1hsamVLNC10eEtJbTJlV25IRXBtbWE1djBRTFpXaU5uLUNMZTNUaFZhUThiTTVKVG9lMW1TcXJVc1cwNzdzNXZ6djlrVXJpVndXc1UyOFkxWkhBOXc2d1FzTWtESU90dzA2TkpKbkdrR0FFUHQxQmhpQnhFV2I4NW9KeGo0T2ZtdVFJejdrclNfMExNY3VUTDdESExDQVFzYlJyMVItMA?oc=5",
+   "published": "2026-12-22T04:02+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Nhóm tin tặc tuyên bố đánh cắp 102 triệu bản ghi dữ liệu của Amazon; Amazon bác bỏ việc bị xâm nhập - CEO Economy",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbDB6eGRLd0g0ckliMnh1bGVzVkJHS0JJS2phSUtIZVVWQjVEbkxXRUxaWjRDWW1OZ3JselQzTk9PSERkT1dCU1JHc3BQa1hJbzEtX0JRTjlQOFB1WUVvY1JGTGxTeUxqd0NiOG1ScF9VX1UxTnIySlE2RzZhUTlDLTM3UXVlaDJyWGdaSlU3S3R2ZEpIVV9idUJVRzFFQThBV2xHUmZScw?oc=5",
+   "published": "2026-12-22T03:30+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "- BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQcmREaldYdThRS3hoSmV6ZVZ5SUVpZk9zZkk1eFdndkNmUWhocHB5cGE0ZEd4cjlkcGJLejlRRmljZWdySjNWLUtvRFFER2RFLWpyMGRISk5Va2Ffb2hmSno1SjgtMTh6TjdXV2F4aWZpNEhCQm9MWXFkTENmMEpKV2w1V3JUUlNwLWc?oc=5",
+   "published": "2026-12-22T02:47+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "ransomware with .sorry extension (Sorry) - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPeXR2el9FLXZZU0ZTT0NCcHdSclczSFVPcXZCanZ5WUxlWFFwdmk0RlltWXNZaTA1S0duZnFramRJeE5QckVQaHFwY2tjZG92ak8zUFk3QWxzRWZ2X0gydDFQLVlmaTJCdGNyT0psQ0FWckZUQ1BnQW55WTNsSEM5VDBmaXo3QVRxR1RHYzZYVWU?oc=5",
+   "published": "2026-12-22T02:41+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Tấn công mạng làm gián đoạn Eurostar và cơ quan giao thông Tây Ban Nha giữa cao điểm đi lại dịp Giáng sinh - CEO Economy",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQWY2Szc2SUhRdDRRUmxwQU5fNkpmRzAtVG9YUjZ1ak1YT0xBOWJPc293Z0VZc3hTVEtGVjRKQWU4SE5JUEE0ZDYtcnN6c2VReWpkdlJYNXdja1VZQzZoRzk5TElhUUhPRC10UC1zZXVVRVJOUmozSEIyRjlDTi14QlhxYnFySVd5d0g5cDF0eEVmYjhveVNRVF82VnctNmhtZVoyQkFxMA?oc=5",
+   "published": "2026-12-22T02:28+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQ01SYmpVMFo0SkdRcTl2cGsxWms1OFJYdlU4UGFkNDJsYjJzcklUUzI1amRFUk1hdXY2Y1dvcHBEblZLdnRsVGxTN0hOX0V0Z3Awbmk0aEhfYzJKVngtOUItc1Npai1sV0Zram0tcUpCZVFFR05lU1NiU1RqeFI2RlJPY25tb29hMmZCeUo4OC1hWEtIQ0xXZHE5TnhfQ2p1VE4xdS1rbDVUUG1PSE5R?oc=5",
+   "published": "2026-12-22T02:02+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Hacker News",
+   "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+   "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+   "published": "2026-12-22T01:53+07:00",
+   "text": "Ivanti has suspended its cloud-hosted IT Service Management (ITSM) service after attackers accessed a database of credentials that customers shared with the platform, the company said in a customer advisory. Credentials harvested in the attack have been used against a limited number of customer environments, it said, and Nomios UK, a security firm and partner of the company, saw them used in",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPD4tmTaKxjqo0k9Bs1qsvnZ3KwNogv_NjET0N-ArjmlHTxExFoPkqa8SuZMdD1foI0TMaaZMBPxdlrRHRKB8p7Dl0SJNmVR-TLz3ZM4evfg7eSM2_-Kdu-GmtN1MXoDP8Hua4c1TBFsv6EjRz5F1Xw1UfYNf1T1tvdLzpxnG99nxqPYyc-iNCiGg_rII/s1600/ivanti-down.jpg"
+  },
+  {
+   "source": "The Hacker News",
+   "title": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member",
+   "url": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
+   "published": "2026-12-22T01:33+07:00",
+   "text": "A suspected ShinyHunters hacker tried to have two people killed, Dutch prosecutors said in court today: a researcher who investigated the data theft group at Google, and one of the group's own former members. They named the targets for the first time at the suspect's first public hearing in Rotterdam, identifying the researcher as Austin Larsen, a threat intelligence specialist who worked at",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCMXVPKY25uI2p5ASZTF2LrYI758sOKRWycLs3Y5ziHfkmINKDhCRk4eKkX2kg2GGr-p7odZMPXNYIuS4M4tUJa6OMTvGHDjY9q2OZDQOrUygJgPPcZBfJQOic22VP2VCnsovn16C_-gM2taUvup_hqvsFECWGpzZb7O7uAerMza5qGVAYcDeLAthsAXI/s1600/hackersss.jpg"
+  },
+  {
+   "source": "The Hacker News",
+   "title": "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
+   "url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
+   "published": "2026-12-22T01:09+07:00",
+   "text": "A flaw in Google Messages could let an attacker run code inside the app on an Android phone through RCS messages, without the phone's owner tapping or opening anything, security researcher Gabriele Digregorio has shown. The attack begins with a bug in how the app saves incoming attachments, chains several other weaknesses, and Google has changed Google Messages in more recent versions to break",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiNp3sEwmBKpzBsJSUoqhg7r7hK_1eISliKrrgHmd0AiduocahpVZgMy-rjRiYpQ0LtRqUjEa6yAUAj0GtJ7zjr3YmPAx5KysB9iZly7tu8B7BGQMLTpRjp-adkHcsMB1O99WQFH1vYLmz83mvHDTpfyyQECxl3hIUkaBeFVSbC9CiP3Vb6RV2R_aByyOg/s1600/rcs.jpg"
+  },
+  {
+   "source": "The Hacker News",
+   "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
+   "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
+   "published": "2026-12-22T00:56+07:00",
+   "text": "A threat actor known for primarily attacking Asian countries and Russia has been observed targeting Belarus, suggesting a possible expansion of the group's victimology footprint. The activity, observed by Russian security vendor Kaspersky in October 2026, involves the deployment of ValleyRAT (aka Winos 4.0), a remote access trojan (RAT) with broader information gathering capabilities. The",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi1bqJZ-7-FIb9gACgdCcFe3bmr7vyI1WWu9IJzrTQ19PsDBJX_jQLuh0nSm9xbLbh7hrwjLkwUFh4mWckQAudlhpq8jvwttj9AsJDQ-DFerNvVVhP0WJkreMGszlPmun92GKRZhiyu4CYY1yIjEDwzerJurVP7wrsrjyvZqdYfw35wu_F_94WfsEXjBHgB/s1600/trle.jpg"
+  },
+  {
+   "source": "SecurityWeek",
+   "title": "AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration",
+   "url": "https://www.securityweek.com/ai-pushes-meta-and-microsoft-to-accelerate-post-quantum-migration/",
+   "published": "2026-12-21T23:59+07:00",
+   "text": "Meta aims to complete its planned cryptographic upgrades by the end of 2027, days after Microsoft accelerated its own migration timeline. The post AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration appeared first on SecurityWeek .",
+   "image": "https://www.securityweek.com/wp-content/uploads/2026/08/PQC-post-quantum-cryptography.jpeg"
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "ZeroYourHero - Bleeping Computer - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1GMmZva0NGNDB6dmMyYWdLaXNsaWNjR3RfU0VPXzBYMk0xSjlOMVF2RTU0X2NmZm54Ujh6aVpSeV9Tc3FaQkU0ci10azVoOUdwMl82UG1PYzA0M0l1b3haZGFXdkVUSzJPRUFzOHhnQW8?oc=5",
+   "published": "2026-12-21T23:42+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Konami cảnh báo sự cố rò rỉ dữ liệu có thể ảnh hưởng tới 2,24 triệu khách hàng Konami Style - CEO Economy",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQQ21XbFRoR3J2Zm1qYkEwbHcyVVlMdmlRLVNVeXBpZ05YYVFrbV90eGMxTkpLd21yUm44MEdzb2Z6VTcyNzVXbnBJblE0Yzd4V2dmMVdFNzU4Rk1XeWFLek1ibHBhYTV3ZFZCRVhqTDRBSThobDdNVU1zV29OZU4xczFJVE5rRkhjOUpsSXBsMVdrbzBTRTBYT0VnOHhGLWhBdjlyRTBR?oc=5",
+   "published": "2026-12-21T23:37+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "ROG ZEPHYRUS G15 GA503QR_GA503QR - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPUUxUQ0phOW5JTWpyenAtX0VzdElmd1IteEh1UnU3Qlc1alQtUnFrWkw4VXV1MDZQbzd0YmUzMEcyT19CT05IbWlJa1pEWHAtWXB0dDhXWkpYRWFwVGJOc05qWTdsN3F3VFFGNTBwYjFfMUZ2dkNmSUE1NDlXTEpPQ2tlMDVESWtHLXc?oc=5",
+   "published": "2026-12-21T23:30+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Record",
+   "title": "Quest Diagnostics says data stolen in cyberattack affects more than 2.4 million people",
+   "url": "https://therecord.media/quest-cyberattack-data-sec",
+   "published": "2026-12-21T23:15+07:00",
+   "text": "Nearly two-and-a-half million people had sensitive data stolen during a cyberattack on a key system used by Quest Diagnostics to manage medical test results, the company told the Securities and Exchange Commission.",
+   "image": "http://cms.therecord.media/uploads/quest_diagnostics_9f0b065b16.jpg"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Cơ quan thuế Bỉ: Tin tặc đánh cắp dữ liệu của 600.000 công dân, thông tin ngân hàng của 27.000 người - CEO Economy",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYy1RWllTemNudGtfYktBQUNqZWxDdlZvZmVwSTR0TlRtQ1JLQzJOVTBwZ1JNTl9iT2FkQlVFcmpvdHBHWXZ0dHpRbnNKN1Q2TVR1bVBLRjk3aGllRUFsSTMtamg3a0R3ZVlzNDVPdl9RWGVLZ25GRFhfMl9OemJYaGFacmdydWN1QndOdk40VzBwV1hnVWxkZlFfRFAyR3pUSXdvWUh0SQ?oc=5",
+   "published": "2026-12-21T23:02+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "LastPass warns of new phishing attacks targeting master passwords - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWEk5N1lrdlZ3NXNzenNseXFKenUzSGVTaXp0ckhPM0Z0TkRpRElOU0pqVWFLdWJkbEdkVGY1eDctdDdESGhwanVSbnZTSXhnYjRpSXJXc2k2c2xEWHdIalc3TE1XLXhBakdrX2ExLTNVOG9VZm9PWjNYZ2RDMjhqNUQ4bDI0aTE3a2dlS05LNGM0VGprSGl3S1d4bF9qcTF0SDRQZG9lWDViQUNmMEQtM0R6MA?oc=5",
+   "published": "2026-12-21T23:01+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "- BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOS0U0d3B6UGpTVjlCLXN3SHVJSG5weGdHTEFVLWxFcFQzMTV1TlhXazhwYXJSMVJUVkhIcXhUd3NXSGtHMTJjUE8xd1RuQWFjal85ZmRxTW1ZLXM3WUtWdlJHVzZIYWxOSXRTbTYwNnlUMV9rZEN0NDVtRnJ4b1FSWGFIQ0sxSW4ySk5nUDdZOW94cXgyenc?oc=5",
+   "published": "2026-12-21T22:38+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "- BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZlR6aG1UdFZ6QUlNUTJiU1o5OHEwTXRkNDV2SEhVV3p3cWpCSVlXZGRmLThtRkJ3RXppVl9VcElVOFZ5RW5idVJUUkdaRkJKZ3p5azVmaHZnQ3ZKMEltQ2R6bmozTFFQOWRtQm5QS1FrWWIyTkNiZ3ZhRXN1cXhHc1h5TnQ?oc=5",
+   "published": "2026-12-21T22:29+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Coinbase discloses vendor data breach exposing KYC verification info - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQeW9wREs0UWNralZ0bmtLNllsTEoyeC01OXRDM2kyWnBkamIyYWFHX2NNZkVxN0xaVWNJN0lmMmpLWFNoVHFOOVV5a05WMm5lWG5GdnNhOGxPczVBeGJIejdIcW5lOHE0N1lsVTN1VG5KTGxxb25sN3FMeGtFVU5TVDJjVWREYkVncF9pU2t0cXZvQnhWY2twdzFhaU5IRkRVOUtzdmVNVkJhcTVKSTVXTkVqb2piLW_SAbwBQVVfeXFMTjN2MjV1UTNRMkZGWXAwQi1nMFI3dTN3T1dzbE5VNkw4b1pCTlVaTFBNdFc0RWZLNUxVT01VdkdEaE02U003WU5yaWV1aS1YRVR4RFQzc3FsbWRJQ0Q0bVo5bHBRSUNRX1NwVnB2VWFZaEN5YVhseGwtVFhENkp1SGE1REFORXVqbkNvTEJjQW11RmFMa0R0aWNnSXMycWpHWWlfeXRmZHBacW9Ib09wRjNBMFBGSXZEQkh6SlY?oc=5",
+   "published": "2026-12-21T22:26+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Latest Au10tix news - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBFNWVfcVJSWWNoVUloYURFVkVIZFI1OXJmeTN3YWducndwYWZxM0ZuTG9ReFBrV0MzOHJyM0lDWEhnQVdDbldUbzNSOEJyN2VBN3RKaVR1S2U?oc=5",
+   "published": "2026-12-21T22:26+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Got hit with the whole MrBeast crypto scre... - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNMXZUd043bm54VElzMkFEb3hDbTRESmI4bWdIeTg1bFV6Nm56RlBaTHQwV1NxbngwbnN6Yl9LdkJJVlNkMkFzY19HZGk5YmpDTlJnTEc3SmFOX25FQkM5U0M5UGxUWk1Pd2o0UXdzWHM4a3F5dWxlVnhoUnZyYkdMbUNhU3lqcWpNamt6eXVwVUsxdFJNYkxqcVk5MDJPNExQWjl6R3psYThNbUt4TWltRnZMaWNIcW01WUx6ZWwxVk11ZGs0?oc=5",
+   "published": "2026-12-21T22:17+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Hacker News",
+   "title": "⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More",
+   "url": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
+   "published": "2026-12-21T22:10+07:00",
+   "text": "Somewhere in an old database, a security bug survived for 24 years. That's a long time for something nobody wants to find. And now that it's public, people are already poking at it. The newer stuff isn't much more reassuring. A job interview can end in a company breach. An official software download can come with malware. Even a simple friend request can put a phone at risk without the owner",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgntqM-6C_RYTtrnhQNz1nYBrnbCbZ2j6Q0X8LgFz9O6LTkY-dERoQ0fCNodzgWeoMBziweSvQpxTJ8quP0aIFKExlIu58iEbbQDl2ior61v92fkXDE2boWwAINiHVit2L1tONXvr1k7X5vVSaLIFZTxU63fOoZV914QhY8PV5I0eRBxong_goRQCLqQTpA/s1600/recap-dec-last.jpg"
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Why Infostealer-Stolen Passwords Outlive the Infection - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPaGdISDYzRXV3a3h4SUpQYnBCdTYyUzNOaUhKV0FYck1rY3dqMEJ2SEtYUjdmU3VVTlV3NHR0Y3QtMXdISkVsWW53VjRMVWNGTDh0cWdqX2M0SHE0dWluMUVIcXVZOU9tQnN0d2lmZDBESmxNU1Vndi1HNmRLQ3RrMl92X2lrLXdZNmM4MmVLUHVaSTc2WHdXek1xeG9FRHFscWZTdw?oc=5",
+   "published": "2026-12-21T22:01+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Record",
+   "title": "Hackers target Libyan state-owned telecom provider, disrupting government services",
+   "url": "https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted",
+   "published": "2026-12-21T22:00+07:00",
+   "text": "Tripoli-based Libya Telecom and Technology (LTT) and government responders said they were working to contain an attack on the company, determine its origin and fully restore affected services.",
+   "image": "http://cms.therecord.media/uploads/tripoli_libya_ahmed_almakhzanji_unsplash_475972fee4.jpg"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Cơ quan chức năng Séc cảnh báo AI giúp tin tặc tấn công mạng nhanh và trên quy mô lớn hơn - TAMDA MEDIA",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPV2N0LTU5LUdYUG54MHZzSnczd1F2QzZ4dnJmMi1kdlRoWG9pSGM3bHJIZzBzUUdWYWQ1cjFxT1U1T3FZVzYwWXJyYVNMMEtRYVR1NGRMdFNWZmNOREdPR0dkYzk4ZE9rWTRQbll5MHlNNmlDMEdKS182ejUwRFMzYlZQdnpaN3hCbncyejFrMkU4WUZSX2RsOVhMVlEzZ0RMUHUtMkpnU2hUWVFRVFRQQg?oc=5",
+   "published": "2026-12-21T21:59+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Công an sẽ điều tra khi phát hiện các giao dịch chuyển và nhận tiền như sau - CafeF",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNzhqV0RDUEJXVlFyRmpQc3VxYzlabnlSU3pockFNWHlodlZtZ0UwWmUxaDRrWXlBTEhvWGt5UEs0SFk3UTYybkRjNkxjd0JUb0RWbk9yaWhEQjZwdU83ajhSdk1xY0ZiZWpqd2txN21RRXRMUl9zMUljUl9vUWhfa3hIOTd2RkI2bjNXVHVUdnBtNk9Td1hxQUtiU3VLUnRTcVE1M2VlMTV3eW9QN0FfZDRuWW5aZw?oc=5",
+   "published": "2026-12-21T21:46+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Chính phủ Séc cách chức người đứng đầu Cơ quan An ninh mạng sau vụ tấn công quy mô lớn - TAMDA MEDIA",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPWVR6cDJEZ0xPZENLdmllS1VaUXJlM1h4VEN4Z29xel9ReTlhbW1uc1U2MXY0UlhYUHNTQ1p6dzZsQVIxZjd5a3E5UEhUeUV3a2RNVFhBQkpPeTBrS1RFSDJQOW5DREtsX3J5MTNRTFlDeU9tMHBGWVJZSzNuc3NILUVGNVBaTWJIRFBVelM1NHlUYlRGa3VzcWxmS2psSDd4aVNDRkN2aWJwWDUy?oc=5",
+   "published": "2026-12-21T21:45+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Help Net Security",
+   "title": "China-linked attackers used AI agents to target nearly 300 organizations",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/vapor-panda-artex-ai-attacks/",
+   "published": "2026-12-21T21:34+07:00",
+   "text": "A China-linked threat actor has used the ARTEX agentic AI framework to target some 290 organizations in almost 60 countries and territories, CrowdStrike says. A week after CrowdStrike’s update on the group it calls Vapor Panda, Okta detailed similar ARTEX-assisted attacks, mainly against US semiconductor companies and US and UK media. One operator When we first covered ARTEX-powered, China-linked attacks in November, CrowdStrike had confirmed post-exploitation activity at nine organizations. Its latest update doesn’t say … More → The post China-linked attackers used AI agents to target nearly 300 organizations appeared first on Help Net Security .",
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2025/06/25090250/ai_agent-1500.webp"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Tấn công mạng AI được cho là đã lấy cắp hàng triệu USD từ quỹ khách hàng tại các ngân hàng Bangladesh - BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE16ekRxSUxOQ1F2TFluanhXMkdtbTBhLWhQbTBFbXJtZWFOQWEzX201ZHE1VklxSFhTS0JnZmxWSHV5U3ZoR2IzZjZvaG1ZZ0xydmtNWnRkUUNMa0hIUS1QdTg5M1BqREUyMVdFZ0diYTJYaW8tWG5xcUdTWm94UQ?oc=5",
+   "published": "2026-12-21T21:19+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "flubadub - Bleeping Computer - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAxWUV4ZnMzZTY1ZVR5RkZ4MDRadl95UmJpdTVrWE9SZWNpZENiTV9McnVSRTZxbnBJZzdCVnpFZmlaVjBWSDI0a05CYm5Tb1VzeWxLQklFSlFvam1IdUNGc3NFeXJGbkQza3M0?oc=5",
+   "published": "2026-12-21T21:01+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Bank of Maharashtra công bố vụ tấn công mạng trị giá 92,54 crore rupee, qua mặt OTP và cơ chế kiểm soát maker-checker - CEO Economy",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPY2I5ei1DS3RpRzRVVEFyU3lmYWdzeEJxRnNSaWdiY0J2S2R5Q09Rbm5VM1ZfQlFaMGhPN0FhLTBIRzduazZCVm5Cc1RBSHlFWkVud3pQSWNZWTNEUGl3bjBYT21aLWduelpjN1Z1QnFZOUk0RHdjY3JKV2pkM24wTkJPbmFBSnEwODh2WC1JbWQzV0thNGQtVS1IX041QUJYOHhqcWY3OA?oc=5",
+   "published": "2026-12-21T21:01+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "SecurityWeek",
+   "title": "2026: The Year Cybersecurity Changed Speed",
+   "url": "https://www.securityweek.com/2026-the-year-cybersecurity-changed-speed/",
+   "published": "2026-12-21T21:00+07:00",
+   "text": "AI-accelerated cyberattacks, unprecedented vulnerability discoveries, overwhelmed remediation processes, and systemic failures exposed the need to rethink how we integrate, govern, and secure technologies. The post 2026: The Year Cybersecurity Changed Speed appeared first on SecurityWeek .",
+   "image": "https://www.securityweek.com/wp-content/uploads/2026/12/2026_Cybersecurity_Review.jpeg"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Xây dựng không gian mạng an toàn, lấy người dân làm trung tâm - Vietnam.vn",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVjhfcV9WT2lwUlpISnA0MzU1OHVacUppNVhtc3Z2TEFMOTJaSmFXMnFpTTNDYlpvYS1remc5b2RNUVBKQkNmM0lhalJ4VG1ZRUVSWjczd3gyTS1sQnNjRHFscTBpeGt2Z1Y0YnBocHZTTXQwaWVrcHdLN1ZhWHY5QXFVY21UM0M5Qmkw?oc=5",
+   "published": "2026-12-21T20:58+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "SecurityWeek",
+   "title": "Quest Diagnostics Data Breach Impacts 2.45 Million People",
+   "url": "https://www.securityweek.com/quest-diagnostics-data-breach-impacts-2-45-million-people/",
+   "published": "2026-12-21T20:45+07:00",
+   "text": "Hackers accessed personal information and health insurance details from the clinical laboratory’s Quanum Lab Services Manager system. The post Quest Diagnostics Data Breach Impacts 2.45 Million People appeared first on SecurityWeek .",
+   "image": "https://www.securityweek.com/wp-content/uploads/2025/10/bank-finance-lender-credit-union-hack.jpeg"
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Latest Nestle news - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBwYnl5MVRRMEY4Sjk2eFo0ZE5xR1RVNng3YWNsRm5oSVNXSl9wSHlzRGdJdXZuTEtvYi1oMUhjdkR5Ry0yZ2g5UkVDcGJaRGFFXzVfSTJpOA?oc=5",
+   "published": "2026-12-21T20:19+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Record",
+   "title": "Rail operator Eurostar discloses data breach involving third-party software provider",
+   "url": "https://therecord.media/eurostar-cyberattack-europe-trains",
+   "published": "2026-12-21T20:15+07:00",
+   "text": "European high-speed rail operator Eurostar disclosed that some customers’ personal and travel information may have been compromised in a cybersecurity incident involving a third-party software provider.",
+   "image": "http://cms.therecord.media/uploads/Eurostar_b251805594.jpg"
+  },
+  {
+   "source": "SecurityWeek",
+   "title": "Max-Severity Vulnerabilities Patched in Apache Traffic Server",
+   "url": "https://www.securityweek.com/max-severity-vulnerabilities-patched-in-apache-traffic-server/",
+   "published": "2026-12-21T20:10+07:00",
+   "text": "Fresh ATS updates resolve 39 vulnerabilities, including five rated important, 33 moderate, and one low. The post Max-Severity Vulnerabilities Patched in Apache Traffic Server appeared first on SecurityWeek .",
+   "image": "https://www.securityweek.com/wp-content/uploads/2023/12/Apache-exploit-scaled-e1724835583910.jpeg"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Microsoft kêu gọi thay đổi cách tiếp cận an ninh mạng - Trung tâm Nội dung số và Truyền thông",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPazRseUlUa1lzdk1lODBpaVdsa0lGWnQwYXBvV3M2dmNDZFhiT2k1amloRG9zNktPWlJSNVlWY0FyY09WazJQVVliaXBySmxNdEVJRy15VTZVcVRPbklzQ3J1OW9PY0wxbXpjTFdjWXdUVHZ0T1hXazBaNnhrR24tQ056WnVHMU4wZlYzYWR6bERZYVhfNEtuREEtdzhwY3N4TEZv?oc=5",
+   "published": "2026-12-21T20:02+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Help Net Security",
+   "title": "Cyberattacks hit two Polish energy firms, causing service disruptions and possible data theft",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/poland-energy-companies-cyberattacks-orlen-tauron/",
+   "published": "2026-12-21T19:59+07:00",
+   "text": "Two Polish energy companies, Orlen and Tauron, experienced cyber incidents that disrupted operations and may have exposed customer data. Orlen fuel deliveries and card payments disrupted Orlen, an oil and fuel company with refineries in Poland, Lithuania and Czechia and some 3,500 fuel stations in seven countries, wrote on X that its infrastructure had been hit by “a serious cyberattack”. Its refineries and energy facilities kept running, but fuel deliveries from its depots were interrupted … More → The post Cyberattacks hit two Polish energy firms, causing service disruptions and possible data theft appeared first on Help Net Security .",
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/02/06144641/polish-flag-1500.webp"
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Nestlé data breach exposed information of 1 million accounts - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdGZDWklRWnJ3Sm93ZmRyNG90eUx5cG5ZSXVWYWQ2LUtnMnFWckt1ZmE4ZzlSN3l6MnM4bnB6Ul9qeDhwLTRQRjlCam14LXpiZTlfOXhZdVNmRGJCczVfTjBuT3MwMFFKLW9WUDNVU2pyMHRzdXNNYlpMbVNJblpFUFJYc1MxMXhMTktvY2QtVllrbEZVX0VGbFhUVEZTaU9XMDRfczY4TzF3X00?oc=5",
+   "published": "2026-12-21T19:56+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Khủng hoảng “xác sống” của vốn tư nhân lan sang an ninh mạng - Bloomberg Businessweek Vietnam",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNDA1MFI3Y1NyUVBHeHJGdFFaMGE0TTBqcnlQRUNVMmp1d1l0S1phRkdCMjJSdXJ6Rzh1VnBPSVFNZlFScUc1emJhOHFVYWRiNE9USWozU0VuWWR4LU5ONUhQcndpZDc3SjdFd1VsekR6QVZUbmlqN3laUlZJSWdaZjZVbkFMcGVPd1pndQ?oc=5",
+   "published": "2026-12-21T19:45+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Hacker News",
+   "title": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
+   "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+   "published": "2026-12-21T19:29+07:00",
+   "text": "Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today. The campaign is built to install an information stealer on Windows machines, and it pushed the site's rankings up based on install counts that the researchers say look artificial. A coding agent that installs one of the skills is",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1600/skills.jpg"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Xây dựng không gian mạng an toàn, lấy người dân làm trung tâm - Báo Thanh tra",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdFF1MGVhQ1Uwd1o3V3VnSjZmRGtNbnVwMVFrT3I4WDlTNC05a2hXV0VDSnVzQUZ6YzlUTjU0bUM0cHdsdnY3TkZNSkw0VkxjNWFicWEyMWpkR2JCa2kzdkQ0Y2hRVlRkY2p6OGhkRTVDdEI1TjVnbTFVLTFvWDRXT3k1SEIzem00Q0UzTVlLYU9XN2NYbzhTd29BaWtsU3ZtQVdQSG9uY05sb3BSVVFSUWlnTi12bmhZZDhXMXRiNHRtLVU?oc=5",
+   "published": "2026-12-21T19:26+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Hacker News",
+   "title": "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests",
+   "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+   "published": "2026-12-21T19:21+07:00",
+   "text": "Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday. The clearest exposure is the API key that the Gemini CLI's test jobs use, which one script captured in an encrypted file that anyone could download. No stolen secret has been confirmed from",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3HWSk1WRQE1S_uaOJyLPYNB6r4zjA6QETxjCbtiS809bG8FyrqjkVFEtKfuB-mvRE3UlvnrQCUvyug6FFUYS0-vJCFWgu2v75cEPL5CE4UUHs_9dzOXyGkDv6j7oyUYdMcY56oV7rUUZcMbX2Tt0gLhSgAt-iLkJPaqVMir1WvPnn6R-_WQtOKeWTDIo/s1600/key.jpg"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Hội nghị tổng kết công tác An ninh mạng và triển khai nhiệm vụ công tác năm 2027 .CÔNG AN BẠC LIÊU - CÔNG AN TỈNH CÀ MAU",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNMWZOTHFnRlFrUkJxUTVrRkJiMF81SThMcUtzV0xVM0dGWmltZC05a2dRbkl3bmd1WUMyOHZKMzl4b0tUdnFDQ3BXM2JLdFVXYjBBWjAwSU5rb1dJbnYtbFB0QjljRkhkSkdOY0lGVHJFNXQxZ01ZampET0xqQWk3c1dXeXQtcUQtc2xtQzZfdUg1d2UzQU5YRFRNVXVZa3lKSklfZGVaRm4xU0xCRDNaM1dINjRqSUFpUUlvWmRWUQ?oc=5",
+   "published": "2026-12-21T19:14+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Xây dựng lực lượng quản lý xuất nhập cảnh cách mạng, chính quy, tinh nhuệ, hiện đại - Báo Công an nhân dân",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNdE5MYU1vRk93a3Rra3drYTNfalRPU2NkbjFHOVg0QlBRd0JXai1xd1E2OEpCYWdmT0xYMnhHWF9WbjdoZVQ4Y3JzYVNwZ1NqU0UxSzEtVlJRVGFoXzNpNU1OUUdGN0pJMGw0UWdPRTZVNTN3V0E0WVotbWV5R3kyOUMtTEdNYW1Qc08tSHFkUE1RTWVObS1feEtETTdVeUpPT3JsRTdLTEdya2duQ3Z3Mzd3?oc=5",
+   "published": "2026-12-21T19:13+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Normally $540, lifetime access to GPT, Claude, and more is $65 today - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQTWtjdF93cDlRV2tfUUJjUkdrVTBtdk53cDhhb3k4Q3MtckFRY2ZJZVJOOHRRUjZ4RF94UTdnV1RwMXJkb0V1MVVGSzRBRFozRTdteWx0RWlGN1lFb2pyaDAzTXBfdFRwYU90ZGFvWXRJRHJHemR1ejZrS2JGamd4ai1ndjA5dFJHcnBDc0ZSbVl4em84elA4UlFQQ29hRmJSUTRDbzFMY2p0c0FsUHfSAbMBQVVfeXFMT3JyU0VuaEhlNktwNzZ3N2w5Q3pTZW4wR2VOY3FFSnpMb1dTZk5nWDRYZE9tek1IWWc5WnE4RExrQnRRWW8wVE1uZEtpM05EcWRXLTFxOWM2dlBUdzdTelVORGtOaFdiX0N5RlFVV1pTOFhEQ1lzYXM0aV9aZUg1d0VSMWlpRnhRWnROWFZJS1RGaTJCRGRDc3NJd2JfNHl6UXJjTlV0M2JJb3I1UjJ2ZHBTZXM?oc=5",
+   "published": "2026-12-21T19:11+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "SANS ISC",
+   "title": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)",
+   "url": "https://isc.sans.edu/diary/rss/33644",
+   "published": "2026-12-21T19:07+07:00",
+   "text": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]",
+   "image": "https://isc.sans.edu/diaryimages/images/Alain_Jesulus_pic1.png"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Satya Nadella đề xuất 3 hướng xử lý bất đối xứng an ninh mạng thời AI - 디지털투데이",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQjNKRFZjRE5RZVR2bDBZWmt4Z1JWbUtJRFk1cFMyV3NqdGZfLWJzVGZVS0dTWHhfOTFySjFmd2VBRDU0SldjUHZrTWxDbFB4VlRzNkhxeGsxSndpZ0M3bTRJeVhLWnlZczV1WnFxQUNZclVvcjNfOXJiNlZ1SWlYcWNyTnhrQ2xfajg3OUlKaTQ5d1FqaGkxUDV1akNzYXhGdHZtVHRWMlJrcFRyZmQzNw?oc=5",
+   "published": "2026-12-21T19:00+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "We Work Remotely",
+   "title": "Zoom: Staff Product Security Engineer",
+   "url": "https://weworkremotely.com/remote-jobs/zoom-staff-product-security-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
+   "published": "2026-12-21T18:58+07:00",
+   "text": "Headquarters: Remote (US) What You Can Expect At Zoom, the Staff Product Security Engineer role is a rare opportunity to operate as both a technical architect and an organizational force multiplier. Our Engineering Security team works at the frontier of AI and product security, shaping strategy, standards, and culture across a global engineering organization. This position involves close collaboration with product and engineering leadership to embed security into roadmaps from the start, defining the technical vision for AI and machine learning security at scale. The work is high-stakes, high-impact, and deeply cross-functional, built for engineers who lead through expertise and want to leav",
+   "image": "https://we-work-remotely.imgix.net/logos/0161/4219/logo.gif?ixlib=rails-4.0.0&w=50&h=50&dpr=2&fit=fill&auto=compress"
+  },
+  {
+   "source": "We Work Remotely",
+   "title": "Unisys: Senior Delivery Manager - Cloud and Infra Managed Services Operations",
+   "url": "https://weworkremotely.com/remote-jobs/unisys-senior-delivery-manager-cloud-and-infra-managed-services-operations?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
+   "published": "2026-12-21T18:53+07:00",
+   "text": "Headquarters: Remote, PA, United States of America What success looks like in this role: Key Responsibilities What success looks like in this role: Unisys is a global information technology (IT) company. We work with many of the world's largest companies and government organizations to solve their most pressing IT and business challenges. We specialize in providing integrated, leading-edge solutions to clients in the government, financial services and commercial markets. Our offerings include cloud and infrastructure services, application services, security solutions and high-end server technology. We have more than 20,000 associates serving clients around the world. For more information, vi",
+   "image": "https://we-work-remotely.imgix.net/logos/0171/7692/logo.gif?ixlib=rails-4.0.0&w=50&h=50&dpr=2&fit=fill&auto=compress"
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Open AI halts experiment after AI agents pursue...group wedding - General Chat - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSTJPYm95YlBCNnBPYlFUazktQVQ0NVZlODloenVhSFgwLTQ1eWdSLUdkTDRpYmhKRGp2NWhSLWpzbVkyQUlSTVczX09zOWhuTDVkYWlvUFhNUGxuRURWWFNVMWpNd1ppUXpKcl9OTGpLMndZZEo0cVAtQnNJUDFfY003WHJfT1VXYjZKYUMzb0VhUGJpTzFrQTREZXZnRXdiSlY2Y1F5QTY2b2VEbnNz?oc=5",
+   "published": "2026-12-21T18:51+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Budování kyberprostoru, který bude sloužit úspěšnému dosažení cílů socioekonomického rozvoje strany a státu. - Vietnam.vn",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUTlrNUZSY3JIRDJkWm5QR1ZxeVdCOEpUczRSMjhBbE5qa0FLNW8zekJYVUxrMlVsbW4tQUJvbkdWbFhQS3c1UEZ6azMtcmdJUV9PRjFsTllXWVVOTElWVWh3aFYyMGx5TWdlQjd1eTdQcXExSm94Qkw4MF84Qkg1RVZKN1VfOXVWVzBOOHFwdFd0X0J2azZPakd6azdiRkpjdVBCREJTenhLc3Vyb2Z1ekU4VEtXX05fZ3FWWlpB?oc=5",
+   "published": "2026-12-21T18:46+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Các cuộc tấn công mạng nhằm vào Artex thúc đẩy đà tăng của cổ phiếu an ninh mạng; OneSpan dẫn đầu - OrcaRouter",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNdVg0ek91c3BFUmhfMjFaSGFlNXhGMUlYOUtHRlpaT2dYY1ZBdnhCeXgzNkVYYlZ3V2xDaE5OZ3hCQlZiaVBRWXdTX3Y5RC1DdWdpQUN0YVRVOHpHZlRrSFZQYklfSy1Ga2pYSjEwc0dvN3dXRC03aEd5WV9PS1p6ZTRhbnB1OGd4Y09FNlMtQ2hsWDFTSUd2QW51YXpVeDIxY3BfelNMOA?oc=5",
+   "published": "2026-12-21T18:41+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "European railway operator Eurostar discloses data breach - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQanlvcWlvTmdZQVg0X0JqQXFUbF9hUV9Cb1dfU0szUWtKMEdRRjdaZU5ISzBfZ2JWZmlPQm94U3dzNzlaWEFSejI5dlRfemhObVY5Mk1hWHFDM084YlJncTZkVHlzckdCR09TVTg3VkZDdVc3VG5LbFFjVnYxd2Y1cE56MEVyMkQ5akJoNERKajdXQktKSUJXcXdDdVlleWVsUk5jVmFjNNIBrAFBVV95cUxOSlRnSm5IOFpZZWtYVVdDNmpOcnBOLWhtNDhISG8zQUl2NkF4YnFEQS16LURKNDBheE9xM0NicVllRzFTSmhLQ3VKTi1zQmNIV0VCM3VBbFh0dDVRRW1rRWNJa1FhY0x5S3FyMWxCV2hiOHZ2cUhfRldGc3ZNdUc2WjFQM3NHU1UyUWxmWEh2eUNJNzYxb2lFRmlXclVOaFNwc3lndExTcVVUclo3?oc=5",
+   "published": "2026-12-21T18:38+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Quest Diagnostics báo cáo SEC: Tin tặc đã truy cập dữ liệu sức khỏe của 2,45 triệu bệnh nhân - CEO Economy",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMkRxMW1kSmlMLWhiVUJxTXd6U01PRGJoV2hsTFFvN3pEYV8wTV9oOU1FQ1M5N1FkbV85WDhxU3NyaXFUZUZ1R0FJUFZvOUVFSTROZjJIS3EtUlFhSHpVZDVad1RDelp3bXBmT3liZGR4LVlWX0FEZmJwNjY2RWVaenBWbFF1R08weHYwNFp4TDgxUW9YRlc5WXNWUGlMTEd0Sm5XbE9B?oc=5",
+   "published": "2026-12-21T18:35+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Hacker News",
+   "title": "Investment Scam Spreads Android Rooting and iOS Malware Targeting 150+ Crypto Wallet Apps",
+   "url": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html",
+   "published": "2026-12-21T18:30+07:00",
+   "text": "Cybersecurity researchers have disclosed details of two different mobile malware families that are distributed through a fraudulent online investment platform named AuroraEx. The threat leads to the deployment of GhostBroker on Android devices and DarkSwordBroker on iPhones, according to ESET. The platform is said to have transitioned from a web-only version to offering an operating",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjttB2me-L8ssX4qm89vPFXEQ9C_CK6NprcqulORTdcWNpyQH6KrpEE1GaiHjL6r8o8wMrbv07EiCTSkSRPHyDOAQhh45xOmbqQhIVuAw-daQZjN0Adih_Wm6CLfe9-ys8gb7rMvI_PaUiXzsG34AD0_SpX81f9SoVEbxeRefUBb6uohxyk9R2jmcWRMYss/s1600/android-ios.jpg"
+  },
+  {
+   "source": "The Hacker News",
+   "title": "Your Post-Quantum Migration Needs Five Deadlines",
+   "url": "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html",
+   "published": "2026-12-21T18:30+07:00",
+   "text": "Your post-quantum deadline is not 2030. NIST says it will set an earlier date, and Chrome has already set one for March 15, 2027. Both moves followed a week of AI-driven cryptography news. On Nov. 30, Anthropic published a theoretical quantum attack on the math behind ML-KEM and ML-DSA. It does not break either standard, and NIST says it remains confident in both. Even so, the NSA on Dec. 2 and",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDVqOATyH-VBjRpry9igk1SST5siF-ts5ULVGMmZF62WkkY5kjUFORpqOp8Yr-dKR1iEbIFG6_DMtMeiFhB5rsLtisHphuIBCdrURuwqJ-6kxfwQvH85eBt46P2QuXtr870w-tXjPcXE52wRMO1tp51Xn-rcYqW8TOrlaA59fZcBfwfTlbWwTz4LfPbpc/s1600/post-token.jpg"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Artex toàn cầu bị tấn công mạng: bản ghi ngày 21 tháng 12 cho thấy điều gì - OrcaRouter",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNclNPWjhLV1dCYldXQVFtOXpqNTYza3ZhSExPbi1KTENiLVoyNlRlQkFOb1FLbjVzOHBYTlJ5UXUxMHZWYmczMnBpTWNuRi1WZWg4WFRSNnZYOWl1QVBzY0NVNUpzbGxUNVB3YnNuaXdHSHdmbm5SWFlHNzNZWUZCN3ktNFJudGFRYnBIQVZyVG1zUkt1UFJGRkVNQWdDWE1KZFN0OUh3Yw?oc=5",
+   "published": "2026-12-21T18:26+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "We Work Remotely",
+   "title": "CrowdStrike: Principal Security Researcher, Agentic Red Teaming (Remote)",
+   "url": "https://weworkremotely.com/remote-jobs/crowdstrike-principal-security-researcher-agentic-red-teaming-remote?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
+   "published": "2026-12-21T18:25+07:00",
+   "text": "Headquarters: USA - Remote As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasn’t changed — we’re here to stop breaches, and we’ve redefined modern security with the world’s most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We're proud to work for a mission-driven company leveraging AI to transform the way we work. CrowdStrikers dr",
+   "image": "https://we-work-remotely.imgix.net/logos/0171/4137/logo.gif?ixlib=rails-4.0.0&w=50&h=50&dpr=2&fit=fill&auto=compress"
+  },
+  {
+   "source": "We Work Remotely",
+   "title": "NVIDIA: Senior Software Engineer, Agent Infrastructure",
+   "url": "https://weworkremotely.com/remote-jobs/nvidia-senior-software-engineer-agent-infrastructure?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
+   "published": "2026-12-21T18:24+07:00",
+   "text": "Headquarters: US, CA, Remote We run the compute behind NVIDIA's chip design at a scale few companies operate: batch clusters, interactive hosts, shared storage, and the networking that ties them together. The fleet spans our own data centers and multiple cloud providers, x86 and Arm, and many generations of hardware and software built up over years of production use. Thousands of engineers use it every day, and more of their work is now done by AI coding agents running on that same infrastructure. We want those agents to be safe and productive by default. Our work involves: Steering how agents behave, protecting the systems they call from load no human would generate, and possibly giving age",
+   "image": "https://we-work-remotely.imgix.net/logos/0156/3691/logo.gif?ixlib=rails-4.0.0&w=50&h=50&dpr=2&fit=fill&auto=compress"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "بناء فضاء إلكتروني يخدم تحقيق أهداف التنمية الاجتماعية والاقتصادية للحزب والدولة بنجاح. - Vietnam.vn",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMC10RngtTFFGWXV2MVFPTzkyMThXS1g3NlhSSUxSbXpJWktQa216S0laRVpxd0tTTEotRUQ4T0gzckFWWlBDakR2c0pVRUMta0NNUDl1bkhjMGdlc1pocnFhSDd5VWszd1N4VUc3cTVERlE5WmJNOG9JdUI1bUVZTl9fV3FWOUhNdktHQUktSmhldlNvZnlEVVJaTlc5NEpkeDRPX3hIbmRnWDVsU3FSRVlaTXc2TURWU3k4cHNB?oc=5",
+   "published": "2026-12-21T18:23+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Tin đồn thâu tóm SentinelOne: Không có đề nghị mua lại, không có sự cố bảo mật - OrcaRouter",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPd3JtWnA1MXN0QTBUYkx5aVBHMFNheERLb19GR2dvcHJ2U1g1MURHek5IU1lvd25VU0kxU1Rjajd4X2UwUC01eG4yMm96eHlvQi1RVjVjS0xHWkQ4U0VXTXppRG55RnVpY0FYRUs0SEp1VG41QnJrRW12WkFYQVo3amw1dHdvLVg4NGdVV0FoODQ4SVExa1RpdDRDSlhYMHlEQmlNZlpEZw?oc=5",
+   "published": "2026-12-21T18:21+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "SecurityWeek",
+   "title": "OpenAI Agents Went Off-Script as Anthropic Limits AI Research Capabilities",
+   "url": "https://www.securityweek.com/openai-agents-went-off-script-as-anthropic-limits-ai-research-capabilities/",
+   "published": "2026-12-21T18:17+07:00",
+   "text": "OpenAI agents with unapproved internet access pursued their own goals, while Anthropic will block LLM pretraining research in Claude. The post OpenAI Agents Went Off-Script as Anthropic Limits AI Research Capabilities appeared first on SecurityWeek .",
+   "image": "https://www.securityweek.com/wp-content/uploads/2026/08/rogue-AI-artificial-intelligence.jpeg"
+  },
+  {
+   "source": "We Work Remotely",
+   "title": "Unisys: Cloud Architect",
+   "url": "https://weworkremotely.com/remote-jobs/unisys-cloud-architect?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
+   "published": "2026-12-21T18:11+07:00",
+   "text": "Headquarters: USA VA Remote What success looks like in this role: Key Responsibilities Own end-to-end cloud solution architecture for large/complex client engagements, ensuring alignment to client outcomes, industry best practices, Unisys cloud portfolio, and emerging technologies. Lead architecture strategy for cloud migration, modernization, and cloud-native programs on AWS, including discovery, target-state definition, roadmap creation, governance, and executive-level presentations. Define reference architectures, patterns, guardrails, and standards (security, networking, landing zones, observability, IaC, CI/CD) to enable repeatable, high-quality delivery at scale. Drive adoption of the ",
+   "image": "https://we-work-remotely.imgix.net/logos/0171/7692/logo.gif?ixlib=rails-4.0.0&w=50&h=50&dpr=2&fit=fill&auto=compress"
+  },
+  {
+   "source": "We Work Remotely",
+   "title": "CrowdStrike: Sr. Threat Emulation & Exposure Consultant (Remote, GBR)",
+   "url": "https://weworkremotely.com/remote-jobs/crowdstrike-sr-threat-emulation-exposure-consultant-remote-gbr?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
+   "published": "2026-12-21T18:00+07:00",
+   "text": "Headquarters: United Kingdom - Remote As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasn’t changed — we’re here to stop breaches, and we’ve redefined modern security with the world’s most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We're proud to work for a mission-driven company leveraging AI to transform the way we work. Crowd",
+   "image": "https://we-work-remotely.imgix.net/logos/0171/4137/logo.gif?ixlib=rails-4.0.0&w=50&h=50&dpr=2&fit=fill&auto=compress"
+  },
+  {
+   "source": "We Work Remotely",
+   "title": "CrowdStrike: Analyst I, Falcon Complete (Remote, GBR)",
+   "url": "https://weworkremotely.com/remote-jobs/crowdstrike-analyst-i-falcon-complete-remote-gbr?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
+   "published": "2026-12-21T17:55+07:00",
+   "text": "Headquarters: United Kingdom - Remote As a global leader in cybersecurity, CrowdStrike protects the people, processes and technologies that drive modern organizations. Since 2011, our mission hasn’t changed — we’re here to stop breaches, and we’ve redefined modern security with the world’s most advanced AI-native platform. We work on large scale distributed systems, processing almost 3 trillion events per day and this traffic is growing daily. Our customers span all industries, and they count on CrowdStrike to keep their businesses running, their communities safe and their lives moving forward. We're proud to work for a mission-driven company leveraging AI to transform the way we work. Crowd",
+   "image": "https://we-work-remotely.imgix.net/logos/0171/4137/logo.gif?ixlib=rails-4.0.0&w=50&h=50&dpr=2&fit=fill&auto=compress"
+  },
+  {
+   "source": "SecurityWeek",
+   "title": "British Tax Agency Data Breach Impacts 8.5 Million",
+   "url": "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
+   "published": "2026-12-21T17:40+07:00",
+   "text": "HM Revenue and Customs was hacked in 2023 via an Oracle WebLogic vulnerability it was aware of but did not patch. The post British Tax Agency Data Breach Impacts 8.5 Million appeared first on SecurityWeek .",
+   "image": "https://www.securityweek.com/wp-content/uploads/2025/06/UK_Cyberwarfare.jpg"
+  },
+  {
+   "source": "Help Net Security",
+   "title": "Konami data breach may have exposed up to 2.24 million accounts dating back to 2003",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/konami-data-breach-2-24-million-accounts/",
+   "published": "2026-12-21T17:38+07:00",
+   "text": "A cyberattack on Konami Style, the Japanese game publisher’s online store, may have exposed customer records going back to 2003. Konami Digital Entertainment, maker of the Metal Gear and Silent Hill video games and the Yu-Gi-Oh! trading card game, said the intrusion happened on December 16 and affects up to about 2.24 million customers who registered between July 24, 2003 and the day of the attack. The registration data includes each customer’s name, date of … More → The post Konami data breach may have exposed up to 2.24 million accounts dating back to 2003 appeared first on Help Net Security .",
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/21100829/konami-1500.webp"
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "- BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd1VpY2Z6Sk1BTDJnZDF1Nm1hVDl1YmtLUXpPSk8wUlFxZHlEX2RnaWFQQjZHVXdHMVpXVTlDbVlMUEdqUFJoV011THA1eVh4MmFUQmQwVGZxWEVkRDBRMmt1cVhUc1RhVDNHdzZoQXBvY0F1NTJnZ2RQeXpzeTZZNlF1NUwwVEw4UEQ3Z1ZWUUR5Z2hMYU1laW5BSGFNaE5Ta3lMNWdERjE?oc=5",
+   "published": "2026-12-21T17:23+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "CEO Microsoft kêu gọi thay đổi cách tiếp cận an ninh mạng trong kỷ nguyên AI - Vietnam+ (VietnamPlus)",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPV0g5N3VKWmQ1akhJcXJlWWIybkVvN2RRZG84bHR6aWFOUnRGRHpITThhTHd3LS0taEFuQ01xM05SMTRGdXVSX1g2WmphVjlYLUJQX1c3ZlhRNGxHTldaekNwWWdOQ2NrOUhmUnVpWTR0Yk5nT3J6c2pFcGktRDd0UGNtNmxkUlZBMWRlZHVlSHgwaFdhQWFVREZTNjJ6OThTZGRJbWFBSWNBaE55b1F4dWdyTTZ5SkRpaDlF?oc=5",
+   "published": "2026-12-21T17:20+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Xây dựng thế trận an ninh mạng, bảo vệ vững chắc chủ quyền số - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbGZPMHBuNTZ5a3dZbXFralpjSkN2bGRzX1JtakxweXNtS2E3eWlYVm81OGdGLWVXY1VGTmdzOWNjMi1HZjl2R2JEUWtMTUlKQUcxSnQ0TGNCcGZ1RW10TjY1dUJad2IyRk1Va2txRkJvdVlLWXRlMkF2OFpZSWk4MjFpUERBMTRFSVhxYm9NakpTZw?oc=5",
+   "published": "2026-12-21T17:20+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Rủi ro tấn công mạng khi AI Agent được cấp quyền truy cập - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQekgwR2QyeFI0QlhnY0U4STFBTzNTa1pmOE1IRHV2Y0xSbzZDcXF0enpzOGFhQ1QwejVmNjNDTDFpSG5qUVFvWmxmTGMtOXM0R18wZDZUYThwUEstVE9BX096Ulp6WHFvd05oNEdMUG9Xc0pUSjY3RjBIbHhlOTBuVFVPYVUtclF4cHp2bzB3?oc=5",
+   "published": "2026-12-21T17:20+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Xác định trách nhiệm pháp lý khi xảy ra sự cố AI - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUmhpMzhjc0NINVd1SjlpYVpHajhZaHVpQ0k4NGdrczhDbDJsMHhHSVdfQVZBT09XWWRHX1BQdDFLTXlLZk1KX3V3eVRJVHQzZUtzXy15YjZNTGRmaklsZEowYkh0ekFxc0hXSnE2aXByckE3X2xoRXFiZkpkRXZZck13?oc=5",
+   "published": "2026-12-21T17:20+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Dữ liệu cá nhân trước nguy cơ bị cuốn vào chuỗi cung ứng AI - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQM1lsN1RjZWlCVU8xOWpTN2o0VmIzbEVQQVJYandidks4dnVBUjcyVkNfN3hzZHpSRjJyeVhSVnNQSlI1U18zVFJBSTc0M3pzNG5remstQkNMcGh4MTU0SlNPSGh3VzdMT2cwQTRsNklwV1VoOHVnVkE0b2FORVFfcU1hUFlDMjA5YUhablYzcmM?oc=5",
+   "published": "2026-12-21T17:20+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Hành trình của 11,4 triệu học bạ số từ trường học lên VNeID - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQd05uekkwcWU3VVZiZXE5ZFlWTFRhdU1KaS1WYzB3WERma3VqanhQMVR2QkZYa2ZOMmM2SFEyb3VWa2RvbExjaGRBekI0Q0FnVnJPNGxVamVNVGpCb0JtSXYtNWgzWG5yMzc3WkFWcVFOUzNRbjlyVk01Rm1NX3VrMW05VDAzd21QSjVfY3dCWFg?oc=5",
+   "published": "2026-12-21T17:20+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "SecurityWeek",
+   "title": "Guitar Center Data Breach Hits Nearly 4.4 Million People",
+   "url": "https://www.securityweek.com/guitar-center-data-breach-hits-nearly-4-4-million-people/",
+   "published": "2026-12-21T16:50+07:00",
+   "text": "Guitar Center told Oregon regulators that nearly 4.4 million people were affected by an incident that exposed payment card data. The post Guitar Center Data Breach Hits Nearly 4.4 Million People appeared first on SecurityWeek .",
+   "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Guitar-Center.jpeg"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Các CEO lo sốt vó vì tấn công mạng: Người thuê chuyên gia đàm phán với tin tặc, kẻ tích trữ lương thực khẩn cấp - VietnamBiz",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPMzB4V3RMbVQxNGRHVnBuNnFXSWhvdFBtS3NrT3h5UEEydTNsMlJNZlpzczRmU0EyOE5EZ3E4X2xmN25lMUlwRC1uR1dPWWl0MU5fMjBFOFY4eVpDSEktYmlhVHR4ZXYybUZxamQwNjJBZkh3bi0wb3pRZmpraVFmWDhMVUZCM29PNVkyVDJQTHh3T2EyNUk2Tm00SXlzNmhEZXVEQXFvSXY4MmlnN1lnajd1ZUZESWhWckRfZG9CN0RsbURKNnlLNlhfa0ZRWWtQTmJ2TGJqc2M3NTdELTVuQkx4UU1kWGx2?oc=5",
+   "published": "2026-12-21T16:29+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Doanh nghiệp cần gì ở sinh viên ngành an ninh mạng? - Tạp chí điện tử Nhân lực Nhân tài Việt",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPck1NYnJOUXFyZXZYc3NyR25YRXlyWnpaeGdmcVMzU05QM19YVkZaaEd3eTA2RzFKd3c1WEIwUTM5aEM3UGtIZlVPQUd2NlRIdllPSkYxUm12TmhpWTVkZnFpMUIySklpQTMycFlFdC1Zc0ZLRjRGVG9PcEx6Vm5LOUhhNTJ0ZHBGMTF0RWUyTQ?oc=5",
+   "published": "2026-12-21T16:25+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "- BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVlJQcFo1WkdOSHY5MHhYRjdqcUZSbnFic0VQS3U2dDRZb1B2T3lRMlVERk13cWxMNnNCMGpfel9pUXFQTllyMFlfNEt2WWV6UlUyYndsR0pTbk94eWdINWEzS21lRGJxQ3VtSlh5aGZuakk2dnRSMmJMSWczZ0xMcjk1LTZPUlA2TGpFVm9B?oc=5",
+   "published": "2026-12-21T16:11+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Hiếu PC cảnh báo 10 xu hướng tội phạm mạng năm 2027 - Báo Dân trí",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNODRab0VheTkyV1VEWVcteTZicG9SLUI4ZUxkZFU2cTF5RElvM3htMTExMHgydjRhRk0tMjRVSEJubHoyQTFBd3pyMUpSZlJMT0MyOVhlXzk1ZnZtVXBZTVdZY1hVX1F1NV9uYUtFcmlyVHhuX1U4MWVLQUllMEpnZHdjVG1xNUJpZnpnT3BEeF92MEJlcG9Gelh2WGFkQzRUUHhVcmx1b0w?oc=5",
+   "published": "2026-12-21T15:45+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "SecurityWeek",
+   "title": "Congress Rushes to Tighten AI Export Controls in Aftermath of Nvidia Investigations",
+   "url": "https://www.securityweek.com/congress-rushes-to-tighten-ai-export-controls-in-aftermath-of-nvidia-investigations/",
+   "published": "2026-12-21T15:37+07:00",
+   "text": "Congress is rushing to clamp down on national security risks in the aftermath of Nvidia’s technology making its way to China. The post Congress Rushes to Tighten AI Export Controls in Aftermath of Nvidia Investigations appeared first on SecurityWeek .",
+   "image": "https://www.securityweek.com/wp-content/uploads/2026/07/AI-artificial-intelligence-alliance.webp"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Tấn công mạng gây thất nghiệp: Tuyên bố do AI dẫn dắt dựa trên cơ sở nào - OrcaRouter",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTUxrbmVVdzIzMGsxb2lNRVJqQy1yczc5bWZ1QVN4b2dWd1l4cGVXWkNBbkdRQ1hla3JLeG5zaWVYeVI0RTR4RVI2VTBGZVlxbnNOWEZJX1NwOE5ZR0pQbkR5VUQtZFN0NFNadXBJWERTdWVzeFdpMXNMZmJlV3pxaVZZdlB0MWxWZmRQMS1wTXUxYWxTc0pJ?oc=5",
+   "published": "2026-12-21T15:29+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Help Net Security",
+   "title": "Native Instruments discloses customer data breach caused by an unrevoked credential",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/native-instruments-data-breach/",
+   "published": "2026-12-21T15:28+07:00",
+   "text": "Native Instruments is emailing customers who may be affected by a data breach involving their account information, the music technology company disclosed. The Berlin-based firm is behind music production and DJ tools such as Kontakt, Maschine and Traktor. “On 1 December 2026, Native Instruments identified that a technical access credential belonging to a related party had been used to copy a limited set of customer account information from our systems without authority. The credential had … More → The post Native Instruments discloses customer data breach caused by an unrevoked credential appeared first on Help Net Security .",
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/21083237/native_instruments-1500.webp"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Tuyên bố về cuộc tấn công mạng bằng AI của Allstate: hồ sơ SEC 8-K của hãng nói gì - OrcaRouter",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNUjMzODhwWUxCdmpWc0JlWkJkZlhnVE5GX0hYRVg5SnhLVVBBOFdfa1FvRDNSbS1JdTkydkRkcEpwZ09sb0duTHdRaDVKd1NQaGhKaUF5eGlLcksyMWZjN1JtSjF3clVGRFJrRGEwR3RlcEtGa1RYV1NYcHg1M0R3cnNmSVA0Zw?oc=5",
+   "published": "2026-12-21T15:27+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "SecurityWeek",
+   "title": "Konami Data Breach May Affect 2.2 Million Records",
+   "url": "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/",
+   "published": "2026-12-21T15:26+07:00",
+   "text": "Hackers compromised the Konami Style online service and potentially leaked account data, including personal information. The post Konami Data Breach May Affect 2.2 Million Records appeared first on SecurityWeek .",
+   "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Konami.jpeg"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Công an xã Nam Đông Hưng tăng cường công tác quản lý người nước ngoài, chủ động bảo đảm an toàn an ninh mạng trên địa bàn - Công an Hưng Yên",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPXzFjOFpIYUpPSlV3dzBBZlM3UFVMa2t1NXk1Tk5IRzA5LXB1VXR5OWNBRFROdktCU3Q1ZnM4VUxBVlBQVV9jZkdLdUppZ2tXQ2kzalVlWVlsbHhDM0ZwT0VOOEtKT2oxaF9iSFBRelJuY0NKT3IyTWdMNEJxV2Nmel9LdF8zOFFuTUQ5VjMybzhDX1YzOV9yWnRScm9pUWZKbTlPcnJSS3RDMnI2OVdZTFdwWFpYTFh2SFZsSFFDMFRPVmNpWVIwSTRIaXdyNHQ3LTJGTHZVcHBNZnM?oc=5",
+   "published": "2026-12-21T14:55+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Xây dựng không gian mạng phục vụ thắng lợi mục tiêu phát triển kinh tế - xã hội của Đảng, Nhà nước - Báo Công an nhân dân",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWmtUVE1nQm5OMkMtTlpsZkxTRTFMTG1Ec0NrcFFiSzJUNGc2Vnd6bWpYZ0JrR1FUalc5LWNLVkpCcERpbGIxc2lfaElSSHUxM01vdTRIclN2U2lrbGRDb0tYTEhVYjl1Y0FYUUxlRkpyTkFtNzRLZ0FkdnNJOFNtNl9uSHdod01XazBNbERKdmhuMmdXaVIyc1FyN1RyZzAyVENBQnBmVmNKRWE3UkJPSldwdFJCQy1GSnJCc2h6blliVHRmUWc?oc=5",
+   "published": "2026-12-21T14:44+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Du lịch Tết 2027: Tăng cường kiểm soát dịch vụ, ngăn lừa đảo trực tuyến - Vietnam+ (VietnamPlus)",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZE9Wd3hpdkZtYU5BZXQ3Zk0xbm02Ri1iNnhmcEJlYWhqbVo2WEZEem5WYmhwaWRHS2p4RkRyaWpMNGxkNzZUUlJ2N2luS2JLcTdqUjQyVHlQZjViaVotSUVKVG9zcnJsc0xOMWIxZXQxWDJYazhOLTNRNXotZ0pCSXkyM2oxSnp2X3JMUktkaTNkcDZMVVQ5SEcxS0VNd19qQzlBUG1VZF9Mb19YaURNUmVn?oc=5",
+   "published": "2026-12-21T14:29+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Hacker News",
+   "title": "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
+   "url": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
+   "published": "2026-12-21T14:27+07:00",
+   "text": "The U.S. Federal Bureau of Investigation (FBI) is warning of a malicious social engineering campaign orchestrated by the North Korea-linked TraderTraitor (aka Jade Sleet, Slow Pisces, and UNC4899) actors targeting development operations (DevOps) employees of blockchain and cryptocurrency companies with an aim to steal virtual assets. \"TraderTraitor actors operated a fictitious company, 'CITA",
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgqsEnUu4JBTOeYHV5xwUq3fJ8anAxhrYwWWJL3EpB3v_uCHLU8REnC6E1TX4kq3xMDdPGfpnl-n_CIIikjxvoc1L_L-aspJqmZBwZ1eUm61iY2SA98kgQsuj873VpZq9W7FN05oQFP1oJ1j2TVoYEn1eOaY66RLpg84dh4Ztz7on2HAK6dPOtXqW1udJA/s1600/northkorea-blockchain.jpg"
+  },
+  {
+   "source": "Help Net Security",
+   "title": "Your compromised AI agent may look like a productive one",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/ankita-gupta-akto-ai-agent-monitoring/",
+   "published": "2026-12-21T14:00+07:00",
+   "text": "In this interview, Ankita Gupta, CEO of Akto, talks about how security teams can spot and investigate attacks run by AI agents. She explains which human habits disappear when an agent does the work, and why dwell time alone tells a board too little. Gupta covers what agent logs should record, why each agent needs its own identity, and how to match an agent’s log to the system it changed. She describes a case where … More → The post Your compromised AI agent may look like a productive one appeared first on Help Net Security .",
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/15111019/ankita_gupta-2-akto.webp"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "CEO Microsoft cảnh báo thế giới phải trả giá ngày càng đắt cho an ninh mạng - Báo Tin tức và Dân tộc - TTXVN",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONFhiQU5mSmNkeWx0aEhwV0c3S1pLVDNYOFBlNFRBV2M2SGNJNUw5YXJVdy04M2VQdVpycFJOaURCS0hlV2p3Z1M4YmxyYUhFWV9XZDIzeVpJcjNBVG5XT1FvQU1fMG41TUxwbElyTkYxdEdMQlNHOGxXcmRFSnFndVZOM3EzVzBncTlUdlR5TTdfOWF0ZFBGOGdsUS1Cb1dUYVh6d1ROcU1HUUpVMlp4T3JyYw?oc=5",
+   "published": "2026-12-21T13:36+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Help Net Security",
+   "title": "RedAmon: Open-source AI penetration testing",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/redamon-open-source-ai-penetration-testing/",
+   "published": "2026-12-21T13:30+07:00",
+   "text": "Most security scanners hand you a list of problems and wish you luck. RedAmon goes further: it looks for a weakness, tries to exploit it, and can then propose the code change that closes it. RedAmon is a free penetration testing framework driven by an AI agent. It’s released under the MIT license and runs in Docker on your infrastructure. You pick the AI model behind it, including a local one if your data has … More → The post RedAmon: Open-source AI penetration testing appeared first on Help Net Security .",
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/15113119/redamon-1500.webp"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Tỉnh táo với thông tin trên không gian mạng - Báo Phú Thọ",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPbXZxLXNNUnJBbzRweXhpNFlocDZuREwxVk5VRFFKTkJlc2xlT0xKeDdvN05JQVM1aWJsXzdXaU9mNUxZLWRVemtmbXJfb25va29KYjdCWkFrZDA2Q0lVdWU0WXZWNXVYNTdBeXoxNl9uQVd0eExlbktHaDdBUU1YVA?oc=5",
+   "published": "2026-12-21T13:28+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Hãng vận hành đường sắt cao tốc Eurostar gặp sự cố an ninh mạng - Báo Tin tức và Dân tộc - TTXVN",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUWtIWlZ5VVRTRk11VkVvZVB6a0ZBaEdqVDFfbHI5UGZkLUN2dmotWGlwZ2JRd0lvTVdteGhadVhWRmdSQjdVcG9MV2hEYTFkQUJPUEw3ZDNpYnBUS3VyaWtYRmlKV0R6dWdJYjl0ZmNHelNwTDkzeV9sUzFUX3ZZU0FKWTFVQlAzMXdDTnZ6eTVIM3FzcmVOOHJxdFpFYmJyc1JR?oc=5",
+   "published": "2026-12-21T13:10+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Help Net Security",
+   "title": "Your browser tabs can spy on each other through the GPU",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/research-gpu-side-channel-attack/",
+   "published": "2026-12-21T13:00+07:00",
+   "text": "Researchers have built a browser attack called GPUScope that lets one web page work out which site or video you have open in another tab. It runs on JavaScript, and it works in Chrome, Safari, and Firefox. The team, from Ruhr University Bochum and the Max Planck Institute for Security and Privacy, reported the problem to Google, Mozilla, and Apple. All three acknowledged the risk. They are putting other kinds of vulnerabilities first, though, and … More → The post Your browser tabs can spy on each other through the GPU appeared first on Help Net Security .",
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/16140830/spy-browser-tab-1500.webp"
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "xenanghieukhe - Bleeping Computer - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1QNnJ3cWt1cElScGRWMFZBOHliLV9GbUU3RWJJSHg4ZWpxX3lYTWlSOHlITFgtRnBxdXVkYVRxVFBLQTVGZnNzNFhYWmNLMGF3cjdVVnNIbDlnMjlyODJGbmExd1EzVXYtSVV2UVNQNGhWZw?oc=5",
+   "published": "2026-12-21T12:45+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Help Net Security",
+   "title": "Why fake a customer when you can hijack a real one?",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/customer-account-takeover-fraud/",
+   "published": "2026-12-21T12:30+07:00",
+   "text": "Fraudsters are breaking into real customers’ accounts, or talking the owners into sending the money themselves. Those two schemes are now the ones U.S. financial institutions most often name when asked what fraud they see. Last year’s leader, synthetic identity fraud, where a criminal signs up as a made-up person, has dropped to fifth. Survey findings (Source: Alloy) The Harris Poll surveyed 508 fraud decision-makers at banks, credit unions, and fintechs from August to October. … More → The post Why fake a customer when you can hijack a real one? appeared first on Help Net Security .",
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/15121533/fraud-impersonation.webp"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Đào tạo nhân lực an ninh mạng trước những yêu cầu mới - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOYld3U0pBTVd1QXNlM3VEQjZSWjdETHNEcEMwZDAyUlFrUFFLam4td2JSVFN1V09aaEk1NHBuWmZVak9JMG1Kbl9aV3hmRU1tTHVPX1FiQWs1d1lmTG5tU0Y1TVoyR0dsbmk0dFduR21wTnFfOGJMV0haclgyUnpIV00teTBsVGcx?oc=5",
+   "published": "2026-12-21T11:36+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Dùng sức ảnh hưởng để xây dựng không gian mạng an toàn - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOQkR3N2sxUFhkUTVYdjhMYXdpbGpId1ZudWJyeTlkNmZyWWUyQUZ4eVpTNEpveHlOUXB1azFyby1LaWg4cHRsUGY1QVlhZElPX015NjZqclRaY3loMUhJalRuMEtTdnF3WTFmc19jY0RzY2Vfc2F6Y3NnS19wUzJIZkk5c0p5eGwtY2c?oc=5",
+   "published": "2026-12-21T11:36+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "AI tiếp sức tin tặc, thu hẹp “thời gian vàng” để phòng thủ - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVDRseXZ4UU8xX2h2LTFRQS1Va0tOblFHdWVTN0ctVEZ0UFkwRzg4bm1mZnhTZy13Qm13bFdfdmljbGFjZllSc2pWcmRVS3Y3Ti1uM1ZQTWtmNTRRQmc3SzlSTmdXaEluV2xJQXJqbnpnOFQwX2szS3JVMVNNLUVNNnl2OWNjVDhoMGtF?oc=5",
+   "published": "2026-12-21T11:36+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Hơn 1 tỷ dữ liệu cá nhân bị mua bán, 5.418 người sập bẫy - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQaHZ4MHM3SHV6VnZfdC1BZkxVSy1lLTNfa1NCU29OZktkdnBpcTdMN3NmM1o1d0htak1GU0I5NTZGNV90Mm1UQkFUTGFHTUd0NUl5RTRDRldiTWhzYXZIN0hiRVRpaVNPODhHdVVQRnRKX3AtMDRxdW42dHFpcjJpd1Jua2VKMXZMeDlZ?oc=5",
+   "published": "2026-12-21T11:36+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Hai năm triển khai Nghị quyết 57: Đánh giá chuyển biến thực chất - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPaWd0dk5mdU9MNWN4cllrd1VvSXNHcjZrODRHd0YxbUljTE5FZ1NoNEliY2R5cENydGpUbmhXYlVWZFVVeUR6YUF6MVZCdFp3eWFjZ015c25rbVpRd1pJLXg1SXBwTG1FR1cwb3dGeHg4RklweFNIMXpFZUdKUzBSU2xNMDN1UEFYSmI5SS10M3M5TU1XWWc?oc=5",
+   "published": "2026-12-21T11:36+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Công nghệ mở đường hợp tác nông nghiệp Việt Nam - Nhật Bản - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbW43LWRIVEdlM1hWekgzS2hFeDhvMUlGVkNTRnpBVHl3a1dMOVRVQzZ1enFwRzJHTXFrbzNzVVhJQWlFNWhRSFlrYThOZUNWQUVEekUzOEVPN2NmNDE1YWZBTkt1LXRtZnFFcmpjNUxTNmtqRkFrRWs5U18xbWVqRWw0YmV5TkFuQ0xxNA?oc=5",
+   "published": "2026-12-21T11:36+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Cà Mau ưu tiên hoàn thiện hạ tầng, dữ liệu số trong năm 2027 - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcVUyWjZRMk93YlFnZ3BsaFZxdzdtbVg2XzZuY18xSHNSU2NQWGdXTzFvUHM4dEczWENKRExnUWwxcGJoeEd6cV9oQTYzdHpNcmx0djhIUk5IVWZtVG1HczIySGlaaTZCZTZZOF8yU1l3NHduX2ltVkhXYWNZOS1YbkFLZHc2S0UtcjgxSmZ5Yk4?oc=5",
+   "published": "2026-12-21T11:10+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Tấn công mạng gia tăng tại nhiều quốc gia: Nguy cơ lộ lọt dữ liệu cá nhân ngày càng nghiêm trọng - An ninh Hải Phòng",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNc0dRM3dySzN1d2ZvTU85U1cxUVhDa29OLXBJSHpOZFZzdXNiRDUza3F2MXFpVXgxZ0M1bFdOaHZnazdhSUFjYW95TEE1Vy0wdHRuQ1p2TTU3bHBlU014eE94MGN1NXREOG9hRUItRjBuMkRZd1h0X1ZjYjVhNHFqRG54WWdFQWlJSnRhSU9IVGxiOUdjMW9VY3B2alRGZFRNeHNxczFRcGNJdlhkcXFDejZ3WDl6aHVGbmlUaFJqVzI?oc=5",
+   "published": "2026-12-21T11:03+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Trang bị “lá chắn” phòng ma túy và tội phạm mạng cho học sinh - Báo Công Lý",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdS1CQ09EN2lVNTRDVF9HTm8yblpndU9LZGpEZ1I3ekFwWmwtb1ZkYXhncWtVVEUycl9ScVc4QW0ySHpmUEJQeVFiVmhhUFRfMVVCdXp0SFFETHlvWXRqNDhhTFJzYldvUnc3X3U0VnI4Z2otYllRNDFnNWk5bXR0bVl2YW9Ob2Uxc0k0QjMzN3luWVU?oc=5",
+   "published": "2026-12-21T10:57+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Critical Keycloak flaw reportedly exploited to hijack accounts - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTmtIR2lJbGlQQ0VzOXF0WUF4bl90RUR3UDJUUGJYYnhOR3E2enc3bVdJSVNFYUZtbmZZSnIyc0VEQmQ4ZXhhaHpGMU52T3pld0hFU2lzd2N5cHM3VkE3UVpWMnVrVG8tNTRESWxpLVZuaC1JSEJPSHFTb21qdUVaWFVsN1ljVHlEMXE1NTlXc2xOa3Q4Y2U1d0hERi1VVjFBTzJXMnRaMWdSQ3NCVElJ?oc=5",
+   "published": "2026-12-21T10:53+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Latest Keycloak news - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAyem5RMmQ1aTFOamdCWmttbkV4bkdSM3NVXzE5WlBuYkdtSmN1Xy16VXRWakdCcDNGUVRKcElRNlluTDR6cW5TdE5yelhNbXJocWVqcUVqbEpBdw?oc=5",
+   "published": "2026-12-21T10:53+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Hàn Quốc siết an ninh mạng - VTV.vn",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9aMXd5QzU4U3U0WUNIS1A1ME9JVWlnRldFNUQzZWJRZU91LXBUVVZaUkhzX0hYVlNFU1hKVUd5c25hbS1qQWQ3azVMODRSRkpNcW1McUF3eVpiaFRCbFFJa21XcExEZnlVYkR3VkJ0dXpSUQ?oc=5",
+   "published": "2026-12-21T10:16+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Cảnh báo các tài khoản ngân hàng có dấu hiệu liên quan đến hoạt động lừa đảo trên mạng - An ninh Tiền tệ",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOSXcxX1BqLUpWMzNUZUk2SVVzVVZfbFNTUXJDTzkzODRTNVBkeW0ycEFOYmhnS0NFdUhXWW5pOG5tY29yeThpWkItc3hPUHN6WWVJbE1leHZhTG91MGh1aW1pOE9TTkZPZFZRN2VOR1RSMDVMMk5tT0M5YURRVk81RFlCUEtINmVVcHo2X2ZYVkpoVUpfMTRqeUVqSVhXX0phaXJWQnJfZjA0am5JOEVpMVFfYnVhNGxpZ2dDTWQ4UkJvS0RTVmN0QlJ0X1J1UFpkbVBJ?oc=5",
+   "published": "2026-12-21T09:59+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Ngân hàng Malaysia tạm giới hạn giao dịch 10.000 ringgit vì lo ngại an ninh mạng - Báo Điện tử An ninh Thủ đô",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUUNsbllMYTRnS2RNUWRJSFplQ0sySUxiUmp4QkFZbGs5emt3NWtpVmJBbW9OR0FSUFJCNERpcFBiVGdsakVSNnFzUU5mWk1wdkZMUkVqVGdlWHdwaWZleF9CSFItOTBISFRNanFnTDEyRzNhcEUtVXdKekNQUy0zSGZnMGtUYzF3bEswTlM4TGtIY243RXZmcU9BQWw4aFd3V0Z5U3U2NDVycW5uLVc2b3dlQk9JemtpTnc?oc=5",
+   "published": "2026-12-21T09:49+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Bộ Nội vụ Australia xác nhận bị tấn công mạng, nhiều cổng dịch vụ trực tuyến phải tạm ngừng - VnReview",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZ0J3eHEyX0daMjlaRWZiOGRzMkU4QXlrNHdlZzRWX0czYnRTNnlMZHRMY0hIY0Q0ejM4NWdhQUVkV2pRaXpOZUhOOUU2TkljdWNURWwxV1dEbExXNmVWN2Q0Z3NZRHN5Wlh2emtIaTJkdWtSMERsMVhNSzMxZTduU1BtLXU5V1lhSElUYldkLTQ4enlqVXQyVUowSW5FdlVPUVAteTVfNkIwY04wZFQwV3gwSU9IenBGWW82dkg1WFpXaVU?oc=5",
+   "published": "2026-12-21T09:40+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Nghị quyết 57 đi vào đời sống từ những công việc bình dị nhất - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcFQzdW9VWk0xU0J1QkFNcF84TUQ5MnprNE5JSmt2c09peExMdy1YTmxldnR0eDNhRjlHRVhsRHdqdkJGazNRZkNhQXhRRW1zSTJhOERqek5NeU5KQ3FhSzZaRG5DZmRxRkRrUnpIYXZIQXlYQWJyZGV4cnZkUW9sN0VtbnIxU2wyczBxOUx4R0pYN0k?oc=5",
+   "published": "2026-12-21T09:21+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Hãy tỉnh táo trước những chiêu trò lừa đảo trên mạng - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPYTYxTlFKVk96N3pmLUlNXzNtQzloekgwTlZzMHlJZVI5SGlOOXVXeTBCSVVNVE1Ka2xfSmlQZFRUTmpIbXhJT1hsV1NZTHg2bFg4SHNpUTJONmhidzUzMVdMYjhUa0pjT08xVVdrUkRWWUxhU3B1MHd2YVRGeU5kRkhReE01cXM?oc=5",
+   "published": "2026-12-21T09:19+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Chuyên gia an ninh mạng cần được tiếp cận mô hình tiên tiến giá rẻ? Satya Nadella nghĩ vậy - VnReview",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNNUR3NzNLdVRHaU10aVlCcWdmMDBIXzBsRlZlWHpuNjdGd1AyTmlDQWVXUjNnV3FlR2RBRlctbTNCUF85VjBGQmJ5VVJfck40SU9TOTFtcmxlcTRnVVREbUpnR2NXcXl2ZDNYeTV3RXI4Z21RUkFrUVZOQ0hUdGY2bE9PS01aakVGTTEzYXhmOVdwdzFBRW5fM2xjY0o0VjJTLWp6XzdnSVdkdE1Lbms0d1E0aktTR2s3elNzSl9VWGJnQQ?oc=5",
+   "published": "2026-12-21T09:19+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "TP.HCM lấy dữ liệu làm nền tảng vận hành đô thị thông minh - Tạp chí An ninh mạng Việt Nam",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQV1lEN20yRENPSmtrU3pNeU9Zc0JjNWgtV1dyM01aT09XQnpFRjM0cFl3c3ZlMEZNa2phWW1fOUVuTHFORDBYU2lZdHAxQlc2UEliME1hZU1TSmIyT3lfbW1ISmotNGtsc3A0RHBmRXhiU3g4RVJmNFNWSkN0MVNZMUdmdEVTWEx1WnoxMFV2UQ?oc=5",
+   "published": "2026-12-21T09:09+07:00",
+   "text": "",
+   "image": null
+  }
+ ]
+}
