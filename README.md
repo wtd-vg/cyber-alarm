@@ -2,7 +2,7 @@
 
 Báo thức Android cho dân an ninh mạng, kèm Radar tin tức và việc làm.
 
-**Giao diện học theo allin:** mở app là vào thẳng feed toàn màn hình. Mỗi trang là một tin Radar hoặc một bài học: ảnh bài gốc (hoặc nền tranh theo loại tin) tràn màn hình, tiêu đề chữ đậm lớn, bong bóng hạn chót và địa điểm, nút Lưu, Đọc, Gửi xếp dọc bên phải. Chạm vào tin để đọc trọn tóm tắt tại chỗ, bấm Đọc để mở bài gốc, vuốt lên để sang trang sau. Nút đồng hồ ở góc trên mở bảng báo thức trượt lên, gồm danh sách báo thức, quyền cần bật, cài đặt Radar, bài học và thành tích.
+**Giao diện học theo allin:** mở app là vào thẳng feed toàn màn hình. Mỗi trang là một tin Radar hoặc một bài học: ảnh bài gốc tràn màn hình, tin không có ảnh thì app tự vẽ một bức phong cảnh riêng (phố đêm, hồ có tháp, cầu dây văng cho việc làm; hải đăng, bão biển cho tin tức; lều, nhà gỗ cho bài học), tiêu đề chữ đậm lớn, bong bóng hạn chót và địa điểm, nút Lưu, Đọc, Gửi xếp dọc bên phải. Chạm vào tin để đọc trọn tóm tắt tại chỗ, bấm Đọc để mở bài gốc, vuốt lên để sang trang sau. Nút đồng hồ ở góc trên mở bảng báo thức trượt lên, gồm danh sách báo thức, quyền cần bật, cài đặt Radar, bài học và thành tích.
 
 **Báo thức kiểu lab:** muốn tắt chuông phải làm xong 3 phần. Mỗi phần là một bài đọc ngắn, kèm 2 câu hỏi phải gõ đúng đáp án (giống TryHackMe). Đáp án luôn nằm ngay trong bài, không có nút báo lại.
 
