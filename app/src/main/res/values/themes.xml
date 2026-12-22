@@ -9,6 +9,7 @@
     <!-- Nền gần đen để ảnh và chữ nổi lên (học theo allin), màu nhấn hổ phách cho công tắc, con trỏ, dialog -->
     <style name="CyberTheme" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/night</item>
+        <item name="android:fontFamily">@font/bvp</item>
         <item name="android:colorBackground">@color/night</item>
         <item name="android:colorPrimary">@color/night</item>
         <item name="android:colorPrimaryDark">@color/night</item>
@@ -36,6 +37,7 @@
 
     <style name="CyberDialog" parent="android:Theme.Material.Dialog.Alert">
         <item name="android:timePickerStyle">@style/CyberTimePicker</item>
+        <item name="android:fontFamily">@font/bvp</item>
         <item name="android:buttonBarButtonStyle">@style/CyberDialogButton</item>
         <item name="android:colorBackground">@color/surface</item>
         <item name="android:colorPrimary">@color/surface</item>

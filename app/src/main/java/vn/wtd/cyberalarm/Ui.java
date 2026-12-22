@@ -53,10 +53,20 @@ final class Ui {
         return Math.round(v * c.getResources().getDisplayMetrics().density);
     }
 
-    /** Họ sans của hệ thống với độ đậm tuỳ ý (100–900) từ Android 9; máy cũ hơn chỉ có thường/đậm. */
-    static Typeface face(int weight) {
-        if (Build.VERSION.SDK_INT >= 28) return Typeface.create(Typeface.SANS_SERIF, weight, false);
-        return weight >= 600 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT;
+    private static final Typeface[] FACES = new Typeface[10];
+
+    /** Be Vietnam Pro theo độ đậm (400–900): phông làm riêng cho tiếng Việt nên dấu gọn, không chạm dòng trên. */
+    static Typeface face(Context c, int weight) {
+        int k = Math.max(4, Math.min(9, weight / 100));
+        if (FACES[k] == null) {
+            int[] ids = {R.font.bvp_regular, R.font.bvp_medium, R.font.bvp_semibold, R.font.bvp_bold, R.font.bvp_extrabold, R.font.bvp_black};
+            try {
+                FACES[k] = c.getApplicationContext().getResources().getFont(ids[k - 4]);
+            } catch (Exception e) {
+                return k >= 6 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT;
+            }
+        }
+        return FACES[k];
     }
 
     static TextView text(Context c, String s, float sp, int color, int weight) {
@@ -64,17 +74,17 @@ final class Ui {
         t.setText(s);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color);
-        t.setTypeface(face(weight));
-        t.setLineSpacing(0, sp >= 24 ? 1.1f : 1.22f);
+        t.setTypeface(face(c, weight));
+        t.setLineSpacing(0, sp >= 24 ? 1.0f : 1.12f);
         t.setIncludeFontPadding(sp < 40);
         return t;
     }
 
-    /** Số giờ cỡ lớn: nét mảnh, chữ số đều nhau để giờ không nhảy khi đổi phút. */
+    /** Số giờ cỡ lớn, nét đậm. */
     static TextView clock(Context c, String s, float sp) {
-        TextView t = text(c, s, sp, TEXT, 200);
+        TextView t = text(c, s, sp, TEXT, 700);
         t.setFontFeatureSettings("tnum");
-        t.setLetterSpacing(-0.03f);
+        t.setLetterSpacing(-0.045f);
         return t;
     }
 
@@ -112,7 +122,7 @@ final class Ui {
     /** Nút chính: nền hổ phách, chữ tối. */
     static TextView primary(Context c, String s) {
         TextView b = button(c, s, SIGNAL, 0, ON_SIGNAL);
-        b.setTypeface(face(600));
+        b.setTypeface(face(c, 700));
         return b;
     }
 
@@ -205,8 +215,8 @@ final class Ui {
     /** Tiêu đề lớn đậm, có bóng nhẹ để đọc được trên ảnh. */
     static TextView headline(Context c, String s, float sp) {
         TextView t = text(c, s, sp, TEXT, 800);
-        t.setLineSpacing(0, 1.06f);
-        t.setLetterSpacing(-0.012f);
+        t.setLineSpacing(0, 0.94f);
+        t.setLetterSpacing(-0.022f);
         t.setShadowLayer(dp(c, 10), 0, dp(c, 1), 0x66000000);
         return t;
     }
@@ -265,52 +275,6 @@ final class Ui {
         return f;
     }
 
-    /** Màu nền tranh cho từng loại nội dung: [màu trên, màu dưới, màu quầng sáng]. */
-    static int[] artColors(String kind) {
-        switch (kind == null ? "" : kind) {
-            case "job": return new int[]{0xFF0F4A3C, 0xFF04130F, 0xFF2BD49A};
-            case "talent": return new int[]{0xFF5A3508, 0xFF140B02, 0xFFFFB547};
-            case "event": return new int[]{0xFF1C2F6B, 0xFF070C22, 0xFF7FA2FF};
-            case "course": return new int[]{0xFF43207A, 0xFF100620, 0xFFC08CFF};
-            case "lesson": return new int[]{0xFF0E3E5C, 0xFF041019, 0xFF4FD1FF};
-            case "alarm": return new int[]{0xFF3B1E4A, 0xFF0B0712, 0xFFFFB547};
-            default: return new int[]{0xFF4A1626, 0xFF120509, 0xFFFF6B7A}; // tin tức, lỗ hổng
-        }
-    }
-
-    /** Nền tranh tràn màn hình: dải màu dọc và một quầng sáng phía trên bên phải. */
-    static Drawable art(Context c, String kind) {
-        return art(c, kind, 0);
-    }
-
-    /**
-     * Nền tranh có biến tấu: cùng loại thì cùng họ màu (nhìn là biết loại tin), nhưng sắc độ, vị trí và cỡ
-     * quầng sáng lệch đi theo seed, để vuốt mười tin việc làm liền không thấy mười trang giống hệt nhau.
-     */
-    static Drawable art(Context c, String kind, int seed) {
-        int[] k = artColors(kind);
-        float hue = seed == 0 ? 0 : (seed & 63) - 31;                 // lệch tông tối đa 31 độ
-        float cx = seed == 0 ? 0.85f : 0.1f + ((seed >>> 6) & 15) / 15f * 0.85f;
-        float cy = seed == 0 ? 0.18f : 0.08f + ((seed >>> 10) & 15) / 15f * 0.34f;
-        float size = seed == 0 ? 420 : 300 + ((seed >>> 14) & 15) * 18;
-        GradientDrawable base = new GradientDrawable(
-                (seed & 1) == 0 ? GradientDrawable.Orientation.TOP_BOTTOM : GradientDrawable.Orientation.TL_BR,
-                new int[]{shift(k[0], hue), shift(k[1], hue)});
-        GradientDrawable glow = new GradientDrawable();
-        glow.setGradientType(GradientDrawable.RADIAL_GRADIENT);
-        glow.setColors(new int[]{(shift(k[2], hue * 0.6f) & 0x00FFFFFF) | 0x66000000, 0x00000000});
-        glow.setGradientCenter(cx, cy);
-        glow.setGradientRadius(dp(c, size));
-        return new android.graphics.drawable.LayerDrawable(new Drawable[]{base, glow});
-    }
-
-    private static int shift(int color, float degrees) {
-        float[] hsv = new float[3];
-        android.graphics.Color.colorToHSV(color, hsv);
-        hsv[0] = (hsv[0] + degrees + 360f) % 360f;
-        return android.graphics.Color.HSVToColor(color >>> 24, hsv);
-    }
-
     /** Số cố định theo chuỗi (id tin), để mỗi tin luôn giữ một nền của riêng nó. */
     static int seed(String id) {
         int h = id == null ? 0 : id.hashCode();
@@ -318,33 +282,6 @@ final class Ui {
         h *= 0x2c1b3c6d;
         h ^= (h >>> 12);
         return (h & 0x7fffffff) | 2;
-    }
-
-    /** Chữ khổng lồ mờ sau nội dung: tên viết tắt của nơi tuyển, như chữ cái lớn trong ảnh giới thiệu của allin. */
-    static TextView ghost(Context c, String s) {
-        TextView t = new TextView(c);
-        t.setText(s);
-        t.setTextSize(TypedValue.COMPLEX_UNIT_DIP, s.length() <= 2 ? 250 : s.length() <= 3 ? 190 : s.length() <= 5 ? 128 : 100);
-        t.setTypeface(face(900));
-        t.setTextColor(0x1FFFFFFF);
-        t.setLetterSpacing(-0.05f);
-        t.setIncludeFontPadding(false);
-        t.setSingleLine(true);
-        t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        return t;
-    }
-
-    /** Hoạ tiết lớn theo loại nội dung (dùng chung với widget). */
-    static int pattern(String kind) {
-        switch (kind == null ? "" : kind) {
-            case "job": return R.drawable.wp_job;
-            case "talent": return R.drawable.wp_talent;
-            case "event": return R.drawable.wp_event;
-            case "course": return R.drawable.wp_course;
-            case "lesson": return R.drawable.wp_lesson;
-            case "alarm": return R.drawable.wp_alarm;
-            default: return R.drawable.wp_news;
-        }
     }
 
     /** Lớp tối dần về phía dưới để chữ trắng luôn đọc được trên ảnh. */

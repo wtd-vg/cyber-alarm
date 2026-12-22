@@ -454,13 +454,10 @@ public class AlarmActivity extends Activity {
             iv.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
             card.addView(iv, new android.widget.FrameLayout.LayoutParams(-1, -1));
         } else {
-            View bg = new View(this);
-            bg.setBackground(Ui.art(this, it.cat, Ui.seed(it.id)));
-            card.addView(bg, new android.widget.FrameLayout.LayoutParams(-1, -1));
-            android.widget.ImageView pat = new android.widget.ImageView(this);
-            pat.setImageResource(Ui.pattern(it.cat));
-            card.addView(pat, new android.widget.FrameLayout.LayoutParams(Ui.dp(this, 170), Ui.dp(this, 170),
-                    Gravity.TOP | Gravity.END));
+            int side = Ui.dp(this, 44);
+            card.addView(SceneArt.banner(this, it.cat, Ui.seed(it.id),
+                            getResources().getDisplayMetrics().widthPixels - side, Ui.dp(this, 150)),
+                    new android.widget.FrameLayout.LayoutParams(-1, -1));
         }
         View scrim = new View(this);
         scrim.setBackground(Ui.scrimBottom());
@@ -533,9 +530,21 @@ public class AlarmActivity extends Activity {
         handler.removeCallbacks(clockTick);
         clock = null;
         LinearLayout box = newContent();
-        View page = Ui.page(this, box, null);
+        // Phần thưởng sau 6 câu hỏi: mặt trời lên. Tranh nằm yên phía sau, nội dung cuộn đè lên
+        android.widget.FrameLayout page = new android.widget.FrameLayout(this);
+        page.setBackgroundColor(Ui.BG);
+        page.addView(SceneArt.full(this, "alarm", 4), new android.widget.FrameLayout.LayoutParams(-1, -1));
+        View fade = new View(this);
+        fade.setBackground(new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0x0002060F, 0x0002060F, 0xD90B0B10, Ui.BG, Ui.BG}));
+        page.addView(fade, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        android.widget.FrameLayout scroller = Ui.page(this, box, null);
+        scroller.setBackground(null);
+        page.addView(scroller, new android.widget.FrameLayout.LayoutParams(-1, -1));
 
-        box.addView(Ui.headline(this, "Chào buổi sáng.", 38), Ui.lp(-1, -2, Ui.dp(this, 20)));
+        int screen = getResources().getDisplayMetrics().heightPixels;
+        box.addView(Ui.headline(this, "Chào buổi sáng.", 36), Ui.lp(-1, -2, Math.round(screen * 0.38f)));
         box.addView(Ui.text(this, "Tỉnh sau " + StatsStore.formatDur(secs) + ". Đúng ngay lần đầu " + firstTry
                 + " trên " + questionsDone + " câu.", 16, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 6)));
         morningBrief(box);

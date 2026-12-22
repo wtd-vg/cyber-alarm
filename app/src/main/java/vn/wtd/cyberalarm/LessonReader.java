@@ -15,7 +15,6 @@ import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -50,6 +49,7 @@ final class LessonReader {
     private final Activity a;
     private final Lesson lesson;
     private final Host host;
+    private final FrameLayout root;
     private final FrameLayout page;
     private final ScrollView scroll;
     private final LinearLayout content;
@@ -91,23 +91,27 @@ final class LessonReader {
         ScrollView[] out = new ScrollView[1];
         page = Ui.page(a, content, out);
         scroll = out[0];
-        page.setBackground(Ui.art(a, "lesson"));
-        ImageView pat = new ImageView(a);
-        pat.setImageResource(Ui.pattern("lesson"));
-        pat.setAlpha(0.7f);
-        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(Ui.dp(a, 300), Ui.dp(a, 300), Gravity.TOP | Gravity.END);
-        page.addView(pat, 0, plp);
+        page.setBackground(null);
+        // Bức tranh của bài nằm yên phía sau, phủ tối dần xuống dưới để chữ luôn dễ đọc
+        root = new FrameLayout(a);
+        root.setBackgroundColor(Ui.BG);
+        root.addView(SceneArt.full(a, "lesson", Ui.seed(lesson.id)), new FrameLayout.LayoutParams(-1, -1));
+        View dim = new View(a);
+        dim.setBackground(new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x8A02060F, 0xC402060F, 0xF402060F}));
+        root.addView(dim, new FrameLayout.LayoutParams(-1, -1));
+        root.addView(page, new FrameLayout.LayoutParams(-1, -1));
 
         if (header != null) content.addView(header);
         content.addView(Ui.text(a, kicker, 14, Ui.SIGNAL, 700), Ui.lp(-1, -2, Ui.dp(a, header != null ? 28 : 8)));
-        content.addView(Ui.headline(a, lesson.title, 30), Ui.lp(-1, -2, Ui.dp(a, 8)));
+        content.addView(Ui.headline(a, lesson.title, 28), Ui.lp(-1, -2, Ui.dp(a, 8)));
 
         raw = split(lesson.body);
         paraBox = Ui.vbox(a);
         for (int i = 0; i < raw.size(); i++) {
             final int idx = i;
-            TextView t = Ui.text(a, "", 18.5f, Ui.TEXT, 400);
-            t.setLineSpacing(0, 1.45f);
+            TextView t = Ui.text(a, "", 17.5f, Ui.TEXT, 400);
+            t.setLineSpacing(0, 1.3f);
             t.setText(render(raw.get(i)));
             t.setOnClickListener(v -> tapParagraph(idx));
             paras.add(t);
@@ -121,7 +125,7 @@ final class LessonReader {
         // Nút đọc tiếp ghim ở cạnh dưới, lúc nào cũng trong tầm ngón cái; để cuối bài thì phải cuộn mới thấy
         control = Ui.hbox(a);
         control.setBackground(new android.graphics.drawable.GradientDrawable(
-                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x00041019, 0xF2041019, 0xFF041019}));
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x0002060F, 0xE602060F, 0xF402060F}));
         control.setPadding(pad, Ui.dp(a, 40), pad, Ui.dp(a, 16));
         page.addView(control, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
         content.setPadding(pad, Ui.dp(a, 12), pad, Ui.dp(a, 150));
@@ -139,7 +143,7 @@ final class LessonReader {
     }
 
     View view() {
-        return page;
+        return root;
     }
 
     /** Chỗ để màn chứa thêm nút (sang phần sau, đổi bài). */

@@ -23,6 +23,15 @@ public class WidgetImageProvider extends ContentProvider {
         return new Uri.Builder().scheme("content").authority(AUTHORITY).appendPath(id).build();
     }
 
+    private static final Pattern SEED = Pattern.compile("[0-9a-f]{1,8}");
+    private static final List<String> KINDS = java.util.Arrays.asList("job", "news", "talent", "event", "course", "lesson");
+
+    /** Tranh vẽ sẵn cho tin không có ảnh: /scene/loại/seed. */
+    static Uri scene(String kind, int seed) {
+        return new Uri.Builder().scheme("content").authority(AUTHORITY).appendPath("scene")
+                .appendPath(KINDS.contains(kind) ? kind : "news").appendPath(Integer.toHexString(seed)).build();
+    }
+
     @Override
     public boolean onCreate() {
         return true;
@@ -32,6 +41,12 @@ public class WidgetImageProvider extends ContentProvider {
     public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
         if (!"r".equals(mode)) throw new SecurityException("chỉ đọc");
         List<String> seg = uri.getPathSegments();
+        if (seg.size() == 3 && "scene".equals(seg.get(0)) && KINDS.contains(seg.get(1)) && SEED.matcher(seg.get(2)).matches()
+                && getContext() != null) {
+            File s = SceneArt.file(getContext(), "w", seg.get(1), (int) Long.parseLong(seg.get(2), 16));
+            if (s == null) throw new FileNotFoundException();
+            return ParcelFileDescriptor.open(s, ParcelFileDescriptor.MODE_READ_ONLY);
+        }
         if (seg.size() != 1 || !ID.matcher(seg.get(0)).matches() || getContext() == null) {
             throw new FileNotFoundException();
         }

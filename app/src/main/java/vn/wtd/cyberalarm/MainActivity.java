@@ -377,68 +377,19 @@ public class MainActivity extends Activity {
         }
     }
 
-    private FrameLayout basePage(String kind, boolean pattern) {
-        return basePage(kind, pattern, 0, null);
-    }
-
-    /** Nền tranh của một trang. Có seed thì mỗi tin một kiểu; có ghost thì thay hoạ tiết bằng chữ khổng lồ mờ. */
-    private FrameLayout basePage(String kind, boolean pattern, int seed, String ghost) {
+    /** Khung một trang. Không có ảnh gốc thì nền là bức tranh riêng của tin đó. */
+    private FrameLayout basePage(String kind, int seed, boolean scene) {
         FrameLayout p = new FrameLayout(this);
-        p.setBackground(Ui.art(this, kind, seed));
-        if (!pattern) return p;
-        boolean left = seed != 0 && ((seed >>> 4) & 1) == 1;
-        if (ghost != null) {
-            TextView g = Ui.ghost(this, ghost);
-            g.setRotation(((seed >>> 5) & 1) == 1 ? -8 : 6);
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | (left ? Gravity.START : Gravity.END));
-            lp.topMargin = insetTop + Ui.dp(this, 96 + ((seed >>> 8) & 7) * 12);
-            if (left) lp.leftMargin = -Ui.dp(this, 18);
-            else lp.rightMargin = -Ui.dp(this, 18);
-            p.addView(g, lp);
-            return p;
-        }
-        ImageView pat = new ImageView(this);
-        pat.setImageResource(Ui.pattern(kind));
-        int size = Ui.dp(this, seed == 0 ? 340 : 300 + ((seed >>> 12) & 7) * 20);
-        if (seed != 0) {
-            pat.setRotation((((seed >>> 16) & 7) - 3) * 9);
-            pat.setScaleX(left ? -1 : 1);
-        }
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(size, size, Gravity.TOP | (left ? Gravity.START : Gravity.END));
-        lp.topMargin = insetTop + Ui.dp(this, 70 + (seed == 0 ? 0 : ((seed >>> 19) & 7) * 10));
-        p.addView(pat, lp);
+        p.setBackgroundColor(Ui.BG);
+        if (scene) p.addView(SceneArt.full(this, kind, seed), new FrameLayout.LayoutParams(-1, -1));
         return p;
-    }
-
-    /**
-     * Chữ lớn làm nền cho tin tuyển dụng, lấy từ phần "tại …" trong tiêu đề: FPT, VRB, 3AS, Aladin.
-     * Tên nhiều chữ thì ghép chữ cái đầu: Viettel Cyber Security thành VCS.
-     */
-    static String monogram(RadarItem it) {
-        if (!"job".equals(it.cat)) return null;
-        int at = it.title.lastIndexOf(" tại ");
-        if (at < 0) return null;
-        String place = it.title.substring(at + 5).replaceAll("\\(.*", "").replaceAll("[/,.&-]", " ").trim();
-        StringBuilder initials = new StringBuilder();
-        String only = null;
-        int names = 0;
-        for (String w : place.split("\\s+")) {
-            if (w.isEmpty() || Character.isLowerCase(w.charAt(0))) continue;
-            // Từ viết hoa cả (hoặc có số) là tên riêng sẵn rồi: MB, CMC, VNPAY, 3AS
-            if (w.length() >= 2 && w.length() <= 7 && w.equals(w.toUpperCase(Locale.ROOT))) return w;
-            names++;
-            only = w;
-            if (initials.length() < 3) initials.append(w.charAt(0));
-        }
-        if (names == 1 && only.length() <= 8) return only;
-        return initials.length() == 0 ? null : initials.toString();
     }
 
     private View radarPage(Entry e) {
         RadarItem it = e.item;
         File img = RadarStore.imageFile(this, it.id);
         boolean hasPhoto = img.exists();
-        FrameLayout p = basePage(it.cat, !hasPhoto, Ui.seed(it.id), monogram(it));
+        FrameLayout p = basePage(it.cat, Ui.seed(it.id), !hasPhoto);
         if (hasPhoto) {
             ImageView photo = new ImageView(this);
             photo.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -476,7 +427,7 @@ public class MainActivity extends Activity {
         col.addView(kicker);
 
         int len = it.title.length();
-        TextView title = Ui.headline(this, it.title, len <= 60 ? 31 : len <= 100 ? 27 : 23);
+        TextView title = Ui.headline(this, it.title, len <= 45 ? 30 : len <= 80 ? 26 : 22);
         title.setMaxLines(6);
         title.setEllipsize(TextUtils.TruncateAt.END);
         col.addView(title, Ui.lp(-1, -2, Ui.dp(this, 10)));
@@ -539,7 +490,7 @@ public class MainActivity extends Activity {
 
     private View lessonPage(Entry e) {
         Lesson l = e.lesson;
-        FrameLayout p = basePage("lesson", true, Ui.seed(l.id), null);
+        FrameLayout p = basePage("lesson", Ui.seed(l.id), true);
         View scrim = new View(this);
         scrim.setBackground(Ui.scrimBottom());
         p.addView(scrim, new FrameLayout.LayoutParams(-1, -1));
@@ -550,12 +501,12 @@ public class MainActivity extends Activity {
         if (l.daily && l.date != null) kick += ", bài mới " + AlarmActivity.shortDate(l.date);
         col.addView(Ui.onPhoto(this, kick, 14, 0xFF7FDBFF, 800));
         int len = l.title.length();
-        col.addView(Ui.headline(this, l.title, len <= 50 ? 32 : 27), Ui.lp(-1, -2, Ui.dp(this, 10)));
+        col.addView(Ui.headline(this, l.title, len <= 45 ? 30 : 26), Ui.lp(-1, -2, Ui.dp(this, 10)));
         List<String> paras = LessonReader.split(l.body);
         if (!paras.isEmpty()) {
             TextView teaser = Ui.onPhoto(this, "", 16, 0xDEFFFFFF, 400);
             teaser.setText(Ui.rich(paras.get(0)));
-            teaser.setLineSpacing(0, 1.32f);
+            teaser.setLineSpacing(0, 1.2f);
             teaser.setMaxLines(5);
             teaser.setEllipsize(TextUtils.TruncateAt.END);
             col.addView(teaser, Ui.lp(-1, -2, Ui.dp(this, 12)));
@@ -572,7 +523,7 @@ public class MainActivity extends Activity {
     }
 
     private View onboardPage() {
-        FrameLayout p = basePage("alarm", true);
+        FrameLayout p = basePage("alarm", 4, true);
         View scrim = new View(this);
         scrim.setBackground(Ui.scrimBottom());
         p.addView(scrim, new FrameLayout.LayoutParams(-1, -1));
@@ -598,7 +549,10 @@ public class MainActivity extends Activity {
     }
 
     private View emptyPage() {
-        FrameLayout p = basePage("news", true);
+        FrameLayout p = basePage("news", 8, true);
+        View scrim = new View(this);
+        scrim.setBackground(Ui.scrimBottom());
+        p.addView(scrim, new FrameLayout.LayoutParams(-1, -1));
         LinearLayout col = Ui.vbox(this);
         col.setPadding(Ui.dp(this, 24), 0, Ui.dp(this, 24), insetBottom + Ui.dp(this, 32));
         boolean err = RadarStore.lastError(this) > 0 && !fetching;
@@ -618,11 +572,12 @@ public class MainActivity extends Activity {
     }
 
     private View endPage() {
-        FrameLayout p = new FrameLayout(this);
-        p.setBackgroundColor(Ui.BG);
+        FrameLayout p = basePage("lesson", 8, true);
+        View scrim = new View(this);
+        scrim.setBackground(Ui.scrimBottom());
+        p.addView(scrim, new FrameLayout.LayoutParams(-1, -1));
         LinearLayout col = Ui.vbox(this);
-        col.setGravity(Gravity.CENTER_HORIZONTAL);
-        col.setPadding(Ui.dp(this, 28), 0, Ui.dp(this, 28), 0);
+        col.setPadding(Ui.dp(this, 24), 0, Ui.dp(this, 24), insetBottom + Ui.dp(this, 36));
         boolean savedTab = "saved".equals(tab);
         int n = 0;
         for (Entry e : entries) if ("radar".equals(e.kind)) n++;
@@ -630,13 +585,10 @@ public class MainActivity extends Activity {
         String body = savedTab && n == 0 ? "Bấm Lưu ở tin muốn xem lại. Tin có hạn chót sẽ được nhắc lúc 8h, trước hạn 1 ngày."
                 : statusLine();
         TextView h = Ui.headline(this, head, 30);
-        h.setGravity(Gravity.CENTER);
         col.addView(h);
-        TextView b = Ui.text(this, body, 15, Ui.MUTED, 400);
-        b.setGravity(Gravity.CENTER);
+        TextView b = Ui.text(this, body, 15, 0xCCFFFFFF, 400);
         col.addView(b, Ui.lp(-1, -2, Ui.dp(this, 10)));
         LinearLayout btns = Ui.hbox(this);
-        btns.setGravity(Gravity.CENTER);
         TextView reload = Ui.chip(this, fetching ? "Đang tải…" : "Làm mới", false);
         reload.setOnClickListener(v -> {
             readSnapshot = null;
@@ -652,7 +604,7 @@ public class MainActivity extends Activity {
             btns.addView(top, lp);
         }
         col.addView(btns, Ui.lp(-1, -2, Ui.dp(this, 22)));
-        p.addView(col, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
+        p.addView(col, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
         return p;
     }
 
@@ -882,7 +834,7 @@ public class MainActivity extends Activity {
             c.addView(Ui.text(this, alarms.isEmpty() ? "Chưa đặt giờ dậy." : "Đang tắt hết báo thức.", 18, Ui.MUTED, 400),
                     Ui.lp(-1, -2, Ui.dp(this, 12)));
         } else {
-            c.addView(Ui.clock(this, new SimpleDateFormat("HH:mm", Locale.US).format(new Date(next)), 76),
+            c.addView(Ui.clock(this, new SimpleDateFormat("HH:mm", Locale.US).format(new Date(next)), 64),
                     Ui.lp(-1, -2, Ui.dp(this, 8)));
             c.addView(Ui.text(this, "Reo " + dayName(next) + ", còn " + untilLabel(next) + ".", 16, Ui.MUTED, 400));
         }
@@ -1106,8 +1058,8 @@ public class MainActivity extends Activity {
         row.setBackground(Ui.pressable(this, Ui.SURFACE_2, 0, 22));
 
         LinearLayout texts = Ui.vbox(this);
-        TextView time = Ui.clock(this, a.timeLabel(), 46);
-        time.setTypeface(Ui.face(300));
+        TextView time = Ui.clock(this, a.timeLabel(), 38);
+        time.setTypeface(Ui.face(this, 600));
         time.setTextColor(a.enabled ? Ui.TEXT : Ui.MUTED);
         texts.addView(time);
         texts.addView(daysRow(a), Ui.lp(-2, -2, Ui.dp(this, 6)));

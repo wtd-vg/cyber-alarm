@@ -97,17 +97,8 @@ final class WidgetCards {
         RemoteViews rv = base(c, size);
         File img = RadarStore.imageFile(c, it.id);
         boolean photo = img.exists() && img.length() > 0;
-        if (photo) {
-            rv.setViewVisibility(R.id.photo, View.VISIBLE);
-            rv.setImageViewUri(R.id.photo, WidgetImageProvider.uri(it.id));
-            rv.setViewVisibility(R.id.pattern, View.GONE);
-            rv.setImageViewResource(R.id.scrim, R.drawable.wscrim_photo);
-        } else {
-            rv.setViewVisibility(R.id.photo, View.GONE);
-            rv.setViewVisibility(R.id.pattern, View.VISIBLE);
-            rv.setImageViewResource(R.id.pattern, pattern(it.cat));
-            rv.setImageViewResource(R.id.scrim, R.drawable.wscrim_soft);
-        }
+        // Không có ảnh bài gốc thì dùng bức tranh của tin đó, cùng bức với trong app
+        picture(rv, photo ? WidgetImageProvider.uri(it.id) : WidgetImageProvider.scene(it.cat, Ui.seed(it.id)));
         rv.setTextViewText(R.id.pill, it.catLabel());
         rv.setViewVisibility(R.id.urgent, it.urgent ? View.VISIBLE : View.GONE);
         rv.setTextViewText(R.id.corner, nextAlarmCorner(c));
@@ -116,13 +107,8 @@ final class WidgetCards {
         rv.setTextViewTextSize(R.id.title, TypedValue.COMPLEX_UNIT_SP, size == SIZE_COMPACT ? 17 : size == SIZE_MEDIUM ? 20 : 22);
         rv.setInt(R.id.title, "setMaxLines", size == SIZE_COMPACT ? 2 : size == SIZE_MEDIUM ? 3 : 4);
 
-        // Thẻ có ảnh: để ảnh nói, bỏ tóm tắt. Thẻ không ảnh: tóm tắt lấp chỗ trống.
-        boolean showSummary = !photo && size != SIZE_COMPACT && it.summary != null;
-        rv.setViewVisibility(R.id.summary, showSummary ? View.VISIBLE : View.GONE);
-        if (showSummary) {
-            rv.setTextViewText(R.id.summary, it.summary);
-            rv.setInt(R.id.summary, "setMaxLines", size == SIZE_MEDIUM ? 2 : 3);
-        }
+        // Để hình nói, bỏ tóm tắt
+        rv.setViewVisibility(R.id.summary, View.GONE);
         rv.setTextViewText(R.id.meta, it.shortMeta());
         rv.setViewVisibility(R.id.meta, View.VISIBLE);
 
@@ -130,6 +116,13 @@ final class WidgetCards {
         rv.setOnClickFillInIntent(R.id.card, new Intent()
                 .putExtra(EXTRA_KIND, "radar").putExtra(EXTRA_URL, it.url).putExtra(EXTRA_ID, it.id));
         return rv;
+    }
+
+    private static void picture(RemoteViews rv, android.net.Uri uri) {
+        rv.setViewVisibility(R.id.photo, View.VISIBLE);
+        rv.setImageViewUri(R.id.photo, uri);
+        rv.setViewVisibility(R.id.pattern, View.GONE);
+        rv.setImageViewResource(R.id.scrim, R.drawable.wscrim_photo);
     }
 
     private static RemoteViews alarmCard(Context c, int size) {
@@ -144,7 +137,7 @@ final class WidgetCards {
 
         long next = AlarmScheduler.nextAny(c);
         int streak = StatsStore.currentStreak(c);
-        String streakLine = streak > 0 ? "Dậy đúng giờ " + streak + " ngày liền. Giữ chuỗi nhé."
+        String streakLine = streak > 0 ? "Dậy đúng giờ " + streak + " buổi liền. Giữ chuỗi nhé."
                 : "Tắt chuông bằng 3 bài đọc ngắn và gõ đúng đáp án.";
         if (next > 0) {
             rv.setViewVisibility(R.id.clock, View.VISIBLE);
@@ -172,22 +165,14 @@ final class WidgetCards {
         Lesson l = new LessonBank(c).featured();
         if (l == null) return null;
         RemoteViews rv = base(c, size);
-        rv.setViewVisibility(R.id.photo, View.GONE);
-        rv.setViewVisibility(R.id.pattern, View.VISIBLE);
-        rv.setImageViewResource(R.id.pattern, R.drawable.wp_lesson);
-        rv.setImageViewResource(R.id.scrim, R.drawable.wscrim_soft);
+        picture(rv, WidgetImageProvider.scene("lesson", Ui.seed(l.id)));
         rv.setTextViewText(R.id.pill, AlarmActivity.topicName(l.topic));
         rv.setTextViewText(R.id.corner, l.daily ? "Bài mới " + AlarmActivity.shortDate(l.date) : "Ôn lại");
 
         rv.setTextViewText(R.id.title, l.title);
         rv.setTextViewTextSize(R.id.title, TypedValue.COMPLEX_UNIT_SP, size == SIZE_COMPACT ? 17 : size == SIZE_MEDIUM ? 20 : 22);
         rv.setInt(R.id.title, "setMaxLines", size == SIZE_COMPACT ? 2 : 3);
-        boolean showSummary = size != SIZE_COMPACT && l.body != null;
-        rv.setViewVisibility(R.id.summary, showSummary ? View.VISIBLE : View.GONE);
-        if (showSummary) {
-            rv.setTextViewText(R.id.summary, Ui.rich(firstParagraph(l.body)));
-            rv.setInt(R.id.summary, "setMaxLines", size == SIZE_MEDIUM ? 3 : 5);
-        }
+        rv.setViewVisibility(R.id.summary, View.GONE);
         rv.setTextViewText(R.id.meta, l.source != null ? "Chạm để đọc bài gốc" : "Kiến thức để mai gõ đáp án");
         rv.setContentDescription(R.id.card, "Kiến thức, " + AlarmActivity.topicName(l.topic) + ". " + l.title);
         Intent fill = new Intent().putExtra(EXTRA_KIND, "lesson");
@@ -198,16 +183,6 @@ final class WidgetCards {
 
     // ---------- Chữ nhỏ ----------
 
-    private static int pattern(String cat) {
-        switch (cat == null ? "" : cat) {
-            case "job": return R.drawable.wp_job;
-            case "talent": return R.drawable.wp_talent;
-            case "course": return R.drawable.wp_course;
-            case "event": return R.drawable.wp_event;
-            default: return R.drawable.wp_news;
-        }
-    }
-
     private static String nextAlarmCorner(Context c) {
         long next = AlarmScheduler.nextAny(c);
         return next > 0 ? "Báo thức " + new SimpleDateFormat("HH:mm", Locale.US).format(new Date(next)) : "";
@@ -217,13 +192,6 @@ final class WidgetCards {
         List<RadarItem> items = RadarStore.load(c);
         int unread = RadarStore.unreadCount(c, items);
         return unread > 0 ? unread + " tin Radar chưa đọc" : "";
-    }
-
-    private static String firstParagraph(String body) {
-        String p = body.trim();
-        int cut = p.indexOf("\n\n");
-        if (cut > 0) p = p.substring(0, cut);
-        return p.replace('\n', ' ');
     }
 
     /** "Hôm nay, 16/12", "Ngày mai, thứ Tư 16/12", "Thứ Sáu, 18/12". */
