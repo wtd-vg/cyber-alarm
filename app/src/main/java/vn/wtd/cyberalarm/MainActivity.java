@@ -450,7 +450,7 @@ public class MainActivity extends Activity {
             boolean open = more.getVisibility() != View.VISIBLE;
             android.transition.TransitionManager.beginDelayedTransition(p,
                     new android.transition.AutoTransition().setDuration(180));
-            sum.setMaxLines(open ? 20 : 3);
+            sum.setMaxLines(open ? 16 : 3);
             more.setVisibility(open ? View.VISIBLE : View.GONE);
             dim.setVisibility(open ? View.VISIBLE : View.GONE);
         });
@@ -472,15 +472,17 @@ public class MainActivity extends Activity {
         LinearLayout[] saveRef = new LinearLayout[1];
         saveRef[0] = railButton(saved ? R.drawable.ic_bookmark_on : R.drawable.ic_bookmark, saved ? "Đã lưu" : "Lưu",
                 saved ? Ui.SIGNAL : Ui.TEXT, v -> {
-                    boolean now = RadarStore.toggleSaved(this, it.id);
+                    boolean now = RadarStore.toggleSaved(this, it);
                     if (now) RadarNotifier.scheduleMorningCheck(this);
                     updateRail(saveRef[0], now ? R.drawable.ic_bookmark_on : R.drawable.ic_bookmark,
                             now ? "Đã lưu" : "Lưu", now ? Ui.SIGNAL : Ui.TEXT);
-                    String note = now ? saveNote(it) : "Đã bỏ lưu";
+                    String note = now ? saveNote(it) : it.mine ? "Đã xoá bài này khỏi máy" : "Đã bỏ lưu";
                     Toast.makeText(this, note, Toast.LENGTH_SHORT).show();
                 });
         rail.addView(saveRef[0]);
-        rail.addView(railButton(R.drawable.ic_open, "Đọc", Ui.TEXT, v -> openItem(it)), Ui.lp(-2, -2, Ui.dp(this, 16)));
+        if (it.url != null) {
+            rail.addView(railButton(R.drawable.ic_open, "Đọc", Ui.TEXT, v -> openItem(it)), Ui.lp(-2, -2, Ui.dp(this, 16)));
+        }
         rail.addView(railButton(R.drawable.ic_send, "Gửi", Ui.TEXT, v -> share(it)), Ui.lp(-2, -2, Ui.dp(this, 16)));
 
         p.addView(bottomRow(col, rail), new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
@@ -491,7 +493,7 @@ public class MainActivity extends Activity {
     private static String detailLine(RadarItem it) {
         StringBuilder b = new StringBuilder();
         if (it.org != null) b.append(it.org).append(". ");
-        if (it.published != null) b.append("Đăng ngày ").append(RadarItem.dm(it.published)).append(". ");
+        if (it.published != null) b.append(it.mine ? "Lưu ngày " : "Đăng ngày ").append(RadarItem.dm(it.published)).append(". ");
         if (it.tags.length > 0) b.append("Chủ đề: ").append(String.join(", ", it.tags).replace('-', ' ')).append(".");
         return b.toString().trim();
     }
@@ -590,7 +592,7 @@ public class MainActivity extends Activity {
         int n = 0;
         for (Entry e : entries) if ("radar".equals(e.kind)) n++;
         String head = savedTab && n == 0 ? "Chưa lưu tin nào" : n == 0 ? "Mục này chưa có tin" : "Hết rồi";
-        String body = savedTab && n == 0 ? "Bấm Lưu ở tin muốn xem lại. Tin có hạn chót sẽ được nhắc lúc 8h, trước hạn 1 ngày."
+        String body = savedTab && n == 0 ? "Bấm Lưu ở tin muốn xem lại. Bài trên Facebook, X cũng lưu được: bấm Chia sẻ rồi chọn Cyber Alarm. Có hạn chót thì app nhắc lúc 8h, trước hạn 1 ngày."
                 : statusLine();
         TextView h = Ui.headline(this, head, 30);
         col.addView(h);
@@ -660,7 +662,7 @@ public class MainActivity extends Activity {
         return b.length() == 0 ? null : b.toString();
     }
 
-    private static String saveNote(RadarItem it) {
+    static String saveNote(RadarItem it) {
         long d = RadarItem.daysUntil(it.deadline);
         if (d == RadarItem.NONE || d < 0) return "Đã lưu";
         if (d >= 2) {
@@ -682,7 +684,7 @@ public class MainActivity extends Activity {
     private void share(RadarItem it) {
         Intent i = new Intent(Intent.ACTION_SEND);
         i.setType("text/plain");
-        i.putExtra(Intent.EXTRA_TEXT, it.title + "\n" + it.url);
+        i.putExtra(Intent.EXTRA_TEXT, it.url == null ? it.title : it.title + "\n" + it.url);
         try {
             startActivity(Intent.createChooser(i, "Gửi tin này"));
         } catch (Exception ignored) {

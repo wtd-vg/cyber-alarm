@@ -77,8 +77,8 @@ final class RadarStore {
 
     /** Dấu nhận biết bản feed trên máy (đổi khi tải bản mới hoặc sang ngày mới). */
     static String stamp(Context c) {
-        File f = new File(c.getFilesDir(), FEED_FILE);
-        return f.lastModified() + ":" + f.length() + ":" + LocalDate.now();
+        File f = new File(c.getFilesDir(), FEED_FILE), m = new File(c.getFilesDir(), KEPT_FILE);
+        return f.lastModified() + ":" + f.length() + ":" + m.lastModified() + ":" + m.length() + ":" + LocalDate.now();
     }
 
     static synchronized List<RadarItem> load(Context c) {
@@ -96,11 +96,76 @@ final class RadarStore {
                     if (out.isEmpty()) updated = 0;
                 }
             }
+            // Tin đã lưu có bản riêng trên máy: tin rời feed, hay bài tự chia sẻ vào, thì lấy từ đây
+            Set<String> inFeed = new HashSet<>();
+            for (RadarItem it : out) inFeed.add(it.id);
+            for (RadarItem it : readKept(c)) if (!inFeed.contains(it.id)) out.add(it);
+            sort(out);
             cache = out;
             cacheKey = key;
             cacheUpdated = updated;
         }
         return new ArrayList<>(cache);
+    }
+
+    // ---------- Tin đã lưu: bản riêng trên máy ----------
+
+    static final String KEPT_FILE = "radar_kept.json";
+    private static final int MAX_KEPT = 200;
+
+    private static List<RadarItem> readKept(Context c) {
+        List<RadarItem> out = new ArrayList<>();
+        File f = new File(c.getFilesDir(), KEPT_FILE);
+        if (!f.exists()) return out;
+        try (InputStream in = new FileInputStream(f)) {
+            JSONArray arr = new JSONArray(new String(QuestionBank.readAll(in), StandardCharsets.UTF_8));
+            for (int i = 0; i < arr.length(); i++) {
+                RadarItem it = RadarItem.fromMine(arr.getJSONObject(i));
+                if (it != null) out.add(it);
+            }
+        } catch (Exception ignored) {
+        }
+        return out;
+    }
+
+    /** Ghi ra file tạm rồi đổi tên, để mất điện giữa chừng không làm mất các bài đã lưu. */
+    private static boolean writeKept(Context c, List<RadarItem> items) {
+        File tmp = new File(c.getFilesDir(), KEPT_FILE + ".tmp");
+        try (java.io.FileOutputStream out = new java.io.FileOutputStream(tmp)) {
+            JSONArray arr = new JSONArray();
+            for (int i = 0; i < Math.min(MAX_KEPT, items.size()); i++) arr.put(items.get(i).toJson());
+            out.write(arr.toString().getBytes(StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            return false;
+        }
+        boolean ok = tmp.renameTo(new File(c.getFilesDir(), KEPT_FILE));
+        cacheKey = null;
+        return ok;
+    }
+
+    /** Lưu một tin (cùng id thì thay bản cũ). Bài tự chia sẻ vào thì tính luôn là đã đọc. */
+    static synchronized boolean keep(Context c, RadarItem it) {
+        List<RadarItem> all = readKept(c);
+        for (int i = all.size() - 1; i >= 0; i--) if (all.get(i).id.equals(it.id)) all.remove(i);
+        all.add(0, it);
+        if (!writeKept(c, all)) return false;
+        Set<String> s = set(c, "saved");
+        s.add(it.id);
+        prefs(c).edit().putStringSet("saved", s).apply();
+        if (it.mine) setRead(c, it.id, true);
+        return true;
+    }
+
+    /** Bấm Lưu trên thẻ, trả về trạng thái mới. Bài tự chia sẻ mà bỏ lưu là xoá khỏi máy, bấm lại ngay thì lấy lại được. */
+    static synchronized boolean toggleSaved(Context c, RadarItem it) {
+        if (!isSaved(c, it.id)) return keep(c, it);
+        List<RadarItem> all = readKept(c);
+        for (int i = all.size() - 1; i >= 0; i--) if (all.get(i).id.equals(it.id)) all.remove(i);
+        writeKept(c, all);
+        Set<String> s = set(c, "saved");
+        s.remove(it.id);
+        prefs(c).edit().putStringSet("saved", s).apply();
+        return false;
     }
 
     /** Lúc nguồn tin được soạn lần cuối (khác với lúc app tải về), 0 nếu không rõ. */
@@ -176,15 +241,6 @@ final class RadarStore {
         prefs(c).edit().putStringSet("read", s).apply();
     }
 
-    /** Đổi trạng thái lưu, trả về trạng thái mới. */
-    static boolean toggleSaved(Context c, String id) {
-        Set<String> s = set(c, "saved");
-        boolean now = !s.remove(id);
-        if (now) s.add(id);
-        prefs(c).edit().putStringSet("saved", s).apply();
-        return now;
-    }
-
     static int unreadCount(Context c, List<RadarItem> items) {
         Set<String> read = set(c, "read");
         int n = 0;
@@ -213,6 +269,7 @@ final class RadarStore {
         // Giữ danh sách đã đọc/đã báo gọn theo feed hiện tại (đã lưu thì giữ nguyên)
         for (String key : new String[]{"read", "notified"}) {
             Set<String> s = set(c, key);
+            for (RadarItem it : readKept(c)) ids.add(it.id);
             if (s.retainAll(ids)) prefs(c).edit().putStringSet(key, s).apply();
         }
         return fresh;

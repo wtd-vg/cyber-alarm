@@ -447,7 +447,10 @@ public class AlarmActivity extends Activity {
         card.setClipToOutline(true);
         card.setClickable(true);
         card.setForeground(Ui.pressable(this, 0x00000000, 0, 22));
-        card.setOnClickListener(v -> openUrl(it.url, it.id));
+        card.setOnClickListener(v -> {
+            if (it.url != null) openUrl(it.url, it.id);
+            else openRadar();
+        });
 
         java.io.File img = RadarStore.imageFile(this, it.id);
         android.graphics.Bitmap bm = img.exists() ? RadarActivity.decode(img, 720) : null;

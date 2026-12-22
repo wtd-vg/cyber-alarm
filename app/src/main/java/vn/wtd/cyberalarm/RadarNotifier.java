@@ -102,10 +102,12 @@ final class RadarNotifier {
             b.setContentTitle((test ? "Thử thông báo: " : "") + top.title)
                     .setContentText(top.shortMeta())
                     .setStyle(new Notification.BigTextStyle().bigText(text + "\n" + top.shortMeta()));
-            PendingIntent view = PendingIntent.getActivity(ctx, 2,
-                    new Intent(Intent.ACTION_VIEW, Uri.parse(top.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-            b.addAction(new Notification.Action.Builder(null, "Mở bài gốc", view).build());
+            if (top.url != null) {
+                PendingIntent view = PendingIntent.getActivity(ctx, 2,
+                        new Intent(Intent.ACTION_VIEW, Uri.parse(top.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                b.addAction(new Notification.Action.Builder(null, "Mở bài gốc", view).build());
+            }
         } else {
             Notification.InboxStyle inbox = new Notification.InboxStyle();
             for (int i = 0; i < Math.min(5, fresh.size()); i++) inbox.addLine(fresh.get(i).title);

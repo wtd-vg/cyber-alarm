@@ -78,6 +78,22 @@
             android:exported="false"
             android:theme="@android:style/Theme.NoDisplay" />
 
+        <!-- Nhận bài từ nút Chia sẻ của Facebook, X, trình duyệt -->
+        <activity
+            android:name=".ShareActivity"
+            android:exported="true"
+            android:label="Cyber Alarm"
+            android:excludeFromRecents="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|fontScale|density|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize|stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
         <!-- Đọc bài học từ feed -->
         <activity
             android:name=".LessonActivity"

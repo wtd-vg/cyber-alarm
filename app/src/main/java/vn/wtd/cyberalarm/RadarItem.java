@@ -13,6 +13,8 @@ final class RadarItem {
     String id, cat, region, title, summary, org, url, source, published, deadline, eventDate, location, level, image;
     String[] tags = new String[0];
     boolean urgent;
+    /** Bài người dùng tự chia sẻ vào app, nằm riêng trên máy, không thuộc feed. Có thể không có link. */
+    boolean mine;
     int score;
 
     /** Trả về null nếu tin thiếu trường bắt buộc hoặc link không phải https. */
@@ -43,6 +45,31 @@ final class RadarItem {
             for (int i = 0; i < t.length(); i++) it.tags[i] = t.optString(i, "");
         }
         return it;
+    }
+
+    /** Đọc từ kho tin đã lưu trên máy: cho phép thiếu link, vì chữ chép từ Facebook thường không kèm link. */
+    static RadarItem fromMine(JSONObject o) {
+        boolean link = str(o, "url") != null;
+        try {
+            if (!link) o.put("url", "https://none");
+        } catch (Exception e) {
+            return null;
+        }
+        RadarItem it = from(o);
+        if (it == null) return null;
+        if (!link) it.url = null;
+        it.mine = o.optBoolean("mine", false);
+        return it;
+    }
+
+    JSONObject toJson() throws org.json.JSONException {
+        JSONObject o = new JSONObject();
+        // put với giá trị null thì JSONObject tự bỏ qua trường đó
+        o.put("id", id).put("cat", cat).put("title", title).put("source", source).put("published", published).put("region", region)
+                .put("score", score).put("url", url).put("summary", summary).put("deadline", deadline).put("event_date", eventDate)
+                .put("org", org).put("location", location).put("level", level).put("image", image).put("tags", new JSONArray(java.util.Arrays.asList(tags)));
+        if (mine) o.put("mine", true);
+        return o;
     }
 
     /** JSON null và chuỗi rỗng đều thành null (optString trả về "null" cho JSON null). */

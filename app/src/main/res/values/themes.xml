@@ -21,12 +21,17 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:alertDialogTheme">@style/CyberDialog</item>
         <item name="android:timePickerDialogTheme">@style/CyberDialog</item>
+        <item name="android:datePickerDialogTheme">@style/CyberDialog</item>
     </style>
 
     <style name="CyberTimePicker" parent="android:Widget.Material.TimePicker">
         <item name="android:headerBackground">@color/surface</item>
         <item name="android:numbersBackgroundColor">#2C2C3A</item>
         <item name="android:numbersSelectorColor">@color/signal</item>
+    </style>
+
+    <style name="CyberDatePicker" parent="android:Widget.Material.DatePicker">
+        <item name="android:headerBackground">@color/surface</item>
     </style>
 
     <style name="CyberDialogButton" parent="android:Widget.Material.Button.Borderless.Colored">
@@ -37,6 +42,7 @@
 
     <style name="CyberDialog" parent="android:Theme.Material.Dialog.Alert">
         <item name="android:timePickerStyle">@style/CyberTimePicker</item>
+        <item name="android:datePickerStyle">@style/CyberDatePicker</item>
         <item name="android:fontFamily">@font/bvp</item>
         <item name="android:buttonBarButtonStyle">@style/CyberDialogButton</item>
         <item name="android:colorBackground">@color/surface</item>
