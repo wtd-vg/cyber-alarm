@@ -156,6 +156,23 @@ final class RadarStore {
         return true;
     }
 
+    /** Tin đã lưu từ các bản app cũ chưa có bản riêng: chép lại trong lúc nó còn nằm trong feed. */
+    static synchronized void backfillKept(Context c, List<RadarItem> feed) {
+        Set<String> saved = set(c, "saved");
+        if (saved.isEmpty()) return;
+        List<RadarItem> all = readKept(c);
+        Set<String> have = new HashSet<>();
+        for (RadarItem it : all) have.add(it.id);
+        boolean changed = false;
+        for (RadarItem it : feed) {
+            if (saved.contains(it.id) && have.add(it.id)) {
+                all.add(it);
+                changed = true;
+            }
+        }
+        if (changed) writeKept(c, all);
+    }
+
     /** Bấm Lưu trên thẻ, trả về trạng thái mới. Bài tự chia sẻ mà bỏ lưu là xoá khỏi máy, bấm lại ngay thì lấy lại được. */
     static synchronized boolean toggleSaved(Context c, RadarItem it) {
         if (!isSaved(c, it.id)) return keep(c, it);

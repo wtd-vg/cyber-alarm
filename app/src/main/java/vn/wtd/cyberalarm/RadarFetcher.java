@@ -53,6 +53,7 @@ final class RadarFetcher {
             if (c != null) c.disconnect();
         }
         List<RadarItem> fresh = RadarStore.recordSeen(ctx, items);
+        RadarStore.backfillKept(ctx, items);
         try {
             syncImages(ctx, items);
         } catch (Exception ignored) {

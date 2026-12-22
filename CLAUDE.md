@@ -36,13 +36,14 @@ Những gì người dùng đã chốt:
 
 ## Trước khi ra bản mới: thử trên máy ảo
 
-Đừng giao bản nào chưa nhìn tận mắt. Đẩy code lên nhánh `cai-tien` (hoặc chạy tay workflow `screens.yml`): GitHub dựng APK, chạy 3 kịch bản trên máy Android ảo (`tools/ui_test.py`), lưu ảnh từng màn vào artifact `shots-*`.
+Đừng giao bản nào chưa nhìn tận mắt. Đẩy code lên nhánh `cai-tien` (hoặc chạy tay workflow `screens.yml`): GitHub dựng APK, chạy 4 kịch bản trên máy Android ảo (`tools/ui_test.py`), lưu ảnh từng màn vào artifact `shots-*`.
 
 - `feed`: mở app, lướt feed, mở rộng tin, quay lại đúng chỗ, đọc bài học, đặt báo thức, bỏ qua một lần.
 - `chuong`: chuông reo, thử thoát bằng Back và Home, gõ sai, xoay máy, giải trọn 3 phần, bản tin sáng.
+- `chiase`: chia sẻ bài từ app khác vào, đọc hạn, lưu, xem trong Đã lưu, nhắc lúc 8h, bỏ lưu.
 - `cuuho`: giết app rồi khởi động lại máy giữa lúc reo, chuông phải reo lại.
 
-Tải ảnh: `gh run download <id> -n shots-feed -D <thư mục>`. Ba kịch bản qua hết rồi mới gộp vào `main`.
+Tải ảnh: `gh run download <id> -n shots-feed -D <thư mục>`. Bốn kịch bản qua hết rồi mới gộp vào `main`.
 
 ## Việc còn lại
 
@@ -103,6 +104,7 @@ Java thuần, không thư viện ngoài, giao diện dựng bằng code (trừ w
 | `DailyFetcher` | Tải `questions/lessons.json` |
 | `FetchJobService` | Job mỗi giờ khi có mạng: tải bài học và Radar, làm mới widget (job id 4243; job 4 giờ cũ id 4242 bị huỷ) |
 | `RadarItem`, `RadarStore` | Model tin; bản feed đã lưu, đã đọc, đã lưu, đã báo, lần đầu thấy, cài đặt; chọn tin cho bản tin sáng |
+| `ShareActivity`, `ShareParser` | Nhận bài từ nút Chia sẻ (Facebook, X, trình duyệt), đoán tên, loại, hạn nộp để điền sẵn, lưu vào Đã lưu. `ShareParser` là Java thuần, thử bằng `tools/preview/ShareParserTest.java`. Không tự mở hay tải trang nào |
 | `RadarFetcher` | Tải feed (ghi file tạm rồi đổi tên, lỗi thì giữ bản cũ), tải ảnh của 40 tin đầu vào `files/radar_img/` |
 | `RadarNotifier`, `RadarReceiver` | Kênh "Radar gấp" (gộp 1 thông báo mỗi lần tải, mỗi tin báo 1 lần, im lặng 23h–7h) và "Nhắc hạn chót" (8h sáng) |
 | `RadarActivity` | Lối vào cũ (thông báo, widget trỏ tới): chỉ chuyển sang feed ở `MainActivity`, kèm id tin cần mở. Giữ hàm `decode()` ảnh |
@@ -113,7 +115,7 @@ Java thuần, không thư viện ngoài, giao diện dựng bằng code (trừ w
 
 Giới hạn đã biết: không chặn được Buộc dừng, gỡ app hay tắt nguồn. Chuông tự dừng sau 60 phút để an toàn. Mở activity từ nền trên HyperOS cần quyền "Hiện trên ứng dụng khác" và "Mở cửa sổ mới khi chạy trong nền".
 
-Xếp feed: tin gấp thật (`RadarItem.isHot`) lên đầu, rồi theo `rank()` = điểm trừ dần theo tuổi tin (tin tức nguội nhanh, việc làm nguội chậm). Tab "Cho bạn" trộn để không quá 2 tin cùng loại liền nhau. Tin hết hạn, sự kiện đã qua chỉ còn trong mục Đã lưu. Thứ tự đứng yên trong lúc xem (`readSnapshot`), chỉ xếp lại khi đổi tab, bấm Làm mới hoặc rời app quá 30 phút.
+Xếp feed: tin gấp thật (`RadarItem.isHot`) lên đầu, rồi theo `rank()` = điểm trừ dần theo tuổi tin (tin tức nguội nhanh, việc làm nguội chậm). Tab "Cho bạn" trộn để không quá 2 tin cùng loại liền nhau. Tin hết hạn, sự kiện đã qua chỉ còn trong mục Đã lưu. Tin đã lưu có bản riêng trong `files/radar_kept.json`, nên không mất khi tin rời feed; bài tự chia sẻ vào có cờ `mine`, bỏ lưu là xoá khỏi máy. Thứ tự đứng yên trong lúc xem (`readSnapshot`), chỉ xếp lại khi đổi tab, bấm Làm mới hoặc rời app quá 30 phút.
 
 ## Nguồn tin của Radar
 

@@ -20,6 +20,7 @@ Báo thức Android cho dân an ninh mạng, kèm Radar tin tức và việc là
 - Tab trên cùng: Cho bạn (tin chưa đọc lên trước, xen bài học), từng mục, Việt Nam, Quốc tế, Đã lưu. Xem một tin quá 1,5 giây thì tính là đã đọc. Tin có hạn chót hiện số ngày còn lại.
 - Tin gấp được báo ngay: việc hợp với bạn vừa đăng, hạn chót còn dưới 3 ngày, lỗ hổng đang bị khai thác. Từ 23h đến 7h máy không kêu.
 - Tin đã lưu được nhắc lúc 8h sáng, trước hạn chót 1 ngày.
+- Thấy bài hay trên Facebook hay X thì bấm **Chia sẻ**, chọn **Cyber Alarm**. App tự đọc tên bài, loại tin, hạn nộp rồi cất vào Đã lưu. Facebook thường chỉ gửi đường link, lúc đó bạn chép nội dung bài rồi bấm **Dán nội dung đã chép**.
 - Tắt chuông xong sẽ thấy **bản tin sáng**: 5 tin đáng đọc nhất từ tối qua và các hạn chót trong 3 ngày tới.
 
 **Widget màn hình chính:** chồng thẻ lớn, vuốt để lật như ảnh trên Locket. Thẻ gồm tin Radar có ảnh bài gốc, bài học hôm nay, giờ báo thức kế tiếp kèm chuỗi ngày dậy đúng giờ. Màu nền đổi theo giờ trong ngày. Mặc định vuông 4x4, kéo nhỏ còn 4x2 thì thẻ tự gọn lại.
