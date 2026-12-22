@@ -453,4 +453,201 @@ LESSONS = [
        "Phút, giờ, ngày, tháng, thứ. Mẹo nhớ thứ tự: từ đơn vị nhỏ tới lớn, thứ trong tuần đứng cuối."),
       ("Công cụ nào theo dõi tiến trình mới mà không cần quyền root?", ["pspy"],
        "pspy đọc /proc liên tục và theo dõi sự kiện hệ thống file, nên thấy được lệnh cron của root chạy lúc nào.")]),
+
+    # ---------------- Bổ sung 22/12/2026: việc hằng ngày của người trực SOC và mấy kỹ thuật hay gặp ----------------
+    ("soc", "Ai đang đọc bộ nhớ của lsass.exe?",
+     "`lsass.exe` là tiến trình Windows lo việc đăng nhập, nên trong bộ nhớ của nó có hash mật khẩu và vé Kerberos của những người đang đăng nhập. "
+     "Đọc được bộ nhớ ấy là lấy được tài khoản của người khác, vì vậy đây là chỗ kẻ tấn công nhắm tới ngay sau khi có quyền admin.\n\n"
+     "Sysmon ghi việc một tiến trình mở tiến trình khác ở Event ID 10. Thấy đích là lsass.exe thì nhìn sang tiến trình nguồn: phần mềm diệt virus "
+     "mở lsass là chuyện thường, còn một file lạ nằm trong thư mục Temp thì không.\n\n"
+     "Kẻ tấn công cũng hay mượn đồ có sẵn: gọi `rundll32.exe` nạp thư viện `comsvcs.dll` để ghi bộ nhớ lsass ra file. Cách phòng mạnh nhất là "
+     "Credential Guard, nó cất các bí mật này vào một vùng được ảo hoá tách riêng, admin cũng không đọc được.",
+     [("Thư viện có sẵn nào của Windows hay bị mượn để ghi bộ nhớ lsass ra file?", ["comsvcs.dll", "comsvcs"],
+       "comsvcs.dll có sẵn hàm MiniDump. Dòng lệnh rundll32 đi kèm comsvcs.dll gần như luôn đáng mở điều tra."),
+      ("Tính năng nào cất bí mật của lsass vào vùng ảo hoá tách riêng?", ["Credential Guard"],
+       "Credential Guard dùng ảo hoá để tách phần giữ hash và vé Kerberos, nên đọc bộ nhớ lsass không còn lấy được chúng.")]),
+
+    ("soc", "4688 và 4104: máy đã chạy lệnh gì",
+     "Muốn biết trên một máy Windows đã chạy những gì, có hai sự kiện nên mở đầu tiên. Event ID 4688 trong log Security ghi mỗi khi một tiến trình được "
+     "tạo. Nhưng mặc định nó không kèm dòng lệnh: phải bật thêm chính sách ghi command line, nếu không bạn chỉ thấy tên file.\n\n"
+     "Với PowerShell thì xem Event ID 4104, còn gọi là script block logging. Nó ghi nội dung đoạn mã đúng lúc được thực thi, nên các lớp che giấu như "
+     "Base64 thường đã được gỡ. Vì vậy một lệnh nhìn rối mắt ở 4688 lại hay hiện nguyên hình ở 4104.\n\n"
+     "Cách làm quen thuộc: thấy `powershell.exe` ở 4688, ghi lại thời điểm và tên máy, rồi sang 4104 cùng lúc đó để đọc nội dung thật.",
+     [("Event ID nào trong log Security ghi việc tạo tiến trình?", ["4688"],
+       "4688 là 'A new process has been created'. Nhớ bật chính sách ghi dòng lệnh, không thì thiếu mất phần quan trọng nhất."),
+      ("Event ID nào ghi nội dung đoạn mã PowerShell lúc thực thi?", ["4104"],
+       "4104 nằm trong log Microsoft-Windows-PowerShell/Operational. Đoạn mã lồng nhiều lớp thì mỗi lớp được ghi thành một sự kiện.")]),
+
+    ("soc", "Dò một mật khẩu trên nghìn tài khoản",
+     "Brute force kiểu cũ thử nghìn mật khẩu vào một tài khoản, và bị khoá sau vài lần. Password spraying làm ngược lại: lấy một mật khẩu dễ đoán, "
+     "ví dụ tên công ty kèm năm, rồi thử lên từng tài khoản một. Mỗi tài khoản chỉ sai một lần nên không ai bị khoá.\n\n"
+     "Trong log, dấu hiệu là nhiều sự kiện 4625 (đăng nhập hỏng) từ cùng một địa chỉ nhưng tên người dùng khác nhau liên tục. Nếu chỉ đếm số lần sai "
+     "theo từng tài khoản thì bạn sẽ bỏ lỡ nó.\n\n"
+     "Khi có tài khoản bị khoá thật, máy chủ tên miền ghi Event ID 4740, kèm tên máy gửi yêu cầu. Cách phòng hiệu quả nhất là bật xác thực đa yếu tố, "
+     "và chặn sẵn các mật khẩu quá phổ biến.",
+     [("Thử một mật khẩu lên rất nhiều tài khoản gọi là gì?", ["password spraying", "spraying", "password spray"],
+       "Spraying né được chính sách khoá tài khoản vì mỗi người chỉ sai một lần. Hãy đếm theo địa chỉ nguồn, đừng chỉ đếm theo tài khoản."),
+      ("Event ID nào báo một tài khoản bị khoá?", ["4740"],
+       "Với tài khoản tên miền, 4740 ghi trên domain controller, có trường Caller Computer Name cho biết yêu cầu sai đến từ máy nào.")]),
+
+    ("soc", "Báo nhầm, bỏ sót, và cái nào đáng sợ hơn",
+     "Mỗi cảnh báo có thể rơi vào bốn ô. Cảnh báo kêu và có tấn công thật là true positive. Cảnh báo kêu mà không có gì là false positive, "
+     "tức báo nhầm. Không kêu và cũng không có gì là true negative. Ô nguy hiểm nhất là false negative: có tấn công thật mà không cảnh báo nào kêu.\n\n"
+     "Báo nhầm làm người trực mệt và sinh thói quen bấm bỏ qua. Vì vậy khi đóng một cảnh báo nhầm, nên ghi rõ vì sao nó nhầm, để người viết luật còn "
+     "chỉnh lại. Nhưng chỉnh quá tay thì lại sinh ra bỏ sót.\n\n"
+     "Để biết đội trực làm tốt không, người ta hay đo MTTD, thời gian trung bình để phát hiện, và MTTR, thời gian trung bình để phản ứng hoặc xử lý xong.",
+     [("Có tấn công thật mà không cảnh báo nào kêu thì gọi là gì?", ["false negative", "FN"],
+       "False negative không hiện trên màn hình nên khó biết mình đang bỏ sót. Săn tìm mối đe doạ (threat hunting) sinh ra để lấp chỗ này."),
+      ("Thời gian trung bình để phát hiện sự cố viết tắt là gì?", ["MTTD"],
+       "MTTD là Mean Time To Detect. MTTR là phần sau đó, tính từ lúc đã phát hiện.")]),
+
+    ("network", "HTTPS che gì, và để lộ gì",
+     "HTTPS mã hoá nội dung, nhưng người đứng giữa vẫn biết bạn vào trang nào. Lý do nằm ở gói đầu tiên của bắt tay TLS, gọi là ClientHello: trình duyệt "
+     "gửi tên miền muốn vào trong một trường tên là SNI, và trường này thường không được mã hoá. Máy chủ cần nó để biết phải đưa chứng chỉ của trang nào, "
+     "vì một địa chỉ IP có thể chứa hàng trăm trang.\n\n"
+     "Với người trực SOC, đây là tin tốt: không giải mã được nội dung thì vẫn thấy máy nào nối tới tên miền nào, vào lúc nào, gửi đi bao nhiêu dữ liệu.\n\n"
+     "Từ TLS 1.3, chứng chỉ của máy chủ đã được mã hoá. Một chuẩn mới hơn tên là ECH mã hoá luôn cả SNI, nên về sau cách nhìn này sẽ kém dần.",
+     [("Trường nào trong TLS để lộ tên miền bạn đang vào?", ["SNI", "Server Name Indication"],
+       "SNI là Server Name Indication. Tường lửa lọc web không giải mã HTTPS thường dựa vào chính trường này."),
+      ("Gói đầu tiên của bắt tay TLS tên là gì?", ["ClientHello", "Client Hello"],
+       "ClientHello mang theo SNI, phiên bản TLS và danh sách bộ mã. Danh sách này còn dùng để nhận ra phần mềm nào đang nói chuyện.")]),
+
+    ("network", "Tuồn dữ liệu ra ngoài bằng DNS",
+     "Nhiều mạng chặn gần hết đường ra, nhưng DNS thì hầu như luôn mở, vì thiếu nó không ai lướt web được. Kẻ tấn công lợi dụng điều đó: nhét dữ liệu vào "
+     "phần tên miền con rồi hỏi tên miền do chính chúng quản lý. Mỗi câu hỏi mang theo một mẩu dữ liệu, còn lệnh gửi về hay nằm trong bản ghi TXT.\n\n"
+     "Mỗi đoạn giữa hai dấu chấm trong tên miền chỉ dài tối đa 63 ký tự, nên muốn chuyển nhiều dữ liệu phải hỏi rất nhiều lần với các đoạn dài và "
+     "trông vô nghĩa.\n\n"
+     "Dấu hiệu để săn: một máy hỏi hàng nghìn tên miền con khác nhau của cùng một tên miền, tên con dài và ngẫu nhiên, hoặc nhiều bản ghi TXT bất thường. "
+     "Cách phòng là bắt mọi máy hỏi qua máy chủ DNS nội bộ có ghi log.",
+     [("Bản ghi DNS nào hay bị dùng để gửi lệnh về cho mã độc?", ["TXT"],
+       "TXT chứa được văn bản tuỳ ý. Nó cũng có việc chính đáng như SPF và DKIM, nên phải nhìn kèm tần suất và tên miền."),
+      ("Mỗi đoạn giữa hai dấu chấm trong tên miền dài tối đa bao nhiêu ký tự?", ["63"],
+       "Giới hạn 63 khiến kẻ tấn công phải cắt dữ liệu thành nhiều mẩu, tạo ra lượng truy vấn lớn bất thường.")]),
+
+    ("pentest", "Pass-the-Hash: không cần biết mật khẩu",
+     "Với giao thức NTLM, Windows chứng minh danh tính bằng hash của mật khẩu chứ không bằng chính mật khẩu. Nghĩa là ai cầm được hash thì đăng nhập được luôn, "
+     "khỏi cần bẻ. Kỹ thuật đó gọi là Pass-the-Hash.\n\n"
+     "Nó nguy hiểm nhất khi cả công ty dùng chung một mật khẩu cho tài khoản quản trị cục bộ: chiếm một máy, lấy hash, rồi đi sang các máy còn lại. "
+     "Microsoft làm công cụ LAPS để chặn đúng chuyện này: mỗi máy có một mật khẩu quản trị ngẫu nhiên riêng, tự đổi theo định kỳ.\n\n"
+     "Trong log, hãy để ý sự kiện 4624 kiểu đăng nhập 3 (qua mạng) dùng NTLM, từ một máy trạm sang một máy trạm khác. Máy người dùng hiếm khi có lý do "
+     "đăng nhập thẳng vào nhau.",
+     [("Giao thức xác thực nào khiến Pass-the-Hash làm được?", ["NTLM"],
+       "NTLM dùng hash làm khoá trả lời thử thách, nên hash có giá trị ngang mật khẩu. Kerberos dùng vé, và có kiểu tấn công riêng của nó."),
+      ("Công cụ nào của Microsoft đặt mật khẩu quản trị cục bộ riêng cho từng máy?", ["LAPS", "Windows LAPS"],
+       "LAPS lưu mật khẩu ngẫu nhiên của từng máy trong Active Directory hoặc Entra ID, nên hash lấy từ một máy không dùng được ở máy khác.")]),
+
+    ("pentest", "AS-REP Roasting: tài khoản quên bật một ô",
+     "Bình thường, muốn xin vé Kerberos bạn phải chứng minh mình biết mật khẩu trước. Bước đó gọi là pre-authentication. Nhưng mỗi tài khoản trong Active Directory "
+     "có một ô cho phép tắt bước này, và có nơi tắt nó cho phần mềm cũ rồi quên luôn.\n\n"
+     "Với tài khoản như vậy, ai cũng xin được một gói trả lời tên là AS-REP, trong đó có phần được mã hoá bằng khoá sinh từ mật khẩu. Mang về máy mình "
+     "rồi bẻ bằng hashcat chế độ 18200, không sinh thêm lần đăng nhập sai nào.\n\n"
+     "Người phòng thủ nhìn Event ID 4768, sự kiện xin vé đầu tiên, và tìm trường Pre-Authentication Type bằng 0. Cách sửa rất rẻ: rà các tài khoản đang tắt bước "
+     "này rồi bật lại.",
+     [("Event ID nào ghi việc xin vé Kerberos đầu tiên?", ["4768"],
+       "4768 là yêu cầu TGT. Khi Pre-Authentication Type bằng 0, tài khoản đó không đòi chứng minh mật khẩu trước. Đừng nhầm với 4769 của Kerberoasting."),
+      ("Hashcat dùng chế độ số mấy để bẻ AS-REP?", ["18200"],
+       "18200 dành cho AS-REP mã hoá kiểu RC4 (etype 23). Kerberoasting cùng kiểu mã hoá thì dùng 13100.")]),
+
+    ("web", "CSRF: bấm một link, mất một tài khoản",
+     "Trình duyệt có thói quen tự gửi kèm cookie khi có yêu cầu tới một trang, dù yêu cầu ấy xuất phát từ trang khác. CSRF lợi dụng đúng thói quen đó: bạn đang đăng nhập "
+     "một trang, mở trang độc ở tab bên cạnh, trang độc âm thầm gửi lệnh đổi email sang trang kia, và máy chủ thấy cookie hợp lệ nên làm theo.\n\n"
+     "Cách phòng kinh điển là CSRF token: một chuỗi ngẫu nhiên nằm trong biểu mẫu, trang khác không đọc được nên không giả được.\n\n"
+     "Trình duyệt cũng góp một tay bằng thuộc tính cookie tên là SameSite. Giá trị Strict không gửi cookie khi yêu cầu đến từ trang khác. Giá trị Lax, là mặc định "
+     "của Chrome, vẫn gửi khi người dùng bấm link để mở trang, nhưng không gửi với biểu mẫu POST từ trang khác.",
+     [("Thuộc tính cookie nào hạn chế việc gửi cookie từ trang khác?", ["SameSite"],
+       "SameSite có ba giá trị: Strict, Lax và None. Đặt None thì bắt buộc phải kèm Secure."),
+      ("Chrome mặc định coi cookie là giá trị nào nếu trang không ghi rõ?", ["Lax"],
+       "Lax chặn được phần lớn CSRF qua POST, nhưng thao tác quan trọng làm bằng GET thì vẫn hở. Vì vậy vẫn cần CSRF token.")]),
+
+    ("web", "Path traversal: đi lùi ra khỏi thư mục",
+     "Một trang tải tài liệu có địa chỉ kiểu `download?file=baocao.pdf`. Nếu máy chủ ghép thẳng tên đó vào đường dẫn, kẻ tấn công gửi `../../../../etc/passwd`: "
+     "mỗi cụm `../` là lùi một thư mục, và cuối cùng ra tới gốc hệ thống.\n\n"
+     "File /etc/passwd hay được dùng để thử vì máy Linux nào cũng có, và tài khoản nào cũng đọc được. Bản thân nó không chứa mật khẩu, nhưng đọc được nó thì thường cũng đọc được "
+     "file cấu hình và mã nguồn của trang.\n\n"
+     "Nặng hơn là khi ứng dụng không chỉ đọc mà còn chạy file đó như mã, gọi là LFI. Lúc ấy kẻ tấn công tìm cách ghi mã vào một file log rồi bắt trang nạp file log. "
+     "Cách sửa: đổi đường dẫn về dạng tuyệt đối trước, rồi mới kiểm tra nó có còn nằm trong thư mục cho phép không.",
+     [("File Linux nào hay được đọc để thử path traversal?", ["/etc/passwd", "etc/passwd"],
+       "/etc/passwd có trên mọi máy Linux và ai cũng đọc được, nên là phép thử chắc ăn. Hash mật khẩu nằm ở /etc/shadow, người thường không đọc được."),
+      ("Lỗi khiến ứng dụng nạp và chạy file cục bộ viết tắt là gì?", ["LFI", "Local File Inclusion"],
+       "LFI là Local File Inclusion. Kết hợp với việc ghi được mã vào log, nó có thể thành chạy lệnh từ xa.")]),
+
+    ("web", "Web shell: cửa sau nằm ngay trong trang web",
+     "Trang web cho tải ảnh lên mà không kiểm tra kỹ thì có ngày nhận một file .php hoặc .aspx. Mở file đó bằng trình duyệt là máy chủ chạy nó, và kẻ tấn công có một ô "
+     "gõ lệnh từ xa. File như vậy gọi là web shell.\n\n"
+     "Tìm web shell bằng tên file rất khó, vì nó hay đội tên vô hại. Nhìn cây tiến trình thì dễ hơn: trên máy chủ IIS, tiến trình phục vụ web là `w3wp.exe`. "
+     "Nó mà đẻ ra `cmd.exe` hay `powershell.exe` thì rất đáng ngờ, vì trang web bình thường hiếm khi cần mở cửa sổ lệnh.\n\n"
+     "Trên Linux, dấu hiệu tương tự là tài khoản www-data chạy những lệnh như `whoami` hay `id`. Phòng bằng cách lưu file tải lên ở nơi không được phép thực thi, "
+     "và tự đặt lại tên file.",
+     [("Tiến trình phục vụ web của IIS tên là gì?", ["w3wp.exe", "w3wp"],
+       "w3wp.exe là IIS worker process. Quan hệ w3wp.exe sinh ra cmd.exe là một trong những luật phát hiện đáng giá nhất cho máy chủ web Windows."),
+      ("File độc cho phép gõ lệnh qua trang web gọi là gì?", ["web shell", "webshell"],
+       "Web shell sống sót qua cả việc vá lỗ hổng, nên vá xong vẫn phải đi tìm và xoá.")]),
+
+    ("dfir", "Khi log bị xoá, chính việc xoá để lại dấu",
+     "Kẻ tấn công hay dọn dấu vết bằng cách xoá log, ví dụ dùng lệnh `wevtutil cl Security`. Nhưng Windows ghi lại chính hành động đó. Khi log Security bị xoá, "
+     "trong log mới xuất hiện Event ID 1102, kèm tên tài khoản đã xoá. Khi một log khác bị xoá, log System có Event ID 104.\n\n"
+     "Hai sự kiện này rất hiếm trong đời thường. Quản trị viên hiếm khi có lý do xoá log Security, nên thấy 1102 thì coi là nghiêm trọng cho tới khi có người "
+     "đứng ra nhận.\n\n"
+     "Bài học lớn hơn là đừng để log chỉ nằm trên máy sinh ra nó. Đẩy log về một máy chủ tập trung ngay lúc phát sinh, thì kẻ tấn công có xoá trên máy bạn vẫn còn bản sao.",
+     [("Event ID nào báo log Security vừa bị xoá?", ["1102"],
+       "1102 ghi cả tài khoản thực hiện. Vì nó nằm trong log mới sau khi xoá, xoá lần nữa thì lại sinh thêm một 1102."),
+      ("Event ID nào trong log System báo một log khác bị xoá?", ["104"],
+       "104 ghi tên log bị xoá, ví dụ System hay PowerShell Operational. Nên đặt cảnh báo cho cả 104 lẫn 1102.")]),
+
+    ("dfir", "Giữ bằng chứng sao cho không ai cãi được",
+     "Bằng chứng số chỉ có giá trị khi bạn chứng minh được nó chưa bị sửa. Vì vậy đừng cắm thẳng ổ cứng nghi vấn vào máy mình: chỉ cần cắm vào, Windows đã có thể tự ghi thêm lên ổ. "
+     "Người ta gắn ổ qua một thiết bị gọi là write blocker, nó cho đọc nhưng chặn mọi lệnh ghi.\n\n"
+     "Tiếp theo là tạo bản sao từng bit rồi tính hash, thường là SHA-256, cho cả bản gốc lẫn bản sao. Hai giá trị khớp nhau thì bản sao đúng nguyên vẹn. Mọi phân tích "
+     "về sau đều làm trên bản sao.\n\n"
+     "Cuối cùng là ghi lại chuỗi hành trình bằng chứng: ai cầm, lúc nào, để làm gì, giao cho ai. Thiếu một mắt xích là có cớ để người ta bác bỏ nó.",
+     [("Thiết bị nào cho đọc ổ cứng nhưng chặn mọi lệnh ghi?", ["write blocker", "writeblocker"],
+       "Write blocker có loại phần cứng và phần mềm. Loại phần cứng thường được tin cậy hơn vì không phụ thuộc hệ điều hành."),
+      ("Hàm hash nào thường dùng để chứng minh bản sao còn nguyên vẹn?", ["SHA-256", "SHA256"],
+       "MD5 và SHA-1 đã bị tạo được va chạm nên không nên dùng một mình. SHA-256 là lựa chọn phổ biến hiện nay.")]),
+
+    ("malware", "Mã độc trốn trong tiến trình tử tế",
+     "Chạy một file lạ thì dễ bị chú ý, nên mã độc thích chui vào một tiến trình có sẵn như `explorer.exe`. Cách cổ điển: xin một vùng nhớ trong tiến trình kia, "
+     "chép mã vào, rồi tạo một luồng để chạy đoạn mã đó. Sysmon ghi việc tạo luồng trong tiến trình khác ở Event ID 8.\n\n"
+     "Một biến thể khác là process hollowing. Mã độc khởi động một chương trình hợp lệ ở trạng thái tạm dừng, khoét bỏ ruột bên trong, thay bằng mã của nó rồi cho chạy tiếp. "
+     "Nhìn trong Task Manager vẫn là cái tên quen thuộc.\n\n"
+     "Vì tên không đáng tin, hãy nhìn hành vi: `svchost.exe` không phải con của `services.exe`, hay `notepad.exe` tự dưng nối ra một máy chủ lạ, đều đáng mở ra xem.",
+     [("Sysmon ghi việc tạo luồng trong tiến trình khác ở Event ID nào?", ["8"],
+       "Event ID 8 là CreateRemoteThread. Vài phần mềm hợp lệ cũng làm vậy, nên cần nhìn cặp nguồn và đích."),
+      ("Kỹ thuật khoét ruột một tiến trình hợp lệ rồi thay mã gọi là gì?", ["process hollowing", "hollowing"],
+       "Hollowing để lại dấu: nội dung trong bộ nhớ không khớp với file trên ổ đĩa. Sysmon có Event ID 25 để bắt kiểu can thiệp này.")]),
+
+    ("ctf", "RSA trong CTF: tìm chỗ người ta làm ẩu",
+     "RSA dựa trên việc nhân hai số nguyên tố lớn thì dễ, còn tách ngược lại thì rất khó. Khoá công khai gồm n, tích của hai số đó, và e. Hầu như ở đâu bạn cũng thấy "
+     "e bằng 65537.\n\n"
+     "Đề CTF không bắt bạn phá RSA thật, mà giấu một chỗ làm ẩu. Nếu n nhỏ, tra thử trên trang factordb xem đã có ai tách chưa. Nếu e bằng 3 và thông điệp ngắn, không được đệm, "
+     "lấy căn bậc ba của bản mã có khi ra luôn. Nếu có hai khoá khác nhau, thử tính gcd, tức ước chung lớn nhất, của hai số n: máy sinh số ngẫu nhiên kém có thể dùng lại "
+     "một số nguyên tố, và khi đó cả hai khoá cùng vỡ.\n\n"
+     "Chuyện dùng lại số nguyên tố này từng xảy ra ngoài đời: năm 2012 các nhà nghiên cứu quét Internet và tính ra khoá riêng của hàng chục nghìn máy theo đúng cách đó.",
+     [("Giá trị e phổ biến nhất trong khoá RSA là bao nhiêu?", ["65537"],
+       "65537 là số nguyên tố và chỉ có hai bit 1, nên tính nhanh mà tránh được các lỗi hay gặp khi e bằng 3."),
+      ("Có hai số n nghi dùng chung một số nguyên tố, tính gì để tìm ra nó?", ["gcd", "ước chung lớn nhất", "UCLN"],
+       "gcd của hai n chính là số nguyên tố dùng chung. Tính gcd rất nhanh, kể cả với số vài nghìn bit.")]),
+
+    ("linux", "sudo -l: câu đầu tiên nên hỏi",
+     "Có được một tài khoản thường trên máy Linux, việc đầu tiên nên thử là gõ `sudo -l`. Lệnh này liệt kê những gì tài khoản đó được phép chạy với quyền của người khác, thường là root. "
+     "Dòng nào có chữ NOPASSWD nghĩa là chạy được mà không hỏi mật khẩu.\n\n"
+     "Nghe vô hại, nhưng nhiều chương trình có cách mở ra một shell từ bên trong. Được phép chạy `vim` bằng sudo tức là có root, vì trong vim gõ `:!sh` là ra shell. "
+     "`less`, `find`, `awk` hay `tar` cũng vậy. Trang GTFOBins liệt kê sẵn cách làm cho từng chương trình.\n\n"
+     "Nếu bạn là người quản trị: chỉ cấp đúng lệnh cần dùng, ghi đường dẫn đầy đủ, tránh dấu * trong luật, và đừng cấp quyền cho chương trình nào có thể mở shell.",
+     [("Lệnh nào liệt kê những gì bạn được chạy bằng sudo?", ["sudo -l", "sudo --list"],
+       "sudo -l có mặt trong mọi danh sách kiểm tra leo quyền trên Linux, vì nhanh và hay trúng."),
+      ("Từ khoá nào trong luật sudo cho chạy mà không hỏi mật khẩu?", ["NOPASSWD"],
+       "NOPASSWD tiện cho việc tự động hoá, nhưng ai chiếm được tài khoản đó thì có luôn quyền kèm theo.")]),
+
+    ("crypto", "Hash thôi chưa đủ, phải có khoá",
+     "Gửi kèm hash để người nhận biết dữ liệu không bị sửa, nghe hợp lý, nhưng kẻ đứng giữa sửa dữ liệu rồi tính lại hash là xong. Muốn chặn thì hash phải trộn với một khoá bí mật "
+     "mà chỉ hai bên biết. Cách làm chuẩn tên là HMAC.\n\n"
+     "Đừng tự chế bằng cách nối khoá vào trước dữ liệu rồi lấy SHA-256. Với những hàm như SHA-256, biết hash và độ dài đầu vào là tính tiếp được hash của dữ liệu nối thêm phía sau, "
+     "không cần biết khoá. Kiểu tấn công đó gọi là length extension.\n\n"
+     "HMAC tránh được vì nó hash hai lần, lần sau bọc lấy lần trước. Bạn gặp HMAC mỗi ngày: chữ ký HS256 trong JWT, chữ ký webhook của GitHub, và mã sáu số trong "
+     "ứng dụng xác thực đều dùng nó.",
+     [("Cách chuẩn để trộn khoá bí mật vào hash tên là gì?", ["HMAC"],
+       "HMAC cho người nhận biết hai điều cùng lúc: dữ liệu chưa bị sửa, và người gửi có khoá."),
+      ("Kiểu tấn công nối thêm dữ liệu mà không cần biết khoá gọi là gì?", ["length extension", "length extension attack"],
+       "SHA-256 và MD5 dính lỗi này khi dùng kiểu nối khoá vào trước. SHA-3 và HMAC thì không.")]),
 ]

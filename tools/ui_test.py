@@ -140,7 +140,115 @@ def finish():
 
 
 def start_ring():
-    log(start_ring(), "chuông reo, hiện phần 1")
+    if not tap_text(r"^Thử báo thức sau 10 giây$", scrolls=3):
+        log(False, "không thấy nút thử báo thức")
+        shot("khong-thay-nut")
+        finish()
+    for _ in range(12):
+        time.sleep(2)
+        if find(r"^Phần 1 trên 3$"):
+            return True
+    return False
+
+
+# ---------- Kịch bản feed ----------
+if mode == "feed":
+    shot("feed-trang-dau")
+    log(len([b for t, d, c, b in nodes() if t and b[1] > H * 0.3]) >= 2, "mở app là thấy nội dung ngay, không đen màn hình")
+    for i in range(6):
+        swipe_up()
+        time.sleep(1.8)
+        shot(f"feed-{i + 2}")
+    before = page_title()
+    sh(f"input tap {W // 2} {int(H * .35)}")
+    time.sleep(1)
+    shot("mo-rong-tin")
+    sh("input keyevent KEYCODE_HOME")
+    time.sleep(1)
+    sh(f"am start -n {PKG}/.MainActivity")
+    time.sleep(2)
+    after = page_title()
+    log(before == after and before != "", f"quay lại app vẫn đứng đúng tin đang đọc ({before[:40]!r} / {after[:40]!r})")
+    if tap_text(r"^Việc làm$"):
+        time.sleep(1.5)
+        shot("tab-viec-lam")
+        swipe_up()
+        time.sleep(0.6)
+        shot("tab-viec-lam-2")
+    tap_text(r"^Cho bạn")
+    time.sleep(1)
+    for _ in range(14):
+        if find(r"câu hỏi gõ đáp án"):
+            shot("the-bai-hoc")
+            tap_text(r"^Đọc$")
+            time.sleep(1.2)
+            shot("doc-bai")
+            log(find(r"^Đoạn 1 trên") is not None, "mở bài học từ feed, thấy ngay nút đọc tiếp")
+            sh("input keyevent KEYCODE_BACK")
+            time.sleep(1)
+            break
+        swipe_up()
+    else:
+        log(False, "không thấy bài học nào trong feed")
+    tap_text(r"mở danh sách báo thức|mở để đặt|^Đặt giờ$|^\d\d:\d\d$")
+    time.sleep(1)
+    shot("bang-bao-thuc")
+    log(find(r"^Báo thức$") is not None, "mở bảng báo thức")
+    if tap_text(r"^Thêm$"):
+        shot("chon-gio")
+        tap_text(r"^OK$|^Ok$|^Đồng ý$")
+        shot("chon-ngay")
+        tap_text(r"^Lưu$|^LƯU$")
+        time.sleep(1)
+        shot("bang-co-bao-thuc")
+        log(find(r"^06:30$") is not None, "đặt báo thức 06:30")
+        first = next((t for t in texts() if t.startswith("Reo ")), "")
+        tap_text(r"^Bỏ qua lần này$")
+        shot("bo-qua-mot-lan")
+        second = next((t for t in texts() if t.startswith("Reo ") and "còn" in t), "")
+        log(find(r"^Đang bỏ qua lần reo 06:30") is not None and first != second, f"bỏ qua một lần: {first!r} thành {second!r}")
+        tap_text(r"^Reo lại$")
+        log(find(r"^Đang bỏ qua") is None, "đổi ý thì đặt lại được")
+    finish()
+
+# ---------- Kịch bản cứu hộ: giết app, khởi động lại máy ----------
+if mode == "cuuho":
+    adb("root")
+    time.sleep(3)
+    log(start_ring(), "chuông reo")
+    pid = sh(f"pidof {PKG}").strip()
+    sh(f"kill -9 {pid}")
+    t0 = time.time()
+    back = False
+    while time.time() - t0 < 110 and not back:
+        time.sleep(4)
+        back = "AlarmService" in sh(f"dumpsys activity services {PKG}") and find(r"^Phần \d trên 3$") is not None
+    log(back, f"app bị giết giữa lúc reo thì tự reo lại (sau {int(time.time() - t0)} giây)")
+    shot("reo-lai-sau-khi-bi-giet")
+    adb("reboot")
+    adb("wait-for-device", timeout=240)
+    t0 = time.time()
+    while time.time() - t0 < 200 and sh("getprop sys.boot_completed").strip() != "1":
+        time.sleep(3)
+    time.sleep(5)
+    sh("wm dismiss-keyguard")
+    t0 = time.time()
+    back = False
+    while time.time() - t0 < 100 and not back:
+        time.sleep(4)
+        back = find(r"^Phần \d trên 3$") is not None
+    log(back, f"khởi động lại máy giữa lúc reo thì chuông reo tiếp (sau {int(time.time() - t0)} giây)")
+    shot("reo-lai-sau-khoi-dong")
+    finish()
+
+# ---------- Kịch bản chuông: giải trọn 3 phần ----------
+lessons = {}
+for p in ("app/src/main/assets/lessons.json", "questions/lessons.json"):
+    with open(p, encoding="utf-8") as f:
+        for l in json.load(f)["lessons"]:
+            lessons[l["title"]] = l
+
+log(start_ring(), "chuông reo, hiện phần 1")
 time.sleep(2)
 shot("chuong-reo")
 
