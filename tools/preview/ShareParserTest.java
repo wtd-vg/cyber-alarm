@@ -58,6 +58,11 @@ public final class ShareParserTest {
         System.out.println("     " + p.title);
         p = ShareParser.of("Tuyển Fresher SOC\nHạn nhận hồ sơ:\n30/12/2026", null, T);
         eq("hạn nằm ở dòng dưới", "2026-12-30", p.deadline);
+        eq("tóm tắt không lặp tiêu đề, giữ nhãn", "[HN]\nLương 7tr", ShareParser.summaryOf("🔥 [HN] TUYỂN SOC FRESHER 🔥\nLương 7tr", "Tuyển SOC fresher"));
+        eq("  chỉ có tiêu đề thì không có tóm tắt", null, ShareParser.summaryOf("Cuộc thi CTF sinh viên", "Cuộc thi CTF sinh viên"));
+        eq("  tiêu đề tự đặt thì giữ nguyên nội dung", "Tuyển SOC fresher\nLương 7tr", ShareParser.summaryOf("Tuyển SOC fresher\nLương 7tr", "Nộp thử chỗ này"));
+        String dai = "Khai giảng khóa học Digital Forensics cơ bản cho người mới bắt đầu, học online buổi tối, có giảng viên kèm cặp từng bạn và cấp chứng chỉ";
+        eq("  dòng đầu dài thì không cắt mất chữ", dai, ShareParser.summaryOf(dai, ShareParser.titleOf(dai, null)));
         System.out.println(bad == 0 ? "TẤT CẢ ĐẠT" : bad + " HỎNG");
         System.exit(bad == 0 ? 0 : 1);
     }

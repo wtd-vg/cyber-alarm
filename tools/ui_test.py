@@ -120,7 +120,8 @@ def texts():
 
 
 def crashed():
-    return "FATAL EXCEPTION" in adb("logcat", "-d", "-b", "crash") and PKG in adb("logcat", "-d", "-b", "crash")
+    crash = adb("logcat", "-d", "-b", "crash")
+    return "FATAL EXCEPTION" in crash and PKG in crash or f"ANR in {PKG}" in adb("logcat", "-d")
 
 
 # ---------- Chuẩn bị ----------
@@ -130,6 +131,8 @@ W, H = (int(x) for x in re.search(r"(\d+)x(\d+)", sh("wm size")).groups())
 print(adb("install", "-r", apk, timeout=240))
 sh("settings put system screen_off_timeout 1800000")
 sh("svc power stayon true")
+# Launcher của máy ảo hay bị treo, hộp thoại báo lỗi của nó che mất app. Lỗi của chính app thì soát trong logcat.
+sh("settings put global hide_error_dialogs 1")
 adb("logcat", "-c")
 
 # ---------- Mở app ----------
@@ -152,7 +155,7 @@ def page_title():
 
 
 def finish():
-    log(not crashed(), "không sập lần nào trong cả lượt thử")
+    log(not crashed(), "không sập, không treo lần nào trong cả lượt thử")
     with open(os.path.join(out, "logcat.txt"), "w", encoding="utf-8") as f:
         f.write(adb("logcat", "-d", "-b", "crash") + "\n=====\n" + "\n".join(
             l for l in adb("logcat", "-d").splitlines() if PKG in l or "AndroidRuntime" in l)[-200000:])

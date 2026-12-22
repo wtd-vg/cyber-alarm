@@ -699,6 +699,7 @@ public class MainActivity extends Activity {
 
     private void renderTabs() {
         tabRow.removeAllViews();
+        View current = null;
         int unread = RadarStore.unreadCount(this, RadarStore.load(this));
         for (String[] t : TABS) {
             boolean on = t[0].equals(tab);
@@ -713,7 +714,10 @@ public class MainActivity extends Activity {
             v.setGravity(Gravity.CENTER);
             v.setMinHeight(Ui.dp(this, 40));
             v.setPadding(Ui.dp(this, 14), 0, Ui.dp(this, 14), 0);
-            if (on) v.setBackground(Ui.glass(this, Ui.GLASS, 20));
+            if (on) {
+                v.setBackground(Ui.glass(this, Ui.GLASS, 20));
+                current = v;
+            }
             v.setClickable(true);
             v.setOnClickListener(x -> {
                 if (tab.equals(t[0])) {
@@ -727,6 +731,13 @@ public class MainActivity extends Activity {
             });
             tabRow.addView(v, new LinearLayout.LayoutParams(-2, Ui.dp(this, 40)));
         }
+        // Tab đang chọn mà bị cắt chữ ở mép thì kéo vào cho thấy trọn
+        View sel = current;
+        if (sel != null) tabScroll.post(() -> {
+            int x = tabScroll.getScrollX(), w = tabScroll.getWidth();
+            if (sel.getLeft() < x) tabScroll.smoothScrollTo(sel.getLeft(), 0);
+            else if (sel.getRight() > x + w) tabScroll.smoothScrollTo(sel.getRight() - w, 0);
+        });
     }
 
     private void renderAlarmPill() {

@@ -293,14 +293,13 @@ public class ShareActivity extends Activity {
             titleField.requestFocus();
             return;
         }
-        String body = bodyField.getText().toString().trim();
         RadarItem it = new RadarItem();
         it.id = id();
         it.mine = true;
         it.cat = cat;
         it.region = "vn";
         it.title = title.length() > 160 ? title.substring(0, 160) : title;
-        it.summary = body.isEmpty() || body.equals(title) ? null : body.length() > 1500 ? body.substring(0, 1500) + "…" : body;
+        it.summary = ShareParser.summaryOf(bodyField.getText().toString(), title);
         it.url = post.url;
         it.source = post.source;
         it.published = LocalDate.now().toString();

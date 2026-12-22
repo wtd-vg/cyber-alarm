@@ -83,6 +83,21 @@ final class ShareParser {
         return h;
     }
 
+    /** Phần nội dung để hiện dưới tiêu đề: bỏ dòng đầu nếu nó chỉ nhắc lại tiêu đề, nhưng giữ nhãn như [HN]. Không còn gì thì trả về null. */
+    static String summaryOf(String body, String title) {
+        String b = body.trim();
+        int nl = b.indexOf('\n');
+        String first = nl < 0 ? b : b.substring(0, nl);
+        // Dòng dài hơn thế thì tiêu đề đã bị cắt bớt, bỏ đi là mất chữ
+        if (first.length() <= 110 && titleOf(first, null).equalsIgnoreCase(title.trim())) {
+            StringBuilder labels = new StringBuilder();
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\[[^\\]]{1,24}\\]|#[\\p{L}\\p{N}_]+").matcher(first);
+            while (m.find()) labels.append(m.group()).append(' ');
+            b = (labels.toString().trim() + "\n" + (nl < 0 ? "" : b.substring(nl + 1))).trim();
+        }
+        return b.isEmpty() ? null : b.length() > 1500 ? b.substring(0, 1500) + "…" : b;
+    }
+
     /** Dòng đầu tiên có nghĩa của bài, bỏ biểu tượng, hashtag; viết hoa cả câu thì đưa về chữ thường. */
     static String titleOf(String body, String subject) {
         String best = "";
