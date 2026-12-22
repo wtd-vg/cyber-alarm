@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-21T20:46:47+07:00",
+ "updated": "2026-12-22T12:05:38+07:00",
  "items": [
   {
    "id": "39c7c5eb3fa9",
@@ -182,6 +182,28 @@
    "score": 93
   },
   {
+   "id": "98d870fa3514",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: lỗi HTTP.sys trên Windows làm lộ bộ nhớ, đang bị khai thác",
+   "summary": "CVE-2026-145705 là lỗi đọc ngoài vùng nhớ trong HTTP.sys; kẻ tấn công không cần đăng nhập gửi yêu cầu HTTP tự tạo để lấy dữ liệu nhạy cảm trong bộ nhớ.",
+   "org": "Microsoft",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705",
+   "source": "CISA KEV",
+   "published": "2026-12-16",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "windows",
+    "web"
+   ],
+   "urgent": false,
+   "score": 92
+  },
+  {
    "id": "320813516779",
    "cat": "job",
    "region": "vn",
@@ -250,6 +272,28 @@
    "score": 92
   },
   {
+   "id": "9a4f5b540b46",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: VMware vCenter bị vượt xác thực, có thể bị tạo tài khoản quản trị",
+   "summary": "CVE-2026-123903 nằm ở VMware Directory Service (vmdir): kẻ tấn công có đường mạng tới dịch vụ thao tác được thư mục với đặc quyền mà không cần xác thực.",
+   "org": "Broadcom",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-123903",
+   "source": "CISA KEV",
+   "published": "2026-12-15",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "vmware",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 92
+  },
+  {
    "id": "0be528291670",
    "cat": "job",
    "region": "vn",
@@ -266,6 +310,73 @@
    "tags": [
     "pentest",
     "web"
+   ],
+   "urgent": false,
+   "score": 90
+  },
+  {
+   "id": "1725fdad3954",
+   "cat": "news",
+   "region": "vn",
+   "title": "Bkav: hơn 11.600 máy chủ ở Việt Nam chưa vá lỗ hổng NemesIIS",
+   "summary": "Dẫn số liệu Censys ngày 17/12, Bkav cho biết Việt Nam còn ít nhất 11.627 máy chủ ASP.NET chưa vá CVE-2026-142748, đã có rà quét và khai thác diện rộng.",
+   "org": "Bkav",
+   "url": "https://tuoitre.vn/tin-tac-nham-vao-hon-11600-may-chu-chua-va-loi-tai-viet-nam-de-cai-ma-doc-danh-cap-du-lieu-10026121717350456.htm",
+   "source": "Tuổi Trẻ",
+   "published": "2026-12-17",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "windows",
+    "web",
+    "soc",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 90
+  },
+  {
+   "id": "738aceefce40",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: Cisco ASA và FTD bị tràn bộ đệm, chạy mã từ xa không cần đăng nhập",
+   "summary": "CVE-2026-131524 là lỗi tràn bộ đệm heap trên Cisco Secure Firewall ASA và FTD, cho phép kẻ tấn công từ xa chưa xác thực chạy mã trên thiết bị.",
+   "org": "Cisco",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131524",
+   "source": "CISA KEV",
+   "published": "2026-12-16",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "firewall",
+    "rce"
+   ],
+   "urgent": false,
+   "score": 90
+  },
+  {
+   "id": "4cd3c5d49f10",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: FortiWeb bị vượt xác thực qua lỗi duyệt đường dẫn",
+   "summary": "CVE-2026-142383 trong giao diện quản trị FortiWeb cho phép kẻ tấn công chưa đăng nhập gửi yêu cầu với quyền quản trị viên.",
+   "org": "Fortinet",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142383",
+   "source": "CISA KEV",
+   "published": "2026-12-16",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "web",
+    "firewall"
    ],
    "urgent": false,
    "score": 90
@@ -645,6 +756,28 @@
    "score": 80
   },
   {
+   "id": "406bc5fc9188",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: Barracuda Email Security Gateway bị chèn lệnh hệ điều hành",
+   "summary": "CVE-2026-151754 bị khai thác trên thiết bị Barracuda ESG. Theo các bản tin, lỗi không cần đăng nhập, đã có bản vá firmware 9.4.0.033 và nên rà dấu vết xâm nhập.",
+   "org": "Barracuda",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-151754",
+   "source": "CISA KEV",
+   "published": "2026-12-17",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "email",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 80
+  },
+  {
    "id": "6c01c4b3516c",
    "cat": "talent",
    "region": "intl",
@@ -752,6 +885,28 @@
    "score": 78
   },
   {
+   "id": "0067645dc198",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: Drupal Core lộ dữ liệu qua JSON:API",
+   "summary": "CVE-2026-154269 là lỗi thiếu phân quyền trong thành phần JSON:API; kẻ tấn công chưa đăng nhập có thể đọc dữ liệu đáng ra bị hạn chế.",
+   "org": "Drupal",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-154269",
+   "source": "CISA KEV",
+   "published": "2026-12-17",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "web",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 75
+  },
+  {
    "id": "1bf810cf901b",
    "cat": "course",
    "region": "intl",
@@ -839,6 +994,28 @@
    "score": 72
   },
   {
+   "id": "0082abbefe57",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: SAP NetWeaver ABAP bị vượt xác thực do kiểm chữ ký sai",
+   "summary": "CVE-2026-120017, trong một số cấu hình, cho phép kẻ tấn công chưa đăng nhập giả mạo người dùng, kể cả tài khoản đặc quyền, và chiếm toàn bộ hệ thống.",
+   "org": "SAP",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-120017",
+   "source": "CISA KEV",
+   "published": "2026-12-16",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "sap",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 72
+  },
+  {
    "id": "cf7688fbd36e",
    "cat": "job",
    "region": "vn",
@@ -901,6 +1078,28 @@
    ],
    "urgent": false,
    "score": 72
+  },
+  {
+   "id": "08247bef9cb9",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: 8 lỗ hổng Mitel MiCollab đang bị khai thác",
+   "summary": "CISA thêm một loạt 8 lỗi Mitel MiCollab và MiVB SVI vào KEV, gồm chèn lệnh, tải tệp nguy hiểm và thông tin đăng nhập cài cứng. Bản vá: MiCollab 10.3 HF1.",
+   "org": "Mitel",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146888",
+   "source": "CISA KEV",
+   "published": "2026-12-18",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "voip",
+    "rce"
+   ],
+   "urgent": false,
+   "score": 70
   },
   {
    "id": "00422370e87e",
@@ -1029,6 +1228,28 @@
    ],
    "urgent": false,
    "score": 68
+  },
+  {
+   "id": "b6763aecf870",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: hai lỗi leo thang đặc quyền ở plugin Acronis Backup cho cPanel & WHM",
+   "summary": "CVE-2026-152079 (chèn lệnh) và CVE-2026-152070 (phân quyền sai) cho phép leo thang đặc quyền cục bộ. Theo Acronis, bản vá là build 1.9.3.1039.",
+   "org": "Acronis",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152079",
+   "source": "CISA KEV",
+   "published": "2026-12-18",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "linux",
+    "privilege-escalation"
+   ],
+   "urgent": false,
+   "score": 66
   },
   {
    "id": "bbfe11e410e7",
