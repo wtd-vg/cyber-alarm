@@ -410,24 +410,28 @@ public class MainActivity extends Activity {
         return p;
     }
 
-    /** Chữ lớn làm nền cho tin tuyển dụng: tên viết tắt của nơi tuyển (VCS, CMC, FPT), không có thì hai chữ cái đầu. */
-    private static String monogram(RadarItem it) {
-        if (!"job".equals(it.cat) || it.org == null) return null;
-        String org = it.org.replaceAll("[()/,.&-]", " ").trim();
-        if (org.toLowerCase(Locale.ROOT).contains("viettel cyber security")) return "VCS";
-        String best = null;
-        for (String w : org.split("\\s+")) {
-            boolean caps = w.length() >= 2 && w.length() <= 6 && w.equals(w.toUpperCase(Locale.ROOT)) && Character.isLetter(w.charAt(0));
-            if (caps && !w.equals("CP") && !w.equals("TMCP") && !w.equals("TNHH") && !w.equals("MTV") && !w.equals("CTCP")) best = w;
+    /**
+     * Chữ lớn làm nền cho tin tuyển dụng, lấy từ phần "tại …" trong tiêu đề: FPT, VRB, 3AS, Aladin.
+     * Tên nhiều chữ thì ghép chữ cái đầu: Viettel Cyber Security thành VCS.
+     */
+    static String monogram(RadarItem it) {
+        if (!"job".equals(it.cat)) return null;
+        int at = it.title.lastIndexOf(" tại ");
+        if (at < 0) return null;
+        String place = it.title.substring(at + 5).replaceAll("\\(.*", "").replaceAll("[/,.&-]", " ").trim();
+        StringBuilder initials = new StringBuilder();
+        String only = null;
+        int names = 0;
+        for (String w : place.split("\\s+")) {
+            if (w.isEmpty() || Character.isLowerCase(w.charAt(0))) continue;
+            // Từ viết hoa cả (hoặc có số) là tên riêng sẵn rồi: MB, CMC, VNPAY, 3AS
+            if (w.length() >= 2 && w.length() <= 7 && w.equals(w.toUpperCase(Locale.ROOT))) return w;
+            names++;
+            only = w;
+            if (initials.length() < 3) initials.append(w.charAt(0));
         }
-        if (best != null) return best;
-        StringBuilder b = new StringBuilder();
-        for (String w : org.split("\\s+")) {
-            if (w.isEmpty() || !Character.isUpperCase(w.charAt(0))) continue;
-            b.append(w.charAt(0));
-            if (b.length() == 2) break;
-        }
-        return b.length() == 0 ? null : b.toString();
+        if (names == 1 && only.length() <= 8) return only;
+        return initials.length() == 0 ? null : initials.toString();
     }
 
     private View radarPage(Entry e) {

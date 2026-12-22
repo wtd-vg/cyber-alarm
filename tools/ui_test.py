@@ -169,9 +169,12 @@ if mode == "feed":
     time.sleep(2)
     after = page_title()
     log(before == after and before != "", f"quay lại app vẫn đứng đúng tin đang đọc ({before[:40]!r} / {after[:40]!r})")
-    if tap_text(r"^Việc làm$"):
+    tab = min((b for t, d, c, b in nodes() if t == "Việc làm"), key=lambda b: b[1], default=None)
+    if tab:
+        tap(tab)
         time.sleep(1.5)
         shot("tab-viec-lam")
+        log(find(r"câu hỏi gõ đáp án|Đặt giờ dậy đầu tiên") is None and find(r"^Đọc$") is not None, "tab Việc làm chỉ còn việc làm")
         swipe_up()
         time.sleep(0.6)
         shot("tab-viec-lam-2")
@@ -303,7 +306,7 @@ def solve_part(n):
             sh("input text saibet; input keyevent KEYCODE_ENTER")
             time.sleep(1.2)
             shot("go-sai")
-            log(find(r"^Chưa đúng") is not None, "gõ sai thì thấy dòng báo sai phía trên bàn phím")
+            log(find(r"^Chưa đúng \(lần 1\)") is not None, "gõ sai một lần thì tính đúng một lần, và thì thấy dòng báo sai phía trên bàn phím")
             sh("input keyevent KEYCODE_MOVE_END; " + "input keyevent KEYCODE_DEL; " * 8)
         sh("input text " + shlex.quote(ans.replace(" ", "%s")))
         sh("input keyevent KEYCODE_ENTER")

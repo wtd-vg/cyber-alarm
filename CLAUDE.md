@@ -19,20 +19,28 @@ Những gì người dùng đã chốt:
 - Giao diện không dùng emoji, nhãn VIẾT HOA hay mũi tên "→" (người dùng chê "phèn").
 - **Giao diện học theo app allin** (app đọc kiến thức của Việt Nam): mở app là feed toàn màn hình, ảnh hoặc nền tranh tràn màn hình, tiêu đề chữ đậm lớn, nút tròn kính mờ xếp dọc bên phải; báo thức nằm trong bảng trượt lên; đọc bài từng đoạn (đoạn đang đọc sáng, đoạn khác mờ). Người dùng chê bản trước "dở" nên đừng quay về kiểu danh sách khối.
 
-## Trạng thái (15/12/2026)
+## Trạng thái (22/12/2026)
 
 - Repo public `wtd-vg/cyber-alarm`. Mỗi lần push code vào main, Actions build và đăng Release `v1.0.N`.
   - Link cố định: `https://github.com/wtd-vg/cyber-alarm/releases/latest/download/CyberAlarm.apk`
   - Workflow bỏ qua `**.md`, `questions/**`, `radar/**`, nên push dữ liệu không build lại. Cần build tay thì chạy `gh workflow run build.yml`.
-- **v1.0.8**: giao diện kiểu allin (feed, bảng báo thức, đọc từng đoạn). Build xanh, **chưa thử trên máy**.
-- **v1.0.7**: có Radar, widget, bản tin sáng. Build xanh, chưa thử trên máy.
-- **v1.0.5**: luồng bài học đã cài lên máy nhưng chưa thử hết vòng.
-- `radar/feed.json`: 39 tin thật lấy ngày 15/12. `questions/lessons.json`: 3 bài từ tin 15/12.
-- **Lịch chạy mỗi giờ người dùng tự nhờ Claude chat tạo**, dùng `radar/AGENT_PROMPT.md`. Đừng tự tạo lịch.
+- **v1.0.8 mở lên bị đen màn hình** (feed cao 1 pixel) và xoay máy lúc chuông reo thì mất tiến độ. Đã sửa ở bản sau đó, kiểm bằng máy ảo.
+- **Tác vụ cloud soạn tin và bài học chưa từng được tạo** (kiểm 22/12): `questions/lessons.json` và mục Tin tức đứng yên từ 15/12. Chỉ có lịch `radar-quet-viec-lam` trên máy người dùng (7:30 và 20:30) thêm tin việc làm.
+- Kho bài cài sẵn: 52 bài.
+
+## Trước khi ra bản mới: thử trên máy ảo
+
+Đừng giao bản nào chưa nhìn tận mắt. Đẩy code lên nhánh `cai-tien` (hoặc chạy tay workflow `screens.yml`): GitHub dựng APK, chạy 3 kịch bản trên máy Android ảo (`tools/ui_test.py`), lưu ảnh từng màn vào artifact `shots-*`.
+
+- `feed`: mở app, lướt feed, mở rộng tin, quay lại đúng chỗ, đọc bài học, đặt báo thức, bỏ qua một lần.
+- `chuong`: chuông reo, thử thoát bằng Back và Home, gõ sai, xoay máy, giải trọn 3 phần, bản tin sáng.
+- `cuuho`: giết app rồi khởi động lại máy giữa lúc reo, chuông phải reo lại.
+
+Tải ảnh: `gh run download <id> -n shots-feed -D <thư mục>`. Ba kịch bản qua hết rồi mới gộp vào `main`.
 
 ## Việc còn lại
 
-1. Thử v1.0.8 trên điện thoại: feed vuốt từng trang mượt, tab lọc chạy, ảnh tin hiện đúng, bảng báo thức mở/đóng được, "Thử báo" bắn thông báo, "Thử báo thức sau 10 giây" thì đọc từng đoạn, gõ đáp án, giải xong thấy bản tin sáng; widget hiện đủ 3 loại thẻ và co giãn được.
+1. Tạo tác vụ cloud soạn tin và bài học (chờ người dùng đồng ý), dùng `radar/AGENT_PROMPT.md`.
 2. Hỏi người dùng có xoá kho trắc nghiệm cũ không: `QuestionBank` (chỉ còn dùng `readAll`), `assets/questions.json`, `tools/bank_*.py`, `build_questions.py`, `validate.py`, `questions/daily.json`. Xoá file phải hỏi trước.
 3. Bảo mật keystore (tuỳ chọn): `app/cyberalarm.keystore` (mật khẩu `cyberalarm`) nằm trong repo public, ai cũng ký được bản "cập nhật" giả. Có thể base64 vào GitHub Secret rồi giải mã trong workflow. **Không bao giờ đổi hay tạo lại keystore**: đổi khoá là không cài đè được bản cũ.
 
@@ -79,11 +87,11 @@ Java thuần, không thư viện ngoài, giao diện dựng bằng code (trừ w
 |---|---|
 | `Ui` | Bảng màu (gần đen, hổ phách), hàm dựng view, `page()` xử lý thanh hệ thống và bàn phím, `rich()` tô code; kiểu allin: `headline()`, `glass()`, `bubble()`, `roundButton()`, `art()` nền tranh theo loại tin, `scrimBottom()` |
 | `MainActivity` | Feed toàn màn hình (tin Radar xen bài học, thẻ đặt báo thức đầu tiên, thẻ cuối), tab lọc, nút giờ báo thức, dòng cảnh báo thiếu quyền; bảng trượt lên chứa danh sách báo thức, checklist quyền (có mục riêng cho HyperOS), cài đặt Radar, bài học, thành tích |
-| `FeedPager` | ScrollView dọc bắt dính từng trang cao bằng màn hình, vuốt một lần sang đúng một trang |
+| `FeedPager` | ScrollView dọc bắt dính từng trang cao bằng màn hình, vuốt một lần sang đúng một trang. Chiều cao trang đặt trong `onMeasure` (đặt ở `onSizeChanged` là đen màn hình); chỉ dựng 5 trang quanh trang đang xem |
 | `LessonReader` | Đọc bài từng đoạn rồi hiện câu hỏi gõ đáp án, tô xanh đáp án đúng trong bài; dùng chung cho báo thức và `LessonActivity` |
 | `LessonActivity` | Đọc bài học mở từ feed, không tính điểm |
 | `AlarmScheduler`, `BootReceiver` | `setAlarmClock`; đặt lại sau khởi động; `scheduleAll` cũng lên lịch job tải, nhắc 8h và làm mới widget |
-| `AlarmReceiver` → `AlarmService` | Chuông to dần trong foreground service, rung, mở lại `AlarmActivity` nếu bị thoát |
+| `AlarmReceiver` → `AlarmService` | Chuông to dần trong foreground service, rung, mở lại `AlarmActivity` nếu bị thoát. Lần reo đang dở ghi trong prefs `ring`; "chuông cứu hộ" đặt trước 75 giây và liên tục đẩy lùi, app bị giết hay máy khởi động lại thì nó nổ và reo tiếp |
 | `AlarmActivity` | 3 phần, mỗi phần một `LessonReader`; chặn Back và phím âm lượng; màn tổng kết có **bản tin sáng** dạng thẻ ảnh |
 | `Lesson`, `LessonBank` | Bài học: kho cài sẵn + bài mới; chọn bài (ôn lại ~30%, bài mới chưa gặp, kho chưa gặp, cũ nhất) |
 | `DailyFetcher` | Tải `questions/lessons.json` |
@@ -95,9 +103,11 @@ Java thuần, không thư viện ngoài, giao diện dựng bằng code (trừ w
 | `CyberWidget`, `CyberWidgetService`, `WidgetCards` | Widget StackView; chọn bố cục theo chiều cao (4x2, 4x3, 4x4); nền theo giờ trong `res/drawable/wbg_*`, hoạ tiết `wp_*` |
 | `WidgetImageProvider` | Cho launcher đọc ảnh tin (chỉ đọc, tên file đúng 12 ký tự hex) |
 | `WidgetOpenActivity` | Trung chuyển khi chạm thẻ: mở bài gốc hoặc màn hình chính |
-| `StatsStore` | Chuỗi ngày dậy đúng giờ, tỉ lệ đúng ngay lần đầu |
+| `StatsStore` | Chuỗi buổi dậy đúng giờ (ngày không đặt báo thức và ngày chủ động bỏ qua không làm đứt chuỗi), tỉ lệ đúng ngay lần đầu |
 
 Giới hạn đã biết: không chặn được Buộc dừng, gỡ app hay tắt nguồn. Chuông tự dừng sau 60 phút để an toàn. Mở activity từ nền trên HyperOS cần quyền "Hiện trên ứng dụng khác" và "Mở cửa sổ mới khi chạy trong nền".
+
+Xếp feed: tin gấp thật (`RadarItem.isHot`) lên đầu, rồi theo `rank()` = điểm trừ dần theo tuổi tin (tin tức nguội nhanh, việc làm nguội chậm). Tab "Cho bạn" trộn để không quá 2 tin cùng loại liền nhau. Tin hết hạn, sự kiện đã qua chỉ còn trong mục Đã lưu. Thứ tự đứng yên trong lúc xem (`readSnapshot`), chỉ xếp lại khi đổi tab, bấm Làm mới hoặc rời app quá 30 phút.
 
 ## Nguồn tin của Radar
 

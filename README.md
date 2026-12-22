@@ -2,15 +2,17 @@
 
 Báo thức Android cho dân an ninh mạng, kèm Radar tin tức và việc làm.
 
-**Giao diện học theo allin:** mở app là vào thẳng feed toàn màn hình. Mỗi trang là một tin Radar hoặc một bài học: ảnh bài gốc (hoặc nền tranh theo loại tin) tràn màn hình, tiêu đề chữ đậm lớn, bong bóng hạn chót và địa điểm, nút Lưu, Đọc, Gửi xếp dọc bên phải. Vuốt lên để sang trang sau. Nút đồng hồ ở góc trên mở bảng báo thức trượt lên, gồm danh sách báo thức, quyền cần bật, cài đặt Radar, bài học và thành tích.
+**Giao diện học theo allin:** mở app là vào thẳng feed toàn màn hình. Mỗi trang là một tin Radar hoặc một bài học: ảnh bài gốc (hoặc nền tranh theo loại tin) tràn màn hình, tiêu đề chữ đậm lớn, bong bóng hạn chót và địa điểm, nút Lưu, Đọc, Gửi xếp dọc bên phải. Chạm vào tin để đọc trọn tóm tắt tại chỗ, bấm Đọc để mở bài gốc, vuốt lên để sang trang sau. Nút đồng hồ ở góc trên mở bảng báo thức trượt lên, gồm danh sách báo thức, quyền cần bật, cài đặt Radar, bài học và thành tích.
 
 **Báo thức kiểu lab:** muốn tắt chuông phải làm xong 3 phần. Mỗi phần là một bài đọc ngắn, kèm 2 câu hỏi phải gõ đúng đáp án (giống TryHackMe). Đáp án luôn nằm ngay trong bài, không có nút báo lại.
 
 - Bài đọc từng đoạn: đoạn đang đọc sáng rõ, đoạn khác mờ đi, chạm để đọc tiếp. Đọc hết mới hiện câu hỏi. Gõ đúng câu nào thì chữ đáp án trong bài được tô nền xanh.
 
-- 35 bài có sẵn trong app (web, mạng, pentest, SOC, DFIR, CTF, mật mã, reverse, malware, Linux, cloud), dùng được cả khi mất mạng.
+- 52 bài có sẵn trong app (web, mạng, pentest, SOC, DFIR, CTF, mật mã, reverse, malware, Linux, cloud), dùng được cả khi mất mạng.
 - Mỗi tối có thêm 3–5 bài mới soạn từ tin an ninh mạng trong ngày (`questions/lessons.json`). App tự tải về, nên tin hôm nay thành bài báo thức sáng mai.
 - Gõ sai nhiều thì hiện gợi ý, sau đó lộ dần chữ đầu của đáp án. Bài phải gõ sai sẽ được ôn lại vào các buổi sau.
+- Xoay máy, tắt màn hình, app bị hệ thống tắt hay cả khởi động lại máy cũng không làm mất lần reo đang dở.
+- Nghỉ lễ thì bấm **Bỏ qua lần này** trong bảng báo thức: chỉ lần reo sắp tới im lặng, các ngày sau vẫn reo, chuỗi ngày không bị đứt.
 - Chuông to dần. Nút Back và nút âm lượng không tắt được chuông. Thoát ra màn hình chính thì app tự mở lại, nếu đã cấp quyền "Hiện trên ứng dụng khác".
 
 **Radar Cyber:** theo dõi 5 mục ở Việt Nam và quốc tế: tuyển dụng (thực tập, fresher, junior), tin tức, săn tài năng (CTF, cuộc thi, học bổng, bug bounty), khoá học, hội thảo và sự kiện.

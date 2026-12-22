@@ -311,7 +311,8 @@ final class LessonReader {
             LinearLayout row = Ui.hbox(a);
             EditText e = answerField(LessonBank.mask(it.answers[0]));
             e.setOnEditorActionListener((v, actionId, ev) -> {
-                submit(idx);
+                // Có bàn phím gửi Enter thành hai nhịp nhấn và nhả: chỉ tính nhịp nhấn, kẻo một lần sai thành hai
+                if (ev == null || ev.getAction() == android.view.KeyEvent.ACTION_DOWN) submit(idx);
                 return true;
             });
             e.addTextChangedListener(new TextWatcher() {

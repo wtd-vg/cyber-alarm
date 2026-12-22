@@ -267,9 +267,9 @@ final class RadarStore {
             if (it.isOver() || !matchesJobPrefs(c, it)) continue;
             boolean recent = firstSeen(c, it.id) >= since || (it.published != null && it.published.compareTo(yday) >= 0);
             if (recent) out.add(it);
-            if (out.size() == 5) break;
         }
-        return out;
+        out = mixed(out);
+        return out.size() > 5 ? new ArrayList<>(out.subList(0, 5)) : out;
     }
 
     /** Các tin có hạn chót trong 3 ngày tới, tin đã lưu lên trước, rồi theo hạn gần nhất. */
