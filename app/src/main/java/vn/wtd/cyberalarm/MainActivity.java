@@ -57,8 +57,8 @@ public class MainActivity extends Activity {
 
     private static final int MAX_RADAR = 80;
     private static final String[][] TABS = {
-            {"for_you", "Cho bạn"}, {"job", "Việc làm"}, {"talent", "Săn tài năng"}, {"event", "Sự kiện"},
-            {"course", "Khoá học"}, {"news", "Tin tức"}, {"vn", "Việt Nam"}, {"intl", "Quốc tế"}, {"saved", "Đã lưu"}};
+            {"for_you", "Cho bạn"}, {"saved", "Đã lưu"}, {"job", "Việc làm"}, {"talent", "Săn tài năng"}, {"event", "Sự kiện"},
+            {"course", "Khoá học"}, {"news", "Tin tức"}, {"vn", "Việt Nam"}, {"intl", "Quốc tế"}};
 
     /** Một trang trong feed. */
     private static final class Entry {

@@ -246,72 +246,88 @@ if mode == "feed":
     finish()
 
 # ---------- Kịch bản chia sẻ ----------
-def share(text):
-    sh("am start -W -a android.intent.action.SEND -t text/plain -n " + f"{PKG}/.ShareActivity --es android.intent.extra.TEXT " + shlex.quote(text))
-    time.sleep(2.5)
+def wait_for(pat, secs=20, gone=False):
+    """Chờ chữ hiện ra (hoặc biến mất). Máy ảo vẽ chậm nên không đoán bằng sleep."""
+    end = time.time() + secs
+    while time.time() < end:
+        if (find(pat) is None) == gone:
+            return True
+        time.sleep(0.4)
+    return False
+
+
+def share(text, expect):
+    r = sh("am start -W -a android.intent.action.SEND -t text/plain -n " + f"{PKG}/.ShareActivity --es android.intent.extra.TEXT " + shlex.quote(text))
+    m = re.search(r"TotalTime: (\d+)", r)
+    report.append(f"      Màn lưu mở mất {m.group(1) if m else '?'} ms")
+    ok = wait_for(expect)
+    time.sleep(1.5)
+    return ok
+
+
+def save_post():
+    tap_text(r"^Lưu vào Cyber Alarm$", scrolls=2)
+    return wait_for(r"^Lưu bài này$", gone=True)
 
 
 def saved_tab():
-    sh(f"am start -n {PKG}/.MainActivity")
+    sh(f"am start -W -n {PKG}/.MainActivity")
     time.sleep(2)
-    for _ in range(6):
-        b = find(r"^Đã lưu$")
-        if b and b[1] < H * 0.2 and b[2] < W * 0.72:
-            tap(b)
-            time.sleep(1.5)
-            return True
-        y = int(H * 0.085)
-        sh(f"input swipe {int(W * .6)} {y} {int(W * .1)} {y} 250")
-        time.sleep(0.8)
-    return False
+    b = min((b for t, d, c, b in nodes() if t == "Đã lưu"), key=lambda b: b[1], default=None)
+    if not b or b[1] > H * 0.2:
+        return False
+    tap(b)
+    time.sleep(2)
+    return True
 
 
 if mode == "chiase":
     import datetime
     today = datetime.date.fromisoformat(sh("date +%F").strip())
     far, soon = today + datetime.timedelta(days=9), today + datetime.timedelta(days=1)
-    share(f"🔥 [HN] TUYỂN DỤNG THỰC TẬP SINH SOC TẠI VNPT 🔥\n\nMô tả công việc: giám sát SIEM, phân tích log.\n"
-          f"Hạn nộp hồ sơ: {far:%d/%m/%Y}\nGửi CV về hr@example.com https://www.facebook.com/share/p/1AbCdEf/?mibextid=wwXIfr")
-    shot("chia-se-du-chu")
-    log(find(r"^Tuyển dụng thực tập sinh SOC tại VNPT$") is not None, "tự điền tên bài")
-    log(find(rf"^{far:%d/%m}, đọc từ bài$") is not None, "đọc ra hạn nộp từ nội dung")
-    log(find(r"^Từ Facebook$") is not None, "nhận ra bài từ Facebook")
-    tap_text(r"^Lưu vào Cyber Alarm$", scrolls=2)
-    time.sleep(1.5)
+    kept = lambda: sh(f"cat /data/data/{PKG}/files/radar_kept.json").count('"mine":true')
 
-    share("https://www.facebook.com/share/p/9ZyXwV/?mibextid=abc")
+    # Như ngoài đời: đang ở Facebook, Cyber Alarm chưa chạy
+    sh(f"am force-stop {PKG}")
+    share(f"🔥 [HN] TUYỂN DỤNG THỰC TẬP SINH SOC TẠI VNPT 🔥\n\nMô tả công việc: giám sát SIEM, phân tích log.\n"
+          f"Hạn nộp hồ sơ: {far:%d/%m/%Y}\nGửi CV về hr@example.com https://www.facebook.com/share/p/1AbCdEf/?mibextid=wwXIfr", r"^Lưu bài này$")
+    shot("chia-se-du-chu")
+    ns = nodes()
+    log(find(r"^Tuyển dụng thực tập sinh SOC tại VNPT$", ns) is not None, "tự điền tên bài")
+    log(find(rf"^{far:%d/%m}, đọc từ bài$", ns) is not None, "đọc ra hạn nộp từ nội dung")
+    log(find(r"^Từ Facebook$", ns) is not None, "nhận ra bài từ Facebook")
+    log(save_post(), "lưu xong thì màn lưu tự đóng")
+
+    log(share("https://www.facebook.com/share/p/9ZyXwV/?mibextid=abc", r"^Dán nội dung đã chép$"), "chỉ có link thì gợi ý dán nội dung")
     shot("chia-se-chi-link")
-    log(find(r"^Dán nội dung đã chép$") is not None, "chỉ có link thì gợi ý dán nội dung")
     tap_text(r"^Lưu vào Cyber Alarm$", scrolls=2)
-    log(find(r"^Đặt cho bài một cái tên") is not None, "chưa đặt tên thì nhắc, không lưu bừa")
+    log(wait_for(r"^Đặt cho bài một cái tên", 8), "chưa đặt tên thì nhắc, không lưu bừa")
     shot("thieu-ten")
     b = next((b for t, d, c, b in nodes() if c.endswith("EditText")), None)
     if b:
         tap(b)
         sh("input text Hoi%sthao%sDFIR; input keyevent KEYCODE_BACK")
-        time.sleep(1)
+    log(wait_for(r"^Đặt cho bài một cái tên", 8, gone=True), "gõ tên xong thì dòng nhắc biến mất")
     tap_text(r"^Sự kiện$")
     tap_text(r"^Chọn ngày$", scrolls=1)
+    wait_for(r"^OK$")
+    time.sleep(1.5)
     shot("chon-han")
-    tap_text(r"^OK$|^Ok$")
-    time.sleep(0.6)
-    tap_text(r"^Lưu vào Cyber Alarm$", scrolls=2)
-    time.sleep(1.5)
+    tap_text(r"^OK$")
+    log(wait_for(rf"^App nhắc lúc 8h ngày {today + datetime.timedelta(days=6):%d/%m}", 8), "tự chọn được ngày hết hạn")
+    save_post()
 
-    share(f"Cuộc thi CTF sinh viên mở đăng ký, hạn chót {soon:%d/%m/%Y}")
-    log(find(r"^Không kèm link$") is not None, "bài không có link vẫn lưu được")
-    tap_text(r"^Lưu vào Cyber Alarm$", scrolls=2)
-    time.sleep(1.5)
+    log(share(f"Cuộc thi CTF sinh viên mở đăng ký, hạn chót {soon:%d/%m/%Y}", r"^Không kèm link$"), "bài không có link vẫn lưu được")
+    save_post()
 
     log(saved_tab(), "mở mục Đã lưu")
-    shot("da-luu-1")
-    names = page_title()
-    for i in (2, 3):
+    seen = ""
+    for i in (1, 2, 3):
+        shot(f"da-luu-{i}")
+        seen += " / ".join(texts()) + "\n"
         swipe_up()
         time.sleep(1.2)
-        shot(f"da-luu-{i}")
-        names += " / " + page_title()
-    log("VNPT" in names and "DFIR" in names and "CTF" in names, f"cả 3 bài nằm trong Đã lưu ({names[:120]})")
+    log(all(k in seen for k in ("SOC tại VNPT", "Hoi thao DFIR", "Cuộc thi CTF")), "cả 3 bài nằm trong Đã lưu")
 
     # Giả làm 8h sáng: bài hết hạn vào ngày mai phải được nhắc
     adb("root")
@@ -324,14 +340,14 @@ if mode == "chiase":
     sh(f"am force-stop {PKG}")
     sh(f"am start -W -n {PKG}/.MainActivity")
     time.sleep(6)
-    kept = sh(f"cat /data/data/{PKG}/files/radar_kept.json")
-    log(kept.count('"mine":true') == 3, "tắt app mở lại vẫn còn đủ 3 bài")
+    log(kept() == 3, "tắt app mở lại vẫn còn đủ 3 bài")
     saved_tab()
     b = max((b for t, d, c, b in nodes() if d == "Đã lưu"), key=lambda b: b[1], default=None)
     if b:
         tap(b)
-        time.sleep(1)
-        log(sh(f"cat /data/data/{PKG}/files/radar_kept.json").count('"mine":true') == 2, "bỏ lưu thì bài tự thêm được xoá khỏi máy")
+        time.sleep(1.5)
+    log(kept() == 2, "bỏ lưu thì bài tự thêm được xoá khỏi máy")
+    shot("bo-luu")
     finish()
 
 # ---------- Kịch bản cứu hộ: giết app, khởi động lại máy ----------

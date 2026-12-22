@@ -7,7 +7,9 @@ import android.content.ClipboardManager;
 import android.content.Intent;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
@@ -113,6 +115,20 @@ public class ShareActivity extends Activity {
         warn = Ui.text(this, "Đặt cho bài một cái tên để sau này còn tìm lại.", 14, Ui.BAD, 500);
         warn.setVisibility(View.GONE);
         content.addView(warn, Ui.lp(-1, -2, Ui.dp(this, 6)));
+        titleField.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) { }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                if (warn.getVisibility() != View.VISIBLE || s.toString().trim().isEmpty()) return;
+                warn.setVisibility(View.GONE);
+                titleField.setBackground(box(titleField.hasFocus() ? Ui.SIGNAL : Ui.GLASS_EDGE));
+            }
+        });
 
         label("Loại tin");
         catRow = Ui.hbox(this);
