@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23T00:07:36+07:00",
+ "updated": "2026-12-23T05:33:17+07:00",
  "items": [
   {
    "id": "39c7c5eb3fa9",
@@ -45,6 +45,29 @@
    ],
    "urgent": true,
    "score": 90
+  },
+  {
+   "id": "faf1780da4d8",
+   "cat": "news",
+   "region": "intl",
+   "title": "Apple vá zero-day trên iPhone nghi đã bị dùng trong tấn công có chủ đích",
+   "summary": "CVE-2026-145459 ở MobileBackup cho phép chạy mã khi xử lý cơ sở dữ liệu SQLite độc hại. Apple đã vá trong iOS và iPadOS 27.3.1. Lỗ hổng đã vào CISA KEV ngày 22/12.",
+   "org": "Apple",
+   "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+   "source": "The Hacker News",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "dfir",
+    "ios"
+   ],
+   "urgent": true,
+   "score": 88,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
   },
   {
    "id": "a67e5e3b00d6",
@@ -714,29 +737,6 @@
    "score": 85
   },
   {
-   "id": "faf1780da4d8",
-   "cat": "news",
-   "region": "intl",
-   "title": "Apple vá zero-day trên iPhone nghi đã bị dùng trong tấn công có chủ đích",
-   "summary": "CVE-2026-145459 ở MobileBackup cho phép chạy mã khi xử lý cơ sở dữ liệu SQLite độc hại. Apple đã vá trong iOS và iPadOS 27.3.1.",
-   "org": "Apple",
-   "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
-   "source": "The Hacker News",
-   "published": "2026-12-22",
-   "deadline": null,
-   "event_date": null,
-   "location": null,
-   "level": null,
-   "tags": [
-    "malware",
-    "dfir",
-    "ios"
-   ],
-   "urgent": false,
-   "score": 84,
-   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
-  },
-  {
    "id": "c0a3318cf772",
    "cat": "job",
    "region": "vn",
@@ -961,6 +961,29 @@
    "score": 80
   },
   {
+   "id": "6897a54dd161",
+   "cat": "news",
+   "region": "intl",
+   "title": "OpenWrt vá lỗi 13 năm tuổi: chiếm quyền root router qua giao diện web",
+   "summary": "Lỗi ở máy chủ web uhttpd cho ai truy cập được giao diện router chạy lệnh root không cần đăng nhập. Mặc định tường lửa chặn từ internet. Bản vá là OpenWrt 25.12.7.",
+   "org": "OpenWrt",
+   "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
+   "source": "The Hacker News",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "linux",
+    "web",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 78,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQZyn-hu0frkBBpl6flDjh0MDOykIeAa2U78HtYsy2HfGh6Ciw8UHhOChwPIQmktVhji8T4MUo3ZkxQYtzlzxE6nztLlVFeB-5Q0Vls3SIc-L1vcLh3iBolL676Z8YjoFDIiUTdrRMzvOfuZ4xBD3CWcBkD8LVaLKmhUKzveaYrie9y_b_3_e-kwLN3wo/s1600/openwrt-hack.jpg"
+  },
+  {
    "id": "9559a4de8ece",
    "cat": "news",
    "region": "intl",
@@ -1069,6 +1092,28 @@
    "score": 76
   },
   {
+   "id": "a1fe5aaa141a",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: ServiceNow AI Platform bị thoát sandbox, chạy mã không cần đăng nhập",
+   "summary": "CVE-2026-138442 (unsafe reflection) cho kẻ chưa xác thực vượt sandbox script và chạy mã tuỳ ý trên instance. Vào KEV ngày 22/12, hạn vá 25/12.",
+   "org": "ServiceNow",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442",
+   "source": "CISA KEV",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "web",
+    "rce"
+   ],
+   "urgent": false,
+   "score": 76
+  },
+  {
    "id": "c7b689302b5e",
    "cat": "talent",
    "region": "intl",
@@ -1154,6 +1199,52 @@
    "score": 75
   },
   {
+   "id": "b0131a4859cc",
+   "cat": "news",
+   "region": "intl",
+   "title": "W3C bị xâm nhập qua trình kiểm tra HTML công khai, mất kho mã băm mật khẩu",
+   "summary": "Kẻ tấn công vào qua HTML validator, đi lại trong hệ thống nội bộ 32 giờ và sao chép kho mật khẩu đã băm. W3C đã đặt lại mật khẩu mọi tài khoản.",
+   "org": "W3C",
+   "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+   "source": "The Hacker News",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "pentest",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 74,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYsnUafazldnm0KvACdYa1j1dkDtOmE7EguDRizQUmBKF4P2r0DjapJt5TB7rGNJuAjN-doRBrBfqETVXq-xqOHAX6A1oXjhYut83Veoa3IND-VVjbKM3SF7QJ2uFZVKwL-YjwgsQ6M1mnG11ydemCZUgDh0dPdv1TQRsaDpPEdsrD6yEhFAZStN5a-UM/s1600/www.jpg"
+  },
+  {
+   "id": "dfc95b7439e7",
+   "cat": "news",
+   "region": "intl",
+   "title": "Ivanti tắt dịch vụ ITSM trên cloud sau khi kho thông tin đăng nhập bị truy cập",
+   "summary": "Kẻ tấn công lấy được kho thông tin đăng nhập khách hàng lưu trên nền tảng và đã dùng vào một số môi trường của khách. Ai dùng dịch vụ này nên đổi khoá và rà nhật ký.",
+   "org": "Ivanti",
+   "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+   "source": "The Hacker News",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "soc",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 74,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPD4tmTaKxjqo0k9Bs1qsvnZ3KwNogv_NjET0N-ArjmlHTxExFoPkqa8SuZMdD1foI0TMaaZMBPxdlrRHRKB8p7Dl0SJNmVR-TLz3ZM4evfg7eSM2_-Kdu-GmtN1MXoDP8Hua4c1TBFsv6EjRz5F1Xw1UfYNf1T1tvdLzpxnG99nxqPYyc-iNCiGg_rII/s1600/ivanti-down.jpg"
+  },
+  {
    "id": "ffd89d00224d",
    "cat": "job",
    "region": "vn",
@@ -1173,6 +1264,52 @@
    ],
    "urgent": false,
    "score": 74
+  },
+  {
+   "id": "4e3d83064b28",
+   "cat": "news",
+   "region": "intl",
+   "title": "Bộ phishing Demon Cookies chiếm tài khoản Microsoft 365 dù đã bật MFA",
+   "summary": "Bộ công cụ kiểu kẻ đứng giữa (AitM) mới được ZeroBEC công bố, phát hiện từ chiến dịch ngày 11/12 giả làm yêu cầu ký Adobe Sign.",
+   "org": "Microsoft",
+   "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+   "source": "The Hacker News",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "phishing",
+    "soc",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 73,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghmN49fukzWREvUnvYyMl2mIPJu_3KO8z61cKYbhelW8_l4NX3aoeg-Q60WKj0I_BDVbY0NBewfi3HY7LfT6EVNp2tKn1tsONBPzEdg_LgY6SH03jWns_m_6NwZ89O-zFd9EMzWUHKVpDw4Y2VQa3kCKo5RnTjjWSvwkY6wsorN2IyYI7CC6eyUCXFlLlM/s1600/ms365-deamon.jpg"
+  },
+  {
+   "id": "7633dadf49bd",
+   "cat": "news",
+   "region": "intl",
+   "title": "PyMilvus 3.0.6 trên PyPI bị cài mã đánh cắp thông tin đăng nhập",
+   "summary": "Gói Python chính thức của cơ sở dữ liệu vector Milvus bị chèn mã độc qua chính quy trình phát hành của dự án, nhắm vào khoá cloud và AI của lập trình viên.",
+   "org": "Zilliz",
+   "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+   "source": "The Hacker News",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "supply-chain",
+    "malware",
+    "cloud"
+   ],
+   "urgent": false,
+   "score": 72,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxNEFx_R0C6NrZVnE5WfG7yJeik4EietbMimnVF5W5cJpOsq_d8KizsxGVZeXy4U-8mKro52aEfVOE5RFtls_qh9vRQ6GO9CZswY44VOhyQup8Som50k3DnQT9ugaF1H5tCt9p_ZwjCGeVMAX0AQUlaFvmmT5Zp2Y5yf8TlXFux4Pr27qjhdfIQHQgENj5/s1600/python-code.jpg"
   },
   {
    "id": "077b59b0188f",
@@ -1410,6 +1547,29 @@
    ],
    "urgent": false,
    "score": 70
+  },
+  {
+   "id": "d7061c8c20ae",
+   "cat": "news",
+   "region": "intl",
+   "title": "Bộ khai thác iPhone Coruna và DarkSword bị tội phạm dùng để trộm tiền số",
+   "summary": "Theo Kaspersky, chỉ cần máy chưa vá mở trang độc là nhiễm. Coruna nhắm iOS 13 đến 17, DarkSword nhắm iOS 18; kẻ xấu còn chiếm tài khoản Instagram, Telegram.",
+   "org": "Kaspersky",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/iphone-exploit-kits-coruna-darksword-crypto-theft/",
+   "source": "Help Net Security",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "mobile",
+    "phishing"
+   ],
+   "urgent": false,
+   "score": 68,
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2024/01/17122607/iphone-eye-1400.jpg"
   },
   {
    "id": "39960ed6310c",
