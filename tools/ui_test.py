@@ -309,7 +309,13 @@ if mode == "chiase":
     b = next((b for t, d, c, b in nodes() if c.endswith("EditText")), None)
     if b:
         tap(b)
-        sh("input text Hoi%sthao%sDFIR; input keyevent KEYCODE_BACK")
+        # Bàn phím máy ảo đưa chữ vào chậm: chờ đủ chữ rồi mới bấm Back, và xem Back có làm mất chữ không
+        sh("input text Hoi%sthao%sDFIR")
+        log(wait_for(r"^Hoi thao DFIR$", 10), "gõ tên bài, ô tên nhận đủ chữ")
+        shot("go-ten")
+        sh("input keyevent KEYCODE_BACK")
+        time.sleep(1.5)
+        log(find(r"^Hoi thao DFIR$") is not None, "ẩn bàn phím thì tên bài vẫn còn nguyên")
     log(wait_for(r"^Đặt cho bài một cái tên", 8, gone=True), "gõ tên xong thì dòng nhắc biến mất")
     tap_text(r"^Sự kiện$")
     tap_text(r"^Chọn ngày$", scrolls=1)
