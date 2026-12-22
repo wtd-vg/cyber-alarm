@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-22T21:34:54+07:00",
+ "updated": "2026-12-23T00:07:36+07:00",
  "items": [
   {
    "id": "39c7c5eb3fa9",
@@ -1047,6 +1047,28 @@
    "score": 78
   },
   {
+   "id": "38e3d766215e",
+   "cat": "job",
+   "region": "vn",
+   "title": "Application Security / Platform Security tại Softdreams (Hà Nội)",
+   "summary": "Phân loại kết quả SAST, DAST, quét secret, theo dõi vá lỗi, làm checklist bảo mật cho đội dev và phối hợp với đội pentest nội bộ. Yêu cầu tối thiểu 2 năm ở AppSec, DevSecOps hoặc IT Security; tin ghi tuyển nam. Hạn nộp 31/12/2026.",
+   "org": "Công ty CP Đầu tư Công nghệ và Thương mại Softdreams",
+   "url": "https://www.topcv.vn/viec-lam/application-security-platform-security/2232091.html",
+   "source": "TopCV",
+   "published": "2026-12-23",
+   "deadline": "2026-12-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "appsec",
+    "devsecops",
+    "web"
+   ],
+   "urgent": false,
+   "score": 76
+  },
+  {
    "id": "c7b689302b5e",
    "cat": "talent",
    "region": "intl",
@@ -1432,6 +1454,29 @@
    ],
    "urgent": false,
    "score": 68
+  },
+  {
+   "id": "7cc45dae1990",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Engineer (Tier 2/3) tại Netmarks Việt Nam (Hà Nội)",
+   "summary": "Điều tra cảnh báo từ Tier 1, săn mối đe dọa, forensics và phân tích mã độc cơ bản trên Linux, viết luật SIEM/EDR. Tin cần 2–4 năm kinh nghiệm SOC hoặc ứng cứu sự cố và Linux chuyên sâu, nên hơi cao với người mới. Hạn nộp 25/12/2026.",
+   "org": "Công ty TNHH Netmarks Việt Nam",
+   "url": "https://www.topcv.vn/viec-lam/soc-engineer-tier2-3/2365099.html",
+   "source": "TopCV",
+   "published": "2026-12-23",
+   "deadline": "2026-12-25",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": null,
+   "tags": [
+    "soc",
+    "dfir",
+    "linux",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 66
   },
   {
    "id": "b6763aecf870",
