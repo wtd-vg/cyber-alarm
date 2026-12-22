@@ -72,7 +72,7 @@ def feed(src):
             when = when if when.tzinfo else when.replace(tzinfo=dt.timezone.utc)
         except (TypeError, ValueError):
             continue
-        if not title or NOW - when > dt.timedelta(hours=KEEP_HOURS):
+        if len(title) < 15 or title.startswith("- ") or NOW - when > dt.timedelta(hours=KEEP_HOURS):
             continue
         raw = it.findtext("description") or ""
         if name in FILTER and not SECURITY.search(title + " " + raw):
