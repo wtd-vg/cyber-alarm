@@ -53,7 +53,7 @@ App không chặn được việc vào Cài đặt bấm **Buộc dừng**, gỡ
 
 ## Dữ liệu cập nhật thế nào
 
-Một tác vụ Claude chạy trên cloud mỗi giờ từ 7h đến 23h, làm theo `radar/AGENT_PROMPT.md`:
+Một tác vụ Claude chạy trên cloud 3 lượt mỗi ngày (5h30, 12h30, 21h30), làm theo `radar/AGENT_PROMPT.md`:
 
 1. Tìm tin mới từ các nguồn đã kiểm tra, ghi vào `radar/feed.json`, chạy `tools/validate_radar.py` rồi push.
 2. Lượt 7h và 21h viết thêm bản tóm tắt (gửi qua email).
@@ -68,6 +68,6 @@ App tải cả hai file qua raw.githubusercontent.com mỗi giờ và mỗi lầ
 | `app/` | Mã nguồn Android (Java thuần, không thư viện ngoài) |
 | `questions/lessons.json` | Bài học mới mỗi ngày, giữ 7 ngày gần nhất |
 | `radar/feed.json` | Tin Radar, tối đa 300 tin, giữ 30 ngày |
-| `radar/AGENT_PROMPT.md` | Hướng dẫn đầy đủ cho tác vụ cập nhật mỗi giờ |
+| `radar/AGENT_PROMPT.md` | Hướng dẫn đầy đủ cho tác vụ cập nhật 3 lượt mỗi ngày |
 | `tools/` | Kho bài gốc (`lessons_bank.py` → `build_lessons.py`) và các script kiểm tra |
 | `.github/workflows/build.yml` | GitHub Actions tự build APK mỗi lần đổi code |
