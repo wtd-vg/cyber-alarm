@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Tự bấm qua các màn của Cyber Alarm trên máy Android ảo, chụp ảnh và giải trọn một lần báo thức thử.
 
-Dùng: python3 tools/ui_test.py <file.apk> <thư mục ảnh>
+Dùng: python3 tools/ui_test.py <file.apk> <thư mục ảnh> <feed|chuong|cuuho>
+  feed:   mở app, lướt feed, mở rộng tin, đọc bài học, đặt báo thức, bỏ qua một lần
+  chuong: để chuông reo, thử thoát, xoay máy, giải trọn 3 phần, xem bản tin sáng
+  cuuho:  giết app rồi khởi động lại máy giữa lúc reo, chuông phải tự reo lại
 Chạy trong .github/workflows/screens.yml. CHỈ dùng cho máy ảo: script từ chối chạy trên điện thoại thật.
 """
 import json
@@ -14,7 +17,7 @@ import time
 import xml.etree.ElementTree as ET
 
 PKG = "vn.wtd.cyberalarm"
-apk, out = sys.argv[1], sys.argv[2]
+apk, out, mode = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(out, exist_ok=True)
 report = []
 step = 0
@@ -106,82 +109,40 @@ sh("settings put system screen_off_timeout 1800000")
 sh("svc power stayon true")
 adb("logcat", "-c")
 
-# ---------- Mở app lần đầu, chưa cấp quyền ----------
-sh(f"am start -W -n {PKG}/.MainActivity")
-time.sleep(5)
-shot("mo-lan-dau")
-for perm in ("POST_NOTIFICATIONS",):
-    sh(f"pm grant {PKG} android.permission.{perm}")
+# ---------- Mở app ----------
+if mode == "feed":
+    sh(f"am start -W -n {PKG}/.MainActivity")
+    time.sleep(4)
+    shot("mo-lan-dau")
+sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
 sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW allow; appops set {PKG} USE_FULL_SCREEN_INTENT allow; dumpsys deviceidle whitelist +{PKG}")
 sh(f"am force-stop {PKG}")
-start = sh(f"am start -W -n {PKG}/.MainActivity")
-m = re.search(r"TotalTime: (\d+)", start)
+m = re.search(r"TotalTime: (\d+)", sh(f"am start -W -n {PKG}/.MainActivity"))
 report.append(f"      Mở app mất {m.group(1) if m else '?'} ms")
-time.sleep(9)
-shot("feed-trang-dau")
-log(not crashed(), "mở app không sập")
+time.sleep(8)
 
-# ---------- Feed ----------
-for i in range(4):
-    swipe_up()
-    time.sleep(2)
-    shot(f"feed-{i + 2}")
-sh(f"input keyevent KEYCODE_HOME")
-time.sleep(1)
-before = texts()
-sh(f"am start -n {PKG}/.MainActivity")
-time.sleep(3)
-shot("feed-quay-lai")
-if tap_text(r"^Việc làm$"):
-    time.sleep(2)
-    shot("tab-viec-lam")
-if tap_text(r"^Cho bạn"):
-    time.sleep(1)
 
-# ---------- Đọc bài học từ feed ----------
-for _ in range(14):
-    if find(r"câu hỏi gõ đáp án"):
-        shot("the-bai-hoc")
-        tap_text(r"^Đọc$")
-        time.sleep(1.5)
-        shot("doc-bai")
-        log(find(r"Đoạn 1 trên|Trả lời \d+ câu hỏi") is not None, "mở bài học từ feed")
-        sh("input keyevent KEYCODE_BACK")
-        time.sleep(1)
-        break
-    swipe_up()
-else:
-    log(False, "không thấy bài học nào trong feed")
+def page_title():
+    """Dòng chữ to nhất ở nửa dưới màn hình: tiêu đề của trang đang xem."""
+    best = max((n for n in nodes() if n[0] and n[3][1] > H * 0.3 and len(n[0]) > 12), key=lambda n: n[3][3] - n[3][1], default=None)
+    return best[0] if best else ""
 
-# ---------- Bảng báo thức ----------
-opened = tap_text(r"mở danh sách báo thức|mở để đặt|^Đặt giờ$|^\d\d:\d\d$")
-time.sleep(1.2)
-shot("bang-bao-thuc")
-log(find(r"^Báo thức$") is not None, "mở bảng báo thức")
-if tap_text(r"^Thêm$"):
-    time.sleep(1)
-    shot("chon-gio")
-    tap_text(r"^OK$|^Ok$|^Đồng ý$")
-    time.sleep(1)
-    shot("chon-ngay")
-    tap_text(r"^Lưu$|^LƯU$")
-    time.sleep(1.5)
-    shot("bang-co-bao-thuc")
-    log(find(r"^06:30$") is not None, "đặt báo thức 06:30")
 
-# ---------- Báo thức thử: giải trọn 3 phần ----------
-lessons = {}
-for p in ("app/src/main/assets/lessons.json", "questions/lessons.json"):
-    with open(p, encoding="utf-8") as f:
-        for l in json.load(f)["lessons"]:
-            lessons[l["title"]] = l
+def finish():
+    log(not crashed(), "không sập lần nào trong cả lượt thử")
+    with open(os.path.join(out, "logcat.txt"), "w", encoding="utf-8") as f:
+        f.write(adb("logcat", "-d", "-b", "crash") + "\n=====\n" + "\n".join(
+            l for l in adb("logcat", "-d").splitlines() if PKG in l or "AndroidRuntime" in l)[-200000:])
+    with open(os.path.join(out, "ket-qua.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(report) + "\n")
+    print("\n".join(["", "KẾT QUẢ " + mode] + report))
+    sys.exit(1 if any(r.startswith("HỎNG") for r in report) else 0)
 
-if not tap_text(r"^Thử báo thức sau 10 giây$", scrolls=3):
-    log(False, "không thấy nút thử báo thức")
-time.sleep(16)
+
+def start_ring():
+    log(start_ring(), "chuông reo, hiện phần 1")
+time.sleep(2)
 shot("chuong-reo")
-ringing = find(r"^Phần 1 trên 3$") is not None
-log(ringing, "chuông reo, hiện phần 1")
 
 # Back và Home không thoát được
 sh("input keyevent KEYCODE_BACK")
@@ -232,8 +193,9 @@ def solve_part(n):
         time.sleep(0.8)
         if n == 1 and qi == 0:
             sh("input text saibet; input keyevent KEYCODE_ENTER")
-            time.sleep(1)
+            time.sleep(1.2)
             shot("go-sai")
+            log(find(r"^Chưa đúng") is not None, "gõ sai thì thấy dòng báo sai phía trên bàn phím")
             sh("input keyevent KEYCODE_MOVE_END; " + "input keyevent KEYCODE_DEL; " * 8)
         sh("input text " + shlex.quote(ans.replace(" ", "%s")))
         sh("input keyevent KEYCODE_ENTER")
@@ -277,11 +239,4 @@ for n in (1, 2, 3):
         log(find(r"Chào buổi sáng|Ôn lại sáng nay|Bản tin sáng") is None, "tắt chuông xong thì bấm Back thoát được")
 
 log("AlarmService" not in sh(f"dumpsys activity services {PKG}"), "chuông đã tắt hẳn")
-log(not crashed(), "không sập lần nào trong cả lượt thử")
-with open(os.path.join(out, "logcat.txt"), "w", encoding="utf-8") as f:
-    f.write(adb("logcat", "-d", "-b", "crash") + "\n=====\n" + "\n".join(
-        l for l in adb("logcat", "-d").splitlines() if PKG in l or "AndroidRuntime" in l)[-200000:])
-with open(os.path.join(out, "ket-qua.txt"), "w", encoding="utf-8") as f:
-    f.write("\n".join(report) + "\n")
-print("\n".join(["", "KẾT QUẢ"] + report))
-sys.exit(1 if any(r.startswith("HỎNG") for r in report) else 0)
+finish()

@@ -10,6 +10,8 @@ import android.os.Build;
 public final class AlarmScheduler {
     public static final String EXTRA_ALARM_ID = "alarm_id";
     public static final int TEST_ALARM_ID = 999999;
+    static final String ACTION_RESCUE = "vn.wtd.cyberalarm.RESCUE";
+    private static final int RESCUE_CODE = 999998;
 
     private AlarmScheduler() { }
 
@@ -25,6 +27,55 @@ public final class AlarmScheduler {
         i.putExtra(EXTRA_ALARM_ID, id);
         return PendingIntent.getBroadcast(ctx, id, i,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    private static PendingIntent rescuePi(Context ctx, int alarmId) {
+        Intent i = new Intent(ctx, AlarmReceiver.class).setAction(ACTION_RESCUE).putExtra(EXTRA_ALARM_ID, alarmId);
+        return PendingIntent.getBroadcast(ctx, RESCUE_CODE, i,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    /** Chuông cứu hộ: lần reo đang dở mà app bị tắt ngang thì reo lại sau từng này mili giây. */
+    static void rescueIn(Context ctx, int alarmId, long ms) {
+        AlarmManager am = ctx.getSystemService(AlarmManager.class);
+        if (am == null) return;
+        long at = System.currentTimeMillis() + ms;
+        try {
+            if (canExact(ctx)) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, rescuePi(ctx, alarmId));
+            else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, rescuePi(ctx, alarmId));
+        } catch (SecurityException e) {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, rescuePi(ctx, alarmId));
+        }
+    }
+
+    static void cancelRescue(Context ctx) {
+        AlarmManager am = ctx.getSystemService(AlarmManager.class);
+        if (am != null) am.cancel(rescuePi(ctx, -1));
+    }
+
+    /** Báo thức sẽ reo sớm nhất, hoặc null. */
+    static Alarm nextAlarm(Context ctx) {
+        long now = System.currentTimeMillis();
+        Alarm best = null;
+        for (Alarm a : AlarmStore.load(ctx)) {
+            if (a.enabled && (best == null || a.nextTrigger(now) < best.nextTrigger(now))) best = a;
+        }
+        return best;
+    }
+
+    /** Bỏ qua đúng một lần reo sắp tới của báo thức lặp lại (nghỉ lễ), các ngày sau vẫn reo như thường. */
+    static void skipNext(Context ctx, Alarm a) {
+        a.skipUntil = a.nextTrigger(System.currentTimeMillis());
+        AlarmStore.put(ctx, a);
+        StatsStore.setSkipped(ctx, a.skipUntil, true);
+        schedule(ctx, a);
+    }
+
+    static void undoSkip(Context ctx, Alarm a) {
+        StatsStore.setSkipped(ctx, a.skipUntil, false);
+        a.skipUntil = 0;
+        AlarmStore.put(ctx, a);
+        schedule(ctx, a);
     }
 
     private static PendingIntent showPi(Context ctx) {

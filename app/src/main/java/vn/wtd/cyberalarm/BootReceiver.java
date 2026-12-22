@@ -17,6 +17,9 @@ public class BootReceiver extends BroadcastReceiver {
             case Intent.ACTION_TIMEZONE_CHANGED:
             case "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED":
                 AlarmScheduler.scheduleAll(ctx);
+                if (Intent.ACTION_BOOT_COMPLETED.equals(action) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
+                    AlarmService.resumeIfUnfinished(ctx);
+                }
                 break;
             default:
                 break;

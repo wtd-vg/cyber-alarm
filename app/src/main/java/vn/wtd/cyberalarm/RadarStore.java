@@ -11,6 +11,7 @@ import java.io.FileInputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
@@ -59,22 +60,83 @@ final class RadarStore {
 
     static void sort(List<RadarItem> list) {
         Collections.sort(list, (a, b) -> {
-            if (a.urgent != b.urgent) return a.urgent ? -1 : 1;
-            if (a.score != b.score) return b.score - a.score;
+            boolean ha = a.isHot(), hb = b.isHot();
+            if (ha != hb) return ha ? -1 : 1;
+            int ra = a.rank(), rb = b.rank();
+            if (ra != rb) return rb - ra;
             String pa = a.published == null ? "" : a.published;
             String pb = b.published == null ? "" : b.published;
             return pb.compareTo(pa);
         });
     }
 
-    static List<RadarItem> load(Context c) {
-        List<RadarItem> out = new ArrayList<>();
+    // Feed đã đọc sẵn: màn chính, widget và thông báo hỏi liên tục, đọc lại file mỗi lần thì vuốt bị khựng
+    private static List<RadarItem> cache;
+    private static String cacheKey;
+    private static long cacheUpdated;
+
+    /** Dấu nhận biết bản feed trên máy (đổi khi tải bản mới hoặc sang ngày mới). */
+    static String stamp(Context c) {
         File f = new File(c.getFilesDir(), FEED_FILE);
-        if (!f.exists()) return out;
-        try (InputStream in = new FileInputStream(f)) {
-            parse(new String(QuestionBank.readAll(in), StandardCharsets.UTF_8), out);
-        } catch (Exception e) {
-            out.clear();
+        return f.lastModified() + ":" + f.length() + ":" + LocalDate.now();
+    }
+
+    static synchronized List<RadarItem> load(Context c) {
+        String key = stamp(c);
+        if (cache == null || !key.equals(cacheKey)) {
+            List<RadarItem> out = new ArrayList<>();
+            long updated = 0;
+            File f = new File(c.getFilesDir(), FEED_FILE);
+            if (f.exists()) {
+                try (InputStream in = new FileInputStream(f)) {
+                    String json = new String(QuestionBank.readAll(in), StandardCharsets.UTF_8);
+                    parse(json, out);
+                    updated = OffsetDateTime.parse(new JSONObject(json).optString("updated")).toInstant().toEpochMilli();
+                } catch (Exception e) {
+                    if (out.isEmpty()) updated = 0;
+                }
+            }
+            cache = out;
+            cacheKey = key;
+            cacheUpdated = updated;
+        }
+        return new ArrayList<>(cache);
+    }
+
+    /** Lúc nguồn tin được soạn lần cuối (khác với lúc app tải về), 0 nếu không rõ. */
+    static synchronized long sourceUpdated(Context c) {
+        load(c);
+        return cacheUpdated;
+    }
+
+    /** Tin còn dùng được: bỏ tin hết hạn nộp và sự kiện đã qua. */
+    static List<RadarItem> alive(Context c) {
+        List<RadarItem> out = new ArrayList<>();
+        for (RadarItem it : load(c)) if (!it.isOver()) out.add(it);
+        return out;
+    }
+
+    /**
+     * Trộn cho đỡ ngán: không để quá hai tin cùng loại đứng liền nhau, miễn là tin loại khác không kém quá xa.
+     * Tin gấp giữ nguyên chỗ ở đầu.
+     */
+    static List<RadarItem> mixed(List<RadarItem> in) {
+        List<RadarItem> rest = new ArrayList<>(in);
+        List<RadarItem> out = new ArrayList<>();
+        while (!rest.isEmpty()) {
+            int pick = 0;
+            int n = out.size();
+            RadarItem first = rest.get(0);
+            if (n >= 2 && !first.isHot() && out.get(n - 1).cat.equals(first.cat) && out.get(n - 2).cat.equals(first.cat)) {
+                for (int i = 1; i < rest.size(); i++) {
+                    if (first.rank() - rest.get(i).rank() > 40) break;
+                    if (!rest.get(i).cat.equals(first.cat)) {
+                        pick = i;
+                        break;
+                    }
+                }
+            }
+            out.add(rest.remove(pick));
         }
         return out;
     }
@@ -126,7 +188,7 @@ final class RadarStore {
     static int unreadCount(Context c, List<RadarItem> items) {
         Set<String> read = set(c, "read");
         int n = 0;
-        for (RadarItem it : items) if (!read.contains(it.id)) n++;
+        for (RadarItem it : items) if (!it.isOver() && !read.contains(it.id)) n++;
         return n;
     }
 
@@ -202,7 +264,7 @@ final class RadarStore {
         String yday = LocalDate.now().minusDays(1).toString();
         List<RadarItem> out = new ArrayList<>();
         for (RadarItem it : all) {
-            if (!matchesJobPrefs(c, it)) continue;
+            if (it.isOver() || !matchesJobPrefs(c, it)) continue;
             boolean recent = firstSeen(c, it.id) >= since || (it.published != null && it.published.compareTo(yday) >= 0);
             if (recent) out.add(it);
             if (out.size() == 5) break;

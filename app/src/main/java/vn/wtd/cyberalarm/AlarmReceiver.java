@@ -9,6 +9,10 @@ public class AlarmReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context ctx, Intent intent) {
         int id = intent.getIntExtra(AlarmScheduler.EXTRA_ALARM_ID, -1);
+        if (AlarmScheduler.ACTION_RESCUE.equals(intent.getAction())) {
+            if (!AlarmService.ringing && AlarmService.unfinished(ctx)) AlarmService.start(ctx, id);
+            return;
+        }
         if (id != AlarmScheduler.TEST_ALARM_ID) {
             Alarm a = AlarmStore.get(ctx, id);
             if (a == null || !a.enabled) return;

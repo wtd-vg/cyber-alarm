@@ -280,14 +280,58 @@ final class Ui {
 
     /** Nền tranh tràn màn hình: dải màu dọc và một quầng sáng phía trên bên phải. */
     static Drawable art(Context c, String kind) {
+        return art(c, kind, 0);
+    }
+
+    /**
+     * Nền tranh có biến tấu: cùng loại thì cùng họ màu (nhìn là biết loại tin), nhưng sắc độ, vị trí và cỡ
+     * quầng sáng lệch đi theo seed, để vuốt mười tin việc làm liền không thấy mười trang giống hệt nhau.
+     */
+    static Drawable art(Context c, String kind, int seed) {
         int[] k = artColors(kind);
-        GradientDrawable base = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{k[0], k[1]});
+        float hue = seed == 0 ? 0 : (seed & 63) - 31;                 // lệch tông tối đa 31 độ
+        float cx = seed == 0 ? 0.85f : 0.1f + ((seed >>> 6) & 15) / 15f * 0.85f;
+        float cy = seed == 0 ? 0.18f : 0.08f + ((seed >>> 10) & 15) / 15f * 0.34f;
+        float size = seed == 0 ? 420 : 300 + ((seed >>> 14) & 15) * 18;
+        GradientDrawable base = new GradientDrawable(
+                (seed & 1) == 0 ? GradientDrawable.Orientation.TOP_BOTTOM : GradientDrawable.Orientation.TL_BR,
+                new int[]{shift(k[0], hue), shift(k[1], hue)});
         GradientDrawable glow = new GradientDrawable();
         glow.setGradientType(GradientDrawable.RADIAL_GRADIENT);
-        glow.setColors(new int[]{(k[2] & 0x00FFFFFF) | 0x55000000, 0x00000000});
-        glow.setGradientCenter(0.85f, 0.18f);
-        glow.setGradientRadius(dp(c, 420));
+        glow.setColors(new int[]{(shift(k[2], hue * 0.6f) & 0x00FFFFFF) | 0x66000000, 0x00000000});
+        glow.setGradientCenter(cx, cy);
+        glow.setGradientRadius(dp(c, size));
         return new android.graphics.drawable.LayerDrawable(new Drawable[]{base, glow});
+    }
+
+    private static int shift(int color, float degrees) {
+        float[] hsv = new float[3];
+        android.graphics.Color.colorToHSV(color, hsv);
+        hsv[0] = (hsv[0] + degrees + 360f) % 360f;
+        return android.graphics.Color.HSVToColor(color >>> 24, hsv);
+    }
+
+    /** Số cố định theo chuỗi (id tin), để mỗi tin luôn giữ một nền của riêng nó. */
+    static int seed(String id) {
+        int h = id == null ? 0 : id.hashCode();
+        h ^= (h >>> 15);
+        h *= 0x2c1b3c6d;
+        h ^= (h >>> 12);
+        return (h & 0x7fffffff) | 2;
+    }
+
+    /** Chữ khổng lồ mờ sau nội dung: tên viết tắt của nơi tuyển, như chữ cái lớn trong ảnh giới thiệu của allin. */
+    static TextView ghost(Context c, String s) {
+        TextView t = new TextView(c);
+        t.setText(s);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_DIP, s.length() <= 2 ? 250 : s.length() <= 3 ? 190 : s.length() <= 5 ? 128 : 100);
+        t.setTypeface(face(900));
+        t.setTextColor(0x1FFFFFFF);
+        t.setLetterSpacing(-0.05f);
+        t.setIncludeFontPadding(false);
+        t.setSingleLine(true);
+        t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return t;
     }
 
     /** Hoạ tiết lớn theo loại nội dung (dùng chung với widget). */

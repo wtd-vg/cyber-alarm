@@ -7,6 +7,7 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.ServiceInfo;
 import android.content.res.AssetFileDescriptor;
 import android.media.AudioAttributes;
@@ -28,6 +29,7 @@ import android.os.Vibrator;
  */
 public class AlarmService extends Service {
     public static final String CHANNEL_ID = "ringing";
+    private static final String CHANNEL_QUIET = "ringing_quiet";
     private static final int NOTIF_ID = 42;
     private static final long MAX_RING_MS = 60L * 60 * 1000; // an toàn: tự dừng sau 60 phút
     private static final long DUCK_MS = 15000;                // đang thao tác: hạ chuông 15 giây
@@ -37,12 +39,21 @@ public class AlarmService extends Service {
     public static volatile int ringingAlarmId = -1;
     private static volatile long lastInteraction = 0;
 
+    // Lần reo đang dở, ghi xuống máy để app bị hệ thống tắt hay máy khởi động lại vẫn reo tiếp
+    private static final String KEY_SINCE = "since";
+    private static final String KEY_ID = "id";
+    private static final String KEY_VOLUME = "volume";
+    static final String KEY_PART = "part";
+    private static final long RESCUE_MS = 75000;
+
     private MediaPlayer player;
     private Vibrator vibrator;
     private PowerManager.WakeLock wakeLock;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private int savedVolume = -1;
     private float rampVolume = 0.25f;
+    private int ticks = 0;
+    private boolean quietNotif = false;
 
     public static void start(Context ctx, int alarmId) {
         Intent i = new Intent(ctx, AlarmService.class);
@@ -50,8 +61,32 @@ public class AlarmService extends Service {
         ctx.startForegroundService(i);
     }
 
+    static SharedPreferences state(Context ctx) {
+        return ctx.getSharedPreferences("ring", Context.MODE_PRIVATE);
+    }
+
+    /** Có lần reo nào chưa giải xong và còn trong 60 phút không. */
+    static boolean unfinished(Context ctx) {
+        long since = state(ctx).getLong(KEY_SINCE, 0);
+        long age = System.currentTimeMillis() - since;
+        return since > 0 && age >= 0 && age < MAX_RING_MS;
+    }
+
+    /** Gọi khi máy vừa khởi động lại hoặc app vừa cập nhật: đang reo dở thì reo tiếp, tắt nguồn không phải cách thoát. */
+    static void resumeIfUnfinished(Context ctx) {
+        if (ringing) return;
+        if (unfinished(ctx)) AlarmScheduler.rescueIn(ctx, state(ctx).getInt(KEY_ID, -1), 3000);
+        else clearState(ctx);
+    }
+
+    private static void clearState(Context ctx) {
+        AlarmScheduler.cancelRescue(ctx);
+        state(ctx).edit().remove(KEY_SINCE).remove(KEY_ID).remove(KEY_PART).apply();
+    }
+
     public static void stop(Context ctx) {
         ringing = false;
+        clearState(ctx);
         ctx.stopService(new Intent(ctx, AlarmService.class));
     }
 
@@ -72,9 +107,17 @@ public class AlarmService extends Service {
         if (!already) {
             // Đặt cờ trước khi hiện thông báo, để màn hình quiz mở ra thấy ngay là đang reo
             ringing = true;
-            ringStartedAt = System.currentTimeMillis();
-            ringingAlarmId = id;
+            if (unfinished(this) && (id == -1 || id == state(this).getInt(KEY_ID, -1))) {
+                // Reo tiếp lần đang dở: giữ giờ bắt đầu cũ
+                ringStartedAt = state(this).getLong(KEY_SINCE, 0);
+                ringingAlarmId = state(this).getInt(KEY_ID, -1);
+            } else {
+                ringStartedAt = System.currentTimeMillis();
+                ringingAlarmId = id;
+                state(this).edit().putLong(KEY_SINCE, ringStartedAt).putInt(KEY_ID, id).remove(KEY_PART).commit();
+            }
             lastInteraction = 0;
+            AlarmScheduler.rescueIn(this, ringingAlarmId, RESCUE_MS);
         }
         try {
             Notification n = buildNotification();
@@ -114,6 +157,7 @@ public class AlarmService extends Service {
             if (now - ringStartedAt > MAX_RING_MS) {
                 if (ringingAlarmId != AlarmScheduler.TEST_ALARM_ID) StatsStore.recordMissed(AlarmService.this);
                 ringing = false;
+                clearState(AlarmService.this);
                 stopSelf();
                 return;
             }
@@ -125,6 +169,17 @@ public class AlarmService extends Service {
                     player.setVolume(rampVolume, rampVolume);
                 } catch (Exception ignored) {
                 }
+            }
+            if (++ticks % 20 == 0) {
+                // Còn sống thì đẩy lùi chuông cứu hộ; app bị tắt ngang thì nó nổ và reo lại
+                AlarmScheduler.rescueIn(AlarmService.this, ringingAlarmId, RESCUE_MS);
+            }
+            keepVolume();
+            // Đang làm bài thì hạ thông báo xuống im lặng, kẻo nó đè lên đầu bài; rời màn hình thì lại nổi lên
+            if (AlarmActivity.visible != quietNotif) {
+                quietNotif = AlarmActivity.visible;
+                NotificationManager nm = getSystemService(NotificationManager.class);
+                if (nm != null) nm.notify(NOTIF_ID, buildNotification());
             }
             // Thoát khỏi màn hình quiz (Home, tắt màn hình...) thì mở lại
             if (!AlarmActivity.visible && now - ringStartedAt > 3000) launchAlarmScreen();
@@ -153,35 +208,57 @@ public class AlarmService extends Service {
             ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
             nm.createNotificationChannel(ch);
         }
+        if (nm.getNotificationChannel(CHANNEL_QUIET) == null) {
+            NotificationChannel ch = new NotificationChannel(CHANNEL_QUIET, "Báo thức, đang làm bài",
+                    NotificationManager.IMPORTANCE_LOW);
+            ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+            nm.createNotificationChannel(ch);
+        }
         Intent open = new Intent(this, AlarmActivity.class);
         open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent pi = PendingIntent.getActivity(this, 1, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        return new Notification.Builder(this, CHANNEL_ID)
+        Notification.Builder b = new Notification.Builder(this, quietNotif ? CHANNEL_QUIET : CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-                .setContentTitle("Dậy thôi! ⏰")
+                .setContentTitle("Dậy thôi!")
                 .setContentText("Làm xong " + AlarmActivity.PARTS + " phần đọc và gõ đáp án để tắt báo thức")
                 .setCategory(Notification.CATEGORY_ALARM)
                 .setOngoing(true)
                 .setAutoCancel(false)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
-                .setContentIntent(pi)
-                .setFullScreenIntent(pi, true)
-                .build();
+                .setContentIntent(pi);
+        if (!quietNotif) b.setFullScreenIntent(pi, true);
+        return b.build();
     }
 
     private void maxAlarmVolume() {
         try {
             AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
-            savedVolume = am.getStreamVolume(AudioManager.STREAM_ALARM);
+            // Bị tắt ngang ở lần trước thì mức cũ còn nằm trong máy, đừng lấy nhầm mức to nhất làm mức cũ
+            savedVolume = state(this).getInt(KEY_VOLUME, -1);
+            if (savedVolume < 0) {
+                savedVolume = am.getStreamVolume(AudioManager.STREAM_ALARM);
+                state(this).edit().putInt(KEY_VOLUME, savedVolume).apply();
+            }
             am.setStreamVolume(AudioManager.STREAM_ALARM, am.getStreamMaxVolume(AudioManager.STREAM_ALARM), 0);
         } catch (Exception e) {
             savedVolume = -1;
         }
     }
 
+    /** Ai đó vặn nhỏ chuông từ thanh cài đặt nhanh thì vặn lại mức to nhất. */
+    private void keepVolume() {
+        try {
+            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            int max = am.getStreamMaxVolume(AudioManager.STREAM_ALARM);
+            if (am.getStreamVolume(AudioManager.STREAM_ALARM) < max) am.setStreamVolume(AudioManager.STREAM_ALARM, max, 0);
+        } catch (Exception ignored) {
+        }
+    }
+
     private void restoreVolume() {
         if (savedVolume < 0) return;
+        state(this).edit().remove(KEY_VOLUME).apply();
         try {
             AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
             am.setStreamVolume(AudioManager.STREAM_ALARM, savedVolume, 0);

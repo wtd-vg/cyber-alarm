@@ -16,6 +16,8 @@ public class Alarm {
     /** bit 0 = Thứ 2 ... bit 6 = Chủ nhật; 0 = chỉ reo một lần */
     public int days;
     public boolean enabled = true;
+    /** Bỏ qua mọi lần reo tới hết thời điểm này (ms), 0 là không bỏ lần nào */
+    public long skipUntil = 0;
 
     public JSONObject toJson() throws JSONException {
         JSONObject o = new JSONObject();
@@ -24,6 +26,7 @@ public class Alarm {
         o.put("minute", minute);
         o.put("days", days);
         o.put("enabled", enabled);
+        if (skipUntil > 0) o.put("skipUntil", skipUntil);
         return o;
     }
 
@@ -34,11 +37,13 @@ public class Alarm {
         a.minute = o.optInt("minute");
         a.days = o.optInt("days");
         a.enabled = o.optBoolean("enabled", true);
+        a.skipUntil = o.optLong("skipUntil", 0);
         return a;
     }
 
     /** Thời điểm reo tiếp theo (ms) tính từ now. */
     public long nextTrigger(long now) {
+        if (days != 0 && skipUntil > now) now = skipUntil;
         Calendar c = Calendar.getInstance();
         c.setTimeInMillis(now);
         c.set(Calendar.HOUR_OF_DAY, hour);

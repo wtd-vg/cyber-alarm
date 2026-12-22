@@ -79,7 +79,9 @@ public class AlarmActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33) {
             // Chặn cử chỉ/nút Back
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                    OnBackInvokedDispatcher.PRIORITY_OVERLAY, () -> { });
+                    OnBackInvokedDispatcher.PRIORITY_OVERLAY, () -> {
+                        if (solved) finish();
+                    });
         }
         if (!AlarmService.ringing) {
             // Mở lại từ thông báo cũ khi không còn reo
@@ -87,6 +89,7 @@ public class AlarmActivity extends Activity {
             return;
         }
         bank = new LessonBank(this);
+        restore();
         startPart();
         handler.post(clockTick);
     }
@@ -113,14 +116,15 @@ public class AlarmActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
-        // Không cho thoát bằng nút Back
+        // Đang reo thì không cho thoát bằng nút Back
+        if (solved) finish();
     }
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         // Nút âm lượng không tắt được chuông, chỉ tạm hạ nhỏ khi đang làm bài
-        if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP
-                || keyCode == KeyEvent.KEYCODE_VOLUME_MUTE) {
+        if (!solved && (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP
+                || keyCode == KeyEvent.KEYCODE_VOLUME_MUTE)) {
             AlarmService.userActive();
             return true;
         }
@@ -181,8 +185,56 @@ public class AlarmActivity extends Activity {
         return h;
     }
 
+    /** Tiến độ của lần reo hiện tại. Giữ ngoài activity để màn hình bị dựng lại cũng không phải làm từ đầu. */
+    private static final class Session {
+        long key;
+        int part, questionsDone, firstTry;
+        String lessonId;
+        final Set<String> used = new HashSet<>();
+        final Set<String> topics = new HashSet<>();
+        final List<Lesson> history = new ArrayList<>();
+        final List<Integer> historyState = new ArrayList<>();
+    }
+
+    private static Session session;
+    private String resumeLesson;
+
+    private void restore() {
+        Session s = session;
+        if (s != null && s.key == AlarmService.ringStartedAt) {
+            part = s.part;
+            questionsDone = s.questionsDone;
+            firstTry = s.firstTry;
+            used.addAll(s.used);
+            topics.addAll(s.topics);
+            history.addAll(s.history);
+            historyState.addAll(s.historyState);
+            resumeLesson = s.lessonId;
+        } else {
+            // App bị hệ thống tắt giữa chừng: ít nhất nhớ đang ở phần mấy
+            part = Math.max(0, Math.min(PARTS - 1, AlarmService.state(this).getInt(AlarmService.KEY_PART, 0)));
+        }
+    }
+
+    private void remember() {
+        Session s = new Session();
+        s.key = AlarmService.ringStartedAt;
+        s.part = part;
+        s.questionsDone = questionsDone;
+        s.firstTry = firstTry;
+        s.lessonId = lesson == null ? null : lesson.id;
+        s.used.addAll(used);
+        s.topics.addAll(topics);
+        s.history.addAll(history);
+        s.historyState.addAll(historyState);
+        session = s;
+        AlarmService.state(this).edit().putInt(AlarmService.KEY_PART, part).apply();
+    }
+
     private void startPart() {
-        lesson = bank.next(used, topics);
+        lesson = resumeLesson != null ? bank.find(resumeLesson) : null;
+        resumeLesson = null;
+        if (lesson == null) lesson = bank.next(used, topics);
         if (lesson == null) {
             // Dữ liệu bài học hỏng: không để người dùng kẹt
             LinearLayout box = newContent();
@@ -197,6 +249,7 @@ public class AlarmActivity extends Activity {
         used.add(lesson.id);
         topics.add(lesson.topic);
         partWrong = 0;
+        remember();
         reader = new LessonReader(this, lesson, topicLabel(lesson), header(), new LessonReader.Host() {
             @Override public void onActive() {
                 AlarmService.userActive();
@@ -320,6 +373,7 @@ public class AlarmActivity extends Activity {
     private void onSolved() {
         if (solved) return;
         solved = true;
+        session = null;
         long started = AlarmService.ringStartedAt;
         long secs = started > 0 ? (System.currentTimeMillis() - started) / 1000 : 0;
         if (AlarmService.ringingAlarmId != AlarmScheduler.TEST_ALARM_ID) {
@@ -401,7 +455,7 @@ public class AlarmActivity extends Activity {
             card.addView(iv, new android.widget.FrameLayout.LayoutParams(-1, -1));
         } else {
             View bg = new View(this);
-            bg.setBackground(Ui.art(this, it.cat));
+            bg.setBackground(Ui.art(this, it.cat, Ui.seed(it.id)));
             card.addView(bg, new android.widget.FrameLayout.LayoutParams(-1, -1));
             android.widget.ImageView pat = new android.widget.ImageView(this);
             pat.setImageResource(Ui.pattern(it.cat));

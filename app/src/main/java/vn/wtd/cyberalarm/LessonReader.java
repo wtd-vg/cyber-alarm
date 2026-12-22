@@ -118,9 +118,13 @@ final class LessonReader {
             content.addView(Ui.text(a, "Nguồn: " + hostOf(lesson.source), 13, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(a, 14)));
         }
 
-        control = Ui.vbox(a);
-        control.setGravity(Gravity.CENTER_HORIZONTAL);
-        content.addView(control, Ui.lp(-1, -2, Ui.dp(a, 30)));
+        // Nút đọc tiếp ghim ở cạnh dưới, lúc nào cũng trong tầm ngón cái; để cuối bài thì phải cuộn mới thấy
+        control = Ui.hbox(a);
+        control.setBackground(new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x00041019, 0xF2041019, 0xFF041019}));
+        control.setPadding(pad, Ui.dp(a, 40), pad, Ui.dp(a, 16));
+        page.addView(control, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+        content.setPadding(pad, Ui.dp(a, 12), pad, Ui.dp(a, 150));
 
         questionBox = Ui.vbox(a);
         questionBox.setVisibility(View.GONE);
@@ -202,6 +206,7 @@ final class LessonReader {
 
     private void renderControl() {
         control.removeAllViews();
+        control.setVisibility(revealed ? View.GONE : View.VISIBLE);
         if (revealed) return;
         boolean last = focus >= paras.size() - 1;
         if (last) {
@@ -213,16 +218,17 @@ final class LessonReader {
         FrameLayout next = Ui.roundButton(a, R.drawable.ic_down, Ui.GLASS_LIGHT, Ui.TEXT, 56);
         next.setContentDescription("Đọc đoạn tiếp theo");
         next.setOnClickListener(v -> advance());
+        TextView hint = Ui.text(a, "Đoạn " + (focus + 1) + " trên " + paras.size() + ", chạm để đọc tiếp", 15, 0xD9FFFFFF, 500);
+        hint.setOnClickListener(v -> advance());
+        control.addView(hint, Ui.weight(0));
         control.addView(next, new LinearLayout.LayoutParams(Ui.dp(a, 56), Ui.dp(a, 56)));
-        TextView hint = Ui.text(a, "Đoạn " + (focus + 1) + " trên " + paras.size() + ". Chạm để đọc tiếp.", 13, Ui.MUTED, 400);
-        hint.setGravity(Gravity.CENTER);
-        control.addView(hint, Ui.lp(-2, -2, Ui.dp(a, 10)));
     }
 
     private void reveal() {
         if (revealed) return;
         revealed = true;
         host.onActive();
+        content.setPadding(content.getPaddingLeft(), content.getPaddingTop(), content.getPaddingRight(), Ui.dp(a, 40));
         applyAlpha(true);
         renderControl();
         questionBox.setAlpha(0f);
@@ -398,6 +404,9 @@ final class LessonReader {
                 help.append("\nĐáp án bắt đầu bằng \"").append(prefix(it.answers[0])).append("\".");
             }
             showFeedback(k, false, "Chưa đúng (lần " + wrong[k] + ").", help.toString());
+            // Bàn phím đang mở: kéo cả khung câu hỏi lên để thấy dòng báo sai và gợi ý
+            panels[k].post(() -> panels[k].requestRectangleOnScreen(
+                    new android.graphics.Rect(0, 0, panels[k].getWidth(), panels[k].getHeight() + Ui.dp(a, 12)), false));
             host.onWrong(k, wrong[k]);
         }
     }

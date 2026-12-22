@@ -62,7 +62,7 @@ final class RadarNotifier {
         Set<String> notified = RadarStore.set(ctx, "notified");
         List<RadarItem> fresh = new ArrayList<>();
         for (RadarItem it : items) {
-            if (it.urgent && !notified.contains(it.id) && RadarStore.matchesJobPrefs(ctx, it)) fresh.add(it);
+            if (it.isHot() && !notified.contains(it.id) && RadarStore.matchesJobPrefs(ctx, it)) fresh.add(it);
         }
         if (fresh.isEmpty()) return;
         // Đánh dấu đã xử lý trước: giờ yên lặng hay tắt thông báo thì tin vẫn vào bản tin sáng, không báo bù

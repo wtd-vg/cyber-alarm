@@ -38,12 +38,14 @@ import android.widget.Toast;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Màn chính kiểu allin: mở app là vào thẳng feed toàn màn hình, mỗi trang một tin Radar hoặc một bài học,
@@ -65,8 +67,6 @@ public class MainActivity extends Activity {
         RadarItem item;
         Lesson lesson;
         ImageView photo;
-        File photoFile;
-        boolean photoLoaded;
     }
 
     private FrameLayout root;
@@ -84,6 +84,11 @@ public class MainActivity extends Activity {
     private int insetBottom = 0;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private Runnable pendingRead;
+    private final ExecutorService io = Executors.newSingleThreadExecutor();
+    /** Tin đã đọc tính tới lúc xếp feed. Đọc thêm tin nào thì tin đó vẫn đứng yên tại chỗ tới lần xếp sau. */
+    private Set<String> readSnapshot;
+    private String rendered;
+    private long pausedAt = 0;
 
     private FrameLayout sheet;
     private View sheetScrim;
@@ -182,6 +187,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        // Quay lại sau khi đọc một tin thì giữ nguyên chỗ; bỏ đi lâu rồi mới xếp lại feed
+        if (pausedAt > 0 && System.currentTimeMillis() - pausedAt > 30L * 60 * 1000) readSnapshot = null;
         render();
         if (sheetOpen) renderSheet();
         long now = System.currentTimeMillis();
@@ -193,7 +200,15 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        pausedAt = System.currentTimeMillis();
         if (pendingRead != null) handler.removeCallbacks(pendingRead);
+    }
+
+    @Override
+    protected void onDestroy() {
+        io.shutdownNow();
+        handler.removeCallbacksAndMessages(null);
+        super.onDestroy();
     }
 
     @SuppressWarnings("deprecation")
@@ -225,36 +240,51 @@ public class MainActivity extends Activity {
     // ---------- Feed ----------
 
     private void render() {
-        String keepKey = null;
-        int cur = pager.page();
-        if (cur >= 0 && cur < entries.size()) keepKey = entries.get(cur).key;
-        if (focusId != null) keepKey = focusId;
+        String focus = focusId;
         focusId = null;
-
         renderTabs();
         renderAlarmPill();
         renderBanner();
 
+        // Không có gì đổi thì để nguyên feed đang xem
+        String sig = tab + "|" + RadarStore.stamp(this) + "|" + DailyFetcher.lastFetch(this) + "|" + insetTop + "|" + insetBottom
+                + "|" + (AlarmScheduler.nextAny(this) < 0) + "|" + AlarmStore.load(this).isEmpty() + "|" + fetching + "|" + (readSnapshot == null);
+        if (focus == null && !entries.isEmpty() && sig.equals(rendered)) return;
+
+        boolean restart = readSnapshot == null && !entries.isEmpty();
+        String keepKey = null;
+        int cur = pager.page();
+        if (!restart && cur >= 0 && cur < entries.size()) keepKey = entries.get(cur).key;
+        if (focus != null) keepKey = focus;
+        if (readSnapshot == null) readSnapshot = RadarStore.set(this, "read");
+        rendered = sig.substring(0, sig.lastIndexOf('|') + 1) + "false";
+
         entries.clear();
-        buildEntries();
-        List<View> views = new ArrayList<>();
+        buildEntries(focus);
         int start = 0;
-        for (int i = 0; i < entries.size(); i++) {
-            Entry e = entries.get(i);
-            views.add(pageFor(e));
-            if (keepKey != null && keepKey.equals(e.key)) start = i;
-        }
-        pager.setPages(views, start);
+        for (int i = 0; i < entries.size(); i++) if (entries.get(i).key.equals(keepKey)) start = i;
+        pager.setPages(entries.size(), start, new FeedPager.Factory() {
+            @Override
+            public View create(int i) {
+                return pageFor(entries.get(i));
+            }
+
+            @Override
+            public void drop(int i) {
+                if (i < entries.size()) entries.get(i).photo = null;
+            }
+        });
         CyberWidget.refresh(this);
     }
 
-    private void buildEntries() {
+    private void buildEntries(String focus) {
         List<RadarItem> all = RadarStore.load(this);
-        Set<String> read = RadarStore.set(this, "read");
         Set<String> saved = RadarStore.set(this, "saved");
         List<RadarItem> fresh = new ArrayList<>();
         List<RadarItem> old = new ArrayList<>();
+        RadarItem wanted = null;
         for (RadarItem it : all) {
+            if (it.id.equals(focus)) wanted = it;
             boolean ok;
             switch (tab) {
                 case "for_you": ok = true; break;
@@ -262,19 +292,19 @@ public class MainActivity extends Activity {
                 case "saved": ok = saved.contains(it.id); break;
                 default: ok = tab.equals(it.cat);
             }
-            if (!ok) continue;
-            if (read.contains(it.id)) old.add(it);
+            // Tin hết hạn, sự kiện đã qua chỉ còn chỗ trong mục Đã lưu
+            if (!ok || (it.isOver() && !"saved".equals(tab))) continue;
+            if (readSnapshot.contains(it.id)) old.add(it);
             else fresh.add(it);
         }
-        List<RadarItem> list = new ArrayList<>(fresh);
+        boolean forYou = "for_you".equals(tab);
+        List<RadarItem> list = new ArrayList<>(forYou ? RadarStore.mixed(fresh) : fresh);
         list.addAll(old);
+        if (wanted != null && !list.contains(wanted)) list.add(0, wanted);
         if (list.size() > MAX_RADAR) list = new ArrayList<>(list.subList(0, MAX_RADAR));
 
-        boolean forYou = "for_you".equals(tab);
         if (forYou && AlarmScheduler.nextAny(this) < 0) entries.add(simple("onboard"));
-        if (all.isEmpty()) {
-            entries.add(simple("empty"));
-        }
+        if (all.isEmpty()) entries.add(simple("empty"));
         List<Lesson> lessons = forYou ? new LessonBank(this).forFeed(3) : new ArrayList<>();
         int li = 0;
         for (int i = 0; i < list.size(); i++) {
@@ -317,7 +347,6 @@ public class MainActivity extends Activity {
 
     private void onPage(int p) {
         if (pendingRead != null) handler.removeCallbacks(pendingRead);
-        bindPhotos(p);
         if (p < 0 || p >= entries.size()) return;
         Entry e = entries.get(p);
         if ("radar".equals(e.kind) && !RadarStore.isRead(this, e.item.id)) {
@@ -330,56 +359,97 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Chỉ giữ ảnh của trang đang xem và hai trang kề bên, để không tốn bộ nhớ. */
-    private void bindPhotos(int p) {
-        for (int i = 0; i < entries.size(); i++) {
-            Entry e = entries.get(i);
-            if (e.photo == null) continue;
-            boolean near = Math.abs(i - p) <= 1;
-            if (near && !e.photoLoaded) {
-                Bitmap bm = RadarActivity.decode(e.photoFile, 1080);
-                if (bm != null) {
-                    e.photo.setImageBitmap(bm);
-                    e.photo.setAlpha(0f);
-                    e.photo.animate().alpha(1f).setDuration(220).start();
-                }
-                e.photoLoaded = true;
-            } else if (!near && e.photoLoaded) {
-                e.photo.setImageDrawable(null);
-                e.photoLoaded = false;
-            }
+    /** Giải mã ảnh ở luồng nền rồi hiện dần, để lúc vuốt không bị khựng. */
+    private void loadPhoto(Entry e, File f) {
+        ImageView target = e.photo;
+        try {
+            io.execute(() -> {
+                Bitmap bm = RadarActivity.decode(f, 1080);
+                if (bm == null) return;
+                handler.post(() -> {
+                    if (e.photo != target) return;
+                    target.setAlpha(0f);
+                    target.setImageBitmap(bm);
+                    target.animate().alpha(1f).setDuration(240).start();
+                });
+            });
+        } catch (java.util.concurrent.RejectedExecutionException ignored) {
         }
     }
 
     private FrameLayout basePage(String kind, boolean pattern) {
+        return basePage(kind, pattern, 0, null);
+    }
+
+    /** Nền tranh của một trang. Có seed thì mỗi tin một kiểu; có ghost thì thay hoạ tiết bằng chữ khổng lồ mờ. */
+    private FrameLayout basePage(String kind, boolean pattern, int seed, String ghost) {
         FrameLayout p = new FrameLayout(this);
-        p.setBackground(Ui.art(this, kind));
-        if (pattern) {
-            ImageView pat = new ImageView(this);
-            pat.setImageResource(Ui.pattern(kind));
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(Ui.dp(this, 340), Ui.dp(this, 340), Gravity.TOP | Gravity.END);
-            lp.topMargin = insetTop + Ui.dp(this, 70);
-            p.addView(pat, lp);
+        p.setBackground(Ui.art(this, kind, seed));
+        if (!pattern) return p;
+        boolean left = seed != 0 && ((seed >>> 4) & 1) == 1;
+        if (ghost != null) {
+            TextView g = Ui.ghost(this, ghost);
+            g.setRotation(((seed >>> 5) & 1) == 1 ? -8 : 6);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | (left ? Gravity.START : Gravity.END));
+            lp.topMargin = insetTop + Ui.dp(this, 96 + ((seed >>> 8) & 7) * 12);
+            if (left) lp.leftMargin = -Ui.dp(this, 18);
+            else lp.rightMargin = -Ui.dp(this, 18);
+            p.addView(g, lp);
+            return p;
         }
+        ImageView pat = new ImageView(this);
+        pat.setImageResource(Ui.pattern(kind));
+        int size = Ui.dp(this, seed == 0 ? 340 : 300 + ((seed >>> 12) & 7) * 20);
+        if (seed != 0) {
+            pat.setRotation((((seed >>> 16) & 7) - 3) * 9);
+            pat.setScaleX(left ? -1 : 1);
+        }
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(size, size, Gravity.TOP | (left ? Gravity.START : Gravity.END));
+        lp.topMargin = insetTop + Ui.dp(this, 70 + (seed == 0 ? 0 : ((seed >>> 19) & 7) * 10));
+        p.addView(pat, lp);
         return p;
+    }
+
+    /** Chữ lớn làm nền cho tin tuyển dụng: tên viết tắt của nơi tuyển (VCS, CMC, FPT), không có thì hai chữ cái đầu. */
+    private static String monogram(RadarItem it) {
+        if (!"job".equals(it.cat) || it.org == null) return null;
+        String org = it.org.replaceAll("[()/,.&-]", " ").trim();
+        if (org.toLowerCase(Locale.ROOT).contains("viettel cyber security")) return "VCS";
+        String best = null;
+        for (String w : org.split("\\s+")) {
+            boolean caps = w.length() >= 2 && w.length() <= 6 && w.equals(w.toUpperCase(Locale.ROOT)) && Character.isLetter(w.charAt(0));
+            if (caps && !w.equals("CP") && !w.equals("TMCP") && !w.equals("TNHH") && !w.equals("MTV") && !w.equals("CTCP")) best = w;
+        }
+        if (best != null) return best;
+        StringBuilder b = new StringBuilder();
+        for (String w : org.split("\\s+")) {
+            if (w.isEmpty() || !Character.isUpperCase(w.charAt(0))) continue;
+            b.append(w.charAt(0));
+            if (b.length() == 2) break;
+        }
+        return b.length() == 0 ? null : b.toString();
     }
 
     private View radarPage(Entry e) {
         RadarItem it = e.item;
         File img = RadarStore.imageFile(this, it.id);
         boolean hasPhoto = img.exists();
-        FrameLayout p = basePage(it.cat, !hasPhoto);
+        FrameLayout p = basePage(it.cat, !hasPhoto, Ui.seed(it.id), monogram(it));
         if (hasPhoto) {
             ImageView photo = new ImageView(this);
             photo.setScaleType(ImageView.ScaleType.CENTER_CROP);
             p.addView(photo, new FrameLayout.LayoutParams(-1, -1));
             e.photo = photo;
-            e.photoFile = img;
+            loadPhoto(e, img);
         }
         View scrim = new View(this);
         scrim.setBackground(Ui.scrimBottom());
         p.addView(scrim, new FrameLayout.LayoutParams(-1, -1));
-        p.setOnClickListener(v -> openItem(it));
+        // Chạm vào tin để đọc trọn phần tóm tắt ngay tại đây; muốn mở bài gốc thì có nút Đọc
+        View dim = new View(this);
+        dim.setBackgroundColor(0x8C000000);
+        dim.setVisibility(View.GONE);
+        p.addView(dim, new FrameLayout.LayoutParams(-1, -1));
 
         LinearLayout col = Ui.vbox(this);
         LinearLayout kicker = Ui.hbox(this);
@@ -406,12 +476,21 @@ public class MainActivity extends Activity {
         title.setMaxLines(6);
         title.setEllipsize(TextUtils.TruncateAt.END);
         col.addView(title, Ui.lp(-1, -2, Ui.dp(this, 10)));
-        if (it.summary != null) {
-            TextView sum = Ui.onPhoto(this, it.summary, 15.5f, 0xDEFFFFFF, 400);
-            sum.setMaxLines(4);
-            sum.setEllipsize(TextUtils.TruncateAt.END);
-            col.addView(sum, Ui.lp(-1, -2, Ui.dp(this, 10)));
-        }
+        TextView sum = Ui.onPhoto(this, it.summary == null ? "" : it.summary, 15.5f, 0xDEFFFFFF, 400);
+        sum.setMaxLines(3);
+        sum.setEllipsize(TextUtils.TruncateAt.END);
+        if (it.summary != null) col.addView(sum, Ui.lp(-1, -2, Ui.dp(this, 10)));
+        TextView more = Ui.onPhoto(this, detailLine(it), 13, 0xB3FFFFFF, 500);
+        more.setVisibility(View.GONE);
+        col.addView(more, Ui.lp(-1, -2, Ui.dp(this, 10)));
+        p.setOnClickListener(v -> {
+            boolean open = more.getVisibility() != View.VISIBLE;
+            android.transition.TransitionManager.beginDelayedTransition(p,
+                    new android.transition.AutoTransition().setDuration(180));
+            sum.setMaxLines(open ? 20 : 3);
+            more.setVisibility(open ? View.VISIBLE : View.GONE);
+            dim.setVisibility(open ? View.VISIBLE : View.GONE);
+        });
         // Hai bong bóng ý chính dưới tiêu đề: hạn chót hoặc ngày diễn ra, và cấp độ cùng địa điểm
         String dl = it.deadlineLabel();
         String ev = it.eventLabel();
@@ -421,7 +500,7 @@ public class MainActivity extends Activity {
         } else if (ev != null) {
             col.addView(Ui.bubble(this, ev, 0xF2FFFFFF), Ui.lp(-2, -2, Ui.dp(this, 14)));
         }
-        String where = joinNonNull(it.levelLabel(), it.location, "job".equals(it.cat) ? it.org : null);
+        String where = joinNonNull(it.levelLabel(), it.location);
         if (where != null) col.addView(Ui.bubble(this, where, 0xF2FFFFFF), Ui.lp(-2, -2, Ui.dp(this, 8)));
 
         LinearLayout rail = Ui.vbox(this);
@@ -445,9 +524,18 @@ public class MainActivity extends Activity {
         return p;
     }
 
+    /** Dòng phụ khi mở rộng tin: nơi đăng, ngày đăng, các nhãn. */
+    private static String detailLine(RadarItem it) {
+        StringBuilder b = new StringBuilder();
+        if (it.org != null) b.append(it.org).append(". ");
+        if (it.published != null) b.append("Đăng ngày ").append(RadarItem.dm(it.published)).append(". ");
+        if (it.tags.length > 0) b.append("Chủ đề: ").append(String.join(", ", it.tags).replace('-', ' ')).append(".");
+        return b.toString().trim();
+    }
+
     private View lessonPage(Entry e) {
         Lesson l = e.lesson;
-        FrameLayout p = basePage("lesson", true);
+        FrameLayout p = basePage("lesson", true, Ui.seed(l.id), null);
         View scrim = new View(this);
         scrim.setBackground(Ui.scrimBottom());
         p.addView(scrim, new FrameLayout.LayoutParams(-1, -1));
@@ -536,7 +624,7 @@ public class MainActivity extends Activity {
         for (Entry e : entries) if ("radar".equals(e.kind)) n++;
         String head = savedTab && n == 0 ? "Chưa lưu tin nào" : n == 0 ? "Mục này chưa có tin" : "Hết rồi";
         String body = savedTab && n == 0 ? "Bấm Lưu ở tin muốn xem lại. Tin có hạn chót sẽ được nhắc lúc 8h, trước hạn 1 ngày."
-                : "Tin mới về mỗi giờ từ 7h đến 23h. " + statusLine();
+                : statusLine();
         TextView h = Ui.headline(this, head, 30);
         h.setGravity(Gravity.CENTER);
         col.addView(h);
@@ -547,6 +635,7 @@ public class MainActivity extends Activity {
         btns.setGravity(Gravity.CENTER);
         TextView reload = Ui.chip(this, fetching ? "Đang tải…" : "Làm mới", false);
         reload.setOnClickListener(v -> {
+            readSnapshot = null;
             fetch(true, true);
             Toast.makeText(this, "Đang tải tin mới…", Toast.LENGTH_SHORT).show();
         });
@@ -666,7 +755,7 @@ public class MainActivity extends Activity {
                     return;
                 }
                 tab = t[0];
-                pager.jumpTo(0);
+                readSnapshot = null;
                 entries.clear();
                 render();
             });
@@ -793,6 +882,7 @@ public class MainActivity extends Activity {
                     Ui.lp(-1, -2, Ui.dp(this, 8)));
             c.addView(Ui.text(this, "Reo " + dayName(next) + ", còn " + untilLabel(next) + ".", 16, Ui.MUTED, 400));
         }
+        addSkipRow(c, alarms);
 
         if (!alarms.isEmpty()) {
             LinearLayout list = block();
@@ -922,6 +1012,32 @@ public class MainActivity extends Activity {
         c.addView(Ui.text(this, "Phiên bản " + versionName(), 13, Ui.LINE, 400), Ui.lp(-1, -2, Ui.dp(this, 36)));
     }
 
+    /** Bỏ qua đúng một lần reo sắp tới (nghỉ lễ), khỏi phải tắt báo thức rồi quên bật lại. */
+    private void addSkipRow(LinearLayout c, List<Alarm> alarms) {
+        long now = System.currentTimeMillis();
+        for (Alarm a : alarms) {
+            if (!a.enabled || a.days == 0 || a.skipUntil <= now) continue;
+            LinearLayout row = Ui.hbox(this);
+            row.addView(Ui.text(this, "Đang bỏ qua lần reo " + a.timeLabel() + " " + dayName(a.skipUntil) + ".", 15, Ui.SIGNAL, 500), Ui.weight(0));
+            TextView undo = Ui.chip(this, "Reo lại", false);
+            undo.setOnClickListener(v -> {
+                AlarmScheduler.undoSkip(this, a);
+                afterAlarmChange();
+            });
+            row.addView(undo);
+            c.addView(row, Ui.lp(-1, -2, Ui.dp(this, 12)));
+            return;
+        }
+        Alarm next = AlarmScheduler.nextAlarm(this);
+        if (next == null || next.days == 0) return;
+        TextView skip = Ui.chip(this, "Bỏ qua lần này", false);
+        skip.setOnClickListener(v -> {
+            AlarmScheduler.skipNext(this, next);
+            afterAlarmChange();
+        });
+        c.addView(skip, Ui.lp(-2, -2, Ui.dp(this, 12)));
+    }
+
     private TextView section(String s) {
         return Ui.text(this, s, 21, Ui.TEXT, 800);
     }
@@ -951,6 +1067,11 @@ public class MainActivity extends Activity {
             b.append("Chưa tải tin lần nào.");
         }
         if (err > last) b.append(" Lần tải gần nhất không thành công, đang hiện bản đã lưu.");
+        // App tải đều nhưng nguồn đứng yên thì phải nói thật, kẻo tưởng tin cũ là tin mới
+        long source = RadarStore.sourceUpdated(this);
+        if (source > 0 && System.currentTimeMillis() - source > 30L * 60 * 60 * 1000) {
+            b.append(" Nguồn tin chưa có gì mới từ ").append(new SimpleDateFormat("dd/MM", Locale.US).format(new Date(source))).append(".");
+        }
         return b.toString().trim();
     }
 
@@ -1078,6 +1199,7 @@ public class MainActivity extends Activity {
                     for (int i = 0; i < 7; i++) if (checked[i]) days |= (1 << i);
                     a.days = days;
                     a.enabled = true;
+                    a.skipUntil = 0;
                     AlarmStore.put(this, a);
                     AlarmScheduler.schedule(this, a);
                     Toast.makeText(this, "Reo sau " + untilLabel(a.nextTrigger(System.currentTimeMillis())),
@@ -1099,15 +1221,13 @@ public class MainActivity extends Activity {
 
     /** "hôm nay", "ngày mai" hoặc tên thứ. */
     private String dayName(long t) {
-        Calendar c = Calendar.getInstance();
-        c.setTimeInMillis(t);
-        Calendar today = Calendar.getInstance();
-        int diff = c.get(Calendar.DAY_OF_YEAR) - today.get(Calendar.DAY_OF_YEAR);
-        if (c.get(Calendar.YEAR) != today.get(Calendar.YEAR)) diff = diff < 0 ? 1 : diff; // qua năm mới
-        if (diff == 0) return "hôm nay";
+        LocalDate day = java.time.Instant.ofEpochMilli(t).atZone(java.time.ZoneId.systemDefault()).toLocalDate();
+        long diff = java.time.temporal.ChronoUnit.DAYS.between(LocalDate.now(), day);
+        if (diff <= 0) return "hôm nay";
         if (diff == 1) return "ngày mai";
-        String[] names = {"Chủ nhật", "thứ 2", "thứ 3", "thứ 4", "thứ 5", "thứ 6", "thứ 7"};
-        return names[c.get(Calendar.DAY_OF_WEEK) - 1];
+        String[] names = {"thứ 2", "thứ 3", "thứ 4", "thứ 5", "thứ 6", "thứ 7", "Chủ nhật"};
+        String name = names[day.getDayOfWeek().getValue() - 1];
+        return diff < 7 ? name : name + " ngày " + new SimpleDateFormat("dd/MM", Locale.US).format(new Date(t));
     }
 
     // ---------- Quyền ----------

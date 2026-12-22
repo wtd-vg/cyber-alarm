@@ -73,6 +73,34 @@ final class RadarItem {
         }
     }
 
+    /** Hết hạn nộp, hoặc sự kiện đã qua: không còn làm gì được với tin này nữa. */
+    boolean isOver() {
+        long d = daysUntil(deadline);
+        if (d != NONE) return d < 0;
+        long e = daysUntil(eventDate);
+        return e != NONE && e < 0;
+    }
+
+    private long age() {
+        long d = daysUntil(published);
+        return d == NONE ? 7 : Math.max(0, -d);
+    }
+
+    /** Còn gấp thật không: cờ urgent chỉ có giá trị trong 2 ngày đầu, hoặc khi hạn chót còn tối đa 3 ngày. */
+    boolean isHot() {
+        long d = daysUntil(deadline);
+        return urgent && !isOver() && (age() <= 2 || (d != NONE && d <= 3));
+    }
+
+    /** Điểm xếp hàng: điểm gốc trừ dần theo tuổi. Tin tức nguội nhanh, việc làm còn hạn nguội chậm. */
+    int rank() {
+        boolean news = "news".equals(cat);
+        int r = score - (int) Math.min(news ? 60 : 24, age() * (news ? 6 : 2));
+        long d = daysUntil(deadline);
+        if (d != NONE && d >= 0 && d <= 7) r += d <= 3 ? 10 : 4;
+        return r;
+    }
+
     /** "2026-12-26" -> "26/12" */
     static String dm(String iso) {
         return iso == null || iso.length() < 10 ? "" : iso.substring(8, 10) + "/" + iso.substring(5, 7);

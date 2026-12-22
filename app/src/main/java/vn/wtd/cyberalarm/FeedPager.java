@@ -3,10 +3,10 @@ package vn.wtd.cyberalarm;
 import android.content.Context;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-
-import java.util.List;
 
 /**
  * Feed dọc kiểu allin: mỗi trang cao đúng bằng màn hình, vuốt lên/xuống một lần là sang đúng một trang.
@@ -16,6 +16,16 @@ final class FeedPager extends ScrollView {
     interface OnPage {
         void onPage(int index);
     }
+
+    /** Dựng trang khi sắp cần tới, bỏ đi khi đã lướt xa. */
+    interface Factory {
+        View create(int index);
+
+        void drop(int index);
+    }
+
+    private static final int KEEP = 2;
+    private Factory factory;
 
     private final LinearLayout column;
     private OnPage listener;
@@ -41,43 +51,69 @@ final class FeedPager extends ScrollView {
         return page;
     }
 
-    int count() {
-        return column.getChildCount();
-    }
-
-    View pageView(int i) {
-        return i >= 0 && i < column.getChildCount() ? column.getChildAt(i) : null;
-    }
-
     /** Thay toàn bộ trang, rồi nhảy tới trang start (không có hiệu ứng). */
-    void setPages(List<View> pages, int start) {
+    void setPages(int count, int start, Factory f) {
         column.removeAllViews();
+        factory = f;
         int h = Math.max(1, getHeight());
-        for (View v : pages) column.addView(v, new LinearLayout.LayoutParams(-1, h));
+        for (int i = 0; i < count; i++) {
+            column.addView(new FrameLayout(getContext()), new LinearLayout.LayoutParams(-1, h));
+        }
         page = clamp(start);
+        fill();
         post(() -> {
             scrollTo(0, page * Math.max(1, getHeight()));
             if (listener != null) listener.onPage(page);
         });
     }
 
+    private void fill() {
+        if (factory == null) return;
+        for (int i = 0; i < column.getChildCount(); i++) {
+            FrameLayout holder = (FrameLayout) column.getChildAt(i);
+            boolean near = Math.abs(i - page) <= KEEP;
+            if (near && holder.getChildCount() == 0) {
+                holder.addView(factory.create(i), new FrameLayout.LayoutParams(-1, -1));
+            } else if (!near && holder.getChildCount() > 0) {
+                holder.removeAllViews();
+                factory.drop(i);
+            }
+        }
+    }
+
     void jumpTo(int p) {
         page = clamp(p);
+        fill();
         scrollTo(0, page * Math.max(1, getHeight()));
         if (listener != null) listener.onPage(page);
+    }
+
+    /**
+     * Đặt chiều cao trang ngay trong lúc đo. Trước đây đặt trong onSizeChanged, tức là giữa lúc đang xếp chỗ,
+     * Android bỏ qua yêu cầu đó: lần đầu mở app mọi trang chỉ cao 1 pixel và màn hình đen thui.
+     */
+    @Override
+    protected void onMeasure(int widthSpec, int heightSpec) {
+        int h = MeasureSpec.getSize(heightSpec);
+        if (h > 0) {
+            boolean changed = false;
+            for (int i = 0; i < column.getChildCount(); i++) {
+                ViewGroup.LayoutParams lp = column.getChildAt(i).getLayoutParams();
+                if (lp.height != h) {
+                    lp.height = h;
+                    column.getChildAt(i).forceLayout();
+                    changed = true;
+                }
+            }
+            if (changed) column.forceLayout();
+        }
+        super.onMeasure(widthSpec, heightSpec);
     }
 
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
-        if (h <= 0 || h == oldh) return;
-        for (int i = 0; i < column.getChildCount(); i++) {
-            View v = column.getChildAt(i);
-            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) v.getLayoutParams();
-            lp.height = h;
-            v.setLayoutParams(lp);
-        }
-        post(() -> scrollTo(0, page * h));
+        if (h > 0 && h != oldh) post(() -> scrollTo(0, page * h));
     }
 
     @Override
@@ -115,6 +151,7 @@ final class FeedPager extends ScrollView {
         target = clamp(target);
         boolean changed = target != page;
         page = target;
+        if (changed) fill();
         smoothScrollTo(0, target * Math.max(1, getHeight()));
         if (changed && listener != null) listener.onPage(page);
     }
