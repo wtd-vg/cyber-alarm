@@ -14,7 +14,7 @@ Những gì người dùng đã chốt:
 - Lọc việc làm: thực tập, fresher, junior; Hà Nội/miền Bắc hoặc remote/nước ngoài.
 - Nội dung mới do tác vụ Claude trên cloud soạn (không dùng API key riêng).
 - **Bỏ Telegram**: tin gấp báo bằng thông báo ngay trong app (kênh "Radar gấp"), không cần bot, repo riêng hay secrets.
-- Không quét Facebook (phải đăng nhập, cào FB vi phạm điều khoản).
+- Không quét Facebook (phải đăng nhập, cào FB vi phạm điều khoản). X thì chỉ tìm qua WebSearch (`allowed_domains: ["x.com"]`), không dùng API trả tiền. Mastodon và Bluesky đọc qua RSS và API công khai trong `tools/fetch_sources.py`.
 - Widget: trộn cả 3 loại thẻ, co giãn 4x4 tới 4x2, nền đổi sắc theo giờ, dùng ảnh từ bài gốc.
 - Giao diện không dùng emoji, nhãn VIẾT HOA hay mũi tên "→" (người dùng chê "phèn").
 - **Giao diện học theo app allin** (app đọc kiến thức của Việt Nam): mở app là feed toàn màn hình, ảnh hoặc nền tranh tràn màn hình, tiêu đề chữ đậm lớn, nút tròn kính mờ xếp dọc bên phải; báo thức nằm trong bảng trượt lên; đọc bài từng đoạn (đoạn đang đọc sáng, đoạn khác mờ). Người dùng chê bản trước "dở" nên đừng quay về kiểu danh sách khối.
@@ -27,7 +27,7 @@ Những gì người dùng đã chốt:
   - Workflow bỏ qua `**.md`, `questions/**`, `radar/**`, nên push dữ liệu không build lại. Cần build tay thì chạy `gh workflow run build.yml`.
 - **v1.0.8 mở lên bị đen màn hình** (feed cao 1 pixel) và xoay máy lúc chuông reo thì mất tiến độ. Đã sửa ở bản sau đó, kiểm bằng máy ảo.
 - **Tin và bài học đến từ đâu** (từ 22/12):
-  - `sources.yml` (GitHub Actions) gom RSS và CTFtime vào `radar/sources.json`, chạy trước mỗi lượt khoảng 40 phút.
+  - `sources.yml` (GitHub Actions) gom RSS, Mastodon, Bluesky và CTFtime vào `radar/sources.json`, chạy trước mỗi lượt khoảng 40 phút.
   - Tác vụ cloud `trig_01HYzL5wqYXbaCABVin43h3j` (https://claude.ai/code/routines/trig_01HYzL5wqYXbaCABVin43h3j) chạy 5:30, 12:30, 21:30, đọc `radar/AGENT_PROMPT.md`, nộp lên nhánh `claude/radar-*`. Lượt 21:30 soạn bài học. Môi trường của nó chặn mạng hầu hết trang tin, nên phải có `sources.json`.
   - `data.yml` kiểm tra rồi chỉ nhận `radar/feed.json` và `questions/lessons.json` vào `main` (`tools/merge_data.py`, trộn theo id).
   - Lịch `radar-quet-viec-lam` trên máy người dùng (7:30 và 20:30) thêm tin việc làm từ ITviec, TopCV.
