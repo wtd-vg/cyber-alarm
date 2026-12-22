@@ -98,7 +98,7 @@ final class LessonReader {
         root.addView(SceneArt.full(a, "lesson", Ui.seed(lesson.id)), new FrameLayout.LayoutParams(-1, -1));
         View dim = new View(a);
         dim.setBackground(new android.graphics.drawable.GradientDrawable(
-                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x8A02060F, 0xC402060F, 0xF402060F}));
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x9602060F, 0xD402060F, 0xE602060F, 0xF602060F}));
         root.addView(dim, new FrameLayout.LayoutParams(-1, -1));
         root.addView(page, new FrameLayout.LayoutParams(-1, -1));
 

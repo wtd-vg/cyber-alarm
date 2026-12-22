@@ -63,7 +63,23 @@ final class Scene {
         return new int[]{p[0], p[1], 0xFF05060C};
     }
 
-    private static int palette(String kind, int seed) {
+    /** Số thứ tự cảnh trong nhóm của loại tin (việc làm, tin tức, bài học có 3 cảnh; loại khác 1 cảnh). */
+    static int variant(String kind, int seed) {
+        boolean three = "job".equals(kind) || "news".equals(kind) || "lesson".equals(kind);
+        return three ? ((seed >>> 2) & 0xFF) % 3 : 0;
+    }
+
+    /** Seed gần seed gốc nhất mà cảnh khác lastVariant và bảng màu khác lastPalette, để hai tin kề nhau không giống nhau. */
+    static int vary(String kind, int seed, int lastVariant, int lastPalette) {
+        for (int k = 0; k < 24; k++) {
+            int s = seed + (k % 3) * 4 + (k / 3) * 36;
+            boolean sameScene = variant(kind, s) == lastVariant && ("job".equals(kind) || "news".equals(kind));
+            if (!sameScene && palette(kind, s) != lastPalette) return s;
+        }
+        return seed;
+    }
+
+    static int palette(String kind, int seed) {
         int s = (seed >>> 5) & 0xFFFF;
         int[] pick;
         switch (kind == null ? "" : kind) {
@@ -82,25 +98,25 @@ final class Scene {
     static void draw(Pen g, String kind, int seed, float height) {
         Scene s = new Scene(g, seed, height);
         s.p = PALETTES[palette(kind, seed)];
-        int v = (seed >>> 2) & 0xFF;
+        int v = variant(kind, seed);
         switch (kind == null ? "" : kind) {
             case "job":
-                if (v % 3 == 0) s.skyline();
-                else if (v % 3 == 1) s.lakeTower();
+                if (v == 0) s.skyline();
+                else if (v == 1) s.lakeTower();
                 else s.bridge();
                 break;
             case "talent": s.summit(); break;
             case "event": s.lanterns(); break;
             case "course": s.road(); break;
             case "lesson":
-                if (v % 3 == 0) s.tent();
-                else if (v % 3 == 1) s.cabin();
+                if (v == 0) s.tent();
+                else if (v == 1) s.cabin();
                 else s.loneTree();
                 break;
             case "alarm": s.sunrise(); break;
             default:
-                if (v % 3 == 0) s.lighthouse();
-                else if (v % 3 == 1) s.storm();
+                if (v == 0) s.lighthouse();
+                else if (v == 1) s.storm();
                 else s.nightBoat();
         }
     }

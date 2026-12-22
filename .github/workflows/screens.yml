@@ -40,6 +40,11 @@ jobs:
       fail-fast: false
       matrix:
         kich_ban: [feed, chuong, cuuho]
+        am_thanh: ['-noaudio']
+        gpu: [swiftshader_indirect]
+        include:
+          - {kich_ban: chuong, am_thanh: '', gpu: swiftshader_indirect}
+          - {kich_ban: chuong, am_thanh: '-noaudio', gpu: swangle_indirect}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -62,7 +67,7 @@ jobs:
           cores: 4
           ram-size: 4096M
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} ${{ matrix.am_thanh }} -no-boot-anim -camera-back none -no-snapshot
           script: python3 tools/ui_test.py app-release.apk shots ${{ matrix.kich_ban }}
       - name: Chạy lại một lần nếu lượt đầu hỏng (máy ảo hay tự sập)
         id: lan2
@@ -76,10 +81,10 @@ jobs:
           cores: 4
           ram-size: 4096M
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} ${{ matrix.am_thanh }} -no-boot-anim -camera-back none -no-snapshot
           script: python3 tools/ui_test.py app-release.apk shots/lan-2 ${{ matrix.kich_ban }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots-${{ matrix.kich_ban }}
+          name: shots-${{ matrix.kich_ban }}${{ matrix.am_thanh == '' && '-coam' || '' }}${{ matrix.gpu == 'swangle_indirect' && '-swangle' || '' }}
           path: shots

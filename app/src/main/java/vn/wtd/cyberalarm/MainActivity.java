@@ -67,6 +67,7 @@ public class MainActivity extends Activity {
         RadarItem item;
         Lesson lesson;
         ImageView photo;
+        int seed;
     }
 
     private FrameLayout root;
@@ -306,7 +307,8 @@ public class MainActivity extends Activity {
         if (forYou && AlarmScheduler.nextAny(this) < 0) entries.add(simple("onboard"));
         if (all.isEmpty()) entries.add(simple("empty"));
         List<Lesson> lessons = forYou ? new LessonBank(this).forFeed(3) : new ArrayList<>();
-        int li = 0;
+        int li = 0, lastPalette = -1;
+        java.util.Map<String, Integer> lastScene = new java.util.HashMap<>();
         for (int i = 0; i < list.size(); i++) {
             // Xen bài học vào giữa tin, như allin trộn kiến thức với tin mới: sau tin 1, 5, 9
             if (li < lessons.size() && (i == 1 || i == 5 || i == 9)) entries.add(lessonEntry(lessons.get(li++)));
@@ -314,6 +316,12 @@ public class MainActivity extends Activity {
             e.kind = "radar";
             e.key = list.get(i).id;
             e.item = list.get(i);
+            // Hai tin cùng loại gần nhau thì khác cảnh, hai trang kề nhau thì khác tông màu
+            String cat = e.item.cat;
+            Integer last = lastScene.get(cat);
+            e.seed = Scene.vary(cat, Ui.seed(e.item.id), last == null ? -1 : last, lastPalette);
+            lastScene.put(cat, Scene.variant(cat, e.seed));
+            lastPalette = Scene.palette(cat, e.seed);
             entries.add(e);
         }
         while (li < lessons.size()) entries.add(lessonEntry(lessons.get(li++)));
@@ -389,7 +397,7 @@ public class MainActivity extends Activity {
         RadarItem it = e.item;
         File img = RadarStore.imageFile(this, it.id);
         boolean hasPhoto = img.exists();
-        FrameLayout p = basePage(it.cat, Ui.seed(it.id), !hasPhoto);
+        FrameLayout p = basePage(it.cat, e.seed, !hasPhoto);
         if (hasPhoto) {
             ImageView photo = new ImageView(this);
             photo.setScaleType(ImageView.ScaleType.CENTER_CROP);
