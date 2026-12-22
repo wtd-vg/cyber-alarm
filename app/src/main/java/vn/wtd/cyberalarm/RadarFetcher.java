@@ -19,7 +19,7 @@ import java.util.Set;
 /** Tải radar/feed.json về máy, tải ảnh cho các tin đầu bảng, rồi báo tin gấp và làm mới widget. */
 final class RadarFetcher {
     static final String URL_FEED = "https://raw.githubusercontent.com/wtd-vg/cyber-alarm/main/radar/feed.json";
-    private static final int MAX_IMAGES = 16;
+    private static final int MAX_IMAGES = 40;
     private static final int MAX_IMAGE_BYTES = 4 * 1024 * 1024;
     private static final int IMAGE_WIDTH = 1080;
 

@@ -1,0 +1,34 @@
+name: Gom tin thô
+
+# Chạy trước mỗi lượt soạn tin (5:30, 12:30, 21:30 giờ Việt Nam) khoảng 40 phút, vì lịch của GitHub hay trễ.
+on:
+  schedule:
+    - cron: '50 21 * * *'
+    - cron: '50 4 * * *'
+    - cron: '50 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhan-du-lieu
+
+jobs:
+  gom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 tools/fetch_sources.py radar/sources.json
+      - name: Lưu vào main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add radar/sources.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Gom tin thô $(TZ=Asia/Ho_Chi_Minh date '+%H:%M %d/%m')"
+          for lan in 1 2 3; do git push -q origin HEAD:main && exit 0; git pull -q --rebase origin main; done
+          exit 1

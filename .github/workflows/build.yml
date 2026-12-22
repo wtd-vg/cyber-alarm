@@ -9,6 +9,7 @@ on:
       - '**.md'
       - 'tools/**'
       - '.github/workflows/data.yml'
+      - '.github/workflows/sources.yml'
       - '.github/workflows/screens.yml'
   workflow_dispatch:
 

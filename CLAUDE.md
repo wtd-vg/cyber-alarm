@@ -18,6 +18,7 @@ Những gì người dùng đã chốt:
 - Widget: trộn cả 3 loại thẻ, co giãn 4x4 tới 4x2, nền đổi sắc theo giờ, dùng ảnh từ bài gốc.
 - Giao diện không dùng emoji, nhãn VIẾT HOA hay mũi tên "→" (người dùng chê "phèn").
 - **Giao diện học theo app allin** (app đọc kiến thức của Việt Nam): mở app là feed toàn màn hình, ảnh hoặc nền tranh tràn màn hình, tiêu đề chữ đậm lớn, nút tròn kính mờ xếp dọc bên phải; báo thức nằm trong bảng trượt lên; đọc bài từng đoạn (đoạn đang đọc sáng, đoạn khác mờ). Người dùng chê bản trước "dở" nên đừng quay về kiểu danh sách khối.
+- **Hướng hình ảnh đã chọn (22/12)**: tranh phong cảnh đêm và hoàng hôn do app tự vẽ, có nét Hà Nội (hồ có tháp, cầu dây văng). Nền dải màu và chữ mờ từng bị chê "kém quá". Đổi giao diện lớn thì dựng hình cho người dùng chọn trước.
 
 ## Trạng thái (22/12/2026)
 
@@ -25,7 +26,11 @@ Những gì người dùng đã chốt:
   - Link cố định: `https://github.com/wtd-vg/cyber-alarm/releases/latest/download/CyberAlarm.apk`
   - Workflow bỏ qua `**.md`, `questions/**`, `radar/**`, nên push dữ liệu không build lại. Cần build tay thì chạy `gh workflow run build.yml`.
 - **v1.0.8 mở lên bị đen màn hình** (feed cao 1 pixel) và xoay máy lúc chuông reo thì mất tiến độ. Đã sửa ở bản sau đó, kiểm bằng máy ảo.
-- **Tác vụ cloud soạn tin và bài học chưa từng được tạo** (kiểm 22/12): `questions/lessons.json` và mục Tin tức đứng yên từ 15/12. Chỉ có lịch `radar-quet-viec-lam` trên máy người dùng (7:30 và 20:30) thêm tin việc làm.
+- **Tin và bài học đến từ đâu** (từ 22/12):
+  - `sources.yml` (GitHub Actions) gom RSS và CTFtime vào `radar/sources.json`, chạy trước mỗi lượt khoảng 40 phút.
+  - Tác vụ cloud `trig_01HYzL5wqYXbaCABVin43h3j` (https://claude.ai/code/routines/trig_01HYzL5wqYXbaCABVin43h3j) chạy 5:30, 12:30, 21:30, đọc `radar/AGENT_PROMPT.md`, nộp lên nhánh `claude/radar-*`. Lượt 21:30 soạn bài học. Môi trường của nó chặn mạng hầu hết trang tin, nên phải có `sources.json`.
+  - `data.yml` kiểm tra rồi chỉ nhận `radar/feed.json` và `questions/lessons.json` vào `main` (`tools/merge_data.py`, trộn theo id).
+  - Lịch `radar-quet-viec-lam` trên máy người dùng (7:30 và 20:30) thêm tin việc làm từ ITviec, TopCV.
 - Kho bài cài sẵn: 52 bài.
 
 ## Trước khi ra bản mới: thử trên máy ảo
@@ -40,9 +45,8 @@ Tải ảnh: `gh run download <id> -n shots-feed -D <thư mục>`. Ba kịch b�
 
 ## Việc còn lại
 
-1. Tạo tác vụ cloud soạn tin và bài học (chờ người dùng đồng ý), dùng `radar/AGENT_PROMPT.md`.
-2. Hỏi người dùng có xoá kho trắc nghiệm cũ không: `QuestionBank` (chỉ còn dùng `readAll`), `assets/questions.json`, `tools/bank_*.py`, `build_questions.py`, `validate.py`, `questions/daily.json`. Xoá file phải hỏi trước.
-3. Bảo mật keystore (tuỳ chọn): `app/cyberalarm.keystore` (mật khẩu `cyberalarm`) nằm trong repo public, ai cũng ký được bản "cập nhật" giả. Có thể base64 vào GitHub Secret rồi giải mã trong workflow. **Không bao giờ đổi hay tạo lại keystore**: đổi khoá là không cài đè được bản cũ.
+1. Hỏi người dùng có xoá kho trắc nghiệm cũ không: `QuestionBank` (chỉ còn dùng `readAll`), `assets/questions.json`, `tools/bank_*.py`, `build_questions.py`, `validate.py`, `questions/daily.json`. Xoá file phải hỏi trước.
+2. Bảo mật keystore (tuỳ chọn): `app/cyberalarm.keystore` (mật khẩu `cyberalarm`) nằm trong repo public, ai cũng ký được bản "cập nhật" giả. Có thể base64 vào GitHub Secret rồi giải mã trong workflow. **Không bao giờ đổi hay tạo lại keystore**: đổi khoá là không cài đè được bản cũ.
 
 ## Thử trên điện thoại
 
@@ -85,7 +89,8 @@ Java thuần, không thư viện ngoài, giao diện dựng bằng code (trừ w
 
 | File | Vai trò |
 |---|---|
-| `Ui` | Bảng màu (gần đen, hổ phách), hàm dựng view, `page()` xử lý thanh hệ thống và bàn phím, `rich()` tô code; kiểu allin: `headline()`, `glass()`, `bubble()`, `roundButton()`, `art()` nền tranh theo loại tin, `scrimBottom()` |
+| `Ui` | Bảng màu (gần đen, hổ phách), hàm dựng view, `page()` xử lý thanh hệ thống và bàn phím, `rich()` tô code; kiểu allin: `headline()`, `glass()`, `bubble()`, `roundButton()`, `scrimBottom()`; phông Be Vietnam Pro qua `face(context, độ đậm)` |
+| `Scene`, `SceneArt` | Tranh phong cảnh cho tin không có ảnh: mỗi loại tin một nhóm cảnh, mỗi tin (seed từ id) một bức riêng. `Scene` là Java thuần, vẽ thử trên máy tính bằng `tools/preview/ScenePreview.java` (lệnh ở đầu file); `SceneArt` vẽ lên Android ở luồng nền, có cache, và ghi file cho widget |
 | `MainActivity` | Feed toàn màn hình (tin Radar xen bài học, thẻ đặt báo thức đầu tiên, thẻ cuối), tab lọc, nút giờ báo thức, dòng cảnh báo thiếu quyền; bảng trượt lên chứa danh sách báo thức, checklist quyền (có mục riêng cho HyperOS), cài đặt Radar, bài học, thành tích |
 | `FeedPager` | ScrollView dọc bắt dính từng trang cao bằng màn hình, vuốt một lần sang đúng một trang. Chiều cao trang đặt trong `onMeasure` (đặt ở `onSizeChanged` là đen màn hình); chỉ dựng 5 trang quanh trang đang xem |
 | `LessonReader` | Đọc bài từng đoạn rồi hiện câu hỏi gõ đáp án, tô xanh đáp án đúng trong bài; dùng chung cho báo thức và `LessonActivity` |
@@ -97,7 +102,7 @@ Java thuần, không thư viện ngoài, giao diện dựng bằng code (trừ w
 | `DailyFetcher` | Tải `questions/lessons.json` |
 | `FetchJobService` | Job mỗi giờ khi có mạng: tải bài học và Radar, làm mới widget (job id 4243; job 4 giờ cũ id 4242 bị huỷ) |
 | `RadarItem`, `RadarStore` | Model tin; bản feed đã lưu, đã đọc, đã lưu, đã báo, lần đầu thấy, cài đặt; chọn tin cho bản tin sáng |
-| `RadarFetcher` | Tải feed (ghi file tạm rồi đổi tên, lỗi thì giữ bản cũ), tải ảnh của 16 tin đầu vào `files/radar_img/` |
+| `RadarFetcher` | Tải feed (ghi file tạm rồi đổi tên, lỗi thì giữ bản cũ), tải ảnh của 40 tin đầu vào `files/radar_img/` |
 | `RadarNotifier`, `RadarReceiver` | Kênh "Radar gấp" (gộp 1 thông báo mỗi lần tải, mỗi tin báo 1 lần, im lặng 23h–7h) và "Nhắc hạn chót" (8h sáng) |
 | `RadarActivity` | Lối vào cũ (thông báo, widget trỏ tới): chỉ chuyển sang feed ở `MainActivity`, kèm id tin cần mở. Giữ hàm `decode()` ảnh |
 | `CyberWidget`, `CyberWidgetService`, `WidgetCards` | Widget StackView; chọn bố cục theo chiều cao (4x2, 4x3, 4x4); nền theo giờ trong `res/drawable/wbg_*`, hoạ tiết `wp_*` |
