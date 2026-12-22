@@ -1,85 +1,114 @@
 {
  "version": 1,
- "updated": "2026-12-15T20:00:00+07:00",
+ "updated": "2026-12-22T21:45:00+07:00",
  "lessons": [
   {
-   "id": "d20261215-01",
-   "date": "2026-12-15",
-   "topic": "malware",
-   "title": "Sâu NemesIIS và lỗ hổng ASP.NET",
-   "body": "Ngày 15/12/2026, ESET công bố một con sâu tự lây lan tên NemesIIS (tác giả gọi là NemesIIS Autohunt). Nó khai thác `CVE-2026-142748`, lỗi chèn mã trong cơ chế biên dịch động của ASP.NET, điểm CVSS 9.8. Chỉ cần gửi một yêu cầu HTTP có đường dẫn được chế tạo đặc biệt, kẻ tấn công chạy được mã tuỳ ý mà không cần đăng nhập. Nạn nhân là máy chủ web Microsoft IIS chạy ứng dụng ASP.NET. Vì là sâu (worm), sau khi chiếm một máy nó tự lây sang máy chủ khác mà không cần người điều khiển.\n\nCISA đã đưa lỗi này vào danh mục KEV, tức danh sách các lỗ hổng đang bị khai thác thực tế, và ghi nhận có chiến dịch ransomware sử dụng. Việc cần làm: cài bản vá của Microsoft ngay, rà nhật ký IIS tìm yêu cầu có đường dẫn bất thường, và tách khỏi Internet những máy chưa vá được.",
-   "source": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
-   "questions": [
-    {
-     "q": "Sâu NemesIIS khai thác lỗ hổng có mã CVE nào?",
-     "answers": [
-      "CVE-2026-142748",
-      "2026-142748"
-     ],
-     "hint": "Mã có dạng CVE-năm-số, nằm ngay đoạn đầu bài.",
-     "explain": "CVE-2026-142748 là lỗi chèn mã trong biên dịch động của ASP.NET, CVSS 9.8, khai thác được mà không cần xác thực."
-    },
-    {
-     "q": "Danh mục của CISA liệt kê các lỗ hổng đang bị khai thác thực tế viết tắt là gì?",
-     "answers": [
-      "KEV"
-     ],
-     "hint": "Ba chữ cái, viết tắt của Known Exploited Vulnerabilities.",
-     "explain": "KEV (Known Exploited Vulnerabilities) là danh sách lỗ hổng đã có bằng chứng bị khai thác, nên được ưu tiên vá trước."
-    }
-   ]
-  },
-  {
-   "id": "d20261215-02",
-   "date": "2026-12-15",
-   "topic": "dfir",
-   "title": "Chiến dịch Dystopia đánh sập ransomware Akira",
-   "body": "Ngày 9/12/2026, cảnh sát nhiều nước phối hợp trong chiến dịch mang tên Dystopia để đánh sập hạ tầng của nhóm ransomware Akira. Họ thu giữ hơn 300 máy chủ và tên miền cùng khoảng 3 triệu euro, và bắt một người Ukraine 25 tuổi tại Romania.\n\nAkira hoạt động theo mô hình ransomware-as-a-service (RaaS): nhóm lõi viết mã độc và vận hành trang rò rỉ dữ liệu, còn các affiliate đột nhập vào mạng nạn nhân rồi chia tiền chuộc. Đánh sập máy chủ không xoá được mã độc đã nằm sẵn trong mạng nạn nhân, nên đội DFIR vẫn phải tìm dấu vết như tài khoản VPN bị lạm dụng, công cụ điều khiển từ xa lạ và việc xoá shadow copy. Cùng tuần đó, một nghi phạm vận hành ransomware Kazu cũng bị bắt ở Maroc.",
-   "source": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
-   "questions": [
-    {
-     "q": "Chiến dịch quốc tế đánh sập hạ tầng Akira có tên gì?",
-     "answers": [
-      "Dystopia"
-     ],
-     "hint": "Một từ tiếng Anh, nghĩa là xã hội phản địa đàng.",
-     "explain": "Dystopia là tên chiến dịch phối hợp ngày 9/12/2026, thu giữ hơn 300 máy chủ và tên miền của Akira."
-    },
-    {
-     "q": "Mô hình cho thuê ransomware, nơi affiliate đột nhập rồi chia tiền chuộc, viết tắt là gì?",
-     "answers": [
-      "RaaS",
-      "ransomware-as-a-service"
-     ],
-     "hint": "Bốn chữ cái, giống cách gọi SaaS của phần mềm.",
-     "explain": "RaaS (ransomware-as-a-service): nhóm lõi cung cấp mã độc và hạ tầng, affiliate tấn công và ăn chia tiền chuộc."
-    }
-   ]
-  },
-  {
-   "id": "d20261215-03",
-   "date": "2026-12-15",
+   "id": "d20261222-01",
+   "date": "2026-12-22",
    "topic": "web",
-   "title": "Vite dev server bị khai thác trước khi có CVE",
-   "body": "`CVE-2026-140097` (CVSS 9.1) là lỗ hổng chạy mã từ xa không cần xác thực trong Vite, công cụ build JavaScript rất phổ biến. Lỗi nằm ở dev server: hai module ảo `__vite-browser-external` và `__vite-optional-peer-dep` không mã hoá đúng dữ liệu đầu ra, nên kẻ tấn công gửi định danh module được chế tạo đặc biệt để chèn và chạy mã.\n\nTheo SecurityWeek, lỗ hổng bị khai thác trước cả khi có mã CVE, và CISA đã thêm nó vào KEV ngày 11/12. Các bản đã vá: 6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7 (và vite-plus 1.5.1). Bài học: dev server chỉ dùng khi lập trình, đừng mở nó ra Internet bằng `--host` trên máy chủ thật, và cập nhật phụ thuộc trong `package.json` thường xuyên.",
-   "source": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/",
+   "title": "Keycloak: mượn đăng nhập ngoài để thành quản trị viên",
+   "body": "Keycloak là máy chủ đăng nhập tập trung: nhiều ứng dụng giao việc xác thực cho nó. Lỗ hổng `CVE-2026-127227` (điểm 9.6) nằm ở luồng `identity brokering`, tức là khi Keycloak nhờ một nhà cung cấp danh tính bên ngoài đăng nhập hộ.\n\nKẻ tấn công đã có một tài khoản đi qua luồng này có thể thao túng người dùng đang hoạt động trong phiên (`session`), rồi đăng nhập thành bất kỳ tài khoản nội bộ nào, kể cả quản trị `realm`, mà không cần mật khẩu hay MFA.\n\nBleepingComputer đưa tin các đội ứng cứu nghi lỗi đã bị khai thác, nhưng Red Hat và dự án Keycloak chưa xác nhận. Mã khai thác đã được công bố trên GitHub.\n\nViệc cần làm: nâng lên bản `26.8.3` trở lên (hoặc bản vá tương ứng của Red Hat), sau đó rà log đăng nhập qua broker và các phiên quản trị lạ.",
+   "source": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
    "questions": [
     {
-     "q": "Lỗ hổng của Vite nằm ở thành phần nào (hai từ tiếng Anh)?",
+     "q": "Lỗ hổng nằm ở luồng nào của Keycloak (hai chữ tiếng Anh)?",
      "answers": [
-      "dev server",
-      "devserver"
+      "identity brokering",
+      "brokering"
      ],
-     "hint": "Máy chủ chạy khi lập trình viên đang code.",
-     "explain": "Lỗi nằm ở Vite dev server, thứ lẽ ra chỉ chạy trên máy lập trình viên nhưng đôi khi bị mở ra Internet."
+     "hint": "Luồng nhờ bên ngoài đăng nhập hộ",
+     "explain": "Ở luồng brokering, Keycloak tin một nhà cung cấp danh tính ngoài và đã để phiên bị thao túng."
     },
     {
-     "q": "Dự án đang dùng Vite nhánh 6.x cần nâng lên bản nào?",
+     "q": "Bản Keycloak upstream nào bắt đầu có bản vá?",
      "answers": [
-      "6.4.6"
+      "26.8.3"
      ],
-     "hint": "Xem danh sách các bản đã vá trong bài.",
-     "explain": "6.4.6 là bản vá cho nhánh 6.x; các nhánh 7 và 8 có bản vá riêng (7.3.8, 8.1.7, 8.2.5, 8.3.7)."
+     "hint": "Ba số cách nhau bằng dấu chấm",
+     "explain": "Upstream vá từ 26.8.3; Red Hat phát hành bản vá riêng ngày 15/12."
+    }
+   ]
+  },
+  {
+   "id": "d20261222-02",
+   "date": "2026-12-22",
+   "topic": "pentest",
+   "title": "CI chạy mã từ pull request chưa ai gộp",
+   "body": "Trong hai ngày 18 và 19/12, tài khoản `massimotest2028` mở 20 `pull request` vào 11 kho mã nguồn mở rồi đóng gần như ngay. Không cái nào được gộp, nhưng mã trong đó vẫn chạy ở 9 kho, trong đó có Gemini CLI và Genesis.\n\nVì sao? Hệ thống CI tự chạy khi có pull request. Ở Gemini CLI, `workflow` đầu chạy không có bí mật, nhưng workflow kiểm thử nối tiếp lại `checkout` mã từ `fork` và chạy nó cùng khoá `GEMINI_API_KEY`. Đoạn mã lạ lấy khoá, mã hoá và đẩy ra thành một `artifact` ai cũng tải được. Chưa xác nhận có bí mật nào bị dùng.\n\nBài học: mã từ fork là mã không tin được. Đừng chạy nó trong job có secret, và đừng để một workflow nối tiếp vô tình trao quyền mà workflow đầu không có. Người kiểm thử nên rà mọi file trong `.github/workflows`.",
+   "source": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+   "questions": [
+    {
+     "q": "Bí mật nào của Gemini CLI bị script lấy (tên biến)?",
+     "answers": [
+      "GEMINI_API_KEY"
+     ],
+     "hint": "Tên biến môi trường viết hoa",
+     "explain": "Job kiểm thử chạy mã từ fork trong khi đang giữ khoá API này."
+    },
+    {
+     "q": "Khoá bị mã hoá rồi đẩy ra dưới dạng gì của CI?",
+     "answers": [
+      "artifact",
+      "artifacts"
+     ],
+     "hint": "Tệp đầu ra mà job tải lên",
+     "explain": "Artifact của job công khai tải được, nên thành đường tuồn dữ liệu."
+    }
+   ]
+  },
+  {
+   "id": "d20261222-03",
+   "date": "2026-12-22",
+   "topic": "soc",
+   "title": "Khoá ứng dụng bị lộ: kẻ tấn công vào Microsoft 365 không cần mật khẩu",
+   "body": "Ivanti cho biết kẻ tấn công đã truy cập cơ sở dữ liệu chứa thông tin xác thực mà khách hàng giao cho dịch vụ ITSM trên đám mây, và đã tạm ngừng dịch vụ này. Trong đó có `client secret` của Microsoft Entra ID.\n\nMicrosoft theo dõi chiến dịch dưới tên `Storm-3429`. Từ 19/12, chúng dùng khoá của các `service principal` (danh tính dành cho ứng dụng, không phải cho người) để gọi `Microsoft Graph`, trinh sát, lục hộp thư và cài cách ở lại lâu dài.\n\nVì sao khó phát hiện: ứng dụng đăng nhập bằng khoá riêng nên không bị hỏi MFA, và nhiều đội chỉ theo dõi đăng nhập của người dùng.\n\nViệc cần làm: thu hồi và cấp lại mọi khoá đã giao cho Ivanti, xem log đăng nhập của service principal từ địa chỉ lạ, và tìm secret hay chứng chỉ mới được thêm vào ứng dụng.",
+   "source": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+   "questions": [
+    {
+     "q": "Danh tính dành cho ứng dụng trong Entra ID bị lạm dụng gọi là gì?",
+     "answers": [
+      "service principal",
+      "service principals"
+     ],
+     "hint": "Hai chữ tiếng Anh, chữ đầu là service",
+     "explain": "Service principal đăng nhập bằng secret hoặc chứng chỉ, cần được giám sát như tài khoản người dùng."
+    },
+    {
+     "q": "Microsoft đặt tên chiến dịch này là gì?",
+     "answers": [
+      "Storm-3429",
+      "3429"
+     ],
+     "hint": "Bắt đầu bằng Storm",
+     "explain": "Microsoft dùng nhãn Storm cho nhóm hoạt động đang theo dõi."
+    }
+   ]
+  },
+  {
+   "id": "d20261222-04",
+   "date": "2026-12-22",
+   "topic": "dfir",
+   "title": "Zero-day iPhone: một file SQLite độc trong lúc sao lưu",
+   "body": "Ngày 21/12, Apple phát hành `iOS 27.3.1` và `iPadOS 27.3.1` để vá `CVE-2026-145459`. Lỗi nằm trong thành phần `MobileBackup`: khi xử lý một cơ sở dữ liệu `SQLite` được chế tạo độc hại, thiết bị có thể chạy mã tuỳ ý.\n\nApple nói lỗi có thể đã bị dùng trong một cuộc tấn công cực kỳ tinh vi nhắm vào một số người cụ thể. Bản vá siết lại những thư mục mà cơ sở dữ liệu SQLite được xử lý khi sao lưu. Người báo lỗi có Bill Marczak của `Citizen Lab`, nhóm chuyên điều tra phần mềm gián điệp.\n\nBài học kỹ thuật: file dữ liệu cũng là đầu vào tấn công. Bộ phân tích đọc một file do người khác kiểm soát thì cần giới hạn nơi được đọc và kiểm tra chặt.\n\nViệc cần làm: ai dùng iPhone, iPad chạy iOS 27 hãy cập nhật lên 27.3.1 ngay.",
+   "source": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+   "questions": [
+    {
+     "q": "Thành phần nào của iOS chứa lỗ hổng?",
+     "answers": [
+      "MobileBackup",
+      "mobile backup"
+     ],
+     "hint": "Liên quan đến sao lưu",
+     "explain": "MobileBackup xử lý cơ sở dữ liệu trong quá trình sao lưu thiết bị."
+    },
+    {
+     "q": "Loại cơ sở dữ liệu nào được chế tạo độc hại để khai thác?",
+     "answers": [
+      "SQLite",
+      "sql lite"
+     ],
+     "hint": "Cơ sở dữ liệu nhỏ gọn nằm trong một file",
+     "explain": "Một file SQLite do kẻ tấn công kiểm soát có thể dẫn tới chạy mã."
     }
    ]
   }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-22T12:35:35+07:00",
+ "updated": "2026-12-22T21:34:54+07:00",
  "items": [
   {
    "id": "39c7c5eb3fa9",
@@ -604,6 +604,29 @@
    "image": "https://www.securityweek.com/wp-content/uploads/2025/11/NPM-code-software-development.jpeg"
   },
   {
+   "id": "b7b11506069f",
+   "cat": "news",
+   "region": "intl",
+   "title": "Keycloak: lỗi vượt xác thực nghiêm trọng, nghi đang bị dùng để chiếm tài khoản",
+   "summary": "CVE-2026-127227 cho phép đăng nhập thành người dùng khác, kể cả quản trị, không cần mật khẩu hay MFA. Red Hat và Keycloak chưa xác nhận bị khai thác; bản upstream 26.8.3 đã vá.",
+   "org": "Keycloak",
+   "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+   "source": "BleepingComputer",
+   "published": "2026-12-21",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "pentest",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 86,
+   "image": "https://www.bleepstatic.com/content/hl-images/2022/10/09/cyber-key.jpg"
+  },
+  {
    "id": "63ac641e1070",
    "cat": "job",
    "region": "vn",
@@ -691,6 +714,29 @@
    "score": 85
   },
   {
+   "id": "faf1780da4d8",
+   "cat": "news",
+   "region": "intl",
+   "title": "Apple vá zero-day trên iPhone nghi đã bị dùng trong tấn công có chủ đích",
+   "summary": "CVE-2026-145459 ở MobileBackup cho phép chạy mã khi xử lý cơ sở dữ liệu SQLite độc hại. Apple đã vá trong iOS và iPadOS 27.3.1.",
+   "org": "Apple",
+   "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+   "source": "The Hacker News",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "dfir",
+    "ios"
+   ],
+   "urgent": false,
+   "score": 84,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
+  },
+  {
    "id": "c0a3318cf772",
    "cat": "job",
    "region": "vn",
@@ -711,6 +757,30 @@
    ],
    "urgent": false,
    "score": 84
+  },
+  {
+   "id": "abccb1d5f0ad",
+   "cat": "news",
+   "region": "intl",
+   "title": "Storm-3429 lạm dụng khoá ứng dụng lộ từ Ivanti để vào Microsoft 365",
+   "summary": "Microsoft cho biết từ 19/12 kẻ tấn công dùng thông tin xác thực của service principal Ivanti trong Entra ID để trinh sát và lục hộp thư. Cần đổi khoá đã chia sẻ với Ivanti.",
+   "org": "Microsoft",
+   "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+   "source": "The Hacker News",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "dfir",
+    "cloud",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 82,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0MEfBnWNIrrsV-37K-tak5zNSqgFcjuZDkrhgMDNXdJOuPWqxh3RlvP9KiJPPzam5OK-jobUdFuISO8OUhQfRqG1oZavkslNFBU34AZrAhOWb2_ooyhRmas9GXGUCqR-QHrESris9iFI7FPEDv3659mwgKtz9IuShC1eoldxh7vL32Yrgno4HUWm45Dgc/s1600/ivanti-hacks.jpg"
   },
   {
    "id": "b38706aeed32",
@@ -777,6 +847,30 @@
    ],
    "urgent": false,
    "score": 80
+  },
+  {
+   "id": "448dec40e642",
+   "cat": "news",
+   "region": "intl",
+   "title": "Pull request chưa được gộp vẫn chạy được mã lạ trong CI của Gemini CLI",
+   "summary": "20 pull request từ một tài khoản đã chạy mã trong các bản build của Gemini CLI, Genesis, tRPC và dự án khác. Chưa xác nhận bí mật nào bị đánh cắp.",
+   "org": null,
+   "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+   "source": "The Hacker News",
+   "published": "2026-12-21",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "red-team",
+    "supply-chain",
+    "ci-cd"
+   ],
+   "urgent": false,
+   "score": 80,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3HWSk1WRQE1S_uaOJyLPYNB6r4zjA6QETxjCbtiS809bG8FyrqjkVFEtKfuB-mvRE3UlvnrQCUvyug6FFUYS0-vJCFWgu2v75cEPL5CE4UUHs_9dzOXyGkDv6j7oyUYdMcY56oV7rUUZcMbX2Tt0gLhSgAt-iLkJPaqVMir1WvPnn6R-_WQtOKeWTDIo/s1600/key.jpg"
   },
   {
    "id": "b1a34b3cd0bf",
@@ -951,6 +1045,26 @@
    ],
    "urgent": false,
    "score": 78
+  },
+  {
+   "id": "c7b689302b5e",
+   "cat": "talent",
+   "region": "intl",
+   "title": "UofTCTF 2027: CTF Jeopardy online, trọng số 50",
+   "summary": "Thi từ 7h ngày 09/01 đến 7h ngày 11/01/2027 (giờ VN), mở cho mọi người, theo danh sách CTFtime.",
+   "org": null,
+   "url": "https://ctftime.org/event/3508/",
+   "source": "CTFtime",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": "2027-01-09",
+   "location": "Online",
+   "level": null,
+   "tags": [
+    "ctf"
+   ],
+   "urgent": false,
+   "score": 75
   },
   {
    "id": "0067645dc198",
@@ -1276,6 +1390,28 @@
    "score": 70
   },
   {
+   "id": "39960ed6310c",
+   "cat": "news",
+   "region": "intl",
+   "title": "Cơ quan thuế Anh từng bị hack qua lỗi WebLogic đã biết mà chưa vá",
+   "summary": "SecurityWeek cho biết vụ xâm nhập HMRC năm 2023 đi qua một lỗ hổng Oracle WebLogic mà cơ quan này biết nhưng không vá; 8,5 triệu người bị ảnh hưởng.",
+   "org": "HMRC",
+   "url": "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
+   "source": "SecurityWeek",
+   "published": "2026-12-21",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 68,
+   "image": "https://www.securityweek.com/wp-content/uploads/2025/06/UK_Cyberwarfare.jpg"
+  },
+  {
    "id": "9fcdb2188011",
    "cat": "news",
    "region": "intl",
@@ -1468,6 +1604,27 @@
    "score": 60
   },
   {
+   "id": "f82017361591",
+   "cat": "news",
+   "region": "intl",
+   "title": "LastPass cảnh báo chiến dịch lừa lấy mật khẩu chủ và mã MFA",
+   "summary": "Tin nhắn giả làm thông báo bảo mật để lấy master password và mã xác thực đa yếu tố của người dùng LastPass.",
+   "org": "LastPass",
+   "url": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
+   "source": "BleepingComputer",
+   "published": "2026-12-21",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "phishing"
+   ],
+   "urgent": false,
+   "score": 58,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/06/23/lastpass.jpg"
+  },
+  {
    "id": "bf908cb8f766",
    "cat": "job",
    "region": "vn",
@@ -1509,6 +1666,26 @@
    ],
    "urgent": false,
    "score": 58
+  },
+  {
+   "id": "4c70f1ce8fba",
+   "cat": "talent",
+   "region": "intl",
+   "title": "New Year CTF 2027: CTF Jeopardy online 24 giờ",
+   "summary": "Bắt đầu 16h ngày 09/01/2027 (giờ VN), mở cho mọi người, trọng số CTFtime 29,68.",
+   "org": null,
+   "url": "https://ctftime.org/event/3549/",
+   "source": "CTFtime",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": "2027-01-09",
+   "location": "Online",
+   "level": null,
+   "tags": [
+    "ctf"
+   ],
+   "urgent": false,
+   "score": 55
   },
   {
    "id": "0ef673737884",
@@ -1741,6 +1918,27 @@
    ],
    "urgent": false,
    "score": 50
+  },
+  {
+   "id": "d4ab6c418a03",
+   "cat": "news",
+   "region": "intl",
+   "title": "Ứng dụng đếm calo Yazio lộ dữ liệu hơn 26 triệu người dùng",
+   "summary": "Sự cố xảy ra ở môi trường phân tích dữ liệu nội bộ, làm lộ thông tin cá nhân của người dùng.",
+   "org": "Yazio",
+   "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+   "source": "BleepingComputer",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach"
+   ],
+   "urgent": false,
+   "score": 45,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/21/YAZIO.jpg"
   },
   {
    "id": "4817596680dc",
