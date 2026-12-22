@@ -51,15 +51,33 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Chạy thử và chụp màn hình
+        id: lan1
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          cores: 4
+          ram-size: 4096M
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
           script: python3 tools/ui_test.py app-release.apk shots ${{ matrix.kich_ban }}
+      - name: Chạy lại một lần nếu lượt đầu hỏng (máy ảo hay tự sập)
+        id: lan2
+        if: steps.lan1.outcome == 'failure'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: python3 tools/ui_test.py app-release.apk shots/lan-2 ${{ matrix.kich_ban }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

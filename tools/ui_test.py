@@ -23,8 +23,19 @@ report = []
 step = 0
 
 
+def gone(why):
+    """Máy ảo tự sập thì nói rõ là máy ảo, đừng đổ cho app."""
+    print("\nMÁY ẢO ĐÃ SẬP, lượt này không tính:", why, flush=True)
+    os._exit(75)
+
+
 def adb(*a, binary=False, timeout=90):
-    r = subprocess.run(["adb", *a], capture_output=True, timeout=timeout)
+    try:
+        r = subprocess.run(["adb", *a], capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        gone("adb không trả lời")
+    if re.search(rb"device offline|no devices|device '[^']*' not found", r.stderr) and "reboot" not in a and a[0] != "root":
+        gone(r.stderr.decode("utf-8", "replace").strip())
     return r.stdout if binary else (r.stdout + r.stderr).decode("utf-8", "replace")
 
 
@@ -56,6 +67,17 @@ def nodes():
         time.sleep(1)
     else:
         return []
+    if "isn't responding" in raw or "keeps stopping" in raw and PKG not in raw:
+        # Hộp thoại của hệ thống trên máy ảo chậm che mất app: bấm Wait cho qua
+        m = re.search(r'text="Wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', raw)
+        if m and not getattr(nodes, "busy", False):
+            nodes.busy = True
+            x1, y1, x2, y2 = map(int, m.groups())
+            sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
+            time.sleep(2)
+            again = nodes()
+            nodes.busy = False
+            return again
     res = []
     for n in ET.fromstring(raw[raw.index("<?xml"):]).iter("node"):
         b = [int(x) for x in re.findall(r"-?\d+", n.get("bounds", "[0,0][0,0]"))]
@@ -306,7 +328,7 @@ def solve_part(n):
             sh("input text saibet; input keyevent KEYCODE_ENTER")
             time.sleep(1.2)
             shot("go-sai")
-            log(find(r"^Chưa đúng \(lần 1\)") is not None, "gõ sai một lần thì tính đúng một lần, và thì thấy dòng báo sai phía trên bàn phím")
+            log(find(r"^Chưa đúng \(lần 1\)") is not None, "gõ sai một lần thì tính đúng một lần, và thấy dòng báo sai phía trên bàn phím")
             sh("input keyevent KEYCODE_MOVE_END; " + "input keyevent KEYCODE_DEL; " * 8)
         sh("input text " + shlex.quote(ans.replace(" ", "%s")))
         sh("input keyevent KEYCODE_ENTER")
