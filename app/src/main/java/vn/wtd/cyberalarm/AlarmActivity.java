@@ -437,6 +437,9 @@ public class AlarmActivity extends Activity {
         return new LinearLayout.LayoutParams(-1, Ui.dp(this, 10));
     }
 
+    private String lastCat;
+    private int lastVariant = -1, lastPalette = -1;
+
     /** Thẻ tin nhỏ kiểu allin: ảnh bài gốc (hoặc nền tranh theo loại tin), chữ trắng đậm ở dưới. */
     private View briefRow(RadarItem it, boolean deadlineFirst) {
         android.widget.FrameLayout card = new android.widget.FrameLayout(this);
@@ -455,12 +458,17 @@ public class AlarmActivity extends Activity {
             card.addView(iv, new android.widget.FrameLayout.LayoutParams(-1, -1));
         } else {
             int side = Ui.dp(this, 44);
-            card.addView(SceneArt.banner(this, it.cat, Ui.seed(it.id),
+            int seed = Scene.vary(it.cat, Ui.seed(it.id), it.cat.equals(lastCat) ? lastVariant : -1, lastPalette);
+            lastCat = it.cat;
+            lastVariant = Scene.variant(it.cat, seed);
+            lastPalette = Scene.palette(it.cat, seed);
+            card.addView(SceneArt.banner(this, it.cat, seed,
                             getResources().getDisplayMetrics().widthPixels - side, Ui.dp(this, 150)),
                     new android.widget.FrameLayout.LayoutParams(-1, -1));
         }
         View scrim = new View(this);
-        scrim.setBackground(Ui.scrimBottom());
+        scrim.setBackground(new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x1A000000, 0x8C000000, 0xD9000000}));
         card.addView(scrim, new android.widget.FrameLayout.LayoutParams(-1, -1));
 
         LinearLayout text = Ui.vbox(this);
@@ -537,7 +545,7 @@ public class AlarmActivity extends Activity {
         View fade = new View(this);
         fade.setBackground(new android.graphics.drawable.GradientDrawable(
                 android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0x0002060F, 0x0002060F, 0xD90B0B10, Ui.BG, Ui.BG}));
+                new int[]{0x000B0B10, 0x000B0B10, 0x000B0B10, 0x000B0B10, 0x8C0B0B10, 0xF00B0B10, Ui.BG, Ui.BG, Ui.BG}));
         page.addView(fade, new android.widget.FrameLayout.LayoutParams(-1, -1));
         android.widget.FrameLayout scroller = Ui.page(this, box, null);
         scroller.setBackground(null);
@@ -545,8 +553,8 @@ public class AlarmActivity extends Activity {
 
         int screen = getResources().getDisplayMetrics().heightPixels;
         box.addView(Ui.headline(this, "Chào buổi sáng.", 36), Ui.lp(-1, -2, Math.round(screen * 0.38f)));
-        box.addView(Ui.text(this, "Tỉnh sau " + StatsStore.formatDur(secs) + ". Đúng ngay lần đầu " + firstTry
-                + " trên " + questionsDone + " câu.", 16, Ui.MUTED, 400), Ui.lp(-1, -2, Ui.dp(this, 6)));
+        box.addView(Ui.onPhoto(this, "Tỉnh sau " + StatsStore.formatDur(secs) + ". Đúng ngay lần đầu " + firstTry
+                + " trên " + questionsDone + " câu.", 16, 0xD9FFFFFF, 500), Ui.lp(-1, -2, Ui.dp(this, 6)));
         morningBrief(box);
         box.addView(Ui.text(this, "Ôn lại sáng nay", 22, Ui.TEXT, 800), Ui.lp(-1, -2, Ui.dp(this, 40)));
 

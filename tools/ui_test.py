@@ -234,6 +234,14 @@ if mode == "feed":
         log(find(r"^Đang bỏ qua lần reo 06:30") is not None and first != second, f"bỏ qua một lần: {first!r} thành {second!r}")
         tap_text(r"^Reo lại$")
         log(find(r"^Đang bỏ qua") is None, "đổi ý thì đặt lại được")
+    # Tranh cho widget: launcher đọc qua content provider, thử đọc y như vậy
+    for kind in ("job", "news", "lesson"):
+        jpg = adb("exec-out", "content", "read", "--uri", f"content://{PKG}.images/scene/{kind}/2a", binary=True)
+        with open(os.path.join(out, f"widget-{kind}.jpg"), "wb") as f:
+            f.write(jpg)
+        log(jpg[:3] == b"\xff\xd8\xff" and len(jpg) > 15000, f"widget lấy được tranh {kind} ({len(jpg) // 1024} KB)")
+    bad = adb("exec-out", "content", "read", "--uri", f"content://{PKG}.images/scene/../radar_feed.json", binary=True)
+    log(b'"items"' not in bad, "provider ảnh không cho đọc file khác")
     finish()
 
 # ---------- Kịch bản cứu hộ: giết app, khởi động lại máy ----------
