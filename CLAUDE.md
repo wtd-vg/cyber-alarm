@@ -32,7 +32,7 @@ Những gì người dùng đã chốt:
   - `data.yml` kiểm tra rồi chỉ nhận `radar/feed.json` và `questions/lessons.json` vào `main` (`tools/merge_data.py`, trộn theo id).
   - Lịch `radar-quet-viec-lam` trên máy người dùng (7:30 và 20:30) thêm tin việc làm từ ITviec, TopCV.
 - **v1.0.11**: tranh phong cảnh, phông Be Vietnam Pro, màn bình minh sau khi tắt chuông. 28 bước thử trên máy ảo đều qua. Chưa thử trên điện thoại thật; widget mới chỉ kiểm được phần lấy tranh.
-- Kho bài cài sẵn: 52 bài.
+- Kho bài cài sẵn: 102 bài (50 bài cuối do Claude Duet soạn, đã soát lại).
 
 ## Trước khi ra bản mới: thử trên máy ảo
 

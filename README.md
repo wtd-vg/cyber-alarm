@@ -8,7 +8,7 @@ Báo thức Android cho dân an ninh mạng, kèm Radar tin tức và việc là
 
 - Bài đọc từng đoạn: đoạn đang đọc sáng rõ, đoạn khác mờ đi, chạm để đọc tiếp. Đọc hết mới hiện câu hỏi. Gõ đúng câu nào thì chữ đáp án trong bài được tô nền xanh.
 
-- 52 bài có sẵn trong app (web, mạng, pentest, SOC, DFIR, CTF, mật mã, reverse, malware, Linux, cloud), dùng được cả khi mất mạng.
+- 102 bài có sẵn trong app (web, mạng, pentest, SOC, DFIR, CTF, mật mã, reverse, malware, Linux, cloud), dùng được cả khi mất mạng.
 - Mỗi tối có thêm 3–5 bài mới soạn từ tin an ninh mạng trong ngày (`questions/lessons.json`). App tự tải về, nên tin hôm nay thành bài báo thức sáng mai.
 - Gõ sai nhiều thì hiện gợi ý, sau đó lộ dần chữ đầu của đáp án. Bài phải gõ sai sẽ được ôn lại vào các buổi sau.
 - Xoay máy, tắt màn hình, app bị hệ thống tắt hay cả khởi động lại máy cũng không làm mất lần reo đang dở.

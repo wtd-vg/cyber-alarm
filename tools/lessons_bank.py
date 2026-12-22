@@ -650,4 +650,455 @@ LESSONS = [
        "HMAC cho người nhận biết hai điều cùng lúc: dữ liệu chưa bị sửa, và người gửi có khoá."),
       ("Kiểu tấn công nối thêm dữ liệu mà không cần biết khoá gọi là gì?", ["length extension", "length extension attack"],
        "SHA-256 và MD5 dính lỗi này khi dùng kiểu nối khoá vào trước. SHA-3 và HMAC thì không.")]),
+
+    # 50 bài SOC, DFIR, pentest, malware: Claude Duet soạn, đã soát lại ngày 22/12/2026
+    ("soc", "Golden Ticket: vé giả ký bằng khoá thật",
+     "Trong Active Directory, mọi vé TGT đều được bảo vệ bằng khoá của một tài khoản đặc biệt tên là `krbtgt`. Ai lấy được hash của krbtgt, thường là sau khi đã chiếm một domain controller, có thể tự in vé TGT cho bất kỳ ai, với bất kỳ quyền nào. Kỹ thuật này gọi là Golden Ticket, mã ATT&CK T1558.001.\n\n"
+     "Vé giả hay lộ ở chi tiết nhỏ: thời hạn vé khác hẳn chính sách của miền, kiểu mã hoá RC4 trong một miền vốn chỉ dùng AES, hoặc có yêu cầu vé dịch vụ mà không thấy yêu cầu TGT nào đi trước.\n\n"
+     "Cách thu hồi là đổi mật khẩu krbtgt hai lần. Tài khoản này nhớ hai mật khẩu gần nhất, nên đổi một lần thì mật khẩu cũ vẫn còn dùng được. Microsoft khuyên chờ ít nhất 10 giờ giữa hai lần đổi, bằng thời hạn vé mặc định.",
+     [("Hash của tài khoản nào cho phép tự in Golden Ticket?", ["krbtgt"],
+       "krbtgt là tài khoản mà KDC dùng để bảo vệ mọi TGT. Lộ hash của nó tức là lộ chìa khoá của cả miền."),
+      ("Phải đổi mật khẩu krbtgt mấy lần để vô hiệu vé giả?", ["hai lần", "hai", "2", "2 lần"],
+       "Lịch sử mật khẩu của krbtgt giữ 2 bản gần nhất. Đổi lần thứ hai mới đẩy được mật khẩu bị lộ ra khỏi lịch sử.")]),
+
+    ("soc", "DCSync: giả làm domain controller để xin mật khẩu",
+     "Các domain controller đồng bộ dữ liệu với nhau qua giao thức Directory Replication Service Remote Protocol, viết tắt MS-DRSR (giao diện RPC của nó hay được gọi là DRSUAPI). Dữ liệu đồng bộ gồm cả hash mật khẩu.\n\n"
+     "DCSync, mã ATT&CK T1003.006, lợi dụng đúng điều đó: từ một máy bình thường, kẻ tấn công gọi API sao chép như thể mình là một domain controller, rồi xin hash của bất kỳ tài khoản nào, kể cả krbtgt. Công cụ quen thuộc nhất cho việc này là Mimikatz. Muốn làm được phải có quyền sao chép như Replicating Directory Changes, mặc định thuộc Administrators, Domain Admins, Enterprise Admins và tài khoản máy của domain controller.\n\n"
+     "Dấu hiệu cần săn: một yêu cầu sao chép thư mục xuất phát từ máy không phải domain controller. Đồng thời rà danh sách ai đang có quyền sao chép.",
+     [("Giao thức sao chép giữa các domain controller viết tắt là gì?", ["MS-DRSR", "DRSR", "DRSUAPI"],
+       "MS-DRSR là giao thức sao chép chính thức. Yêu cầu sao chép đến từ máy trạm thay vì domain controller là cảnh báo đỏ."),
+      ("Công cụ nào nổi tiếng nhất với kỹ thuật DCSync?", ["Mimikatz"],
+       "Mimikatz có lệnh lsadump::dcsync. ATT&CK ghi nhận kỹ thuật này thường được chạy từ máy không phải domain controller bằng Mimikatz hoặc công cụ tương tự.")]),
+
+    ("soc", "Defender đã thấy mã độc, nhưng đã xử lý chưa?",
+     "Microsoft Defender Antivirus ghi các sự kiện phát hiện vào log riêng của nó. Hai mã SOC cần thuộc: Event ID 1116 nghĩa là đã phát hiện mã độc hoặc phần mềm không mong muốn, Event ID 1117 nghĩa là Defender đã thực hiện hành động để bảo vệ máy.\n\n"
+     "Cả hai đều có các trường như tên mối đe doạ, mức độ, đường dẫn file, người dùng và tiến trình liên quan. Riêng 1117 có thêm trường Action, cho biết Defender đã làm gì.\n\n"
+     "Đừng thấy 1117 là yên tâm. Nếu chính sách đặt hành động mặc định là không làm gì, Defender vẫn sinh 1116, rồi một 1117 với Action là Allow, nghĩa là đã phát hiện nhưng không xử lý. Một 1116 không có 1117 đi kèm cũng đáng mở ra xem.",
+     [("Event ID nào của Defender báo vừa phát hiện mã độc?", ["1116"],
+       "1116 là MALWAREPROTECTION_STATE_MALWARE_DETECTED. Nó chỉ nói đã thấy, chưa nói đã xử lý."),
+      ("Event ID nào của Defender báo đã thực hiện hành động bảo vệ?", ["1117"],
+       "1117 là MALWAREPROTECTION_STATE_MALWARE_ACTION_TAKEN. Hãy đọc trường Action: Allow nghĩa là mối đe doạ vẫn còn đó.")]),
+
+    ("soc", "Ai vừa được thêm vào nhóm quản trị?",
+     "Sau khi chiếm được một tài khoản, kẻ tấn công thường tự đưa mình vào một nhóm có quyền cao để dùng lâu dài. Windows ghi việc này trong log Security, và mã sự kiện phụ thuộc vào loại nhóm.\n\n"
+     "Thêm thành viên vào nhóm security kiểu local, ví dụ nhóm Administrators trên một máy, sinh Event ID 4732. Với nhóm kiểu global của miền là 4728, còn nhóm kiểu universal là 4756. Hai loại sau chỉ có ở nhóm của miền. Các sự kiện này chỉ ghi khi thao tác thành công.\n\n"
+     "Cách dùng thực tế: lập danh sách các nhóm nhạy cảm, rồi cảnh báo mỗi khi có 4728, 4732 hay 4756 nhắm vào chúng. Ghép với sự kiện tạo tài khoản ngay trước đó là ra một chuỗi rất đáng ngờ.",
+     [("Thêm người vào nhóm local như Administrators sinh Event ID nào?", ["4732"],
+       "4732 là 'A member was added to a security-enabled local group'. Nó ghi cả tài khoản thực hiện lẫn thành viên được thêm."),
+      ("Thêm người vào nhóm security kiểu global của miền sinh Event ID nào?", ["4728"],
+       "4728 giống 4732 nhưng cho nhóm global, còn 4756 cho nhóm universal. Nên đặt cảnh báo cho cả ba.")]),
+
+    ("soc", "Luật hộp thư: cửa sau của lừa đảo email doanh nghiệp",
+     "Khi chiếm được hộp thư Microsoft 365 của ai đó, kẻ tấn công hay tạo một luật hộp thư để chuyển tiếp thư ra ngoài, hoặc tự động dời thư sang một thư mục ít ai mở. Nạn nhân không thấy thư trả lời của đối tác, còn kẻ tấn công thì đọc được hết.\n\n"
+     "Nhật ký kiểm toán ghi lại ba thao tác: `New-InboxRule` là tạo luật mới, `Set-InboxRule` là sửa luật, `Remove-InboxRule` là xoá luật. Để tìm ai đã làm, dùng lệnh `Search-UnifiedAuditLog` lọc theo ba thao tác này trong khoảng thời gian nghi vấn.\n\n"
+     "Để xem luật đang tồn tại, `Get-InboxRule` liệt kê từng luật kèm hành động chuyển, xoá hay chuyển tiếp. Một luật tên vô nghĩa, chuyển thư có chữ 'invoice' vào thư mục lạ, là dấu hiệu kinh điển.",
+     [("Thao tác nào trong nhật ký kiểm toán ghi việc tạo luật hộp thư mới?", ["New-InboxRule"],
+       "New-InboxRule ngay sau một lần đăng nhập lạ là tổ hợp đáng xem ngay. Set-InboxRule thì cho biết luật cũ bị sửa."),
+      ("Lệnh PowerShell nào tìm kiếm trong nhật ký kiểm toán hợp nhất?", ["Search-UnifiedAuditLog"],
+       "Search-UnifiedAuditLog lọc được theo người dùng, khoảng ngày và tên thao tác, nên trả lời nhanh câu hỏi ai đã tạo luật.")]),
+
+    ("soc", "MFA fatigue: dội thông báo cho tới khi người dùng bấm đồng ý",
+     "Mật khẩu đã lộ nhưng còn vướng MFA? Kẻ tấn công cứ đăng nhập liên tục, khiến điện thoại nạn nhân nhận hết thông báo này tới thông báo khác. Chỉ cần một lần người dùng bấm đồng ý cho xong chuyện là cửa mở. ATT&CK gọi kỹ thuật này là Multi-Factor Authentication Request Generation, mã T1621.\n\n"
+     "Cách chặn tốt nhất là bỏ kiểu bấm một nút. Với number matching, màn hình đăng nhập hiện một con số và người dùng phải gõ đúng số đó vào ứng dụng xác thực. Ai không tự đăng nhập thì không có số để gõ. Microsoft Authenticator đã bật number matching cho mọi thông báo đẩy.\n\n"
+     "Phía SOC nên cảnh báo khi một tài khoản nhận nhiều yêu cầu MFA bị từ chối trong thời gian ngắn, và dạy người dùng báo lại mọi thông báo mà họ không tự gây ra.",
+     [("Mã ATT&CK của kỹ thuật dội yêu cầu MFA là gì?", ["T1621"],
+       "T1621 nằm trong tactic Credential Access. Nhiều yêu cầu MFA bị từ chối liên tiếp rồi một lần chấp nhận là mẫu cần săn."),
+      ("Cơ chế bắt người dùng gõ số hiện trên màn hình đăng nhập gọi là gì?", ["number matching", "khớp số"],
+       "Number matching buộc người duyệt phải nhìn thấy màn hình đăng nhập, nên dội thông báo không còn tác dụng.")]),
+
+    ("soc", "Kim tự tháp nỗi đau: chặn cái gì thì kẻ tấn công đau nhất",
+     "Năm 2013, David Bianco đưa ra Pyramid of Pain để xếp các loại dấu hiệu theo mức độ khó chịu cho kẻ tấn công khi bị bạn phát hiện. Từ dưới lên: giá trị hash, địa chỉ IP, tên miền, dấu vết trên mạng và trên máy, công cụ, và trên đỉnh là TTPs.\n\n"
+     "Ở đáy, hash rất dễ đổi: sửa một byte là có hash mới, nên chặn hash chỉ làm kẻ tấn công mất vài giây. Đổi IP hay tên miền cũng không tốn bao nhiêu. Càng lên cao càng khó: phải tìm công cụ mới, rồi phải học cách làm mới.\n\n"
+     "TTPs (tactics, techniques, procedures) là thói quen hành vi. Bắt được hành vi, ví dụ cách kẻ tấn công lấy mật khẩu từ bộ nhớ, thì đổi file hay đổi máy chủ cũng không thoát. Đó là lý do luật phát hiện theo hành vi đáng đầu tư hơn danh sách IOC.",
+     [("Bậc dưới cùng, dễ đổi nhất của kim tự tháp là gì?", ["hash", "hash values", "giá trị hash", "hash value"],
+       "Hash đổi chỉ bằng một byte. Vẫn nên dùng hash để chặn nhanh, nhưng đừng coi đó là phòng thủ lâu dài."),
+      ("Đỉnh kim tự tháp, khó đổi nhất, là gì?", ["TTPs", "TTP"],
+       "Ép kẻ tấn công học hành vi mới là điều tốn thời gian nhất với họ, nên phát hiện theo TTPs bền nhất.")]),
+
+    ("soc", "Cyber Kill Chain: bảy bước của một cuộc xâm nhập",
+     "Cyber Kill Chain do các nhà nghiên cứu của Lockheed Martin là Hutchins, Cloppert và Amin mô tả. Nó chia một cuộc xâm nhập thành bảy giai đoạn: Reconnaissance (do thám), Weaponization (chế vũ khí), Delivery (phát tán), Exploitation (khai thác), Installation (cài đặt), Command and Control (điều khiển) và Actions on Objectives (hành động theo mục tiêu).\n\n"
+     "Weaponization là lúc kẻ tấn công ghép mã khai thác với cửa hậu thành một gói có thể gửi đi, ví dụ một file tài liệu độc. Bước này diễn ra phía họ nên bạn không thấy, nhưng dấu vết của nó lại nằm trong file bạn nhận được.\n\n"
+     "Ý chính của mô hình: kẻ tấn công phải đi trọn chuỗi, còn người phòng thủ chỉ cần cắt đứt một mắt xích. Chặn ở giai đoạn càng sớm thì thiệt hại càng ít.",
+     [("Cyber Kill Chain có bao nhiêu giai đoạn?", ["bảy", "7"],
+       "Bảy giai đoạn từ do thám tới hành động theo mục tiêu. ATT&CK chi tiết hơn nhiều, nhưng Kill Chain vẫn hữu ích để nói chuyện với lãnh đạo."),
+      ("Giai đoạn ghép mã khai thác với cửa hậu thành gói gửi đi gọi là gì?", ["Weaponization", "chế vũ khí"],
+       "Weaponization nằm giữa Reconnaissance và Delivery. Phân tích file độc giúp suy ngược ra công cụ kẻ tấn công đã dùng ở bước này.")]),
+
+    ("soc", "TLP 2.0: nhãn màu cho tin tình báo được phép đi xa tới đâu",
+     "Khi chia sẻ thông tin về mối đe doạ, người gửi gắn nhãn Traffic Light Protocol (TLP) để người nhận biết được kể lại cho ai. FIRST công bố TLP 2.0 vào tháng 8 năm 2022.\n\n"
+     "Các nhãn: TLP:RED chỉ cho đúng những người nhận. TLP:AMBER cho chia sẻ trong tổ chức và khách hàng của mình khi cần biết. TLP:AMBER+STRICT, nhãn mới của bản 2.0, chỉ cho chia sẻ trong nội bộ tổ chức nhận. TLP:GREEN cho lan trong cộng đồng nhưng không đăng công khai. TLP:CLEAR thì không giới hạn.\n\n"
+     "TLP:CLEAR thay cho TLP:WHITE của bản cũ. Nếu bạn còn thấy WHITE trong báo cáo, đó là tài liệu theo chuẩn trước 2.0.",
+     [("Nhãn nào trong TLP 2.0 thay cho TLP:WHITE?", ["TLP:CLEAR", "CLEAR"],
+       "CLEAR nghĩa là phát tán không giới hạn, chỉ còn tuân theo bản quyền thông thường."),
+      ("Nhãn nào chỉ cho chia sẻ trong nội bộ tổ chức nhận?", ["TLP:AMBER+STRICT", "AMBER+STRICT"],
+       "AMBER+STRICT chặt hơn AMBER thường, vốn còn cho chia sẻ với khách hàng của tổ chức.")]),
+
+    ("soc", "STIX và TAXII: ngôn ngữ và đường ống của tình báo mối đe doạ",
+     "Khi các tổ chức trao đổi tin tình báo mối đe doạ, họ cần một cách viết chung để máy đọc được, và một cách chuyển chung. OASIS chuẩn hoá cả hai.\n\n"
+     "STIX (Structured Threat Information Expression) là ngôn ngữ và định dạng tuần tự hoá để mô tả tình báo: chỉ báo, nhóm tấn công, mã độc, chiến dịch và quan hệ giữa chúng. TAXII (Trusted Automated Exchange of Intelligence Information) là giao thức tầng ứng dụng để chuyển dữ liệu đó, chạy trên HTTPS.\n\n"
+     "Nhớ gọn: STIX là nội dung, TAXII là đường vận chuyển. Một nền tảng tình báo nhận gói STIX qua TAXII từ nhà cung cấp, rồi đẩy chỉ báo sang SIEM để đối chiếu với log của bạn.",
+     [("Ngôn ngữ chuẩn để mô tả tin tình báo mối đe doạ viết tắt là gì?", ["STIX"],
+       "STIX mô tả cả đối tượng lẫn quan hệ, ví dụ mã độc nào được nhóm nào dùng trong chiến dịch nào."),
+      ("Giao thức chuyển dữ liệu tình báo chạy trên HTTPS viết tắt là gì?", ["TAXII"],
+       "TAXII là giao thức tầng ứng dụng. Dữ liệu chở trên TAXII thường là STIX.")]),
+
+    ("soc", "Giải phẫu một luật Suricata",
+     "Suricata là hệ thống phát hiện xâm nhập mạng. Mỗi luật gồm ba phần: action quyết định làm gì khi khớp, ví dụ `alert`; header nêu giao thức, địa chỉ, cổng và chiều đi; còn options nằm trong ngoặc đơn, chứa chi tiết của luật.\n\n"
+     "Ví dụ phần header `http $HOME_NET any -> $EXTERNAL_NET any` nghĩa là lưu lượng HTTP đi từ mạng nội bộ ra ngoài. Trong phần options, `msg` là dòng mô tả hiện trong cảnh báo, `content` là chuỗi cần tìm trong dữ liệu, `sid` là số định danh riêng của luật, lớn hơn 0, còn `rev` là phiên bản của luật.\n\n"
+     "Mỗi lần sửa luật thì tăng `rev`, giữ nguyên `sid`. Nhờ vậy cảnh báo cũ và mới vẫn gom được về cùng một luật khi thống kê.",
+     [("Từ khoá nào cho mỗi luật một số định danh riêng?", ["sid"],
+       "sid phải là số lớn hơn 0 và không trùng. Nó là khoá để tra luật từ một cảnh báo."),
+      ("Từ khoá nào thể hiện phiên bản của luật, tăng lên mỗi lần sửa?", ["rev"],
+       "rev đi cùng sid: sid nói luật nào, rev nói bản sửa thứ mấy.")]),
+
+    ("soc", "Splunk: mấy trường mặc định cần thuộc",
+     "Mỗi sự kiện đưa vào Splunk đều được gắn sẵn một số trường mặc định, và hầu hết truy vấn bắt đầu bằng chúng. `index` là tên kho chứa sự kiện, nếu không chỉ định thì vào `main`. `host` là máy hoặc thiết bị sinh ra sự kiện. `source` là file hoặc luồng dữ liệu gốc, ví dụ đường dẫn một file log.\n\n"
+     "`sourcetype` cho biết định dạng dữ liệu, ví dụ `access_combined` cho log web. Splunk dựa vào nó để tách sự kiện và trích trường, nên khai sai sourcetype là truy vấn sau này ra kết quả lệch.\n\n"
+     "Còn `_time` chứa thời điểm của sự kiện dưới dạng UNIX time, và là trục của mọi dòng thời gian. Khi điều tra, thu hẹp theo index, sourcetype và khoảng thời gian trước tiên vừa nhanh vừa đỡ bỏ sót.",
+     [("Trường mặc định nào chứa thời điểm sự kiện?", ["_time"],
+       "_time lưu dưới dạng UNIX time. Giờ hiển thị trên giao diện là đã đổi sang múi giờ của người xem."),
+      ("Trường mặc định nào cho biết định dạng của dữ liệu đầu vào?", ["sourcetype"],
+       "sourcetype quyết định cách Splunk tách và hiểu sự kiện, nên nó gần như luôn có mặt trong truy vấn tốt.")]),
+
+    ("soc", "Zeek: mỗi kết nối một dòng",
+     "Zeek là công cụ giám sát mạng, nó không chặn gì mà ghi lại lưu lượng thành nhiều file log theo giao thức. File quan trọng nhất là `conn.log`: mỗi dòng là một kết nối TCP hoặc UDP, cho biết ai nói chuyện với ai, lúc nào, bao lâu, qua giao thức gì.\n\n"
+     "Mỗi kết nối được Zeek gán một mã định danh duy nhất tên là `uid`. Các log khác về cùng kết nối đó, như log HTTP hay DNS, cũng mang uid này. Thấy một kết nối lạ trong conn.log, lấy uid của nó tìm sang các log khác là ra toàn bộ câu chuyện.\n\n"
+     "Conn.log rất hợp để săn beaconing: lọc các kết nối tới cùng một đích với khoảng cách gần đều nhau, kích thước gần giống nhau, kéo dài nhiều giờ.",
+     [("File log nào của Zeek ghi mỗi kết nối TCP và UDP?", ["conn.log", "conn"],
+       "conn.log là bản tóm tắt tầng 3 và tầng 4 của mọi kết nối, nơi bắt đầu của hầu hết cuộc điều tra mạng bằng Zeek."),
+      ("Trường nào là mã định danh dùng để nối một kết nối với các log khác?", ["uid"],
+       "uid do Zeek gán cho từng kết nối. Cùng uid trong nhiều log nghĩa là cùng một kết nối.")]),
+
+    ("dfir", "Registry nằm ở đâu trên ổ đĩa",
+     "Registry trông như một cây duy nhất, nhưng trên ổ đĩa nó được chia thành nhiều file gọi là hive. Phần lớn hive của hệ thống nằm trong `%SystemRoot%\\System32\\Config`: file `SAM` chứa tài khoản cục bộ, `SECURITY` chứa chính sách bảo mật, `SOFTWARE` chứa phần mềm đã cài, `SYSTEM` chứa cấu hình hệ thống và dịch vụ.\n\n"
+     "Mỗi người dùng có hive riêng là `NTUSER.DAT` trong thư mục hồ sơ của họ. Khi người đó đăng nhập, hive được nạp vào dưới HKEY_USERS và hiện ra thành HKEY_CURRENT_USER.\n\n"
+     "Với điều tra số, đừng chỉ chép file chính. Các file đi kèm như `.LOG` chứa thay đổi chưa kịp ghi vào hive. Thiếu chúng, bạn có thể bỏ lỡ đúng những thao tác cuối cùng trước khi máy bị thu giữ.",
+     [("Hive registry riêng của từng người dùng là file nào?", ["NTUSER.DAT", "ntuser"],
+       "NTUSER.DAT chứa dấu vết hoạt động của người dùng như UserAssist, danh sách file mở gần đây và một phần ShellBags."),
+      ("Hive nào chứa tài khoản người dùng cục bộ?", ["SAM"],
+       "SAM lưu tài khoản cục bộ và hash mật khẩu của chúng, nên nó luôn nằm trong danh sách file cần thu.")]),
+
+    ("dfir", "ShimCache và AmCache: chương trình này đã từng có mặt",
+     "ShimCache, tên kỹ thuật là AppCompatCache, nằm trong hive SYSTEM tại khoá `Session Manager\\AppCompatCache`. Windows ghi vào đó thông tin các file thực thi để phục vụ tương thích ứng dụng. Cẩn thận: có mặt trong ShimCache chưa chắc là đã chạy, vì file chỉ cần tồn tại trên máy cũng có thể được ghi.\n\n"
+     "AmCache là một file hive riêng, `C:\\Windows\\AppCompat\\Programs\\Amcache.hve`. Nó lưu đường dẫn và hash SHA-1 của file thực thi và DLL. Có SHA-1 nghĩa là bạn tra được file đó trên VirusTotal ngay cả khi kẻ tấn công đã xoá nó.\n\n"
+     "Cả hai nguồn đều nên được kiểm chéo với Prefetch và log sự kiện trước khi kết luận một chương trình đã chạy lúc nào.",
+     [("AppCompatCache (ShimCache) nằm trong hive nào?", ["SYSTEM"],
+       "Khoá nằm dưới HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager. Nó cho biết file từng có mặt, không tự chứng minh việc thực thi."),
+      ("AmCache lưu hash loại gì của file thực thi?", ["SHA-1", "SHA1"],
+       "SHA-1 trong Amcache.hve giúp tra file đã bị xoá. Kết hợp với đường dẫn, bạn biết công cụ nào từng nằm ở đâu.")]),
+
+    ("dfir", "UserAssist: Explorer đếm số lần bạn mở chương trình",
+     "Windows Explorer ghi lại các chương trình người dùng mở qua giao diện vào khoá `HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist`, tức nằm trong NTUSER.DAT của từng người.\n\n"
+     "Điểm lạ là tên các mục không ở dạng đọc được: chúng được mã hoá bằng ROT13, tức dịch mỗi chữ cái đi 13 vị trí. Ví dụ `pzq.rkr` giải ra là `cmd.exe`. Đây chỉ là làm rối, không phải bảo mật, công cụ nào cũng giải được.\n\n"
+     "Dữ liệu của mỗi mục gồm số lần chạy và thời điểm chạy gần nhất. Vì gắn với từng hồ sơ người dùng, UserAssist trả lời được câu hỏi mà Prefetch không trả lời: chính người nào đã mở chương trình đó.",
+     [("Tên các mục trong UserAssist được làm rối bằng cách nào?", ["ROT13", "rot 13"],
+       "ROT13 dịch mỗi chữ cái đi 13 vị trí, làm hai lần là về như cũ. CyberChef giải được trong một bước."),
+      ("Ngoài thời điểm chạy gần nhất, UserAssist còn lưu gì?", ["số lần chạy", "run count", "số lần"],
+       "Số lần chạy cho biết công cụ được dùng một lần hay thường xuyên, hữu ích khi dựng lại hành vi của người dùng.")]),
+
+    ("dfir", "ShellBags: thư mục đã xoá vẫn để lại dấu",
+     "Khi bạn mở một thư mục trong Explorer, Windows nhớ cách hiển thị của nó: kiểu xem, kích thước biểu tượng, vị trí cửa sổ. Những thiết lập này gọi là ShellBags, lưu trong registry của từng người dùng.\n\n"
+     "Từ Windows 7 trở đi, ShellBags nằm ở hai hive: NTUSER.DAT (khoá `Software\\Microsoft\\Windows\\Shell\\BagMRU` và `Bags`) và `UsrClass.dat` trong `AppData\\Local\\Microsoft\\Windows` của người dùng. Đường dẫn này không đổi trên Windows 8, 10 và 11.\n\n"
+     "Giá trị điều tra lớn nhất: ShellBags có thể còn ghi một thư mục đã bị xoá, hoặc nằm trên USB hay ổ mạng đã rút. Nếu người dùng nói chưa từng mở thư mục `Luong_2024` trên ổ USB, ShellBags có thể nói khác. Dù vậy, công cụ dọn dẹp có thể xoá chúng.",
+     [("Thiết lập hiển thị thư mục lưu trong registry gọi là gì?", ["ShellBags", "ShellBag"],
+       "ShellBags chứng minh người dùng đã duyệt tới một thư mục, kể cả thư mục trên thiết bị đã rút."),
+      ("Ngoài NTUSER.DAT, hive nào của người dùng chứa ShellBags?", ["UsrClass.dat", "UsrClass"],
+       "UsrClass.dat nằm trong AppData\\Local\\Microsoft\\Windows. Thu hồ sơ người dùng mà quên file này là thiếu một nửa ShellBags.")]),
+
+    ("dfir", "Jump Lists: danh sách gần đây của từng ứng dụng",
+     "Bấm chuột phải vào một ứng dụng trên thanh tác vụ, bạn thấy danh sách file mở gần đây của nó. Đó là Jump Lists, và chúng nằm trong thư mục `AppData\\Roaming\\Microsoft\\Windows\\Recent\\AutomaticDestinations` của người dùng, mỗi ứng dụng một file đuôi `.automaticDestinations-ms`.\n\n"
+     "Mỗi file là một OLE Compound File chứa nhiều luồng. Các luồng đánh số theo hệ hex có cấu trúc giống file shortcut LNK, nên đọc được bằng công cụ phân tích LNK. Luồng `DestList` đóng vai danh sách gần đây, cho biết mục nào được mở gần nhất.\n\n"
+     "Thư mục bên cạnh, `CustomDestinations`, chứa các file `.customDestinations-ms` do ứng dụng tự quản. Công cụ như JLECmd của Eric Zimmerman đọc được cả hai loại.",
+     [("File Jump List tự động có đuôi là gì?", [".automaticDestinations-ms", "automaticDestinations-ms"],
+       "Mỗi ứng dụng có một file riêng, tên file là mã định danh của ứng dụng đó."),
+      ("Luồng nào trong Jump List đóng vai danh sách mục mở gần đây?", ["DestList"],
+       "DestList cho thứ tự và thời điểm truy cập, còn các luồng đánh số chứa dữ liệu kiểu LNK của từng mục.")]),
+
+    ("dfir", "USN Journal: NTFS ghi sổ mọi thay đổi",
+     "Trên mỗi ổ NTFS, hệ thống có thể giữ một change journal gọi là USN Journal (update sequence number). Mỗi khi file hoặc thư mục được tạo, xoá, đổi tên hay sửa, NTFS nối thêm một bản ghi vào cuối journal, ghi loại thay đổi và đối tượng bị đổi.\n\n"
+     "Với điều tra, đây là cách tìm dấu của file đã bị xoá: file mất rồi, nhưng bản ghi tạo, đổi tên và xoá nó có thể vẫn còn trong journal. Kẻ tấn công đổi tên công cụ cho giống file hệ thống cũng để lại bản ghi đổi tên.\n\n"
+     "Trên máy đang chạy, Windows có sẵn lệnh `fsutil usn`. `fsutil usn queryjournal c:` cho biết thông tin và dung lượng journal, còn `fsutil usn readjournal` đọc các bản ghi. Journal có dung lượng giới hạn nên bản ghi cũ bị đè dần, cần thu sớm.",
+     [("Lệnh fsutil usn nào đọc các bản ghi trong journal?", ["readjournal", "fsutil usn readjournal"],
+       "readjournal liệt kê bản ghi USN. Trong ảnh đĩa thì dùng công cụ như MFTECmd để đọc journal."),
+      ("Lệnh fsutil usn nào xem thông tin và dung lượng của journal?", ["queryjournal", "fsutil usn queryjournal"],
+       "queryjournal cho biết journal đang chiếm bao nhiêu và còn giữ tới đâu, giúp đoán khoảng thời gian còn dấu vết.")]),
+
+    ("dfir", "Thùng rác Windows: file $I kể lại chuyện đã xoá",
+     "Khi xoá một file vào thùng rác trên Windows Vista trở về sau, nó không biến mất mà được chuyển vào thư mục `$Recycle.Bin` ở gốc ổ đĩa. Mỗi người dùng có một thư mục con đặt tên theo SID của họ, nên biết ngay ai đã xoá.\n\n"
+     "Mỗi file bị xoá sinh ra một cặp. File bắt đầu bằng `$R` là chính nội dung file, chỉ bị đổi tên. File bắt đầu bằng `$I` là siêu dữ liệu: đường dẫn và tên gốc, kích thước, và thời điểm xoá.\n\n"
+     "Ngay cả khi người dùng đã dọn thùng rác, phân tích ổ đĩa vẫn có thể tìm lại các file $I còn sót, và chỉ một file $I nhỏ cũng đủ chứng minh một file tên `bao_cao_mat.xlsx` từng tồn tại và bị xoá lúc nào.",
+     [("File nào trong thùng rác chứa đường dẫn gốc và thời điểm xoá?", ["$I"],
+       "$I chứa siêu dữ liệu, $R chứa nội dung. Hai file cùng phần đuôi tên là một cặp."),
+      ("Thư mục con trong $Recycle.Bin được đặt tên theo gì của người dùng?", ["SID"],
+       "SID gắn việc xoá với một tài khoản cụ thể, kể cả khi tên tài khoản đã bị đổi.")]),
+
+    ("dfir", "SRUM: Windows tự đếm tài nguyên từng ứng dụng dùng",
+     "System Resource Usage Monitor (SRUM) là tính năng Windows dùng để thống kê tài nguyên. Dữ liệu của nó nằm trong file `SRUDB.dat` ở `\\Windows\\System32\\sru\\`, theo định dạng cơ sở dữ liệu ESE (Extensible Storage Engine).\n\n"
+     "SRUM ghi tên và đường dẫn ứng dụng đã chạy, SID người chạy, số byte ứng dụng đọc và ghi xuống ổ đĩa, các mạng máy đã kết nối, và mức dùng mạng theo ứng dụng. Nó còn ghi thời gian CPU và mức dùng pin.\n\n"
+     "Giá trị lớn với điều tra rò rỉ dữ liệu: một công cụ như `nc.exe` đẩy đi lượng dữ liệu lớn vẫn có thể hiện trong SRUM, kể cả khi file đã bị xoá. Công cụ srum-dump giúp đọc file này thành bảng.",
+     [("File cơ sở dữ liệu của SRUM tên là gì?", ["SRUDB.dat", "SRUDB"],
+       "SRUDB.dat nằm trong System32\\sru. Thu file này cùng hive SOFTWARE để giải nghĩa đầy đủ."),
+      ("SRUDB.dat dùng định dạng cơ sở dữ liệu nào?", ["ESE", "Extensible Storage Engine"],
+       "ESE là định dạng Microsoft dùng cho nhiều cơ sở dữ liệu nội bộ. Cần công cụ hiểu ESE mới đọc được.")]),
+
+    ("dfir", "Lịch sử Chrome và mốc thời gian năm 1601",
+     "Chrome lưu lịch sử duyệt web trong một file tên `History`, nằm trong thư mục hồ sơ của trình duyệt. File này là cơ sở dữ liệu SQLite, nên mở được bằng bất kỳ công cụ SQLite nào.\n\n"
+     "Bảng `visits` có cột `visit_time`, nhưng con số trong đó trông rất lạ. Nó là số micro giây tính từ ngày 1 tháng 1 năm 1601 theo giờ UTC. Muốn đổi ra ngày giờ, cộng số micro giây đó vào mốc 1601-01-01.\n\n"
+     "Đừng nhầm với FILETIME của Windows: FILETIME cũng tính từ năm 1601 nhưng đếm theo đơn vị 100 nano giây. Dùng nhầm công thức là lệch cả dòng thời gian. Công cụ như Hindsight đọc sẵn và đổi giờ hộ bạn.",
+     [("File History của Chrome là cơ sở dữ liệu loại gì?", ["SQLite"],
+       "Là SQLite nên bạn truy vấn thẳng bằng SQL, ví dụ nối bảng visits với urls để có địa chỉ đầy đủ."),
+      ("Mốc thời gian của Chrome tính từ năm nào?", ["1601"],
+       "Micro giây kể từ 1601-01-01 UTC. FILETIME cùng mốc nhưng đơn vị 100 nano giây.")]),
+
+    ("dfir", "Mã độc Linux tự xoá mình? Hỏi /proc",
+     "Trên Linux, kẻ tấn công hay chạy một file rồi xoá ngay để không để lại gì trên ổ đĩa. Nhưng chừng nào tiến trình còn chạy, hệ điều hành vẫn giữ file đó.\n\n"
+     "Mỗi tiến trình có thư mục `/proc/PID/`, trong đó `exe` là một liên kết tới file thực thi. Nếu file gốc đã bị xoá, nội dung liên kết có thêm chữ ` (deleted)` ở cuối đường dẫn. Lệnh `ls -l /proc/*/exe 2>/dev/null | grep deleted` là cách săn nhanh.\n\n"
+     "Điều quý nhất: mở liên kết này vẫn mở được chính file thực thi. Vì vậy `cp /proc/1234/exe /tmp/mau.bin` lấy lại được bản sao để phân tích. Đừng giết tiến trình trước khi làm việc này, giết xong là mất mẫu.",
+     [("Liên kết của tiến trình chạy từ file đã xoá có thêm chữ gì?", ["(deleted)", "deleted"],
+       "Chuỗi ' (deleted)' được nối vào đường dẫn gốc. Tiến trình hợp lệ hiếm khi chạy từ file đã xoá."),
+      ("Trong /proc/PID/, liên kết nào trỏ tới file thực thi của tiến trình?", ["exe", "/proc/PID/exe"],
+       "Đọc liên kết exe là mở được chính file thực thi, nên chép nó ra là thu được mẫu mã độc.")]),
+
+    ("dfir", "Volatility: tìm tiến trình đã trốn và mã bị tiêm",
+     "Volatility 3 có nhiều cách liệt kê tiến trình trong bản dump RAM Windows. `windows.pslist` đi theo danh sách tiến trình mà hệ điều hành đang giữ. Rootkit có thể gỡ tiến trình khỏi danh sách đó để ẩn mình.\n\n"
+     "`windows.psscan` làm khác: quét toàn bộ bộ nhớ tìm cấu trúc tiến trình. Nó thấy được tiến trình đã bị gỡ khỏi danh sách và cả tiến trình đã kết thúc mà dấu vết còn sót. So kết quả psscan với pslist, cái nào chỉ có ở psscan là đáng xem.\n\n"
+     "Với mã bị tiêm, `malfind` liệt kê các vùng nhớ của tiến trình có thể chứa mã tiêm vào, thường là vùng vừa ghi được vừa chạy được mà không ứng với file nào. Ở bản mới, plugin này chuyển sang `windows.malware.malfind`.",
+     [("Plugin Volatility nào quét bộ nhớ để tìm cả tiến trình bị ẩn?", ["psscan", "windows.psscan"],
+       "psscan không tin vào danh sách của hệ điều hành mà quét tìm cấu trúc tiến trình, nên bắt được trò gỡ khỏi danh sách."),
+      ("Plugin Volatility nào liệt kê vùng nhớ có thể chứa mã bị tiêm?", ["malfind", "windows.malfind", "windows.malware.malfind"],
+       "malfind là bước đầu kinh điển khi nghi tiêm mã. Kết quả có thể báo nhầm, nên cần xem nội dung vùng nhớ.")]),
+
+    ("dfir", "KAPE: thu nhanh, xử lý ngay",
+     "Khi phải điều tra nhiều máy, chép nguyên ổ đĩa mỗi máy là quá chậm. KAPE (Kroll Artifact Parser and Extractor) của Eric Zimmerman là công cụ triage: tìm đúng các dấu vết cần thiết, thu về và phân tích.\n\n"
+     "KAPE chia việc làm hai phần. Targets định nghĩa cần thu gì, ví dụ RegistryHives, các file log sự kiện, hay bộ thu cơ bản BasicCollection. Modules định nghĩa chạy công cụ nào trên dữ liệu đã thu, ví dụ RegRipper, PECmd cho Prefetch, EvtxECmd cho log sự kiện. File chạy của các module đặt trong thư mục `Modules\\bin`.\n\n"
+     "Nhờ vậy, chỉ trong vài phút bạn có cả bản sao dấu vết lẫn bảng kết quả dạng CSV để đưa vào dòng thời gian.",
+     [("Trong KAPE, phần định nghĩa cần thu những dấu vết nào gọi là gì?", ["Targets", "Target"],
+       "Targets chọn file cần lấy. Có thể gộp nhiều target thành một bộ để dùng lại."),
+      ("Phần định nghĩa chạy công cụ nào trên dữ liệu đã thu gọi là gì?", ["Modules", "Module"],
+       "Modules biến dữ liệu thô thành kết quả đọc được, ví dụ CSV từ log sự kiện qua EvtxECmd.")]),
+
+    ("dfir", "Dấu vết RDP trên máy bị kết nối tới",
+     "Khi điều tra di chuyển ngang qua Remote Desktop, ngoài 4624 kiểu đăng nhập 10 trong log Security, còn các log riêng của Terminal Services.\n\n"
+     "Trong log `Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational`, Event ID 1149 có dòng mô tả là xác thực người dùng thành công, kèm tên tài khoản và địa chỉ nguồn. Đừng tin hẳn dòng mô tả: nếu máy tắt NLA (xác thực trước khi mở phiên), 1149 có thể xuất hiện khi người kia mới tới màn hình đăng nhập. Phải ghép với 4624 và các sự kiện phiên mới biết họ có thật sự vào máy.\n\n"
+     "Trong log `Microsoft-Windows-TerminalServices-LocalSessionManager/Operational`, Event ID 24 là phiên bị ngắt kết nối, 25 là kết nối lại phiên thành công. Một phiên bị ngắt rồi kết nối lại lúc nửa đêm từ địa chỉ lạ là chuỗi đáng dựng lại thành dòng thời gian.",
+     [("Event ID nào trong log RemoteConnectionManager ghi tên tài khoản và địa chỉ nguồn của một kết nối RDP?", ["1149"],
+       "1149 nằm trong log Operational của RemoteConnectionManager. Nó cho biết ai kết nối tới từ đâu, còn đăng nhập được hay không thì xem 4624."),
+      ("Trong log LocalSessionManager, Event ID nào là kết nối lại phiên thành công?", ["25"],
+       "24 là ngắt kết nối, 25 là kết nối lại. Cặp này cho biết ai quay lại một phiên đang treo.")]),
+
+    ("pentest", "Certificate Transparency: tìm tên miền con mà không gửi gói nào",
+     "Mỗi khi một chứng chỉ TLS được cấp, nó thường được ghi vào các nhật ký công khai theo cơ chế Certificate Transparency, mô tả trong RFC 6962. Nhật ký là một cây Merkle chỉ được ghi thêm, không sửa được, để ai cũng kiểm tra được các nhà cấp chứng chỉ.\n\n"
+     "Với pentester, đây là mỏ vàng do thám thụ động. Chứng chỉ ghi tên miền nó bảo vệ, nên tìm theo tên miền mục tiêu trên các trang tra cứu như crt.sh là ra hàng loạt tên miền con: `vpn.`, `dev.`, `staging.`, kể cả những máy chủ quên gỡ.\n\n"
+     "Vì bạn chỉ đọc nhật ký công khai, mục tiêu không thấy bất kỳ kết nối nào từ bạn. Nhưng nhớ kiểm tra phạm vi được phép trước khi chạm vào các tên miền tìm được.",
+     [("Cơ chế ghi công khai mọi chứng chỉ TLS được cấp gọi là gì?", ["Certificate Transparency", "CT"],
+       "Certificate Transparency giúp phát hiện chứng chỉ cấp sai, và vô tình trở thành nguồn liệt kê tên miền con rất tốt."),
+      ("RFC nào mô tả Certificate Transparency?", ["6962", "RFC 6962"],
+       "RFC 6962 định nghĩa nhật ký là cây Merkle chỉ ghi thêm, nên có thể chứng minh bản mới chứa trọn bản cũ.")]),
+
+    ("pentest", "ffuf: dò thư mục ẩn và lọc bớt nhiễu",
+     "ffuf là công cụ fuzz web viết bằng Go. Cách dùng cơ bản: đặt từ khoá `FUZZ` vào chỗ muốn thay, ví dụ `ffuf -w wordlist.txt -u https://target/FUZZ`. Mỗi dòng trong wordlist sẽ được thử vào vị trí đó.\n\n"
+     "Mặc định ffuf chỉ hiện phản hồi có mã trạng thái nằm trong 200-299, 301, 302, 307, 401, 403, 405 và 500, điều chỉnh bằng `-mc`. Vấn đề hay gặp là trang trả 200 cho mọi đường dẫn, kể cả không tồn tại, khiến kết quả ngập rác.\n\n"
+     "Khi đó dùng bộ lọc: `-fs` lọc theo kích thước phản hồi, `-fc` lọc theo mã trạng thái. Chạy thử vài đường dẫn vô nghĩa, ghi lại kích thước trang lỗi rồi lọc nó đi, phần còn lại mới là thứ đáng xem.",
+     [("Từ khoá nào đánh dấu vị trí ffuf thay giá trị từ wordlist?", ["FUZZ"],
+       "FUZZ đặt được ở URL, header hay thân request. Dùng nhiều wordlist thì đặt tên từ khoá riêng cho từng cái."),
+      ("Tham số ffuf nào lọc bỏ kết quả theo kích thước phản hồi?", ["-fs"],
+       "-fs bỏ các phản hồi có kích thước chỉ định, cách nhanh nhất để gạt trang lỗi giả dạng 200.")]),
+
+    ("pentest", "nmap: từ cổng mở tới phiên bản dịch vụ",
+     "Biết cổng mở mới là bước đầu. Để khai thác, bạn cần biết dịch vụ gì và phiên bản nào. Tham số `-sV` bật nhận diện phiên bản: nmap gửi thêm thăm dò và so phản hồi với cơ sở dữ liệu của nó.\n\n"
+     "`-sC` chạy bộ script mặc định của Nmap Scripting Engine, tương đương `--script=default`, lấy thêm thông tin như tiêu đề trang web hay chứng chỉ. `-A` gộp nhận diện hệ điều hành, nhận diện phiên bản, script và traceroute.\n\n"
+     "Mặc định nmap chỉ quét khoảng một nghìn cổng phổ biến. Dịch vụ quản trị hay chạy ở cổng lạ, nên với mục tiêu quan trọng hãy dùng `-p-` để quét đủ từ cổng 1 tới 65535.",
+     [("Tham số nmap nào bật nhận diện phiên bản dịch vụ?", ["-sV"],
+       "-sV cho ra dòng như 'OpenSSH 8.2p1', đủ để tra lỗ hổng theo phiên bản."),
+      ("Tham số nmap nào quét toàn bộ cổng từ 1 tới 65535?", ["-p-"],
+       "-p- là viết tắt cho dải 1-65535. Quét lâu hơn nhưng không bỏ sót dịch vụ ở cổng lạ.")]),
+
+    ("pentest", "LLMNR poisoning: trả lời hộ câu hỏi không ai trả lời",
+     "Khi máy Windows không phân giải được một tên qua DNS, ví dụ do người dùng gõ sai tên share, nó có thể hỏi cả mạng LAN bằng LLMNR (Link-Local Multicast Name Resolution, RFC 4795). LLMNR dùng cổng 5355, câu hỏi IPv4 gửi tới địa chỉ multicast 224.0.0.252.\n\n"
+     "Ai trong mạng cũng nghe được và trả lời được. Công cụ như Responder nhận bừa là chính máy đó, nạn nhân liền gửi xác thực tới, và kẻ tấn công thu được hash NetNTLMv2. Mang về bẻ offline bằng hashcat chế độ 5600.\n\n"
+     "Cách phòng: tắt LLMNR và NBT-NS bằng Group Policy nếu không cần, đặt mật khẩu dài để hash bị bắt cũng khó bẻ, và theo dõi máy nào trả lời truy vấn LLMNR liên tục.",
+     [("LLMNR dùng cổng số mấy?", ["5355"],
+       "5355 cho cả UDP và TCP. Lưu lượng UDP 5355 tới 224.0.0.252 là truy vấn LLMNR."),
+      ("Hashcat dùng chế độ số mấy để bẻ NetNTLMv2?", ["5600"],
+       "5600 là NetNTLMv2, còn 5500 là NetNTLMv1. Đừng nhầm với 1000 là hash NTLM lấy từ SAM hay NTDS.")]),
+
+    ("pentest", "NTLM relay: không bẻ hash, chuyển tiếp luôn",
+     "Bắt được một lần xác thực NTLM, bạn không nhất thiết phải bẻ nó. NTLM relay chuyển tiếp chính lần xác thực đó tới một máy khác, và được đăng nhập ở đó với quyền của nạn nhân. Công cụ quen thuộc là `ntlmrelayx` trong bộ Impacket.\n\n"
+     "Cách chặn chính với SMB là bắt buộc ký gói tin (SMB signing): chữ ký gắn với nội dung và danh tính hai bên, nên gói bị chuyển tiếp không dùng được. ntlmrelayx sẽ báo không relay được tới máy yêu cầu ký. Với dịch vụ HTTP, Extended Protection for Authentication (EPA) đóng vai tương tự.\n\n"
+     "Windows 11 bản 24H2 Enterprise, Pro và Education bắt buộc ký SMB cả chiều đi lẫn chiều đến theo mặc định, còn Windows Server 2025 chỉ bắt buộc chiều đi. Máy cũ hơn thường cần bật bằng chính sách.",
+     [("Tính năng nào của SMB chặn được tấn công NTLM relay?", ["SMB signing", "signing", "ký SMB", "ký gói SMB"],
+       "Khi máy đích bắt buộc ký, gói xác thực bị chuyển tiếp không có chữ ký hợp lệ nên bị từ chối."),
+      ("Công cụ nào trong Impacket dùng để relay xác thực NTLM?", ["ntlmrelayx", "ntlmrelayx.py"],
+       "ntlmrelayx nhận xác thực từ nạn nhân rồi chuyển tới đích, thường đi cùng một công cụ đầu độc tên như Responder.")]),
+
+    ("pentest", "BloodHound: vẽ đường đi tới Domain Admins",
+     "Trong Active Directory lớn, đường tới quyền cao nhất thường không thẳng: người dùng A có quyền quản trị trên máy B, trên máy B đang có phiên của C, mà C lại thuộc một nhóm đặc quyền. BloodHound biến những quan hệ đó thành đồ thị để tìm đường ngắn nhất.\n\n"
+     "Dữ liệu được thu bằng SharpHound, bộ thu chính thức viết bằng C#. Từ domain controller nó lấy thành viên nhóm, quan hệ tin cậy, quyền trên đối tượng AD, liên kết Group Policy và cây OU. Từ các máy trong miền nó lấy thành viên nhóm quản trị cục bộ, nhóm Remote Desktop và các phiên đăng nhập.\n\n"
+     "Kết quả là nhiều file JSON gói trong một file zip, nạp vào giao diện BloodHound. Đội phòng thủ dùng chính công cụ này để cắt bớt đường trước khi kẻ tấn công tìm ra.",
+     [("Bộ thu dữ liệu chính thức của BloodHound tên là gì?", ["SharpHound"],
+       "SharpHound thu từ cả domain controller lẫn từng máy, nên đường đi qua phiên đăng nhập cũng hiện ra."),
+      ("SharpHound xuất dữ liệu thành các file định dạng gì trước khi nén zip?", ["JSON"],
+       "Nhiều file JSON được gói vào một zip để nạp vào BloodHound một lần.")]),
+
+    ("pentest", "ESC1: xin chứng chỉ đứng tên người khác",
+     "Active Directory Certificate Services cấp chứng chỉ theo các mẫu (template). Bài nghiên cứu Certified Pre-Owned của SpecterOps đặt tên các kiểu cấu hình sai là ESC1, ESC2, và tiếp tục.\n\n"
+     "ESC1 xảy ra khi một mẫu hội đủ: người dùng thường được quyền xin, không cần quản lý duyệt, có EKU dùng để xác thực như Client Authentication, và bật cờ ENROLLEE_SUPPLIES_SUBJECT cho người xin tự điền thông tin chủ thể.\n\n"
+     "Khi đó, kẻ tấn công xin một chứng chỉ ghi tên thay thế là `Administrator`, rồi dùng nó xin vé TGT qua PKINIT, ví dụ bằng Rubeus. Kết quả là mạo danh trọn vẹn tài khoản đó. Cách sửa: tắt cờ tự điền chủ thể hoặc bật bước duyệt, và thu hẹp ai được quyền xin.",
+     [("Kiểu cấu hình sai cho người xin tự điền chủ thể có tên gọi là gì?", ["ESC1"],
+       "ESC1 là kiểu đầu tiên trong Certified Pre-Owned, cũng là kiểu hay gặp nhất khi kiểm thử AD CS."),
+      ("EKU phổ biến nào khiến chứng chỉ dùng được để đăng nhập?", ["Client Authentication"],
+       "Ngoài Client Authentication, các EKU như PKINIT Client Authentication, Smart Card Logon hay Any Purpose cũng thoả điều kiện.")]),
+
+    ("pentest", "Linux capabilities: quyền root chia nhỏ, và bị lạm dụng",
+     "Linux chia quyền của root thành nhiều mảnh gọi là capabilities. Thay vì gắn SUID cho cả file, quản trị viên có thể chỉ cấp một mảnh, ví dụ cho một chương trình quyền mở cổng thấp. Capabilities gắn vào file được đặt bằng `setcap` và xem bằng `getcap`.\n\n"
+     "Mảnh nguy hiểm nhất là `CAP_SETUID`: nó cho phép đổi UID của tiến trình tuỳ ý. Nếu một trình thông dịch như Python được gắn `cap_setuid`, người dùng thường chỉ cần gọi `os.setuid(0)` rồi mở shell là thành root.\n\n"
+     "Khi leo quyền trên Linux, ngoài tìm file SUID, hãy chạy `getcap` đệ quy trên toàn hệ thống. Với người phòng thủ, mọi capability gắn vào trình thông dịch hay trình soạn thảo đều nên bị gỡ.",
+     [("Lệnh nào xem capabilities gắn trên file?", ["getcap"],
+       "getcap đi cùng setcap trong gói libcap. Kết quả dạng '/usr/bin/python3 cap_setuid=ep' là lỗ hổng rõ ràng."),
+      ("Capability nào cho phép đổi UID của tiến trình tuỳ ý?", ["CAP_SETUID"],
+       "CAP_SETUID cho gọi setuid với UID bất kỳ, kể cả 0. Gắn nó cho trình thông dịch là trao luôn quyền root.")]),
+
+    ("pentest", "SeImpersonatePrivilege: từ tài khoản dịch vụ lên SYSTEM",
+     "Chiếm được một web shell trên IIS hay MSSQL, bạn thường chỉ là một tài khoản dịch vụ. Nhưng tài khoản dịch vụ hay có một đặc quyền rất đáng giá: `SeImpersonatePrivilege`, tên hiển thị là Impersonate a client after authentication.\n\n"
+     "Theo mặc định, quyền này thuộc Administrators, Local Service, Network Service và Service. Microsoft cảnh báo: ai có nó có thể dựng một dịch vụ, lừa một client có quyền cao kết nối tới qua RPC hay named pipe, rồi mạo danh client đó để nâng quyền lên mức hệ thống.\n\n"
+     "Đó là nguyên lý của cả họ công cụ 'Potato' và các biến thể. Vì vậy việc đầu tiên sau khi có shell trên Windows là xem phiên hiện tại có đặc quyền nào.",
+     [("Tên hằng của đặc quyền Impersonate a client after authentication là gì?", ["SeImpersonatePrivilege"],
+       "Thấy SeImpersonatePrivilege ở trạng thái có trong phiên của bạn là có đường thử lên SYSTEM."),
+      ("Kể một tài khoản dịch vụ mặc định được cấp quyền này.", ["Network Service", "Local Service", "Service"],
+       "Mặc định gồm Administrators, Local Service, Network Service và Service, nên dịch vụ web hay cơ sở dữ liệu thường có sẵn.")]),
+
+    ("pentest", "SSH tunnel: đi xuyên qua máy đã chiếm",
+     "Khi chiếm được một máy có SSH nằm giữa hai mạng, bạn có thể dùng nó làm bàn đạp vào mạng bên trong. OpenSSH có sẵn hai kiểu chuyển cổng hay dùng.\n\n"
+     "`-L` là chuyển cổng cục bộ: kết nối tới một cổng trên máy bạn được chuyển tới một máy và cổng cụ thể phía bên kia. Ví dụ `ssh -L 8080:10.0.0.5:80 user@pivot` để mở web nội bộ ở `localhost:8080`.\n\n"
+     "`-D` là chuyển cổng động: ssh tự đóng vai máy chủ SOCKS4 hoặc SOCKS5 trên máy bạn. Ví dụ `ssh -D 1080 user@pivot`, rồi cho công cụ của bạn đi qua proxy SOCKS đó là với tới mọi máy mà máy bàn đạp thấy, không cần mở từng cổng một.",
+     [("Tham số ssh nào biến kết nối thành proxy SOCKS động?", ["-D"],
+       "-D hỗ trợ SOCKS4 và SOCKS5. Kết hợp proxychains là đưa được hầu hết công cụ qua tunnel."),
+      ("Tham số ssh nào chuyển một cổng cục bộ tới một máy và cổng cụ thể?", ["-L"],
+       "-L chỉ chuyển một đích cố định, hợp khi bạn chỉ cần một dịch vụ. Cần nhiều đích thì dùng -D.")]),
+
+    ("pentest", "CVSS 3.1: con số nào là nghiêm trọng",
+     "Báo cáo pentest gần như luôn chấm điểm lỗ hổng theo CVSS, do FIRST duy trì. Điểm cơ sở từ 0 tới 10 được đổi sang mức chữ để người đọc nắm nhanh.\n\n"
+     "Theo thang của CVSS v3.1: 0.0 là None, 0.1 tới 3.9 là Low, 4.0 tới 6.9 là Medium, 7.0 tới 8.9 là High, và 9.0 tới 10.0 là Critical.\n\n"
+     "Điểm CVSS đo mức nghiêm trọng kỹ thuật, không phải rủi ro thực tế với tổ chức. Một lỗi 9.8 trên máy không nối mạng có thể ít khẩn cấp hơn một lỗi 6.5 trên cổng thanh toán. Báo cáo tốt ghi cả chuỗi vector, để người đọc thấy vì sao ra con số đó.",
+     [("Theo CVSS v3.1, mức Critical bắt đầu từ điểm bao nhiêu?", ["9.0", "9", "9,0"],
+       "Critical là 9.0 tới 10.0. Chuỗi vector đi kèm cho biết điểm đến từ yếu tố nào."),
+      ("Một lỗ hổng 7.5 điểm thuộc mức nào?", ["High", "cao"],
+       "High là 7.0 tới 8.9. Dưới 7.0 là Medium.")]),
+
+    ("pentest", "Burp Suite: Repeater để thử tay, Intruder để thử hàng loạt",
+     "Burp Suite là bộ công cụ chặn và sửa request giữa trình duyệt và ứng dụng web. Hai công cụ dùng nhiều nhất khi kiểm thử là Repeater và Intruder.\n\n"
+     "Repeater cho bạn sửa một request HTTP hoặc WebSocket rồi gửi đi lại nhiều lần, xem phản hồi thay đổi ra sao. Đây là nơi thử thủ công: đổi một tham số, thêm dấu nháy, đổi id người dùng, và quan sát.\n\n"
+     "Intruder dùng để tự động hoá các cuộc tấn công tuỳ chỉnh: bạn đánh dấu các vị trí trong request, chọn danh sách payload, và Intruder lần lượt chèn vào. Nó hợp để dò tham số, thử danh sách giá trị hay đếm id. Quy trình quen thuộc là tìm điểm lạ bằng Repeater, rồi mở rộng bằng Intruder.",
+     [("Công cụ Burp nào để sửa và gửi lại một request nhiều lần?", ["Repeater"],
+       "Repeater giữ lịch sử từng lần gửi, tiện so phản hồi trước và sau khi sửa."),
+      ("Công cụ Burp nào tự động chèn payload vào các vị trí đánh dấu?", ["Intruder"],
+       "Intruder chạy tấn công tuỳ chỉnh hàng loạt. Bản Community bị giới hạn tốc độ.")]),
+
+    ("pentest", "Bẻ Wi-Fi WPA2 với hashcat 22000",
+     "Muốn kiểm tra mật khẩu Wi-Fi WPA2-Personal, pentester bắt dữ liệu xác thực rồi bẻ offline. Có hai nguồn: các khung EAPOL trao đổi khi một thiết bị kết nối vào mạng, và PMKID mà điểm truy cập có thể gửi ra mà không cần chờ ai kết nối.\n\n"
+     "Hashcat gom cả hai vào một chế độ là 22000, tên WPA-PBKDF2-PMKID+EAPOL. PMKID và EAPOL có thể nằm chung một file. Các định dạng cũ `.cap` và `.hccapx` không còn được hỗ trợ trực tiếp: file `.cap` phải chuyển đổi trước bằng công cụ như hcxpcapngtool.\n\n"
+     "Với người phòng thủ, bài học là mật khẩu Wi-Fi phải dài và ngẫu nhiên, vì kẻ tấn công thử offline thoải mái mà điểm truy cập không hay biết.",
+     [("Hashcat dùng chế độ số mấy cho WPA (PMKID và EAPOL)?", ["22000"],
+       "22000 thay các chế độ cũ tách riêng cho handshake và PMKID, nên một file gộp được cả hai."),
+      ("Giá trị nào điểm truy cập gửi ra mà không cần chờ thiết bị khác kết nối?", ["PMKID"],
+       "Bắt PMKID không cần đợi người dùng thật kết nối, nên nhanh và kín đáo hơn bắt handshake.")]),
+
+    ("malware", "Bên trong file PE: từ MZ tới PE",
+     "File thực thi Windows (.exe, .dll) theo định dạng PE. Đầu file luôn là một đoạn MS-DOS stub, chính là chỗ có chữ MZ quen thuộc. Đoạn này chỉ để in ra câu báo chương trình không chạy được trong DOS.\n\n"
+     "Chìa khoá nằm ở vị trí 0x3c của stub: tại đó ghi offset tới chữ ký PE. Windows đọc offset này, nhảy tới, và phải thấy 4 byte `PE\\0\\0`, tức hai chữ P và E rồi hai byte 0. Sau chữ ký là các header mô tả máy đích, các section, và bảng nhập IAT.\n\n"
+     "Khi phân tích file lạ, bước đầu là đọc giá trị ở 0x3c và kiểm tra chữ ký. Mã độc làm hỏng header hoặc nhét dữ liệu vào khoảng giữa stub và chữ ký là dấu hiệu nên xem kỹ.",
+     [("Offset tới chữ ký PE được ghi ở vị trí nào trong MS-DOS stub?", ["0x3c", "3c", "60"],
+       "0x3c bằng 60 trong hệ thập phân. Trường này hay được gọi là e_lfanew."),
+      ("Tại offset đó, Windows phải thấy hai chữ cái nào, theo sau là hai byte 0?", ["PE"],
+       "Chữ ký đầy đủ là 'PE\\0\\0'. Thiếu nó, Windows không coi file là ảnh PE hợp lệ.")]),
+
+    ("malware", "UPX: file nén đánh lừa phân tích tĩnh",
+     "Mã độc hay được đóng gói (pack) để che phần ruột: chuỗi ký tự và danh sách hàm gọi bị nén lại, công cụ quét tĩnh chỉ thấy một lớp vỏ. Packer phổ biến nhất là UPX, một packer nguồn mở hỗ trợ nhiều định dạng file thực thi.\n\n"
+     "Dấu hiệu nhận ra: tên section như `UPX0`, `UPX1`, rất ít hàm được nhập, và ít chuỗi đọc được. Lệnh `upx -l` in kích thước trước và sau khi nén cùng tỉ lệ nén.\n\n"
+     "Với file nén bằng UPX nguyên bản, `upx -d` giải nén trả lại file gốc để phân tích. Nhưng kẻ tấn công hay sửa tên section hay vài byte trong header để `upx -d` báo lỗi. Khi đó phải giải nén thủ công, chạy tới điểm vào gốc rồi dump bộ nhớ ra.",
+     [("Packer nguồn mở phổ biến nhất mà mã độc hay dùng tên là gì?", ["UPX"],
+       "UPX hợp pháp và phổ biến, nên bị nén bằng UPX chưa chắc là độc, nhưng là lý do để giải nén rồi xem tiếp."),
+      ("Tham số nào của upx dùng để giải nén?", ["-d"],
+       "-d trả lại file gốc nếu file chưa bị sửa. Lỗi khi giải nén thường nghĩa là ai đó đã cố tình làm hỏng header.")]),
+
+    ("malware", "Mã độc biết mình đang bị soi",
+     "Nhiều mẫu mã độc kiểm tra xem mình có đang chạy trong máy ảo hay sandbox phân tích không, nếu có thì giả vờ vô hại. ATT&CK gọi là Virtualization/Sandbox Evasion, mã T1497.\n\n"
+     "Kỹ thuật này có ba nhánh con. T1497.001 là kiểm tra hệ thống: tìm tên driver, tiến trình hay địa chỉ MAC của phần mềm ảo hoá, đếm số lõi CPU, dung lượng ổ. T1497.002 là kiểm tra hoạt động người dùng: có di chuột không, có tài liệu gần đây không. T1497.003 là kiểm tra theo thời gian: ngủ thật lâu để sandbox hết giờ phân tích, hoặc đo xem lệnh sleep có bị tua nhanh.\n\n"
+     "Với người phân tích, báo cáo sandbox sạch không có nghĩa là file sạch. Nếu thấy mẫu gọi các hàm hỏi thông tin phần cứng rồi thoát ngay, hãy chạy lại trên môi trường giống máy thật hơn.",
+     [("Mã ATT&CK của Virtualization/Sandbox Evasion là gì?", ["T1497"],
+       "T1497 vừa thuộc Stealth (tên mới của Defense Evasion) vừa thuộc Discovery, vì mã độc phải dò môi trường trước khi né."),
+      ("Nhánh con kiểm tra theo thời gian có mã gì?", ["T1497.003", "1497.003"],
+       "Time Based Checks gồm ngủ lâu và đo thời gian. Sandbox tua nhanh sleep cũng có thể bị phát hiện qua phép đo này.")]),
+
+    ("malware", "Soi macro Office bằng olevba",
+     "Tài liệu Office chứa macro VBA vẫn là đường lây nhiễm quen thuộc. olevba, thuộc bộ python-oletools, đọc được file OLE và OpenXML, trích mã VBA ra và đánh dấu chỗ đáng ngờ mà không cần mở Office.\n\n"
+     "olevba xếp từ khoá thành nhóm. AutoExec là tên macro tự chạy khi mở file, như `AutoOpen` trong Word hay `Workbook_Open` trong Excel. Suspicious là từ khoá mã độc hay dùng để tác động lên hệ thống như `Shell` hoặc `URLDownloadToFileA`. IOC là các chỉ báo như URL, IP hay tên file thực thi.\n\n"
+     "Một tài liệu có cả AutoExec lẫn Suspicious gần như chắc chắn cần phân tích sâu: macro tự chạy rồi gọi lệnh hay tải file. Chạy `olevba file.doc` là có ngay bảng tóm tắt đó.",
+     [("Công cụ nào trong oletools trích và phân tích macro VBA?", ["olevba"],
+       "olevba không thực thi macro, chỉ đọc mã, nên an toàn để chạy trên máy phân tích."),
+      ("Macro nào của Excel tự chạy khi mở workbook?", ["Workbook_Open"],
+       "Workbook_Open thuộc nhóm AutoExec. Bên Word, tên tương ứng hay gặp là AutoOpen.")]),
+
+    ("malware", "Mark of the Web: dấu cho biết file đến từ Internet",
+     "Khi bạn tải file từ trình duyệt, Windows gắn vào file một luồng dữ liệu phụ NTFS (alternate data stream) tên là `Zone.Identifier`. Dấu này gọi là Mark of the Web, và Office, SmartScreen hay chính sách chặn macro dựa vào nó để cảnh báo.\n\n"
+     "Bên trong có trường ZoneId: 0 là máy tính này, 1 là mạng nội bộ, 2 là trang tin cậy, 3 là Internet, 4 là trang bị hạn chế. Trình duyệt thường ghi thêm URL nguồn, trừ khi tải ở chế độ ẩn danh. Xem bằng `Get-Content file.docx -Stream Zone.Identifier`.\n\n"
+     "Vì vậy kẻ tấn công tìm cách làm mất dấu, ví dụ gói mã độc trong file ISO hay một số định dạng nén để file bên trong không mang theo Zone.Identifier. Nhiều đường kiểu này đã bị vá, nhưng chúng vẫn xuất hiện trên máy chưa cập nhật. Với điều tra, luồng này còn cho biết file được tải từ đâu.",
+     [("Luồng dữ liệu phụ chứa Mark of the Web tên là gì?", ["Zone.Identifier"],
+       "Zone.Identifier là ADS trên NTFS. Chép sang ổ FAT32 là mất luôn, vì FAT32 không có ADS."),
+      ("ZoneId bằng mấy nghĩa là file đến từ Internet?", ["3", "ba"],
+       "ZoneId=3 là vùng Internet, mức khiến Office chặn macro và SmartScreen hỏi lại.")]),
+
+    ("malware", "DLL đặt cạnh chương trình: chiếm thứ tự tìm DLL",
+     "Khi chương trình nạp một DLL mà không ghi đường dẫn đầy đủ, Windows tìm theo một thứ tự định sẵn. Sau các bước như chuyển hướng DLL, danh sách module đã nạp và danh sách KnownDLLs, nó tìm trong thư mục chứa chương trình, rồi mới tới thư mục hệ thống, thư mục Windows, thư mục hiện tại và PATH.\n\n"
+     "Kẻ tấn công lợi dụng điều này bằng DLL side-loading: đặt một chương trình hợp lệ, có chữ ký, cạnh một DLL độc cùng tên với DLL nó cần. Chương trình sạch nạp DLL bẩn, và mã độc chạy dưới cái tên tin cậy.\n\n"
+     "DLL nằm trong danh sách KnownDLLs, lưu ở registry `Session Manager\\KnownDLLs`, luôn được lấy từ bản của hệ thống nên không bị chiếm theo cách này. Giá trị registry `SafeDllSearchMode` mặc định đang bật; đặt bằng 0 thì thư mục hiện tại bị đẩy lên tìm sớm hơn.",
+     [("Danh sách DLL hệ thống luôn được nạp từ bản của Windows tên là gì?", ["KnownDLLs", "Known DLLs"],
+       "DLL trong KnownDLLs không bị tìm trong thư mục ứng dụng, nên side-loading nhắm vào các DLL không có trong danh sách."),
+      ("Giá trị registry nào, khi đặt bằng 0, đẩy thư mục hiện tại lên tìm sớm hơn?", ["SafeDllSearchMode"],
+       "SafeDllSearchMode bật theo mặc định. Tắt nó làm thư mục hiện tại đứng ngay sau thư mục ứng dụng.")]),
+
+    ("malware", "Infostealer và cookie trình duyệt",
+     "Infostealer là mã độc chuyên gom mật khẩu, cookie đăng nhập và ví tiền điện tử rồi gửi về cho kẻ tấn công. Cookie phiên đặc biệt giá trị vì dùng nó là vào thẳng tài khoản, khỏi qua mật khẩu lẫn MFA.\n\n"
+     "Trên Windows, Chrome từng bảo vệ dữ liệu này bằng DPAPI (Data Protection API). DPAPI chặn được người dùng khác trên cùng máy, nhưng không chặn được ứng dụng chạy dưới chính tài khoản đang đăng nhập. Infostealer chạy với quyền người dùng nên giải mã được.\n\n"
+     "Từ Chrome 127, Google thêm App-Bound Encryption, bắt đầu với cookie: dữ liệu mã hoá gắn với danh tính ứng dụng đã mã hoá nó, và một dịch vụ có đặc quyền kiểm tra ai đang xin giải mã. Kẻ tấn công phải leo quyền hoặc tiêm mã vào Chrome, những hành vi ồn ào hơn và dễ bị phát hiện hơn.",
+     [("API Windows mà Chrome dùng trước đây để bảo vệ cookie viết tắt là gì?", ["DPAPI"],
+       "DPAPI gắn khoá với người dùng, nên mọi tiến trình của người dùng đó đều giải mã được."),
+      ("Cơ chế mã hoá gắn dữ liệu với danh tính ứng dụng của Chrome gọi là gì?", ["App-Bound Encryption", "app-bound", "ABE"],
+       "App-Bound Encryption có từ Chrome 127, buộc infostealer phải làm việc ồn ào hơn để lấy cookie.")]),
+
+    ("malware", "AMSI: quét mã đúng lúc nó đã lộ nguyên hình",
+     "Mã độc dạng script hay được làm rối bằng nối chuỗi, Base64, XOR, nên quét file trên đĩa dễ trượt. Antimalware Scan Interface (AMSI) của Windows giải bài toán này bằng cách quét ở điểm cuối cùng.\n\n"
+     "Dù script bị làm rối bao nhiêu lớp, cuối cùng nó phải đưa mã rõ cho engine thực thi. Đúng lúc đó, các trình chạy script có sẵn của Windows như PowerShell gọi API của AMSI để nhờ phần mềm diệt virus quét. Hàm cơ bản để quét một vùng nhớ là `AmsiScanBuffer`. Mã chỉ nằm trong bộ nhớ, không chạm ổ đĩa, vẫn bị quét.\n\n"
+     "Với macro VBA, Office ghi lại các lời gọi API vào một bộ đệm. Khi gặp lời gọi rủi ro cao, nó dừng macro và gửi bộ đệm cho AMSI. Vì vậy kẻ tấn công thường cố vô hiệu hoá AMSI trước tiên, và các lệnh chạm tới AMSI trong log PowerShell là tín hiệu đáng báo động.",
+     [("Giao diện của Windows cho phép quét script sau khi gỡ làm rối viết tắt là gì?", ["AMSI"],
+       "AMSI quét nội dung lúc đưa vào engine, nên lớp làm rối không còn che được."),
+      ("Hàm AMSI cơ bản để quét một vùng nhớ tên là gì?", ["AmsiScanBuffer"],
+       "AmsiScanBuffer nhận một bộ đệm và trả kết quả đánh giá. Nhiều kỹ thuật bypass nhắm vào chính hàm này.")]),
+
+    ("malware", "BYOVD: mang theo driver có lỗi để vào nhân",
+     "Muốn tắt phần mềm bảo mật, kẻ tấn công cần chạy mã trong nhân Windows, nhưng Windows chỉ nạp driver có chữ ký. Cách lách: mang theo một driver hợp lệ, có chữ ký thật, nhưng chứa lỗ hổng đã biết, rồi khai thác lỗ hổng đó để chạy mã trong nhân. ATT&CK gọi đây là Bring Your Own Vulnerable Driver, viết tắt BYOVD, nằm trong T1068.\n\n"
+     "Microsoft đáp lại bằng danh sách chặn driver có lỗ hổng (vulnerable driver blocklist), gồm driver có lỗ hổng đã biết, driver độc và chứng chỉ từng dùng ký mã độc. Từ bản cập nhật Windows 11 2022, danh sách này bật mặc định trên mọi máy và bật tắt được trong ứng dụng Windows Security.\n\n"
+     "Danh sách cũng được thực thi khi bật memory integrity, tức HVCI (hypervisor-protected code integrity), Smart App Control hoặc chế độ S. Nhìn từ SOC, một service driver mới được cài ngay trước khi phần mềm EDR ngừng chạy là chuỗi cần điều tra ngay.",
+     [("Kỹ thuật mang theo driver hợp lệ có lỗi để vào nhân viết tắt là gì?", ["BYOVD"],
+       "BYOVD lợi dụng chữ ký thật của driver. Chặn theo danh sách driver có lỗi hiệu quả hơn chặn theo chữ ký."),
+      ("Tính năng memory integrity còn được gọi bằng tên viết tắt nào?", ["HVCI"],
+       "HVCI là hypervisor-protected code integrity. Bật nó thì danh sách chặn driver có lỗi cũng được thực thi.")]),
+
+    ("malware", "DGA: tên miền điều khiển sinh ra theo ngày",
+     "Nếu mã độc ghi cứng một tên miền điều khiển, người phòng thủ chỉ cần chặn tên đó. Vì vậy nhiều họ mã độc dùng Domain Generation Algorithm (DGA), mã ATT&CK T1568.002: một thuật toán sinh ra hàng loạt tên miền, thường đổi theo giờ, ngày hay tháng, đôi khi kèm một giá trị seed. Kẻ tấn công chỉ cần đăng ký một vài tên trong số đó.\n\n"
+     "Mã độc sẽ thử lần lượt nhiều tên, nên phần lớn truy vấn DNS nhận về NXDOMAIN, tức tên miền không tồn tại. Một máy trạm có tỉ lệ NXDOMAIN cao bất thường, truy vấn toàn tên trông như chuỗi ngẫu nhiên, từ một tiến trình không phải trình duyệt, là dấu hiệu rõ.\n\n"
+     "Phía phòng thủ có thể dịch ngược thuật toán để đoán trước tên miền, nhưng tốn công. Cách rẻ hơn là dùng DNS sinkhole: trỏ các tên đáng ngờ về một địa chỉ do mình kiểm soát để cắt liên lạc và lộ ra máy nhiễm.",
+     [("Mã phản hồi DNS nào xuất hiện dày đặc khi mã độc dùng DGA?", ["NXDOMAIN"],
+       "NXDOMAIN nghĩa là tên miền không tồn tại. Mã độc thử nhiều tên chưa đăng ký nên sinh ra rất nhiều NXDOMAIN."),
+      ("Cách trỏ tên miền độc về địa chỉ do mình kiểm soát gọi là gì?", ["sinkhole", "DNS sinkhole"],
+       "Sinkhole cắt liên lạc với máy chủ điều khiển, đồng thời cho bạn danh sách máy đang cố gọi về.")]),
+
+    ("malware", "imphash và ssdeep: tìm họ hàng của một mẫu mã độc",
+     "Hash thường như SHA-256 đổi hoàn toàn khi file đổi một byte, nên không giúp tìm các biến thể. Hai loại hash khác được dùng cho việc đó.\n\n"
+     "imphash do Mandiant đề xuất, là MD5 của danh sách hàm mà file PE nhập vào, theo đúng thứ tự xuất hiện, với tên DLL và tên hàm viết thường. Thứ tự này do trình liên kết quyết định theo mã nguồn, nên hai file cùng imphash rất có thể được biên dịch từ cùng mã nguồn theo cùng cách. Nhưng file bị pack, ít hàm nhập, thì imphash kém đặc trưng.\n\n"
+     "ssdeep tính context triggered piecewise hash, còn gọi là fuzzy hash. Nó so được hai file gần giống nhau dù có đoạn khác biệt. VirusTotal hiển thị cả imphash lẫn ssdeep, nên từ một mẫu bạn tìm ra được cả họ của nó.",
+     [("Hash của danh sách hàm nhập trong file PE gọi là gì?", ["imphash", "import hash"],
+       "imphash là MD5 của danh sách import đã chuẩn hoá. Trùng imphash gợi ý cùng nguồn, nhưng cũng có thể chỉ là cùng bộ dựng mã độc."),
+      ("Công cụ fuzzy hash dùng context triggered piecewise hashing tên là gì?", ["ssdeep"],
+       "ssdeep tìm file gần giống nhau, bổ sung cho imphash vốn chỉ nhìn bảng import.")]),
 ]
