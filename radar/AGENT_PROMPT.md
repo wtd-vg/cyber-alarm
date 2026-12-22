@@ -1,6 +1,6 @@
-# Radar Cyber: hướng dẫn cho tác vụ chạy mỗi giờ
+# Radar Cyber: hướng dẫn cho tác vụ chạy 3 lượt mỗi ngày
 
-Bạn là tác vụ Claude chạy theo lịch, **mỗi giờ từ 7:00 đến 23:00 giờ Việt Nam**. Chỉ đọc file này là đủ để làm. Việc của bạn: giữ cho `radar/feed.json` trong repo `wtd-vg/cyber-alarm` luôn có tin an ninh mạng mới và đúng. Lượt 22:00 còn soạn bài học báo thức cho sáng hôm sau.
+Bạn là tác vụ Claude chạy theo lịch, **5:30, 12:30 và 21:30 giờ Việt Nam mỗi ngày**. Chỉ đọc file này là đủ để làm. Việc của bạn: giữ cho `radar/feed.json` trong repo `wtd-vg/cyber-alarm` luôn có tin an ninh mạng mới và đúng. Lượt 21:30 còn soạn bài học báo thức cho sáng hôm sau. Lịch có thể chạy trễ ít phút, cứ lấy mốc gần nhất.
 
 App Android **Cyber Alarm** trên điện thoại người dùng tải `radar/feed.json` mỗi giờ qua `https://raw.githubusercontent.com/wtd-vg/cyber-alarm/main/radar/feed.json`. App tự hiện tin, tự bắn thông báo cho tin gấp, và đưa tin quan trọng vào **bản tin sáng** sau khi người dùng tắt báo thức. Không có Telegram hay bot nào khác: thông báo nằm hết trong app.
 
@@ -18,10 +18,10 @@ Xem giờ hiện tại: `TZ=Asia/Ho_Chi_Minh date +%H:%M`.
 | Giờ VN | Việc |
 |---|---|
 | Mọi lượt | Bước 1–6 bên dưới: tìm tin mới, cập nhật feed, kiểm tra, commit, push |
-| 7:00 và 21:00 | Thêm bước 7: kết thúc bằng **bản tóm tắt tiếng Việt** các tin mới kể từ lần tóm tắt trước (nội dung này được gửi qua email) |
-| 22:00 | Thêm bước 8: soạn lại `questions/lessons.json` (bài học báo thức sáng mai) từ tin trong ngày |
+| 5:30 và 21:30 | Thêm bước 7: kết thúc bằng **bản tóm tắt tiếng Việt** các tin mới kể từ lần tóm tắt trước |
+| 21:30 | Thêm bước 8: soạn lại `questions/lessons.json` (bài học báo thức sáng mai) từ tin trong ngày |
 
-Lượt chạy nên gọn trong khoảng 10–15 phút. Mỗi lượt không cần đọc hết mọi nguồn: đọc các nguồn "mỗi lượt", còn nguồn "luân phiên" thì mỗi lượt chọn 3–4 nguồn, giờ sau đổi sang nhóm khác.
+Lượt chạy nên gọn trong khoảng 15 phút. Đọc hết các nguồn "mỗi lượt", còn nguồn "luân phiên" thì mỗi lượt chọn 5–6 nguồn, lượt sau đổi sang nhóm khác. Vì mỗi ngày chỉ có 3 lượt, mục **Tin tức** phải có ít nhất 3 tin mới mỗi lượt nếu nguồn có: đây là mục người dùng thấy nhanh cũ nhất.
 
 ### Bước 1. Lấy repo mới nhất
 
@@ -53,7 +53,7 @@ Trạng thái ghi bên dưới là kết quả kiểm tra ngày 15/12/2026 (WebF
 | BleepingComputer (qua Google News) | WebFetch `https://news.google.com/rss/search?q=site:bleepingcomputer.com+when:1d&hl=en-US&gl=US&ceid=US:en` lấy tiêu đề và ngày, rồi WebSearch tiêu đề với `allowed_domains: ["bleepingcomputer.com"]` để có URL thật và nội dung tóm tắt | news | bleepingcomputer.com (cả RSS) bắt xác minh chống bot, **không WebFetch trang này**. Link trong RSS là link chuyển hướng của Google, đừng dùng làm `url`. Tin trùng với The Hacker News hay SecurityWeek thì giữ một |
 | Báo Việt Nam về an ninh mạng (qua Google News) | WebFetch `https://news.google.com/rss/search?q=%22an+ninh+m%E1%BA%A1ng%22+when:1d&hl=vi&gl=VN&ceid=VN:vi` | news (vn) | Gom tin từ nhiều báo, gồm cả cảnh báo của cơ quan nhà nước mà trang gốc không truy cập được. Bỏ tin chính sách, hội nghị chung chung. Lấy URL thật bằng WebSearch tiêu đề |
 
-**Luân phiên (mỗi lượt 3–4 nguồn)**
+**Luân phiên (mỗi lượt 5–6 nguồn)**
 
 | Nguồn | Cách đọc | Mục | Ghi chú |
 |---|---|---|---|
@@ -152,17 +152,27 @@ git add radar/ questions/
 git commit -m "Radar: +<số tin mới> tin lúc <HH:MM>"
 ```
 
-Lượt 7:00 và 21:00 thêm `[tóm tắt]` vào cuối message, ví dụ `Radar: +6 tin lúc 21:00 [tóm tắt]`. `tools/radar_new.py` dựa vào dấu này để biết lần tóm tắt trước. Không có tin mới thì không commit.
+Lượt 5:30 và 21:30 thêm `[tóm tắt]` vào cuối message, ví dụ `Radar: +6 tin lúc 21:30 [tóm tắt]`. `tools/radar_new.py` dựa vào dấu này để biết lần tóm tắt trước. Không có tin mới thì không commit.
 
-### Bước 6. Push
+### Bước 6. Nộp
+
+Không push vào `main`. Nộp lên một nhánh riêng, mỗi lượt một tên:
 
 ```bash
-git push origin HEAD:main || (git pull --rebase && python3 tools/validate_radar.py radar/feed.json && git push origin HEAD:main)
+git push origin "HEAD:refs/heads/claude/radar-$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d-%H%M)"
 ```
 
-**Không bao giờ force push.** Rebase bị xung đột ở `radar/feed.json` thì lấy bản trên remote, thêm lại tin mới của lượt này, chạy `--fix` rồi commit lại. Push vào `radar/` và `questions/` không làm build lại APK.
+GitHub Actions (`.github/workflows/data.yml`) sẽ tự kiểm tra, trộn `radar/feed.json` và `questions/lessons.json` vào `main` theo id tin, rồi xoá nhánh. Chỉ hai file đó được nhận, sửa file khác cũng không có tác dụng. Không cần rebase hay xử lý xung đột. **Không bao giờ force push.**
 
-### Bước 7 (chỉ 7:00 và 21:00). Tóm tắt
+Đợi khoảng một phút rồi kiểm tra đã vào `main` chưa:
+
+```bash
+sleep 70; git fetch -q origin main && git log -3 --format='%h %ad %s' origin/main
+```
+
+Chưa thấy thì ghi rõ trong câu trả lời cuối, đừng tự tìm cách đẩy thẳng vào `main`.
+
+### Bước 7 (chỉ 5:30 và 21:30). Tóm tắt
 
 ```bash
 python3 tools/radar_new.py
@@ -175,7 +185,7 @@ Lệnh in các tin mới kể từ lần tóm tắt trước. Dựa vào đó, *
 - Tối đa khoảng 15 tin. Tin tức thường thì chỉ giữ 3–5 tin đáng nhất.
 - Không có gì mới thì nói một câu: "Từ lần tóm tắt trước chưa có tin mới đáng chú ý."
 
-### Bước 8 (chỉ 22:00). Bài học báo thức sáng mai
+### Bước 8 (chỉ 21:30, làm trước khi push ở bước 6). Bài học báo thức sáng mai
 
 Báo thức của app tắt được khi người dùng làm xong 3 phần. Mỗi phần: **đọc một bài ngắn rồi gõ đáp án**. Bài mới mỗi ngày lấy từ `questions/lessons.json`, app tải về mỗi giờ.
 
@@ -194,8 +204,7 @@ Báo thức của app tắt được khi người dùng làm xong 3 phần. Mỗ
 ```bash
 python3 tools/validate_lessons.py questions/lessons.json --daily
 git add questions/lessons.json radar/
-git commit -m "Bài học ngày <DD/MM>: <số> bài"
-git push origin HEAD:main
+git commit -m "Radar: +<số tin mới> tin, <số> bài học cho sáng <DD/MM> [tóm tắt]"
 ```
 
 ## Không được làm

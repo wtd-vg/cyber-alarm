@@ -1,0 +1,45 @@
+name: Nhận tin và bài học
+
+# Tác vụ Claude trên cloud nộp dữ liệu vào nhánh claude/... Ở đây chỉ lấy đúng radar/feed.json và
+# questions/lessons.json, kiểm tra bằng công cụ của main rồi mới đưa vào main. File khác trong nhánh bị bỏ qua.
+on:
+  push:
+    branches: ['claude/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhan-du-lieu
+
+jobs:
+  nhan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Kiểm tra rồi trộn vào main
+        env:
+          NHANH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/nop
+          git fetch -q origin "refs/heads/$NHANH"
+          git show FETCH_HEAD:radar/feed.json > /tmp/nop/feed.json
+          git show FETCH_HEAD:questions/lessons.json > /tmp/nop/lessons.json
+          git log -1 --format=%B FETCH_HEAD > /tmp/nop/loi-nhan.txt
+          for lan in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/merge_data.py /tmp/nop
+            git add radar/feed.json questions/lessons.json
+            if git diff --cached --quiet; then echo "Không có gì mới"; break; fi
+            git commit -q -F /tmp/nop/loi-nhan.txt
+            git push -q origin HEAD:main && break
+            sleep 5
+          done
+          git push -q origin --delete "refs/heads/$NHANH"
