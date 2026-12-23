@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23T12:33:03+07:00",
+ "updated": "2026-12-23T21:33:50+07:00",
  "items": [
   {
    "id": "39c7c5eb3fa9",
@@ -494,6 +494,29 @@
    "score": 90
   },
   {
+   "id": "04b618199a68",
+   "cat": "news",
+   "region": "intl",
+   "title": "NemesIIS: hơn 400.000 lượt khai thác ghi nhận trong 12 ngày",
+   "summary": "Theo Shadowserver, honeypot của họ ghi hơn 400.000 lượt khai thác CVE-2026-142748. Máy chủ IIS/ASP.NET mở ra Internet chưa vá thì nên coi như đã bị xâm nhập.",
+   "org": "Microsoft",
+   "url": "https://www.shadowserver.org/news/nemesiis-cve-2026-142748-nearly-2-weeks-on-a-look-back-at-the-data/",
+   "source": "Shadowserver",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "windows",
+    "web",
+    "soc",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 88
+  },
+  {
    "id": "99c9131d6e8a",
    "cat": "job",
    "region": "vn",
@@ -737,6 +760,28 @@
    "score": 85
   },
   {
+   "id": "b0a7dc124790",
+   "cat": "news",
+   "region": "intl",
+   "title": "Vụ Ivanti: kẻ tấn công tự tạo thêm khoá ứng dụng trong Microsoft 365 nạn nhân",
+   "summary": "Microsoft cho biết nhóm Storm-3429 đã thêm client secret và chứng chỉ vào các ứng dụng khác trong tenant, nên chỉ đổi khoá bị lộ là chưa đủ. Cần rà khoá lạ trong Entra ID.",
+   "org": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+   "source": "Microsoft Security Blog",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "soc",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 84
+  },
+  {
    "id": "c0a3318cf772",
    "cat": "job",
    "region": "vn",
@@ -824,6 +869,29 @@
    ],
    "urgent": false,
    "score": 82
+  },
+  {
+   "id": "a6a7ee3ff325",
+   "cat": "news",
+   "region": "intl",
+   "title": "Scylla Cloud bị vào lại bằng thông tin đăng nhập đã xoá khỏi Jenkins",
+   "summary": "Theo NebuSec, kẻ tấn công quay lại bằng thông tin đăng nhập đã bị xoá khỏi máy chủ Jenkins nhưng nơi cấp vẫn chấp nhận. Xoá bản lưu không thay được việc thu hồi.",
+   "org": "ScyllaDB",
+   "url": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html",
+   "source": "The Hacker News",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "dfir",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 80,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9BYLKcoVpejTNfxdyqTT0AvgH-HdJC_5lS5ovRqLran5O-mUfHlcgdN47BL6fZ1wAGQKzg8ldHT2nmlQqpOQqlTxGGV4_PSlNa3At9Yhya2ZAQXUmF32snkseGbI02pJaA8z_3m7tVHbbkqnBy7QEUz3y6Nv8SX6omlPekafj8LdKeCuoV7fvOY-3Pps/s1600/scylladb.jpg"
   },
   {
    "id": "e28c0645ad00",
@@ -1289,6 +1357,29 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghmN49fukzWREvUnvYyMl2mIPJu_3KO8z61cKYbhelW8_l4NX3aoeg-Q60WKj0I_BDVbY0NBewfi3HY7LfT6EVNp2tKn1tsONBPzEdg_LgY6SH03jWns_m_6NwZ89O-zFd9EMzWUHKVpDw4Y2VQa3kCKo5RnTjjWSvwkY6wsorN2IyYI7CC6eyUCXFlLlM/s1600/ms365-deamon.jpg"
   },
   {
+   "id": "148d684ced81",
+   "cat": "news",
+   "region": "intl",
+   "title": "Wireshark 5.0 ghi được tiến trình nào gửi nhận từng gói tin",
+   "summary": "Bản 5.0 lưu PID và tên tiến trình vào file pcapng, rất tiện khi điều tra. Lưu ý xoá thông tin này trước khi chia sẻ file bắt gói.",
+   "org": "Wireshark",
+   "url": "https://isc.sans.edu/diary/rss/33650",
+   "source": "SANS ISC",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "dfir",
+    "malware"
+   ],
+   "urgent": false,
+   "score": 72,
+   "image": "https://isc.sans.edu/diaryimages/images/2026-12-22_12-18-08.png"
+  },
+  {
    "id": "7633dadf49bd",
    "cat": "news",
    "region": "intl",
@@ -1419,6 +1510,28 @@
    ],
    "urgent": false,
    "score": 72
+  },
+  {
+   "id": "b783a9c0a0f3",
+   "cat": "news",
+   "region": "intl",
+   "title": "Trellix vá ba lỗ hổng nghiêm trọng ở thiết bị HX, có lỗi đã bị khai thác",
+   "summary": "Trellix đã vá ba lỗi trên HX, nặng nhất là CVE-2026-13403 cho chạy lệnh không cần đăng nhập. Hãng chưa nói rõ lỗi nào bị khai thác; nên vá và kiểm tra dấu vết xâm nhập.",
+   "org": "Trellix",
+   "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+   "source": "SecurityWeek",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 70,
+   "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Trellix.jpeg"
   },
   {
    "id": "08247bef9cb9",
@@ -1570,6 +1683,29 @@
    "urgent": false,
    "score": 68,
    "image": "https://img.helpnetsecurity.com/wp-content/uploads/2024/01/17122607/iphone-eye-1400.jpg"
+  },
+  {
+   "id": "0a4ea2ff4014",
+   "cat": "news",
+   "region": "intl",
+   "title": "OpenAI ra GPT-6.2 Cyber: tìm và vá lỗ hổng không cần mã nguồn",
+   "summary": "Theo SecurityWeek, mô hình này dịch ngược được phần mềm và firmware đã biên dịch để tìm lỗ hổng, viết mã khai thác và tạo bản vá.",
+   "org": "OpenAI",
+   "url": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/",
+   "source": "SecurityWeek",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "reverse",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 68,
+   "image": "https://www.securityweek.com/wp-content/uploads/2026/06/OpenAI.jpeg"
   },
   {
    "id": "39960ed6310c",
@@ -1770,6 +1906,26 @@
    "score": 64
   },
   {
+   "id": "1d793d3813a4",
+   "cat": "news",
+   "region": "vn",
+   "title": "Cảnh báo nhiều website giả Cổng Dịch vụ công Quốc gia dịp cuối năm",
+   "summary": "Cục An ninh mạng cảnh báo các trang giả yêu cầu đăng nhập hoặc quét mã QR, có thể lấy thông tin cá nhân và tài khoản ngân hàng. Cổng thật là dichvucong.gov.vn.",
+   "org": "Cục An ninh mạng",
+   "url": "https://nguoiquansat.vn/cuc-an-ninh-mang-canh-bao-den-hang-trieu-nguoi-dan-334862.html",
+   "source": "Người Quan Sát",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "phishing"
+   ],
+   "urgent": false,
+   "score": 62
+  },
+  {
    "id": "31472bf1e922",
    "cat": "news",
    "region": "intl",
@@ -1856,6 +2012,29 @@
    "urgent": false,
    "score": 60,
    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/22/DickerData.jpg"
+  },
+  {
+   "id": "82bde861d162",
+   "cat": "course",
+   "region": "intl",
+   "title": "GHOSTS: công cụ miễn phí giả lập người dùng cho phòng lab an ninh mạng",
+   "summary": "Công cụ mã nguồn mở của Carnegie Mellon SEI tạo người dùng ảo lướt web, dùng Office, kết nối máy từ xa để mạng lab giống thật khi luyện phòng thủ.",
+   "org": "Carnegie Mellon SEI",
+   "url": "https://www.helpnetsecurity.com/2026/12/23/ghosts-free-npc-framework/",
+   "source": "Help Net Security",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "blue-team",
+    "soc",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 60,
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/17064547/ghosts-framework-1500.webp"
   },
   {
    "id": "2c05221f9c82",
@@ -2176,6 +2355,28 @@
    "score": 52
   },
   {
+   "id": "e5428efaa32f",
+   "cat": "news",
+   "region": "intl",
+   "title": "WhatsApp bắt đầu thêm mã hoá lai hậu lượng tử cho chat 1-1",
+   "summary": "Meta đang triển khai lớp bảo vệ lai trên di động và web, ghép mã hoá hiện có với thuật toán chống máy tính lượng tử, phòng việc thu tin nhắn hôm nay để giải mã sau này.",
+   "org": "Meta",
+   "url": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
+   "source": "The Hacker News",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "crypto",
+    "mobile"
+   ],
+   "urgent": false,
+   "score": 50,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi41Fie7giF0gQcCBsD6SHEX8JINQtaXBKyC_u3eSP5RnhttKzW4PXKJy21t3cFTjAaG-y9iXNksx6AM9fSodHXGYQPiWwVc14c63HxPfzRtOkNkivuDz-OQIMmpsND7_De2dTb5IYeyPfbIrCpmP_21EU-KZkawQsBiyf9A2Nm8-qmHe2caFs8ufwUtOc/s1600/whatsapp-post-quantum.jpg"
+  },
+  {
    "id": "45f7ab3569fe",
    "cat": "news",
    "region": "intl",
@@ -2278,6 +2479,28 @@
    ],
    "urgent": false,
    "score": 48
+  },
+  {
+   "id": "f10ed9344a11",
+   "cat": "news",
+   "region": "intl",
+   "title": "Sompo Japan: sự cố ở nhà cung cấp có thể làm lộ 27,57 triệu hồ sơ",
+   "summary": "Tin tặc xâm nhập i-entry, hệ thống khảo sát khách hàng do bên thứ ba Scala Communications vận hành, khiến tối đa 27,57 triệu hồ sơ của Sompo có nguy cơ bị lộ.",
+   "org": "Sompo Japan",
+   "url": "https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/",
+   "source": "SecurityWeek",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "supply-chain",
+    "data-breach"
+   ],
+   "urgent": false,
+   "score": 46,
+   "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Sompo.jpeg"
   },
   {
    "id": "d4ab6c418a03",

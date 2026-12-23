@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-22T21:45:00+07:00",
+ "updated": "2026-12-23T21:45:00+07:00",
  "lessons": [
   {
    "id": "d20261222-01",
@@ -109,6 +109,117 @@
      ],
      "hint": "Cơ sở dữ liệu nhỏ gọn nằm trong một file",
      "explain": "Một file SQLite do kẻ tấn công kiểm soát có thể dẫn tới chạy mã."
+    }
+   ]
+  },
+  {
+   "id": "d20261223-01",
+   "date": "2026-12-23",
+   "topic": "cloud",
+   "title": "Xoá khoá khỏi Jenkins chưa phải là thu hồi khoá",
+   "body": "Kẻ tấn công vào Scylla Cloud qua một lỗi `SSRF` ở công cụ theo dõi build mở ra Internet. Từ đó chúng lấy được token quản trị `Jenkins` rồi giải mã các thông tin đăng nhập lưu trên máy chủ build: mật khẩu cơ sở dữ liệu, khoá cloud, cấu hình chạy thật.\n\nNgày 19/12 chúng quay lại. Theo công ty ứng cứu `NebuSec`, chúng dùng những thông tin đăng nhập mà ScyllaDB đã xoá khỏi Jenkins. Xoá ở đó chỉ xoá một bản sao. Dịch vụ cấp ra chúng vẫn chấp nhận, nên bản bị đánh cắp vẫn dùng được.\n\nBài học: khi nghi lộ, phải `thu hồi` và xoay khoá ngay tại nơi cấp, không chỉ dọn chỗ lưu. Sau đó kiểm tra nhật ký xem khoá cũ còn được dùng không.",
+   "source": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html",
+   "questions": [
+    {
+     "q": "Lỗi kiểu nào ở công cụ theo dõi build mở đường cho kẻ tấn công lần đầu?",
+     "answers": [
+      "SSRF",
+      "server side request forgery"
+     ],
+     "hint": "Lỗi khiến máy chủ gửi yêu cầu thay kẻ tấn công.",
+     "explain": "SSRF ép máy chủ gọi tới nơi kẻ tấn công muốn, ở đây dẫn tới token quản trị Jenkins."
+    },
+    {
+     "q": "Ngoài xoá bản lưu, phải làm gì với khoá tại nơi cấp ra nó?",
+     "answers": [
+      "thu hồi",
+      "revoke"
+     ],
+     "hint": "Làm cho khoá không còn được chấp nhận.",
+     "explain": "Chỉ khi nơi cấp huỷ hiệu lực thì bản sao bị đánh cắp mới vô dụng."
+    }
+   ]
+  },
+  {
+   "id": "d20261223-02",
+   "date": "2026-12-23",
+   "topic": "soc",
+   "title": "NemesIIS: vá xong vẫn phải đi săn web shell",
+   "body": "`NemesIIS` (CVE-2026-142748) là lỗi chạy mã từ xa trên `IIS` chạy ASP.NET, đang bị khai thác rộng. Vá là bắt buộc nhưng chưa đủ: web shell đã cài vẫn nằm lại sau khi vá, có loại còn chạy trong bộ nhớ nên kiểm tra file không thấy.\n\nDấu hiệu đáng săn: tiến trình `w3wp.exe` (tiến trình chạy web của IIS) sinh ra `cmd`, `powershell` hay `certutil`. Kiểm tra file `.aspx`, `.ashx` mới xuất hiện trong thư mục web và xem `web.config` có ánh xạ lạ không.\n\nCuối cùng, đổi `MachineKey`. Nếu khoá này đã bị lấy, kẻ tấn công có thể ký giả `ViewState` và chạy mã lại dù máy đã vá.",
+   "source": "https://www.kaseya.com/blog/nemes-iis-cve-2026-142748-active-exploitation-of-iis-servers-running-asp-net/",
+   "questions": [
+    {
+     "q": "Tiến trình nào của IIS mà sinh ra cmd hay powershell thì đáng ngờ?",
+     "answers": [
+      "w3wp.exe",
+      "w3wp"
+     ],
+     "hint": "Tiến trình chạy ứng dụng web của IIS.",
+     "explain": "Ứng dụng web bình thường hiếm khi mở shell, nên tiến trình con như vậy gợi ý có web shell."
+    },
+    {
+     "q": "Phải đổi khoá nào để kẻ tấn công không ký giả được ViewState?",
+     "answers": [
+      "MachineKey",
+      "machine key"
+     ],
+     "hint": "Khoá của ứng dụng ASP.NET.",
+     "explain": "Có MachineKey thì tạo được ViewState hợp lệ và chạy mã lại kể cả sau khi vá."
+    }
+   ]
+  },
+  {
+   "id": "d20261223-03",
+   "date": "2026-12-23",
+   "topic": "network",
+   "title": "Wireshark 5.0: biết gói tin là của tiến trình nào",
+   "body": "Trước đây file bắt gói cho thấy máy đang nói chuyện với ai, nhưng khó biết chương trình nào gửi. `Wireshark` 5.0 ghi thêm tiến trình cục bộ gửi hoặc nhận mỗi gói.\n\nMức mặc định lưu `PID`, tên tiến trình và giờ khởi động. Mức đầy đủ (`--process-info=full`) thêm đường dẫn file chạy, dòng lệnh, PID cha và người dùng. Thông tin chỉ lưu được trong định dạng `pcapng`, không phải `pcap` cũ.\n\nGiới hạn: chỉ biết tiến trình trên chính máy bắt gói, và file cũ không lưu thì không khôi phục được. Vì file có thể lộ máy đang chạy gì, trước khi gửi cho người khác hãy xoá bằng `editcap --discard-process-info`.",
+   "source": "https://computingforgeeks.com/wireshark-process-aware-capture/",
+   "questions": [
+    {
+     "q": "Định dạng file bắt gói nào lưu được thông tin tiến trình?",
+     "answers": [
+      "pcapng",
+      "pcap ng"
+     ],
+     "hint": "Định dạng mới hơn pcap.",
+     "explain": "pcapng có chỗ cho dữ liệu kèm theo từng gói, còn pcap cũ thì không."
+    },
+    {
+     "q": "Công cụ nào dùng để xoá thông tin tiến trình trước khi chia sẻ file?",
+     "answers": [
+      "editcap"
+     ],
+     "hint": "Công cụ chỉnh file bắt gói đi kèm Wireshark.",
+     "explain": "editcap với tuỳ chọn --discard-process-info tạo bản không còn thông tin tiến trình."
+    }
+   ]
+  },
+  {
+   "id": "d20261223-04",
+   "date": "2026-12-23",
+   "topic": "crypto",
+   "title": "Thu bây giờ, giải mã sau: vì sao WhatsApp dùng mã hoá lai",
+   "body": "Meta đang thêm lớp bảo vệ `hậu lượng tử` cho chat 1-1 của WhatsApp trên di động và web.\n\nMối lo: kẻ tấn công ghi lại lưu lượng mã hoá hôm nay, cất đó, chờ máy tính lượng tử đủ mạnh rồi giải mã. Kiểu này gọi là `harvest now, decrypt later`. Dữ liệu cần giữ bí mật nhiều năm chịu rủi ro nhất.\n\nCách làm là `lai`: ghép mã hoá cổ điển đang dùng với thuật toán hậu lượng tử. Meta nói dùng `ML-KEM`, chuẩn NIST, cho việc thiết lập khoá. Chỉ cần một trong hai thành phần còn an toàn thì tin nhắn vẫn được bảo vệ. Nhờ vậy nếu thuật toán mới hoá ra có lỗi, lớp cũ vẫn còn đó.",
+   "source": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
+   "questions": [
+    {
+     "q": "Thuật toán hậu lượng tử nào được dùng để thiết lập khoá?",
+     "answers": [
+      "ML-KEM",
+      "mlkem"
+     ],
+     "hint": "Một chuẩn của NIST, viết tắt có chữ KEM.",
+     "explain": "ML-KEM là cơ chế đóng gói khoá hậu lượng tử đã được NIST chuẩn hoá."
+    },
+    {
+     "q": "Ghép mã hoá cổ điển với hậu lượng tử gọi là mã hoá kiểu gì?",
+     "answers": [
+      "lai",
+      "hybrid"
+     ],
+     "hint": "Giống xe chạy cả xăng lẫn điện.",
+     "explain": "Mã hoá lai an toàn chừng nào còn ít nhất một thành phần chưa bị phá."
     }
    ]
   }
