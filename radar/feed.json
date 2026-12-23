@@ -1,51 +1,7 @@
 {
  "version": 1,
- "updated": "2026-12-23T21:33:50+07:00",
+ "updated": "2026-12-24T05:33:14+07:00",
  "items": [
-  {
-   "id": "39c7c5eb3fa9",
-   "cat": "job",
-   "region": "vn",
-   "title": "Chuyên viên vận hành bảo mật (giám sát SIEM) tại FPT Telecom (Hà Nội)",
-   "summary": "Giám sát an ninh mạng 24/7 qua SIEM, phân tích cảnh báo từ IDS/IPS, firewall, endpoint, xử lý ban đầu và phối hợp SOC Tier 2/3 theo playbook. Yêu cầu tốt nghiệp ngành ATTT, từ 6 tháng dùng công cụ giám sát (Splunk, SIEM, SOAR…). Hạn nộp 20/01/2027.",
-   "org": "FPT Telecom (Công ty CP Viễn thông FPT)",
-   "url": "https://www.topcv.vn/brand/fpt-telecom/tuyen-dung/chuyen-vien-van-hanh-bao-mat-j2383835.html",
-   "source": "TopCV",
-   "published": "2026-12-21",
-   "deadline": "2027-01-20",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "soc",
-    "blue-team"
-   ],
-   "urgent": true,
-   "score": 92
-  },
-  {
-   "id": "1dc06b6d3322",
-   "cat": "job",
-   "region": "vn",
-   "title": "SOC Analyst (tiêu đề ghi Lead) tại 3AS (Hà Nội)",
-   "summary": "Giám sát SIEM/EDR theo ca 24/7, phân loại cảnh báo, xử lý sự cố theo playbook, threat hunting và compromise assessment. Yêu cầu 1–3 năm SOC hoặc IT security, có xét sinh viên mới tốt nghiệp có lab hoặc CTF tốt. Hạn nộp 23/12/2026.",
-   "org": "3AS (Công ty CP Đầu tư Công nghệ & Đổi mới Việt)",
-   "url": "https://www.topcv.vn/viec-lam/soc-analyst-lead/2364102.html",
-   "source": "TopCV",
-   "published": "2026-12-19",
-   "deadline": "2026-12-23",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "fresher",
-   "tags": [
-    "soc",
-    "blue-team",
-    "dfir",
-    "ai"
-   ],
-   "urgent": true,
-   "score": 90
-  },
   {
    "id": "faf1780da4d8",
    "cat": "news",
@@ -68,29 +24,6 @@
    "urgent": true,
    "score": 88,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
-  },
-  {
-   "id": "a67e5e3b00d6",
-   "cat": "job",
-   "region": "vn",
-   "title": "Chuyên viên an ninh bảo mật CNTT (Junior) tại ngân hàng VRB (Hà Nội)",
-   "summary": "Quản trị, giám sát và vận hành hệ thống bảo mật của VRB, đánh giá rủi ro ATTT, tham gia điều tra và xử lý sự cố an ninh mạng. Cần hiểu Firewall, IDS/IPS, SIEM, Endpoint Security và kỹ thuật kiểm thử, khai thác lỗ hổng; tiếng Anh B1. Tin không ghi hạn nộp.",
-   "org": "VRB",
-   "url": "https://itviec.com/it-jobs/chuyen-vien-chuyen-vien-an-ninh-bao-mat-cntt-security-vrb-1330",
-   "source": "ITviec",
-   "published": "2026-12-21",
-   "deadline": null,
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "soc",
-    "blue-team",
-    "dfir",
-    "pentest"
-   ],
-   "urgent": true,
-   "score": 86
   },
   {
    "id": "97523fa24044",
@@ -205,6 +138,27 @@
    "score": 93
   },
   {
+   "id": "39c7c5eb3fa9",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên vận hành bảo mật (giám sát SIEM) tại FPT Telecom (Hà Nội)",
+   "summary": "Giám sát an ninh mạng 24/7 qua SIEM, phân tích cảnh báo từ IDS/IPS, firewall, endpoint, xử lý ban đầu và phối hợp SOC Tier 2/3 theo playbook. Yêu cầu tốt nghiệp ngành ATTT, từ 6 tháng dùng công cụ giám sát (Splunk, SIEM, SOAR…). Hạn nộp 20/01/2027.",
+   "org": "FPT Telecom (Công ty CP Viễn thông FPT)",
+   "url": "https://www.topcv.vn/brand/fpt-telecom/tuyen-dung/chuyen-vien-van-hanh-bao-mat-j2383835.html",
+   "source": "TopCV",
+   "published": "2026-12-21",
+   "deadline": "2027-01-20",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 92
+  },
+  {
    "id": "98d870fa3514",
    "cat": "news",
    "region": "intl",
@@ -315,6 +269,29 @@
    ],
    "urgent": false,
    "score": 92
+  },
+  {
+   "id": "1dc06b6d3322",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Analyst (tiêu đề ghi Lead) tại 3AS (Hà Nội)",
+   "summary": "Giám sát SIEM/EDR theo ca 24/7, phân loại cảnh báo, xử lý sự cố theo playbook, threat hunting và compromise assessment. Yêu cầu 1–3 năm SOC hoặc IT security, có xét sinh viên mới tốt nghiệp có lab hoặc CTF tốt. Hạn nộp 23/12/2026.",
+   "org": "3AS (Công ty CP Đầu tư Công nghệ & Đổi mới Việt)",
+   "url": "https://www.topcv.vn/viec-lam/soc-analyst-lead/2364102.html",
+   "source": "TopCV",
+   "published": "2026-12-19",
+   "deadline": "2026-12-23",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "fresher",
+   "tags": [
+    "soc",
+    "blue-team",
+    "dfir",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 90
   },
   {
    "id": "0be528291670",
@@ -648,6 +625,29 @@
    "urgent": false,
    "score": 88,
    "image": "https://www.securityweek.com/wp-content/uploads/2025/11/NPM-code-software-development.jpeg"
+  },
+  {
+   "id": "a67e5e3b00d6",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên an ninh bảo mật CNTT (Junior) tại ngân hàng VRB (Hà Nội)",
+   "summary": "Quản trị, giám sát và vận hành hệ thống bảo mật của VRB, đánh giá rủi ro ATTT, tham gia điều tra và xử lý sự cố an ninh mạng. Cần hiểu Firewall, IDS/IPS, SIEM, Endpoint Security và kỹ thuật kiểm thử, khai thác lỗ hổng; tiếng Anh B1. Tin không ghi hạn nộp.",
+   "org": "VRB",
+   "url": "https://itviec.com/it-jobs/chuyen-vien-chuyen-vien-an-ninh-bao-mat-cntt-security-vrb-1330",
+   "source": "ITviec",
+   "published": "2026-12-21",
+   "deadline": null,
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "dfir",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 86
   },
   {
    "id": "b7b11506069f",
@@ -1160,6 +1160,30 @@
    "score": 76
   },
   {
+   "id": "def381b68415",
+   "cat": "news",
+   "region": "intl",
+   "title": "Grafana vá lỗi nghiêm trọng ở SQL Expressions, quyền Viewer cũng khai thác được",
+   "summary": "Lỗi có thể làm sập máy chủ hoặc chạy mã với quyền của tiến trình Grafana. Người chỉ có quyền xem dashboard đã chạm tới được, hãy cập nhật.",
+   "org": "Grafana Labs",
+   "url": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html",
+   "source": "The Hacker News",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "cloud",
+    "blue-team",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 76,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEO8WRdCTZoeeenkxoAL7mi1mp_PdB4O58c0nYj-mCTm8omixTOP1rGVo_ttvQ_Fd_djlc-OowxNIu5uhRS20xHE52M_Gvf1iPmj83EOmg-8HyZhyMtqk9E0Mz_V7BLbqWTQ3j67q2TcRE6gGZ6yM3UWvzkoBD8imhgFnrijyJoEXFyH0N5QoldPArb_k/s1600/grafana.jpg"
+  },
+  {
    "id": "a1fe5aaa141a",
    "cat": "news",
    "region": "intl",
@@ -1380,6 +1404,28 @@
    "image": "https://isc.sans.edu/diaryimages/images/2026-12-22_12-18-08.png"
   },
   {
+   "id": "56c3806de4bc",
+   "cat": "news",
+   "region": "intl",
+   "title": "Nhân Linux công bố 548 CVE trong một ngày, có lỗi 14 năm tuổi ở driver TUN",
+   "summary": "Lỗi trong driver TUN cho người dùng thường đọc bộ nhớ nhân, nếu hệ thống cho phép tạo namespace và thiết bị mạng ảo. Các bản kernel ổn định đã có vá.",
+   "org": "Linux",
+   "url": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
+   "source": "The Hacker News",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "linux",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 72,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjGvqn6S_IkpV5t-PU3-D4jnqFEr7rWpPTO4Mv-cmlQikqf6Gq2AMEZ1LMuwTBL4dhHlC7bU_I77tG0eBl-NeBdDFmtSgOdvcz8l0_2QKmSOiAFtSkrU3g9DWOWCeZITVbbTkiltmd8Do2nkZiUVel1Jw9F7a7hDc6nOoQixPDYaWp98LdP63euPhNNhVo/s1600/linux-kernel.jpg"
+  },
+  {
    "id": "7633dadf49bd",
    "cat": "news",
    "region": "intl",
@@ -1534,6 +1580,53 @@
    "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Trellix.jpeg"
   },
   {
+   "id": "8c199f247f37",
+   "cat": "news",
+   "region": "intl",
+   "title": "Mã độc WA Sync đánh cắp phiên WhatsApp Web, cookie và mật khẩu, nhắm Đông Nam Á",
+   "summary": "Chiến dịch nhắm doanh nghiệp vừa và nhỏ ở châu Á - Thái Bình Dương: chiếm tài khoản WhatsApp công ty, gửi hoá đơn giả cho khách và lấy thêm tài khoản email, cloud, ngân hàng.",
+   "org": null,
+   "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
+   "source": "The Hacker News",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "phishing",
+    "dfir",
+    "windows"
+   ],
+   "urgent": false,
+   "score": 70,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEitUHAP-RV31klMw9DjbaH9o8qwzd8zfbJe6uiwAxebyeSGdstCfu4cfsuBoLiWqt-LtoHGlgeeeop_kT3W2Zk8iZoTbOXEijTKFAOixA6Hak6KXTTacaGXqHMcMGZCAuTqXk3R8p-jJZLUjVCzSOPYUPiK0CeQo7FbMqB2SYs1PJlngTKsTk2pEpGqICE/s1600/whatup.jpg"
+  },
+  {
+   "id": "280c9be8135b",
+   "cat": "news",
+   "region": "intl",
+   "title": "MongoDB Ops Manager: người chưa đăng nhập đặt lại được mật khẩu quản trị",
+   "summary": "CVE-2026-155101 cho đặt mật khẩu của tài khoản khác, kể cả Global Owner. Ảnh hưởng bản cài cho phép tự đăng ký, mà theo hãng đây là cấu hình mặc định.",
+   "org": "MongoDB",
+   "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+   "source": "The Hacker News",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "pentest",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 70,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDAp3AjT6ltxu-JJd8fd0IeufuUEvDNng8oMM14ZygGock-WHHopgyFB_YQww1C_8wKDfr1XGsF6dqTWbplTSus_Cf2QzFegwAF7M5s6NddyuvSmig8M7jXZOuzJ9AslnqJRbkIzqoLD-RBAXCInUSh4250_A5PdU12LxgaRksieFkLUSDBsSSfS6snTU/s1600/mongodb.jpg"
+  },
+  {
    "id": "08247bef9cb9",
    "cat": "news",
    "region": "intl",
@@ -1660,6 +1753,53 @@
    ],
    "urgent": false,
    "score": 70
+  },
+  {
+   "id": "09d44830e466",
+   "cat": "news",
+   "region": "intl",
+   "title": "Lỗi DNSSEC khiến BIND, Knot và PowerDNS xác thực cả câu trả lời giả",
+   "summary": "Chỉ cần một tên miền có ký DNSSEC của riêng mình, kẻ tấn công khiến resolver lỗi trả địa chỉ giả cho tên không tồn tại ở vùng cha và đánh dấu là đã xác thực.",
+   "org": null,
+   "url": "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html",
+   "source": "The Hacker News",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "linux",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 68,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKSCynIuNbXm-43phJhhIp1x-kJKrVoGSNt_cBiygzxv_7lkYzNb973NSjSIv6HBkVp0A03EjYpmtiGQmeyyBoMALYS4nttM1XGqFHudwQACBZfXQEfxN9AIrVfCT5Wv5h-Y8Oa1p4vgDsK8Ee8The2CFaTg97P98VB3xEAxUMPKGmoDyDgAzNbJolW2I/s1600/dnssec.jpg"
+  },
+  {
+   "id": "f53af1ab990d",
+   "cat": "news",
+   "region": "intl",
+   "title": "Dùng công cụ pentest AI chiếm 5 trang tải game, phần mềm để cài mã độc Windows",
+   "summary": "Một đối tượng nói tiếng Nga xâm nhập các trang như Vimm's Lair, MyRealGames, Ziperto rồi tráo file tải bằng mã độc cho phép điều khiển máy từ xa.",
+   "org": null,
+   "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+   "source": "The Hacker News",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "pentest",
+    "ai",
+    "windows"
+   ],
+   "urgent": false,
+   "score": 68,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDiZsi-6HASuhGFt5o8BnlcRpMvfdrK6PAMpHXtPIne4u4J8WcWL_LpT9OtywMPqYwCd1vQEzxsr9bxJLBNbRhFct_UWmaFiBJCflqLheNLK2fqMROoHXpEZ4h_I7ejHZSaJ7mGCJ8LCSGRfWWmNpwTtHmz8RsTB8mrTn3KS4rSgTeng5bxkNA54paWj7O/s1600/zips.jpg"
   },
   {
    "id": "d7061c8c20ae",
@@ -1798,6 +1938,28 @@
    "score": 66
   },
   {
+   "id": "c8ae77019c72",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: Movable Type bị chèn lệnh hệ điều hành qua mt-wizard.cgi",
+   "summary": "CVE-2026-125615 cho kẻ chưa đăng nhập gửi request để chạy lệnh trên máy chủ, đang bị khai thác. CISA thêm vào KEV ngày 23/12, hạn vá 26/12.",
+   "org": "Six Apart",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125615",
+   "source": "CISA KEV",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "web",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 66
+  },
+  {
    "id": "a0ffddc1ff15",
    "cat": "news",
    "region": "intl",
@@ -1884,6 +2046,29 @@
    "score": 65
   },
   {
+   "id": "0de9002ca432",
+   "cat": "news",
+   "region": "intl",
+   "title": "Script bên thứ ba bị cài mã trộm thẻ trên trang của DigiCert và Barnes & Noble",
+   "summary": "Kẻ tấn công sửa script của bên thứ ba mà các công ty nhúng vào web, lấy dữ liệu thẻ thanh toán ở trang thanh toán của DigiCert.",
+   "org": "DigiCert",
+   "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
+   "source": "BleepingComputer",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "malware",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 64,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/15/credit-cards.jpg"
+  },
+  {
    "id": "576233fd86fb",
    "cat": "news",
    "region": "intl",
@@ -1920,6 +2105,27 @@
    "location": null,
    "level": null,
    "tags": [
+    "phishing"
+   ],
+   "urgent": false,
+   "score": 62
+  },
+  {
+   "id": "cc24deee1ed9",
+   "cat": "news",
+   "region": "vn",
+   "title": "Meta cảnh báo người dùng iPhone ở Việt Nam cập nhật iOS ngay",
+   "summary": "Thông báo hiện thẳng trong Facebook: iPhone, iPad chạy hệ điều hành cũ có thể bị cài mã độc chỉ bằng cách mở một trang web. Cập nhật app Facebook không đủ, phải cập nhật iOS.",
+   "org": "Meta",
+   "url": "https://www.vietnamplus.vn/vi-sao-nhieu-nguoi-dung-facebook-nhan-canh-bao-cap-nhat-iphone-khan-cap-post1156406.vnp",
+   "source": "VietnamPlus",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
     "phishing"
    ],
    "urgent": false,
@@ -2035,6 +2241,28 @@
    "urgent": false,
    "score": 60,
    "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/17064547/ghosts-framework-1500.webp"
+  },
+  {
+   "id": "f8548b41fbc0",
+   "cat": "news",
+   "region": "intl",
+   "title": "Redis: thông tin đăng nhập bị lộ đã được dùng để truy cập trái phép",
+   "summary": "Tiếp sau vụ xâm nhập hệ thống phát triển tuần trước. Hãng đã chặn truy cập phát hiện được, vẫn thấy có người thử dùng tiếp và chưa ghi nhận thêm khách hàng bị ảnh hưởng.",
+   "org": "Redis",
+   "url": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
+   "source": "The Hacker News",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 60,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwu9JBtJ4Zy24fZbnYtgzJjOPoUXvEjB72KAFKGaYOm2EtXFyxYXH2QJ39-_4wSjsFICl7NrRAJz0oXR8qBYc233EeXTOZmXL_lSxMEEl45LBqfCMMgcjXtX49OpUekrjff-_CNsD7Zq9gGhU2GdszlCVwSWYr-OwXlE9vRYDxRtBDU-P1mUsWbnLPpOQ/s1600/redis-hack.jpg"
   },
   {
    "id": "2c05221f9c82",
@@ -2501,6 +2729,27 @@
    "urgent": false,
    "score": 46,
    "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Sompo.jpeg"
+  },
+  {
+   "id": "9ec6abce82dc",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: Quantum CatDV Server cho tạo tài khoản quản trị mà không cần đăng nhập",
+   "summary": "CVE-2026-156441 đang bị khai thác, đi kèm lỗi chèn SQL CVE-2026-156442. CISA thêm vào KEV ngày 23/12, hạn vá 26/12.",
+   "org": "Quantum",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156441",
+   "source": "CISA KEV",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "web"
+   ],
+   "urgent": false,
+   "score": 45
   },
   {
    "id": "d4ab6c418a03",
