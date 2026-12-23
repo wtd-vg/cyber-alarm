@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23T05:33:17+07:00",
+ "updated": "2026-12-23T12:33:03+07:00",
  "items": [
   {
    "id": "39c7c5eb3fa9",
@@ -830,7 +830,7 @@
    "cat": "news",
    "region": "intl",
    "title": "Gần 5.000 skill AI giả trên skills.sh phát tán mã độc đánh cắp mật khẩu",
-   "summary": "JFrog đếm ít nhất 4.980 skill giả khiến trợ lý lập trình AI tự chạy script, trên Windows tải về mã độc lấy mật khẩu trình duyệt và ví tiền số. Gỡ skill, đổi mật khẩu nếu đã cài. Tóm theo kết quả tìm kiếm, chưa mở bài gốc.",
+   "summary": "JFrog đếm ít nhất 4.980 skill giả khiến trợ lý lập trình AI tự chạy script, trên Windows tải về mã độc lấy mật khẩu trình duyệt và ví tiền số. Gỡ skill, đổi mật khẩu nếu đã cài. Tóm theo kết quả tìm kiếm, chưa mở bài gốc. BleepingComputer cho biết Vercel đã gỡ 9.100 skill độc hại.",
    "org": "JFrog",
    "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
    "source": "The Hacker News",
@@ -1616,6 +1616,29 @@
    "score": 68
   },
   {
+   "id": "46150f97ea00",
+   "cat": "news",
+   "region": "intl",
+   "title": "Unit 42: cách phòng thủ trước khung tấn công dùng AI agent",
+   "summary": "Unit 42 phân tích các khung tấn công tự động bằng AI agent (AOF) giúp kẻ tấn công nhanh và hiệu quả hơn, kèm biện pháp giảm thiểu cho bên phòng thủ.",
+   "org": "Unit 42",
+   "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+   "source": "Unit 42",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "soc",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 67,
+   "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/03_Opinion_Category_1505x922-2.jpg"
+  },
+  {
    "id": "7cc45dae1990",
    "cat": "job",
    "region": "vn",
@@ -1637,6 +1660,29 @@
    ],
    "urgent": false,
    "score": 66
+  },
+  {
+   "id": "a0ffddc1ff15",
+   "cat": "news",
+   "region": "intl",
+   "title": "Yodeck bị xâm nhập cloud, mã độc bị đẩy xuống màn hình của khách hàng",
+   "summary": "Theo Yodeck, ngày 19/12 có bên không được phép vào hạ tầng cloud và gửi thêm mã xuống các Yodeck Player; dữ liệu trong tài khoản có thể đã bị truy cập.",
+   "org": "Yodeck",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/yodeck-breach-customer-data-exposed/",
+   "source": "Help Net Security",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "malware",
+    "supply-chain"
+   ],
+   "urgent": false,
+   "score": 66,
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/06/05092050/data_breach-2.webp"
   },
   {
    "id": "b6763aecf870",
@@ -1724,6 +1770,29 @@
    "score": 64
   },
   {
+   "id": "31472bf1e922",
+   "cat": "news",
+   "region": "intl",
+   "title": "Nghi nhóm Silver Fox phát tán ValleyRAT qua phishing trên Telegram ở Belarus",
+   "summary": "Kaspersky ghi nhận hoạt động này hồi tháng 10/2026, dùng ValleyRAT (Winos 4.0), một trojan điều khiển từ xa. Nhóm này trước đây chủ yếu nhắm vào châu Á và Nga.",
+   "org": "Kaspersky",
+   "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
+   "source": "The Hacker News",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "phishing",
+    "windows"
+   ],
+   "urgent": false,
+   "score": 62,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi1bqJZ-7-FIb9gACgdCcFe3bmr7vyI1WWu9IJzrTQ19PsDBJX_jQLuh0nSm9xbLbh7hrwjLkwUFh4mWckQAudlhpq8jvwttj9AsJDQ-DFerNvVVhP0WJkreMGszlPmun92GKRZhiyu4CYY1yIjEDwzerJurVP7wrsrjyvZqdYfw35wu_F_94WfsEXjBHgB/s1600/trle.jpg"
+  },
+  {
    "id": "44731c99787e",
    "cat": "talent",
    "region": "vn",
@@ -1765,6 +1834,28 @@
    ],
    "urgent": false,
    "score": 62
+  },
+  {
+   "id": "17e9cae0bcc8",
+   "cat": "news",
+   "region": "intl",
+   "title": "Dicker Data: tin tặc vào môi trường quản trị đối tác Microsoft cloud",
+   "summary": "Nhà phân phối công nghệ lớn của Úc xác nhận môi trường quản lý Microsoft CSP bị xâm nhập và một số tenant đã bị truy cập.",
+   "org": "Dicker Data",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+   "source": "BleepingComputer",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "windows"
+   ],
+   "urgent": false,
+   "score": 60,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/22/DickerData.jpg"
   },
   {
    "id": "2c05221f9c82",
@@ -1891,6 +1982,50 @@
    ],
    "urgent": false,
    "score": 55
+  },
+  {
+   "id": "bc872b7ed567",
+   "cat": "news",
+   "region": "intl",
+   "title": "Mỹ công bố cáo trạng hai thành viên người Pháp của nhóm ShinyHunters",
+   "summary": "Bộ Tư pháp Mỹ nêu tên hai người 23 và 27 tuổi, liên quan nhóm đánh cắp dữ liệu và tống tiền ShinyHunters, bị cáo buộc tấn công hơn 60 công ty.",
+   "org": "US DoJ",
+   "url": "https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html",
+   "source": "The Hacker News",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ransomware",
+    "extortion"
+   ],
+   "urgent": false,
+   "score": 55,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAy5DeQqGUOpGrIfrjJwrxb4OpjmB_Pmg6owL2svsmgjt6Noh7_n2p0memcwgV4WU5P61mxDdw8nrNF2e5xRhO07hnOIMkL13PYHt9kDd5dXRs1lP8bVpWZmwFImc35BobT7KAlQIS5EjlJtVkFibL0wD_qAh7M34Au04XG77MsRxO7m-CyE1K5cmqxlmo/s1600/shine.jpg"
+  },
+  {
+   "id": "b2b810f735bc",
+   "cat": "news",
+   "region": "intl",
+   "title": "Mô hình AI mã mở chỉ kém mô hình đóng vài tháng về khả năng tấn công mạng",
+   "summary": "Thử nghiệm của Irregular: mô hình mã mở mạnh nhất làm được tấn công nhiều bước với ít trợ giúp và gần như không từ chối, chậm hơn mô hình đóng khoảng 3–4 tháng.",
+   "org": "Irregular",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/ai-models-offensive-cyber-capabilities/",
+   "source": "Help Net Security",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "red-team"
+   ],
+   "urgent": false,
+   "score": 55,
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/03093222/agentic_ai-brain.webp"
   },
   {
    "id": "0ef673737884",
@@ -2123,6 +2258,26 @@
    ],
    "urgent": false,
    "score": 50
+  },
+  {
+   "id": "e492fc310c7c",
+   "cat": "news",
+   "region": "intl",
+   "title": "Bưu chính Mỹ xác nhận sự cố mạng sau khi nhóm The Cabal nhận đã lấy dữ liệu",
+   "summary": "USPS cho biết đã điều tra, ngăn chặn và khắc phục sau khi phát hiện tin tặc trên máy chủ. Nhóm tống tiền The Cabal tuyên bố lấy dữ liệu khách hàng, nhân viên và tài chính.",
+   "org": "USPS",
+   "url": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity",
+   "source": "The Record",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "extortion"
+   ],
+   "urgent": false,
+   "score": 48
   },
   {
    "id": "d4ab6c418a03",
