@@ -1,30 +1,7 @@
 {
  "version": 1,
- "updated": "2026-12-24T21:33:23+07:00",
+ "updated": "2026-12-25T05:33:20+07:00",
  "items": [
-  {
-   "id": "faf1780da4d8",
-   "cat": "news",
-   "region": "intl",
-   "title": "Apple vá zero-day trên iPhone nghi đã bị dùng trong tấn công có chủ đích",
-   "summary": "CVE-2026-145459 ở MobileBackup cho phép chạy mã khi xử lý cơ sở dữ liệu SQLite độc hại. Apple đã vá trong iOS và iPadOS 27.3.1. Lỗ hổng đã vào CISA KEV ngày 22/12.",
-   "org": "Apple",
-   "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
-   "source": "The Hacker News",
-   "published": "2026-12-22",
-   "deadline": null,
-   "event_date": null,
-   "location": null,
-   "level": null,
-   "tags": [
-    "malware",
-    "dfir",
-    "ios"
-   ],
-   "urgent": true,
-   "score": 88,
-   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
-  },
   {
    "id": "9134d72be246",
    "cat": "job",
@@ -515,6 +492,29 @@
    "score": 88
   },
   {
+   "id": "faf1780da4d8",
+   "cat": "news",
+   "region": "intl",
+   "title": "Apple vá zero-day trên iPhone nghi đã bị dùng trong tấn công có chủ đích",
+   "summary": "CVE-2026-145459 ở MobileBackup cho phép chạy mã khi xử lý cơ sở dữ liệu SQLite độc hại. Apple đã vá trong iOS và iPadOS 27.3.1. Lỗ hổng đã vào CISA KEV ngày 22/12.",
+   "org": "Apple",
+   "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+   "source": "The Hacker News",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "dfir",
+    "ios"
+   ],
+   "urgent": false,
+   "score": 88,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
+  },
+  {
    "id": "99c9131d6e8a",
    "cat": "job",
    "region": "vn",
@@ -826,6 +826,30 @@
    ],
    "urgent": false,
    "score": 84
+  },
+  {
+   "id": "13da42e35f02",
+   "cat": "news",
+   "region": "intl",
+   "title": "PaperCut NG/MF đang bị khai thác bằng chuỗi zero-day, bản vá hẹn ngày 28/12",
+   "summary": "Hãng cho biết máy chủ NG/MF mở ra Internet đang bị tấn công bằng chuỗi nhiều bước do AI tạo. Trước khi có bản vá 26.0.8 và 25.0.15, cần chặn truy cập từ Internet, quản trị từ xa qua VPN.",
+   "org": "PaperCut",
+   "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+   "source": "BleepingComputer",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "ai",
+    "pentest",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 82,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/24/papercut.jpg"
   },
   {
    "id": "abccb1d5f0ad",
@@ -1313,6 +1337,27 @@
    ],
    "urgent": false,
    "score": 75
+  },
+  {
+   "id": "ba2065b66a1c",
+   "cat": "news",
+   "region": "vn",
+   "title": "Ngân hàng số Timo mở lại đăng nhập sau gần 2 ngày gián đoạn",
+   "summary": "Chiều 24/12 khách đã đăng nhập, xem số dư được, các tính năng khác bật dần. VietTimes dẫn nguồn tại Timo nói nguyên nhân là tấn công mạng từ bên ngoài; kết quả tìm được chưa có thông báo chính thức.",
+   "org": "Timo",
+   "url": "https://znews.vn/timo-mo-lai-ung-dung-sau-gan-2-ngay-gian-doan-post1705655.html",
+   "source": "Znews",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "phishing"
+   ],
+   "urgent": false,
+   "score": 74
   },
   {
    "id": "b0131a4859cc",
@@ -2007,6 +2052,29 @@
    "urgent": false,
    "score": 67,
    "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/03_Opinion_Category_1505x922-2.jpg"
+  },
+  {
+   "id": "36b882b9de62",
+   "cat": "news",
+   "region": "intl",
+   "title": "Mã trộm thẻ được cài lên hơn 300 trang thanh toán ở 8 nước",
+   "summary": "Guardio Labs cho biết mã trộm thẻ từng thấy trên trang thanh toán của báo Mỹ thuộc một chiến dịch rộng hơn, gồm cả cổng nộp phạt đỗ xe và dịch vụ công ích.",
+   "org": "Guardio Labs",
+   "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+   "source": "The Hacker News",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "malware",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 66,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhaYXd2E1EcP8_1r5lOWK0Ju6qGo_Q7Be2_BqYeI96O0JtIdzmKlLxWD0qcIZdzTfaB9Oc7-E7RpQa8IlRbylpmKrmXz_w7nbczXdacm45U7gwJtKKO14vWCPeryNsPwC3LmYJUvDSj0RhJ_ol1WCcOQt7PjSwl_HNv8jpdufvjiGJNv-8nP1exU_NVrFZz/s1600/payment-skimmer.jpg"
   },
   {
    "id": "7cc45dae1990",
@@ -2791,6 +2859,28 @@
    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/23/casio.jpg"
   },
   {
+   "id": "595cd2c0e438",
+   "cat": "news",
+   "region": "intl",
+   "title": "Mã nguồn mở đã vá khoảng 21.000 lỗi do máy quét AI của Anthropic báo",
+   "summary": "Từ tháng 10, OSS Scanner của Anthropic đã gửi hơn 85.000 báo cáo; các dự án mới vá được khoảng một phần tư.",
+   "org": "Anthropic",
+   "url": "https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/",
+   "source": "SecurityWeek",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "web"
+   ],
+   "urgent": false,
+   "score": 50,
+   "image": "https://www.securityweek.com/wp-content/uploads/2026/02/API-security-risks.jpeg"
+  },
+  {
    "id": "e5428efaa32f",
    "cat": "news",
    "region": "intl",
@@ -2895,6 +2985,28 @@
    ],
    "urgent": false,
    "score": 50
+  },
+  {
+   "id": "bf3a4bf439d2",
+   "cat": "news",
+   "region": "intl",
+   "title": "KFC Nhật Bản lộ dữ liệu người dùng app qua dịch vụ phân tích của bên thứ ba",
+   "summary": "Tin tặc xâm nhập một dịch vụ phân tích dữ liệu đám mây do bên thứ ba cung cấp; theo BleepingComputer, có thể ảnh hưởng tới 17,45 triệu khách.",
+   "org": "KFC Japan",
+   "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+   "source": "BleepingComputer",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "data-breach"
+   ],
+   "urgent": false,
+   "score": 48,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/24/kfc.jpg"
   },
   {
    "id": "e492fc310c7c",
