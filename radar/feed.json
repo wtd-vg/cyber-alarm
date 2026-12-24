@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T12:33:07+07:00",
+ "updated": "2026-12-24T12:34:37+07:00",
  "items": [
   {
    "id": "faf1780da4d8",
@@ -24,6 +24,27 @@
    "urgent": true,
    "score": 88,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
+  },
+  {
+   "id": "9134d72be246",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Analyst Tier 1 tại NTT DATA (Gia Lâm, Hà Nội)",
+   "summary": "Giám sát cảnh báo SIEM, phân loại rồi chuyển sự cố lên Tier 2/3 theo quy trình. Tin ghi 2–3 năm kinh nghiệm nhưng nhận cả sinh viên mới tốt nghiệp giỏi. Hạn nộp 26/12.",
+   "org": "NTT DATA",
+   "url": "https://vn.joboko.com/viec-lam-soc-analyst-tier-1-gia-lam-hanoi-xvi6800688",
+   "source": "JobOKO",
+   "published": "2026-12-15",
+   "deadline": "2026-12-26",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team"
+   ],
+   "urgent": true,
+   "score": 85
   },
   {
    "id": "97523fa24044",
@@ -737,27 +758,6 @@
    ],
    "urgent": false,
    "score": 86
-  },
-  {
-   "id": "9134d72be246",
-   "cat": "job",
-   "region": "vn",
-   "title": "SOC Analyst Tier 1 tại NTT DATA (Gia Lâm, Hà Nội)",
-   "summary": "Giám sát cảnh báo SIEM, phân loại rồi chuyển sự cố lên Tier 2/3 theo quy trình. Tin ghi 2–3 năm kinh nghiệm nhưng nhận cả sinh viên mới tốt nghiệp giỏi. Hạn nộp 26/12.",
-   "org": "NTT DATA",
-   "url": "https://vn.joboko.com/viec-lam-soc-analyst-tier-1-gia-lam-hanoi-xvi6800688",
-   "source": "JobOKO",
-   "published": "2026-12-15",
-   "deadline": "2026-12-26",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "soc",
-    "blue-team"
-   ],
-   "urgent": false,
-   "score": 85
   },
   {
    "id": "b0a7dc124790",
