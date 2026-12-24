@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T12:34:37+07:00",
+ "updated": "2026-12-24T21:33:23+07:00",
  "items": [
   {
    "id": "faf1780da4d8",
@@ -760,6 +760,30 @@
    "score": 86
   },
   {
+   "id": "380b317eaf55",
+   "cat": "news",
+   "region": "intl",
+   "title": "Windows có lỗi ký SMB chưa vá, kẻ chặn đường truyền giả mạo được dữ liệu file",
+   "summary": "CVE-2026-126983 ở cơ chế ký AES-GMAC của SMB, Microsoft chưa có bản vá. Cách giảm thiểu: bật mã hoá SMB, chuyển sang AES-CMAC hoặc tắt SMB Multichannel.",
+   "org": "Microsoft",
+   "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+   "source": "The Hacker News",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "windows",
+    "network",
+    "pentest",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 84,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjixtVS-S8PMc0nVQ04Htqshse1AlakB-hd0dax2NEHLVX5CsB-_l0Be57NO_PdTdC12VvJym4NyjjNBAkoJjUHI-2nmewYOOVKDwi7s2RLDRQeeTgeonzbR3HEZKEXHM2Xu6yQgxRGh7J_OtR2GdCG8GCIud-3nnX1zas4sYtiCeuqwCDnUwZ4er4obSk/s1600/windows-smb.jpg"
+  },
+  {
    "id": "b0a7dc124790",
    "cat": "news",
    "region": "intl",
@@ -1338,6 +1362,28 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtjMgB804LMD9LuSIROkCFxhZGRnpEpfcoT_hcxV4OxoHV3TS3-VT3tzOBpNFTLuXN3Ae9eSnoBsf9FZinijGidlQIr7SvsdO8gGtXW2dZy-Id5pLRfzvODnt-jiRjFMuusfPQUR4fG_ey_H2jdGA2U3ueYpZWqbEhy6J79QMXSsFzTpsvRpJ4c5HcsCpr/s1600/news-iphone.jpg"
   },
   {
+   "id": "b783a9c0a0f3",
+   "cat": "news",
+   "region": "intl",
+   "title": "Trellix HX: ba lỗ hổng nghiêm trọng đang bị khai thác, có lỗi CVSS 10.0",
+   "summary": "Các cơ quan an ninh mạng châu Âu cảnh báo cả ba lỗi trên thiết bị Trellix HX đang bị khai thác, gồm lỗi vượt xác thực qua header Host (CVE-2026-107101). Hãy cập nhật bản vá.",
+   "org": "Trellix",
+   "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+   "source": "SecurityWeek",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 74,
+   "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Trellix.jpeg"
+  },
+  {
    "id": "dfc95b7439e7",
    "cat": "news",
    "region": "intl",
@@ -1582,26 +1628,27 @@
    "score": 72
   },
   {
-   "id": "b783a9c0a0f3",
+   "id": "5d6d007f96a1",
    "cat": "news",
    "region": "intl",
-   "title": "Trellix vá ba lỗ hổng nghiêm trọng ở thiết bị HX, có lỗi đã bị khai thác",
-   "summary": "Trellix đã vá ba lỗi trên HX, nặng nhất là CVE-2026-13403 cho chạy lệnh không cần đăng nhập. Hãng chưa nói rõ lỗi nào bị khai thác; nên vá và kiểm tra dấu vết xâm nhập.",
-   "org": "Trellix",
-   "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
-   "source": "SecurityWeek",
-   "published": "2026-12-23",
+   "title": "Hơn 40 kho trên Hugging Face được dùng để thử tấn công hạ tầng AI",
+   "summary": "JFrog phát hiện các kho chứa payload pickle độc, file mô hình dị dạng và đoạn dò SSRF; dấu hiệu cho thấy đích nhắm có thể là fal.ai, chưa xác nhận bị xâm nhập.",
+   "org": "JFrog",
+   "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+   "source": "The Hacker News",
+   "published": "2026-12-24",
    "deadline": null,
    "event_date": null,
    "location": null,
    "level": null,
    "tags": [
-    "soc",
-    "dfir"
+    "malware",
+    "ai",
+    "cloud"
    ],
    "urgent": false,
    "score": 70,
-   "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Trellix.jpeg"
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgf3vssbBX93M_FaTd-YThGeLxMkWKkykTg22m0Km31x26Sa13DPsc9kFyfjnJCyUXXUHyg5ifloutC3BeHZLe0wzezxh_vA48Mgg4mfaYgy_VOK_0IM_ses76_wc2fCnZ816z3n4Z_Emw_K09wIRoPtZFnqxwcgEQOfbXY0kjnzX0JxloX9j9cDjIZCetW/s1600/hug-ai.jpg"
   },
   {
    "id": "8c199f247f37",
@@ -2138,6 +2185,29 @@
    "score": 64
   },
   {
+   "id": "feec25f089da",
+   "cat": "news",
+   "region": "intl",
+   "title": "Mã độc Android bắt đầu dùng AI để phát tán và điều khiển máy bị nhiễm",
+   "summary": "Báo cáo di động 2026 của Zscaler ThreatLabz: AI không chỉ dùng để viết mã mà còn tham gia phát tán và điều khiển thiết bị; gần 22 triệu giao dịch mã độc Android bị chặn trong một năm.",
+   "org": "Zscaler",
+   "url": "https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/",
+   "source": "Help Net Security",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "android",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 62,
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2024/08/15155020/android-1500.webp"
+  },
+  {
    "id": "1d793d3813a4",
    "cat": "news",
    "region": "vn",
@@ -2462,6 +2532,29 @@
    "urgent": false,
    "score": 55,
    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/23/itch-io.jpg"
+  },
+  {
+   "id": "ccc1174fc5fd",
+   "cat": "news",
+   "region": "intl",
+   "title": "Báo cáo InfraTrust: thiết bị mạng Fortinet, F5, Cisco, Palo Alto bị nhắm tới",
+   "summary": "Báo cáo tháng 12 của Eclypsium cảnh báo các đợt tấn công vào thiết bị mạng, kẻ tấn công ngày càng dùng AI agent để khai thác lỗ hổng.",
+   "org": "Eclypsium",
+   "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+   "source": "BleepingComputer",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "network",
+    "soc",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 55,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/InfraTrust-headpic.jpg"
   },
   {
    "id": "4c70f1ce8fba",
@@ -2872,7 +2965,7 @@
    "cat": "news",
    "region": "intl",
    "title": "KEV: Quantum CatDV Server cho tạo tài khoản quản trị mà không cần đăng nhập",
-   "summary": "CVE-2026-156441 đang bị khai thác, đi kèm lỗi chèn SQL CVE-2026-156442. CISA thêm vào KEV ngày 23/12, hạn vá 26/12.",
+   "summary": "Lỗ hổng CVE-2026-156441 trong KEV cho người chưa đăng nhập tạo tài khoản, kể cả quản trị. Nâng lên CatDV Server 10.8.1 và rà soát, xoá các tài khoản quản trị lạ.",
    "org": "Quantum",
    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156441",
    "source": "CISA KEV",

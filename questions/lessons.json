@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23T21:45:00+07:00",
+ "updated": "2026-12-24T21:45:00+07:00",
  "lessons": [
   {
    "id": "d20261222-01",
@@ -220,6 +220,115 @@
      ],
      "hint": "Giống xe chạy cả xăng lẫn điện.",
      "explain": "Mã hoá lai an toàn chừng nào còn ít nhất một thành phần chưa bị phá."
+    }
+   ]
+  },
+  {
+   "id": "d20261224-01",
+   "date": "2026-12-24",
+   "topic": "network",
+   "title": "Ký SMB bị hổng: lặp nonce là giả mạo được",
+   "body": "Ký gói tin SMB là để kẻ đứng giữa không sửa được dữ liệu chia sẻ file trên đường truyền. Microsoft vừa cảnh báo lỗi `CVE-2026-126983` ở cơ chế ký `AES-GMAC`, hiện chưa có bản vá.\n\nVì sao hổng: GMAC chỉ an toàn khi mỗi thông điệp dùng một giá trị `nonce` không lặp lại. Khi một kết nối được gắn lại vào phiên, số thứ tự thông điệp đếm lại từ đầu, nonce có thể bị dùng lại, và từ đó chữ ký giả trở nên khả thi. Kẻ tấn công cần chặn được lưu lượng SMB của nạn nhân nhưng không cần tài khoản trên máy chủ. Hắn có thể đọc, sửa, xoá file mà người đang đăng nhập được quyền.\n\nTạm thời nên làm gì: bật mã hoá SMB, hoặc đổi thuật toán ký sang `AES-CMAC`, hoặc tắt SMB Multichannel. Chặn cổng `445` từ các mạng không tin cậy giúp kẻ tấn công khó chen vào hơn, nhưng không sửa được lỗi.",
+   "source": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+   "questions": [
+    {
+     "q": "GMAC chỉ an toàn khi giá trị nào không bị lặp lại giữa các thông điệp?",
+     "answers": [
+      "nonce"
+     ],
+     "hint": "Một số chỉ dùng một lần",
+     "explain": "Lặp nonce trong GMAC làm lộ thông tin để giả mạo chữ ký."
+    },
+    {
+     "q": "Có thể đổi sang thuật toán ký nào để giảm rủi ro?",
+     "answers": [
+      "AES-CMAC",
+      "CMAC"
+     ],
+     "hint": "Cũng dựa trên AES",
+     "explain": "AES-CMAC không phụ thuộc nonce như GMAC nên tránh được lỗi này."
+    }
+   ]
+  },
+  {
+   "id": "d20261224-02",
+   "date": "2026-12-24",
+   "topic": "pentest",
+   "title": "CatDV: chức năng quan trọng mà quên hỏi đăng nhập",
+   "body": "Quantum CatDV Server là phần mềm quản lý kho media. Hai lỗ hổng của nó vừa vào danh mục `KEV`, tức là đã bị khai thác thật.\n\n`CVE-2026-156441` (CVSS 9.1) là lỗi thiếu xác thực: người chưa đăng nhập vẫn tạo được tài khoản, kể cả tài khoản quản trị, rồi đăng nhập như thường. Trong vụ được ghi nhận, kẻ tấn công dùng tiếp chức năng báo cáo để ghi file lên máy chủ. `CVE-2026-156442` là lỗi `SQL injection`, nhưng cần tài khoản quyền cao.\n\nVì sao đáng học: khi pentest, đừng chỉ thử trang đăng nhập. Hãy gọi thẳng từng API tạo người dùng, đổi quyền khi không có phiên, xem máy chủ có từ chối không. Kiểm tra quyền phải nằm ở phía máy chủ, trên từng chức năng.\n\nXử lý: nâng lên bản `10.8.1`. Tài khoản quản trị do kẻ tấn công tạo vẫn còn sau khi vá, nên phải rà soát và xoá tay.",
+   "source": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+   "questions": [
+    {
+     "q": "Lỗi CVE-2026-156442 thuộc loại tấn công nào?",
+     "answers": [
+      "SQL injection",
+      "SQLi",
+      "chèn SQL"
+     ],
+     "hint": "Chèn câu lệnh vào cơ sở dữ liệu",
+     "explain": "Đây là lỗi chèn SQL, đòi hỏi tài khoản đã đăng nhập có quyền cao."
+    },
+    {
+     "q": "Cần nâng CatDV Server lên phiên bản nào để vá?",
+     "answers": [
+      "10.8.1"
+     ],
+     "hint": "Một số phiên bản gồm ba phần",
+     "explain": "Bản 10.8.1 vá lỗi, nhưng vẫn phải xoá tài khoản lạ đã tạo từ trước."
+    }
+   ]
+  },
+  {
+   "id": "d20261224-03",
+   "date": "2026-12-24",
+   "topic": "web",
+   "title": "Trộm thẻ qua script của bên thứ ba",
+   "body": "Trang thanh toán của DigiCert bị cài `skimmer`, tức mã JavaScript lén chép dữ liệu thẻ. Kẻ tấn công không cần đột nhập thẳng vào DigiCert: mã độc đi vào qua OneLink, dịch vụ dịch trang của TransPerfect. Barnes & Noble cũng bị sửa script do nhà cung cấp `Clarip` lưu trữ.\n\nSansec đặt tên chiến dịch là `QuickFetch`. Trên trang dùng cổng thanh toán như Stripe, skimmer giấu ô nhập thẻ thật và hiện một bản giả, rồi lấy số thẻ, ngày hết hạn, `CVV`, tên, địa chỉ, email.\n\nVì sao nguy hiểm: script nhúng từ bên ngoài chạy với toàn quyền của trang, đọc và sửa được mọi thứ người dùng nhìn thấy. Nhà cung cấp bị chiếm là trang của bạn bị chiếm theo.\n\nPhòng thủ: rà soát mọi script trên trang thanh toán và gỡ cái không xác minh được. Dùng `Content-Security-Policy` để giới hạn nguồn và nơi gửi dữ liệu, và `SRI` để trình duyệt từ chối file đã bị đổi nội dung.",
+   "source": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+   "questions": [
+    {
+     "q": "Mã JavaScript lén chép dữ liệu thẻ trên trang thanh toán gọi là gì?",
+     "answers": [
+      "skimmer"
+     ],
+     "hint": "Tên tiếng Anh, giống thiết bị gắn ở máy ATM",
+     "explain": "Skimmer chạy ngay trong trình duyệt và gửi dữ liệu thẻ ra ngoài."
+    },
+    {
+     "q": "Sansec đặt tên chiến dịch này là gì?",
+     "answers": [
+      "QuickFetch",
+      "Quick Fetch"
+     ],
+     "hint": "Một từ ghép tiếng Anh",
+     "explain": "QuickFetch nhắm trang thanh toán qua script của bên thứ ba."
+    }
+   ]
+  },
+  {
+   "id": "d20261224-04",
+   "date": "2026-12-24",
+   "topic": "malware",
+   "title": "File mô hình AI cũng có thể chạy mã: chuyện pickle",
+   "body": "JFrog phát hiện hơn 40 kho trên `Hugging Face` chứa file được chế sẵn để thử tấn công hệ thống nạp mô hình AI. Có payload `pickle` độc, file `SafeTensors` cố tình sai định dạng, và đoạn dò lỗi `SSRF`.\n\nVì sao pickle nguy hiểm: đây là định dạng tuần tự hoá của Python. Lúc giải tuần tự, nó được phép gọi hàm, nên chỉ cần nạp một file mô hình lạ là mã của kẻ tấn công chạy trên máy bạn. Một số biến thể thu thập biến môi trường và thông tin cloud rồi gửi về `webhook.site`.\n\nMột kho còn đổi qua đổi lại giữa file sạch và file độc, có vẻ để thử kẽ hở giữa lúc quét và lúc nạp. Vì vậy quét một lần là chưa đủ.\n\nNên làm: không giải tuần tự file pickle không tin cậy, ưu tiên `SafeTensors`, kiểm tra nội dung thật thay vì tin phần đuôi tên file, và ghim đúng phiên bản file đã kiểm tra.",
+   "source": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+   "questions": [
+    {
+     "q": "Định dạng tuần tự hoá nào của Python có thể chạy mã khi nạp?",
+     "answers": [
+      "pickle"
+     ],
+     "hint": "Tên trùng với một loại dưa muối",
+     "explain": "Giải tuần tự pickle cho phép gọi hàm tuỳ ý."
+    },
+    {
+     "q": "Các payload gửi dữ liệu thu được về dịch vụ nào?",
+     "answers": [
+      "webhook.site",
+      "webhook site"
+     ],
+     "hint": "Một dịch vụ nhận request để xem thử",
+     "explain": "webhook.site bị lợi dụng làm nơi nhận biến môi trường và thông tin cloud."
     }
    ]
   }
