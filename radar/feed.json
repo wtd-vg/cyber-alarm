@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T05:33:14+07:00",
+ "updated": "2026-12-24T12:33:07+07:00",
  "items": [
   {
    "id": "faf1780da4d8",
@@ -1314,6 +1314,30 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYsnUafazldnm0KvACdYa1j1dkDtOmE7EguDRizQUmBKF4P2r0DjapJt5TB7rGNJuAjN-doRBrBfqETVXq-xqOHAX6A1oXjhYut83Veoa3IND-VVjbKM3SF7QJ2uFZVKwL-YjwgsQ6M1mnG11ydemCZUgDh0dPdv1TQRsaDpPEdsrD6yEhFAZStN5a-UM/s1600/www.jpg"
   },
   {
+   "id": "519f96845a14",
+   "cat": "news",
+   "region": "intl",
+   "title": "Trang báo bị cài chuỗi khai thác DarkSword và Coruna để đánh cắp dữ liệu iPhone",
+   "summary": "Chín trang tin ở UAE, Thổ Nhĩ Kỳ, Argentina, Venezuela, Nigeria, Georgia (gồm Khaleej Times) bị phát hiện phát chuỗi khai thác iOS cho người đọc. Hãy cập nhật iOS bản mới nhất.",
+   "org": "Khaleej Times",
+   "url": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html",
+   "source": "The Hacker News",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ios",
+    "exploit-kit",
+    "web",
+    "malware"
+   ],
+   "urgent": false,
+   "score": 74,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtjMgB804LMD9LuSIROkCFxhZGRnpEpfcoT_hcxV4OxoHV3TS3-VT3tzOBpNFTLuXN3Ae9eSnoBsf9FZinijGidlQIr7SvsdO8gGtXW2dZy-Id5pLRfzvODnt-jiRjFMuusfPQUR4fG_ey_H2jdGA2U3ueYpZWqbEhy6J79QMXSsFzTpsvRpJ4c5HcsCpr/s1600/news-iphone.jpg"
+  },
+  {
    "id": "dfc95b7439e7",
    "cat": "news",
    "region": "intl",
@@ -1625,6 +1649,29 @@
    "urgent": false,
    "score": 70,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDAp3AjT6ltxu-JJd8fd0IeufuUEvDNng8oMM14ZygGock-WHHopgyFB_YQww1C_8wKDfr1XGsF6dqTWbplTSus_Cf2QzFegwAF7M5s6NddyuvSmig8M7jXZOuzJ9AslnqJRbkIzqoLD-RBAXCInUSh4250_A5PdU12LxgaRksieFkLUSDBsSSfS6snTU/s1600/mongodb.jpg"
+  },
+  {
+   "id": "52951a35796a",
+   "cat": "news",
+   "region": "intl",
+   "title": "Chiến dịch dùng AI agent nhắm hơn 130 tổ chức hàng không, quốc phòng ở Mỹ và châu Âu",
+   "summary": "Mục tiêu gồm nhà cung cấp linh kiện, hãng sản xuất vũ khí và viện chính sách. Theo báo cáo của Hunt.io, AI agent đảm nhận phần lớn vòng tấn công.",
+   "org": "Hunt.io",
+   "url": "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/",
+   "source": "SecurityWeek",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "red-team",
+    "threat-intel"
+   ],
+   "urgent": false,
+   "score": 70,
+   "image": "https://www.securityweek.com/wp-content/uploads/2023/11/AI_Risks.jpg"
   },
   {
    "id": "08247bef9cb9",
@@ -2371,6 +2418,52 @@
    "score": 58
   },
   {
+   "id": "81ab2af2103d",
+   "cat": "news",
+   "region": "intl",
+   "title": "Anthropic: dự án mã nguồn mở đã vá 21.337 lỗi do OSS Scanner báo",
+   "summary": "Công cụ quét tự nguyện này ước tính đã gửi 85.077 báo cáo tính đến 15/12, thời gian vá trung vị 6,6 ngày. Anthropic vừa ra bản cập nhật.",
+   "org": "Anthropic",
+   "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+   "source": "The Hacker News",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "vulnerability",
+    "open-source"
+   ],
+   "urgent": false,
+   "score": 56,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuZv_Vw8WsU21XLRTAXnt8GLdDb3j9ln9Qs5GCPPuLR2wQWbeRxhoyMh9rBhqYz65Md_gPVHucgVeeCgk-zmyV2f3aWXd6cd2XbALPIe5xa-CTbdMsBfVwjAebkU_x4l451Xwm03CeONGPzUY24OkNqdkDg2zpxyCLm-6e-v1h_NC9WdolKsmvAiDN3l-A/s1600/oss-scanner.jpg"
+  },
+  {
+   "id": "d5c63fa59e9f",
+   "cat": "news",
+   "region": "intl",
+   "title": "itch.io lộ dữ liệu tài khoản cũ và mã nguồn từ một máy chủ cũ",
+   "summary": "Tin tặc lấy thông tin các tài khoản đăng ký trước tháng 4/2015 và mã nguồn trang từ một máy chủ cũ. Ai dùng lại mật khẩu hồi đó ở nơi khác thì nên đổi.",
+   "org": "itch.io",
+   "url": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
+   "source": "BleepingComputer",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach",
+    "web",
+    "password"
+   ],
+   "urgent": false,
+   "score": 55,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/23/itch-io.jpg"
+  },
+  {
    "id": "4c70f1ce8fba",
    "cat": "talent",
    "region": "intl",
@@ -2583,6 +2676,28 @@
    "score": 52
   },
   {
+   "id": "f7c2674b0216",
+   "cat": "news",
+   "region": "intl",
+   "title": "Casio: 1,35 triệu hồ sơ khách hàng bị lộ qua sự cố ở bên thứ ba Yotpo",
+   "summary": "Casio xác nhận dữ liệu khách hàng bị lộ do nhà cung cấp dịch vụ Yotpo bị xâm nhập. Thêm một ví dụ về rủi ro chuỗi cung ứng.",
+   "org": "Casio",
+   "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+   "source": "BleepingComputer",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach",
+    "supply-chain"
+   ],
+   "urgent": false,
+   "score": 50,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/23/casio.jpg"
+  },
+  {
    "id": "e5428efaa32f",
    "cat": "news",
    "region": "intl",
@@ -2707,6 +2822,28 @@
    ],
    "urgent": false,
    "score": 48
+  },
+  {
+   "id": "4d926814a269",
+   "cat": "news",
+   "region": "intl",
+   "title": "Một số cơ quan Úc tạm tắt dịch vụ trực tuyến dịp lễ để phòng tin tặc",
+   "summary": "Nhiều cơ quan liên bang Úc đưa một phần dịch vụ trực tuyến ngoại tuyến trong kỳ nghỉ Giáng sinh và năm mới như một biện pháp phòng ngừa.",
+   "org": null,
+   "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
+   "source": "BleepingComputer",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "blue-team",
+    "policy"
+   ],
+   "urgent": false,
+   "score": 46,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/23/AUS.jpg"
   },
   {
    "id": "f10ed9344a11",
@@ -2874,6 +3011,28 @@
    ],
    "urgent": false,
    "score": 45
+  },
+  {
+   "id": "cf1bc8ebeea7",
+   "cat": "news",
+   "region": "intl",
+   "title": "Séc cách chức giám đốc cơ quan an ninh mạng sau vụ tấn công vào Bộ Nội vụ",
+   "summary": "Giám đốc NÚKIB Lukáš Kintr mất chức sau một sự cố lớn mà theo Politico đã không bị phát hiện suốt 17 tháng.",
+   "org": "NÚKIB",
+   "url": "https://www.politico.eu/article/czech-government-fires-cyber-chief-following-interior-ministry-hack/",
+   "source": "Politico",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "incident",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 42,
+   "image": "https://www.politico.eu/cdn-cgi/image/width=1200,height=630,fit=crop,quality=80,onerror=redirect/wp-content/uploads/2026/12/21/GettyImages-2306379292-scaled.jpg"
   },
   {
    "id": "f205f8addb90",
