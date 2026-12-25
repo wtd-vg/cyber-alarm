@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-25T05:33:20+07:00",
+ "updated": "2026-12-25T12:33:29+07:00",
  "items": [
   {
    "id": "9134d72be246",
@@ -467,6 +467,28 @@
    ],
    "urgent": false,
    "score": 90
+  },
+  {
+   "id": "01c2bc0412fc",
+   "cat": "news",
+   "region": "intl",
+   "title": "Cửa hậu trong gói anacron của Debian cho phép chạy payload với quyền root",
+   "summary": "Theo ForeThreat, anacron 2.3-46 đến 2.3-53 (CVE-2026-159651) chạy một payload khớp mã băm với quyền root; Debian đã ra 2.3-53.1. Nên kiểm tra phiên bản trên Debian, Ubuntu, Kali.",
+   "org": "Debian",
+   "url": "https://forethreat.com/news/debian-anacron-backdoor-dec-2026/",
+   "source": "ForeThreat",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "linux",
+    "supply-chain",
+    "backdoor"
+   ],
+   "urgent": false,
+   "score": 88
   },
   {
    "id": "04b618199a68",
@@ -1429,6 +1451,28 @@
    "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Trellix.jpeg"
   },
   {
+   "id": "c83d86940756",
+   "cat": "news",
+   "region": "intl",
+   "title": "Microsoft đọc được hội thoại giữa kẻ tấn công và AI agent trên máy chủ để hở",
+   "summary": "Microsoft tìm thấy hàng trăm máy chủ tấn công để mở, gồm tệp làm việc và hội thoại với AI agent; ước tính một người chỉ tốn khoảng 30 USD suy luận để nhắm các tổ chức tài chính trong 5 ngày.",
+   "org": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+   "source": "Microsoft Security Blog",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "red-team",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 74
+  },
+  {
    "id": "dfc95b7439e7",
    "cat": "news",
    "region": "intl",
@@ -2231,6 +2275,28 @@
    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/15/credit-cards.jpg"
   },
   {
+   "id": "8227d883f380",
+   "cat": "news",
+   "region": "intl",
+   "title": "Đường dây mật báo Signal của The Intercept bị chiếm để mạo danh toà soạn",
+   "summary": "Phóng viên Hewa giả làm nguồn tin để theo dõi kẻ chiếm tài khoản, lấy được IP ở Hồng Kông khi gọi Signal và bắt gói bằng Wireshark. Việc quy cho tin tặc liên quan Trung Quốc mới là nghi vấn.",
+   "org": "The Intercept",
+   "url": "https://www.hewa.is/articles/2026/12/21/chinese-cyber-espionage-operation-targeted-us-journalists.html",
+   "source": "Hewa",
+   "published": "2026-12-21",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "phishing",
+    "osint",
+    "forensics"
+   ],
+   "urgent": false,
+   "score": 64
+  },
+  {
    "id": "576233fd86fb",
    "cat": "news",
    "region": "intl",
@@ -2381,6 +2447,29 @@
    ],
    "urgent": false,
    "score": 62
+  },
+  {
+   "id": "163607e2c682",
+   "cat": "news",
+   "region": "intl",
+   "title": "Y tế công Singapore lộ dữ liệu cá nhân của khoảng 1,1 triệu người",
+   "summary": "NHG Health cho biết hệ thống quản lý khách hàng bị truy cập trái phép qua ứng dụng khảo sát mở ra Internet; hồ sơ bệnh án không bị chạm tới. Bộ trưởng Y tế nói có thể kẻ tấn công đã dùng AI.",
+   "org": "NHG Health",
+   "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+   "source": "BleepingComputer",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach",
+    "web",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 60,
+   "image": "https://www.bleepstatic.com/content/hl-images/2022/08/22/healthcare-cyber.jpg"
   },
   {
    "id": "17e9cae0bcc8",
@@ -2792,6 +2881,27 @@
    ],
    "urgent": false,
    "score": 55
+  },
+  {
+   "id": "810c4e1fbc3b",
+   "cat": "news",
+   "region": "vn",
+   "title": "Singapore nâng cảnh báo an ninh mạng, yêu cầu doanh nghiệp hành động",
+   "summary": "Theo VnEconomy, số sự cố trung bình mỗi tháng từ tháng 9 đến giữa tháng 11 cao gấp ba lần 8 tháng đầu năm; Cơ quan An ninh mạng Singapore nâng mức cảnh báo để phòng ngừa.",
+   "org": "CSA Singapore",
+   "url": "https://vneconomy.vn/singapore-nang-canh-bao-an-ninh-mang-thuc-giuc-doanh-nghiep-hanh-dong.htm",
+   "source": "VnEconomy",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 52
   },
   {
    "id": "cee0994cfa65",
