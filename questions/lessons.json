@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T21:45:00+07:00",
+ "updated": "2026-12-25T21:45:00+07:00",
  "lessons": [
   {
    "id": "d20261222-01",
@@ -329,6 +329,114 @@
      ],
      "hint": "Một dịch vụ nhận request để xem thử",
      "explain": "webhook.site bị lợi dụng làm nơi nhận biến môi trường và thông tin cloud."
+    }
+   ]
+  },
+  {
+   "id": "d20261225-01",
+   "date": "2026-12-25",
+   "topic": "linux",
+   "title": "Cửa hậu trong anacron: mã độc nấp sau một bản sửa lỗi",
+   "body": "`anacron` chạy các tác vụ định kỳ bị lỡ khi máy tắt, và thường chạy bằng quyền `root` qua systemd timer hoặc cron. Nhà nghiên cứu của Google phát hiện một cửa hậu được cài từ tháng 12/2025, có trong các bản `2.3-46` đến `2.3-53`. Đoạn mã được đưa vào dưới dạng bản sửa cho một lỗi Debian do chính tác giả đó báo.\n\nCửa hậu nằm im cho tới khi trong `/tmp` có một file tên dạng `anacron-XXXXXXX` nặng 4 KB. Nó so mã băm của file với một giá trị nhúng sẵn, nên chỉ chạy đúng một payload đã chọn trước. Kiểu này gọi là `hash-gated`: người khác tạo file cùng tên cũng không kích được, và người phân tích không biết payload làm gì.\n\nDebian đã gỡ đoạn mã trong `2.3-53.1`. Nên nâng cấp hoặc gỡ gói, tìm file khả nghi trong `/tmp`, rồi soát log, tác vụ định kỳ và hoạt động của `root`.",
+   "source": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+   "questions": [
+    {
+     "q": "Cửa hậu của anacron chạy payload bằng quyền của tài khoản nào?",
+     "answers": [
+      "root"
+     ],
+     "hint": "Tài khoản quyền cao nhất trên Linux",
+     "explain": "anacron thường được systemd timer hoặc cron gọi bằng root, nên payload cũng chạy bằng root."
+    },
+    {
+     "q": "File kích hoạt cửa hậu được đặt trong thư mục nào?",
+     "answers": [
+      "/tmp",
+      "tmp"
+     ],
+     "hint": "Thư mục tạm của hệ thống",
+     "explain": "Cửa hậu chờ file dạng anacron-XXXXXXX nặng 4 KB trong /tmp rồi so mã băm trước khi chạy."
+    }
+   ]
+  },
+  {
+   "id": "d20261225-02",
+   "date": "2026-12-25",
+   "topic": "crypto",
+   "title": "wolfSSL: bị từ chối lần đầu, lần sau lại được vào",
+   "body": "Với `mTLS`, máy chủ bắt client trình chứng chỉ và chỉ nhận nếu chứng chỉ nối được tới một `CA` mà máy chủ tin. Nhà nghiên cứu Abhinav Agarwal tìm ra ba cách vượt bước này trong thư viện `wolfSSL`, loại hay dùng trên máy chủ và thiết bị nhúng.\n\nMột cách rất lạ: máy chủ `nginx` từ chối chứng chỉ của client, nhưng chính client đó gửi lại thì được nhận. Lý do là lần thử thất bại đã để lại `CA` do client gửi lên trong kho tin cậy của máy chủ. Từ đó chuỗi chứng chỉ của kẻ tấn công trông như hợp lệ, cho tới khi tiến trình được khởi động lại.\n\nBài học: kiểm tra thất bại không được phép làm đổi trạng thái tin cậy. Khi test xác thực, hãy gửi cùng một yêu cầu sai nhiều lần liên tiếp. Ba lỗi đã được vá nhưng không có `CVE`, nên máy quét dễ bỏ sót. Nên dùng wolfSSL `5.9.6` trở lên và build lại phần mềm liên quan.",
+   "source": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+   "questions": [
+    {
+     "q": "Lần thử thất bại đã để lại thứ gì do client gửi lên trong kho tin cậy?",
+     "answers": [
+      "CA",
+      "certificate authority"
+     ],
+     "hint": null,
+     "explain": "CA lạ nằm lại trong kho tin cậy khiến lần kết nối sau của cùng client được chấp nhận."
+    },
+    {
+     "q": "Máy chủ web nào được nêu trong ví dụ nhận nhầm client ở lần thứ hai?",
+     "answers": [
+      "nginx"
+     ],
+     "hint": "Máy chủ web kiêm reverse proxy rất phổ biến",
+     "explain": "Lỗi được tái hiện trên nginx build với wolfSSL và bắt buộc xác thực client."
+    }
+   ]
+  },
+  {
+   "id": "d20261225-03",
+   "date": "2026-12-25",
+   "topic": "cloud",
+   "title": "Adoptium: chữ ký đúng mà link tải vẫn sai",
+   "body": "Temurin là bản `JDK` miễn phí của Eclipse Adoptium. Ngày 24/12, hai tài khoản bot của dự án đẩy workflow làm in thông tin bí mật vào log `GitHub Actions` công khai, trong đó có khoá ký siêu dữ liệu phát hành.\n\nSau đó `adoptium-bot` đổi link tải một bản Temurin 17 cho Linux trên marketplace sang máy chủ bên ngoài trong hơn 4 phút. Mục bị sửa mang chữ ký mới và vẫn kiểm tra hợp lệ, vì người ký đã cầm đúng khoá. Nhà nghiên cứu chưa thấy file phát hành nào bị thay đổi; khoá bị lộ dùng để ký danh sách trên marketplace, không phải ký file JDK.\n\nChữ ký chỉ chứng minh ai cầm khoá đã ký, không chứng minh nội dung an toàn. Khi khoá lộ phải thay khoá. Phía CI: không in bí mật ra log, giới hạn quyền của bot. Người dùng: đối chiếu cả tên miền tải về và `checksum`, rà các máy đã tự động tải Temurin 17 trong khoảng đó.",
+   "source": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+   "questions": [
+    {
+     "q": "Bí mật của dự án bị in ra log công khai của dịch vụ CI nào?",
+     "answers": [
+      "GitHub Actions"
+     ],
+     "hint": "Dịch vụ CI tích hợp sẵn trên nơi chứa mã nguồn phổ biến nhất",
+     "explain": "Log GitHub Actions của kho công khai thì ai cũng đọc được, gồm cả khoá ký bị in nhầm."
+    },
+    {
+     "q": "Ngoài tên miền tải về, người dùng nên đối chiếu thêm gì của file?",
+     "answers": [
+      "checksum",
+      "mã băm"
+     ],
+     "hint": "Giá trị tính từ nội dung file",
+     "explain": "So checksum từ một kênh tin cậy giúp phát hiện file bị tráo dù danh sách mang chữ ký hợp lệ."
+    }
+   ]
+  },
+  {
+   "id": "d20261225-04",
+   "date": "2026-12-25",
+   "topic": "network",
+   "title": "AirDrop: một lỗi chứng chỉ phá luôn chế độ chỉ nhận từ danh bạ",
+   "body": "`AirDrop` ở chế độ `Contacts Only` dựa vào việc xác minh danh tính người gửi qua chứng chỉ. Hãng bảo mật Calif cho biết một lỗi kiểm tra chứng chỉ trong iOS cho phép kẻ ở gần giả làm chính chủ tài khoản, rồi đẩy một file `PDF` sang và máy tự mở mà không cần chạm.\n\nApple vá lỗi này, mã `CVE-2026-114015`, trong `iOS 27.3.1` và iPadOS 27.3.1. Thông báo vá chỉ nói tới nguy cơ chặn bắt lưu lượng mạng, còn Calif chỉ ra cùng lỗi đó làm hỏng cả bước nhận diện người gửi. Một lỗi xác thực chứng chỉ có thể ảnh hưởng mọi tính năng dùng chung đoạn kiểm tra ấy.\n\nCalif cũng nói còn một lỗi khác có thể vẫn cho gửi không cần chạm, chi tiết sẽ công bố sau khi vá. Nên cập nhật mọi thiết bị dùng chung tài khoản Apple, máy không cập nhật được thì đặt AirDrop thành `Receiving Off`.",
+   "source": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+   "questions": [
+    {
+     "q": "Bản iOS nào vá lỗi CVE-2026-114015?",
+     "answers": [
+      "27.3.1",
+      "iOS 27.3.1"
+     ],
+     "hint": "Số phiên bản có ba phần",
+     "explain": "Apple phát hành bản vá trong iOS 27.3.1 và iPadOS 27.3.1."
+    },
+    {
+     "q": "Kẻ tấn công đẩy loại file nào sang để máy tự mở?",
+     "answers": [
+      "PDF"
+     ],
+     "hint": "Định dạng tài liệu quen thuộc",
+     "explain": "Trong trình diễn của Calif, file PDF được mở trên iPhone mà người dùng không cần chạm."
     }
    ]
   }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-25T12:33:29+07:00",
+ "updated": "2026-12-25T21:33:43+07:00",
  "items": [
   {
    "id": "9134d72be246",
@@ -473,7 +473,7 @@
    "cat": "news",
    "region": "intl",
    "title": "Cửa hậu trong gói anacron của Debian cho phép chạy payload với quyền root",
-   "summary": "Theo ForeThreat, anacron 2.3-46 đến 2.3-53 (CVE-2026-159651) chạy một payload khớp mã băm với quyền root; Debian đã ra 2.3-53.1. Nên kiểm tra phiên bản trên Debian, Ubuntu, Kali.",
+   "summary": "Theo Google, mã cài vào anacron 2.3-46 đến 2.3-53 (Debian, Ubuntu) chạy một payload định sẵn bằng quyền root. Debian đã gỡ trong 2.3-53.1; nên nâng cấp và soát /tmp.",
    "org": "Debian",
    "url": "https://forethreat.com/news/debian-anacron-backdoor-dec-2026/",
    "source": "ForeThreat",
@@ -941,6 +941,29 @@
    "score": 82
   },
   {
+   "id": "7c882282404a",
+   "cat": "news",
+   "region": "intl",
+   "title": "Lỗi chứng chỉ trên iOS cho kẻ ở gần đẩy file qua AirDrop mà không cần chạm",
+   "summary": "Hãng Calif cho biết kẻ tấn công ở gần giả được danh tính chủ máy để PDF tự mở qua AirDrop, kể cả khi chỉ nhận từ danh bạ. Apple vá CVE-2026-114015 trong iOS 27.3.1.",
+   "org": "Apple",
+   "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+   "source": "The Hacker News",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ios",
+    "pentest",
+    "airdrop"
+   ],
+   "urgent": false,
+   "score": 80,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipJvg9ggeYUo1SSVDPKswXUZ1WUXkFghf4rViix2nxDVCGORDjIODzJeDMGQEXSrekAgRXq683Ty0iEfpZ1kC4gYpmFwu4zW8cLoD_5h7ZYx2MSjaCXRnAu3QU7NEZ1PeVFWinpe6DiBMA8jC7_93Iyzjk8vLns0kVOvjP-G4Erx-wabVujz7AWXKX72g/s1600/iphone-drop.jpg"
+  },
+  {
    "id": "a6a7ee3ff325",
    "cat": "news",
    "region": "intl",
@@ -1099,6 +1122,30 @@
    "score": 80
   },
   {
+   "id": "352d4106f9cb",
+   "cat": "news",
+   "region": "intl",
+   "title": "Lộ khoá ký của Adoptium, link tải Temurin 17 trên marketplace bị đổi",
+   "summary": "Theo nhà nghiên cứu, tài khoản bot đổi link tải một bản Temurin 17 cho Linux sang máy chủ ngoài trong hơn 4 phút, chữ ký vẫn hợp lệ. Chưa thấy file phát hành nào bị sửa.",
+   "org": "Eclipse Adoptium",
+   "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+   "source": "The Hacker News",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "supply-chain",
+    "ci-cd",
+    "java",
+    "linux"
+   ],
+   "urgent": false,
+   "score": 78,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhfFRJMEArKDHv7kZ3iJjTHpVjzZYXaPnKIAAdbAuwhzlyH33YxzSnwJgUtiRdk6TYrioTI1YUG7gFx7UL7xPxfIjNaqk35FRG6XFSE_56EICY8Btx43Jn1o0ww6JTeP7AudDQBJJ0t7vvxi02RKj2TC1wlmuCJHGN3_9bAThUbeQ82d1kXYnbtopQQuD0/s1600/temurin17.jpg"
+  },
+  {
    "id": "6897a54dd161",
    "cat": "news",
    "region": "intl",
@@ -1206,6 +1253,30 @@
    ],
    "urgent": false,
    "score": 78
+  },
+  {
+   "id": "ae09608f5ff7",
+   "cat": "news",
+   "region": "intl",
+   "title": "Lazarus viết lại cửa hậu BLINDINGCAN, lấy khoá giải mã mật khẩu Chrome và Edge",
+   "summary": "Bản mới được viết lại từ đầu, dùng X25519 và ChaCha20, từng nhắm một máy ở Nhật hồi tháng 11. Bộ công cụ lấy khoá App-Bound Encryption để giải mã cookie và mật khẩu đã lưu.",
+   "org": "Lazarus",
+   "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+   "source": "The Hacker News",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "reverse",
+    "dfir",
+    "windows"
+   ],
+   "urgent": false,
+   "score": 76,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiGcwDxb6QWsP2-HgWeC8ocda224r38JJNJEy54e9qhWOEcyFyWUQlziY_JnwbSKFMhD-_SZmuhGf4pZRk_z1EGboeFdGptVLb4mbaH-NA-Tslp_jDSrKqy_G3W2N2kwqkWZ6avjdw5KRjMGyi4ZUFEmX2VMfDE1sMaiXizQB8gvQ0m35zgHAFHSntHugJw/s1600/chrome-passwords.jpg"
   },
   {
    "id": "38e3d766215e",
@@ -1715,6 +1786,29 @@
    ],
    "urgent": false,
    "score": 72
+  },
+  {
+   "id": "97f72a19083b",
+   "cat": "news",
+   "region": "intl",
+   "title": "wolfSSL có ba cách vượt xác thực chứng chỉ client, đã vá nhưng không có CVE",
+   "summary": "Một trường hợp: nginx từ chối chứng chỉ ở lần đầu nhưng nhận ở lần sau vì CA lạ bị giữ trong kho tin cậy. Ai dùng wolfSSL để xác thực client nên nâng lên 5.9.6.",
+   "org": "wolfSSL",
+   "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+   "source": "The Hacker News",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "crypto",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 70,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgffQPfSQJTRJFaTYC76SEjUnAO5U5pSOooDAzcM9lVDpc4NR1dLnLFt1jUW1yGvCumPT0wN0tzyh40Er5X4C8Ps9NaaLbO8MxMZj80J_PXPs5bndpCa-KqiOCsuso7fHkUB92fsKfO8iTwAruXixPrZN9g9mMYbUvQTNDNnGOm4RnbVt74HfniVDAJUso/s1600/wolfssl.jpg"
   },
   {
    "id": "5d6d007f96a1",
@@ -3181,6 +3275,28 @@
    "urgent": false,
    "score": 46,
    "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Sompo.jpeg"
+  },
+  {
+   "id": "fd8f91ec56d7",
+   "cat": "course",
+   "region": "intl",
+   "title": "The DFIR Report giảm 25% gói DFIR Labs dịp lễ",
+   "summary": "Theo bài đăng của The DFIR Report: nhập mã 25OFF để giảm 25% gói thuê bao và các case điều tra từ vụ xâm nhập thật. Bài đăng trả phí, chưa ghi hạn trong phần đọc được.",
+   "org": "The DFIR Report",
+   "url": "https://dfirlabs.thedfirreport.com/subscription-plans",
+   "source": "The DFIR Report",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "dfir",
+    "soc",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 45
   },
   {
    "id": "9ec6abce82dc",
