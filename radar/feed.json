@@ -1,27 +1,51 @@
 {
  "version": 1,
- "updated": "2026-12-26T21:33:38+07:00",
+ "updated": "2026-12-27T05:33:36+07:00",
  "items": [
   {
-   "id": "9134d72be246",
+   "id": "ad66ea54e06b",
    "cat": "job",
    "region": "vn",
-   "title": "SOC Analyst Tier 1 tại NTT DATA (Gia Lâm, Hà Nội)",
-   "summary": "Giám sát cảnh báo SIEM, phân loại rồi chuyển sự cố lên Tier 2/3 theo quy trình. Tin ghi 2–3 năm kinh nghiệm nhưng nhận cả sinh viên mới tốt nghiệp giỏi. Hạn nộp 26/12.",
-   "org": "NTT DATA",
-   "url": "https://vn.joboko.com/viec-lam-soc-analyst-tier-1-gia-lam-hanoi-xvi6800688",
-   "source": "JobOKO",
+   "title": "Cyber Threat Intelligence Analyst tại VNCERT/CC (Hà Nội)",
+   "summary": "Thu thập và phân tích IoC, theo dõi các chiến dịch APT, ransomware, mã độc mới và hỗ trợ SOC, DFIR. Yêu cầu dưới 1 năm kinh nghiệm, biết MITRE ATT&CK và công cụ OSINT. Hạn nộp 30/12/2026.",
+   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
+   "url": "https://www.topcv.vn/viec-lam/cyber-threat-intelligence-analyst/2344424.html",
+   "source": "TopCV",
    "published": "2026-12-15",
-   "deadline": "2026-12-26",
+   "deadline": "2026-12-30",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "cti",
+    "soc",
+    "blue-team",
+    "osint"
+   ],
+   "urgent": true,
+   "score": 90
+  },
+  {
+   "id": "99c9131d6e8a",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Analyst Tier 1 tại VNCERT/CC (Hà Nội, Đà Nẵng, TP.HCM)",
+   "summary": "Giám sát cảnh báo SIEM 24/7, phân tích log Windows, Linux, firewall, EDR và threat hunting theo kế hoạch. Yêu cầu 1 năm kinh nghiệm SOC tier 1 hoặc tương tự. Hạn nộp 30/12/2026.",
+   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
+   "url": "https://www.topcv.vn/viec-lam/soc-analyst-tier-1/2344403.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-30",
    "event_date": null,
    "location": "Hà Nội",
    "level": "junior",
    "tags": [
     "soc",
-    "blue-team"
+    "blue-team",
+    "siem"
    ],
    "urgent": true,
-   "score": 85
+   "score": 88
   },
   {
    "id": "97523fa24044",
@@ -423,29 +447,6 @@
    "score": 90
   },
   {
-   "id": "ad66ea54e06b",
-   "cat": "job",
-   "region": "vn",
-   "title": "Cyber Threat Intelligence Analyst tại VNCERT/CC (Hà Nội)",
-   "summary": "Thu thập và phân tích IoC, theo dõi các chiến dịch APT, ransomware, mã độc mới và hỗ trợ SOC, DFIR. Yêu cầu dưới 1 năm kinh nghiệm, biết MITRE ATT&CK và công cụ OSINT. Hạn nộp 30/12/2026.",
-   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
-   "url": "https://www.topcv.vn/viec-lam/cyber-threat-intelligence-analyst/2344424.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2026-12-30",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "cti",
-    "soc",
-    "blue-team",
-    "osint"
-   ],
-   "urgent": false,
-   "score": 90
-  },
-  {
    "id": "61318582400a",
    "cat": "job",
    "region": "vn",
@@ -535,28 +536,6 @@
    "urgent": false,
    "score": 88,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
-  },
-  {
-   "id": "99c9131d6e8a",
-   "cat": "job",
-   "region": "vn",
-   "title": "SOC Analyst Tier 1 tại VNCERT/CC (Hà Nội, Đà Nẵng, TP.HCM)",
-   "summary": "Giám sát cảnh báo SIEM 24/7, phân tích log Windows, Linux, firewall, EDR và threat hunting theo kế hoạch. Yêu cầu 1 năm kinh nghiệm SOC tier 1 hoặc tương tự. Hạn nộp 30/12/2026.",
-   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
-   "url": "https://www.topcv.vn/viec-lam/soc-analyst-tier-1/2344403.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2026-12-30",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "soc",
-    "blue-team",
-    "siem"
-   ],
-   "urgent": false,
-   "score": 88
   },
   {
    "id": "11276fd7bf85",
@@ -780,6 +759,27 @@
    ],
    "urgent": false,
    "score": 86
+  },
+  {
+   "id": "9134d72be246",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Analyst Tier 1 tại NTT DATA (Gia Lâm, Hà Nội)",
+   "summary": "Giám sát cảnh báo SIEM, phân loại rồi chuyển sự cố lên Tier 2/3 theo quy trình. Tin ghi 2–3 năm kinh nghiệm nhưng nhận cả sinh viên mới tốt nghiệp giỏi. Hạn nộp 26/12.",
+   "org": "NTT DATA",
+   "url": "https://vn.joboko.com/viec-lam-soc-analyst-tier-1-gia-lam-hanoi-xvi6800688",
+   "source": "JobOKO",
+   "published": "2026-12-15",
+   "deadline": "2026-12-26",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 85
   },
   {
    "id": "380b317eaf55",
@@ -1657,6 +1657,29 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghmN49fukzWREvUnvYyMl2mIPJu_3KO8z61cKYbhelW8_l4NX3aoeg-Q60WKj0I_BDVbY0NBewfi3HY7LfT6EVNp2tKn1tsONBPzEdg_LgY6SH03jWns_m_6NwZ89O-zFd9EMzWUHKVpDw4Y2VQa3kCKo5RnTjjWSvwkY6wsorN2IyYI7CC6eyUCXFlLlM/s1600/ms365-deamon.jpg"
   },
   {
+   "id": "a9693e80f52c",
+   "cat": "news",
+   "region": "intl",
+   "title": "Kali Linux 2026.4 ra mắt với 5 công cụ mới và GNOME 51",
+   "summary": "Bản cuối của năm thêm cryptolyzer, koi (bắt reverse shell), rekono (tự động dò bề mặt tấn công), scrappy và zeditor; desktop lên GNOME 51, NetHunter hỗ trợ đồng hồ màn tròn tốt hơn.",
+   "org": "OffSec",
+   "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+   "source": "BleepingComputer",
+   "published": "2026-12-26",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "linux",
+    "pentest",
+    "tools"
+   ],
+   "urgent": false,
+   "score": 72,
+   "image": "https://www.bleepstatic.com/content/hl-images/2025/09/24/Kali.jpg"
+  },
+  {
    "id": "148d684ced81",
    "cat": "news",
    "region": "intl",
@@ -1855,6 +1878,29 @@
    "urgent": false,
    "score": 70,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAXWFfXP2r9CM4SreXKkXvFunBN8DqblHrS3vnr_PTPAE1XTVu5KhNBmNuF1-s2szW22ejXm9BJ7GqNiNld_6kiXiX_IwKOJiOndlRzxOx1vAQ4aeCTkBbDR5ErJRd8MOxsj2iNEZ5G0omMfc1jN5RC3xJCFVfPmDe0zlW_NFQf43O1AxNeiG4iPR87IZt/s1600/wordpress-exploit.jpg"
+  },
+  {
+   "id": "a0736b3e1d47",
+   "cat": "news",
+   "region": "intl",
+   "title": "Bệnh viện Orlando Health phải tắt hệ thống vì tấn công dùng AI agent ARTEX",
+   "summary": "Hệ thống y tế ở Florida xác nhận gián đoạn là do cuộc tấn công dùng ARTEX, công cụ pentest tự động bằng AI, khiến họ phải đưa hệ thống IT ngoại tuyến.",
+   "org": "Orlando Health",
+   "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+   "source": "BleepingComputer",
+   "published": "2026-12-26",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "dfir",
+    "red-team"
+   ],
+   "urgent": false,
+   "score": 70,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/26/orlando-health.jpg"
   },
   {
    "id": "97f72a19083b",
@@ -2282,6 +2328,28 @@
    "urgent": false,
    "score": 67,
    "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/03_Opinion_Category_1505x922-2.jpg"
+  },
+  {
+   "id": "0aa59a033b0e",
+   "cat": "news",
+   "region": "vn",
+   "title": "Lỗ hổng do AI tìm ra đang làm đảo lộn nghề săn lỗi nhận thưởng",
+   "summary": "VnExpress: lượng lỗ hổng do AI tạo ra đang đẩy cả thợ săn tiền thưởng lẫn đội ngũ bảo trì phần mềm vào vòng xoáy áp lực mới.",
+   "org": "VnExpress",
+   "url": "https://vnexpress.net/ai-dao-lon-cuoc-choi-cua-gioi-san-loi-bao-mat-5159029.html",
+   "source": "VnExpress",
+   "published": "2026-12-27",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "bug-bounty",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 66,
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/22/VNEAI-1797936981-1833-1797937090.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=GV3voyzUIf5F7zWZVfwJMA"
   },
   {
    "id": "36b882b9de62",
@@ -2902,7 +2970,7 @@
    "cat": "news",
    "region": "intl",
    "title": "Coinbase bị khai thác lỗi xử lý nạp tiền, mất một khoản tiền của công ty",
-   "summary": "Kẻ tấn công lợi dụng lỗi trong khâu xử lý tiền nạp để lấy tiền của chính sàn. Coinbase nói số tiền nhỏ, lỗi đã vá, không bị truy cập hệ thống và tiền khách hàng không ảnh hưởng.",
+   "summary": "Lỗi xử lý tiền nạp bị khai thác ngày Giáng sinh để lấy tiền của công ty. Coinbase nói số tiền nhỏ, lỗi đã vá, tiền khách không ảnh hưởng; BleepingComputer dẫn tin có hơn 86 triệu USD bị rút đáng ngờ.",
    "org": "Coinbase",
    "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
    "source": "The Hacker News",
