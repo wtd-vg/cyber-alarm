@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-26T05:33:17+07:00",
+ "updated": "2026-12-26T12:33:10+07:00",
  "items": [
   {
    "id": "9134d72be246",
@@ -2438,6 +2438,29 @@
    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/15/credit-cards.jpg"
   },
   {
+   "id": "95dc43beda07",
+   "cat": "news",
+   "region": "intl",
+   "title": "MOTT.ADB: botnet chiếm điện thoại và TV box Android qua cổng ADB để hở",
+   "summary": "CloudSEK ghi nhận 2.720 địa chỉ IP ở 83 nước. Botnet quét cổng TCP 5555, vào thiết bị tắt xác thực ADB hoặc dùng lại khoá đã được chấp nhận. Nên tắt ADB mở ra Internet.",
+   "org": "CloudSEK",
+   "url": "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks",
+   "source": "CloudSEK",
+   "published": "2026-12-22",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "android",
+    "botnet",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 64
+  },
+  {
    "id": "8227d883f380",
    "cat": "news",
    "region": "intl",
@@ -3132,6 +3155,30 @@
    "score": 52
   },
   {
+   "id": "cde9df20e81e",
+   "cat": "news",
+   "region": "intl",
+   "title": "Wireshark có thêm tính năng thống kê phân bố (distribution)",
+   "summary": "Nhật ký SANS ISC ngày 25/12 giới thiệu tính năng thống kê phân bố mới của Wireshark, công cụ quen thuộc khi phân tích gói tin trong lab SOC và DFIR.",
+   "org": "SANS ISC",
+   "url": "https://isc.sans.edu/diary/rss/33654",
+   "source": "SANS ISC",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "dfir",
+    "network",
+    "wireshark"
+   ],
+   "urgent": false,
+   "score": 50,
+   "image": "https://isc.sans.edu/diaryimages/images/2026-12-25_10-22-25.png"
+  },
+  {
    "id": "f7c2674b0216",
    "cat": "news",
    "region": "intl",
@@ -3297,6 +3344,28 @@
    "level": null,
    "tags": [
     "ctf"
+   ],
+   "urgent": false,
+   "score": 48
+  },
+  {
+   "id": "eb09352a9606",
+   "cat": "news",
+   "region": "intl",
+   "title": "Hải quan Hàn Quốc nghi bị tấn công bằng AI, khoảng 860.000 người có thể lộ dữ liệu",
+   "summary": "Cổng khai báo hải quan cho hành khách có truy cập bất thường. Con số 860.000 mới là ước tính, cơ quan này nghi có dùng AI nhưng chưa giải thích vì sao và chưa xác định thủ phạm.",
+   "org": "Korea Customs Service",
+   "url": "https://democrata.es/en/international/south-korea-investigates-an-ai-cyberattack-on-its-customs-portal-that-affects-860-000-people",
+   "source": "Demócrata",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach",
+    "ai",
+    "web"
    ],
    "urgent": false,
    "score": 48
@@ -3553,6 +3622,28 @@
    ],
    "urgent": false,
    "score": 45
+  },
+  {
+   "id": "c160a64b505c",
+   "cat": "news",
+   "region": "intl",
+   "title": "INTERPOL: chiến dịch HAECHI-VII thu giữ khoảng 142 triệu USD, xác định 5.760 nghi phạm",
+   "summary": "Đợt truy quét 5 tháng (tháng 7 đến 11/2026) nhắm vào lừa đảo tài chính qua mạng, gồm lừa qua điện thoại và lừa tình cảm.",
+   "org": "INTERPOL",
+   "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+   "source": "The Hacker News",
+   "published": "2026-12-26",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "fraud",
+    "phishing"
+   ],
+   "urgent": false,
+   "score": 42,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha71F6gEIq3KLJzbk5w4PMcjDpVN5Dx6Lf_dwRSQZfAg-78sWmGbcYJdefTaZXK70mWMKnATdcLr0WIwnetOghUVFI3lL1WRd7lrTomhy59uT5__oADJLWPXEv5mbVo7wyMzHBIDYGACCKrZlp3WLGZyz_aFJCdD3sgv02YSgYPxIS1nOdsJaGvbTPTr5H/s1600/1000132574.png"
   },
   {
    "id": "cf1bc8ebeea7",
