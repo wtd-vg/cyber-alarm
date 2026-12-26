@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-25T21:45:00+07:00",
+ "updated": "2026-12-26T21:40:00+07:00",
  "lessons": [
   {
    "id": "d20261222-01",
@@ -437,6 +437,119 @@
      ],
      "hint": "Định dạng tài liệu quen thuộc",
      "explain": "Trong trình diễn của Calif, file PDF được mở trên iPhone mà người dùng không cần chạm."
+    }
+   ]
+  },
+  {
+   "id": "d20261226-01",
+   "date": "2026-12-26",
+   "topic": "web",
+   "title": "Adminer: một byte NUL ở trang đăng nhập",
+   "body": "Adminer là công cụ quản trị cơ sở dữ liệu chỉ gồm một file PHP. Bản `6.3.4` vá lỗ hổng cho người chưa có tài khoản chạy mã trên máy chủ web, ngay từ trang đăng nhập. Người bảo trì chấm lỗi này `9.8` trên 10.\n\nVề kỹ thuật: khi khách nhập tên cơ sở dữ liệu, công cụ đã mở kết nối bằng tên đó trước khi áp các kiểm soát đăng nhập. Kẻ tấn công chèn một byte `NUL` (`%00`) vào tên. Đường kết nối `PDO PostgreSQL` thiếu bước kiểm tra byte này, trong khi driver PostgreSQL thường đã có.\n\nĐiểm dễ sập bẫy: ảnh Docker chính thức có sẵn driver PostgreSQL, và lúc công bố thẻ `latest` vẫn trỏ tới bản `6.3.2` còn lỗi. Chỉ kéo lại ảnh là chưa đủ, phải thay file PHP và tạo lại container.\n\nNên làm: cập nhật, kiểm tra đúng phiên bản đang chạy và giới hạn ai truy cập được trang đăng nhập.",
+   "source": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+   "questions": [
+    {
+     "q": "Kẻ tấn công chèn byte đặc biệt nào vào tên cơ sở dữ liệu?",
+     "answers": [
+      "NUL",
+      "%00",
+      "null byte",
+      "byte NUL"
+     ],
+     "hint": "Byte thường dùng để cắt chuỗi",
+     "explain": "Byte NUL lọt qua đường PDO PostgreSQL vì thiếu bước kiểm tra."
+    },
+    {
+     "q": "Phiên bản Adminer nào vá lỗi này?",
+     "answers": [
+      "6.3.4"
+     ],
+     "hint": "Ba số, ngăn bởi dấu chấm",
+     "explain": "Ảnh Docker latest lúc công bố còn ở bản cũ hơn nên phải tự kiểm tra."
+    }
+   ]
+  },
+  {
+   "id": "d20261226-02",
+   "date": "2026-12-26",
+   "topic": "soc",
+   "title": "Tường lửa đại học thành bàn đạp quét WordPress",
+   "body": "Hãng Censys công bố một chiến dịch nhắm vào WordPress chạy từ tường lửa `OPNsense` của một trường đại học ở Indonesia. Thiết bị này chứa thư mục làm việc của kẻ tấn công, mã web shell và các cổng chờ máy nạn nhân gọi về.\n\nMột đợt quét plugin phủ `351.366` trang web. Con số đó là số trang bị quét, không phải số bị chiếm: Censys tìm thấy web shell hoạt động trên `6` trang thuộc 5 tổ chức. Bộ công cụ nhắc tới 14 lỗ hổng công bố trong năm 2026. Hãng chưa xác định kẻ tấn công vào được tường lửa bằng cách nào.\n\nBài học cho SOC: địa chỉ IP của một trường học hay doanh nghiệp bình thường vẫn có thể là hạ tầng tấn công, nên đừng tin IP chỉ vì chủ sở hữu trông đàng hoàng. Quản trị WordPress nên cập nhật plugin và tìm file lạ trong thư mục tải lên. Người quản trị thiết bị biên cần xem cả lưu lượng đi ra từ chính tường lửa.",
+   "source": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+   "questions": [
+    {
+     "q": "Tường lửa bị dùng làm hạ tầng tấn công chạy phần mềm gì?",
+     "answers": [
+      "OPNsense"
+     ],
+     "hint": "Tường lửa mã nguồn mở trên FreeBSD",
+     "explain": "OPNsense thuộc mạng một đại học, chứa công cụ và web shell của kẻ tấn công."
+    },
+    {
+     "q": "Censys tìm thấy web shell hoạt động trên bao nhiêu trang?",
+     "answers": [
+      "6",
+      "sáu"
+     ],
+     "hint": "Nhỏ hơn nhiều so với số trang bị quét",
+     "explain": "Quét rất rộng nhưng số trang bị chiếm được xác nhận rất ít."
+    }
+   ]
+  },
+  {
+   "id": "d20261226-03",
+   "date": "2026-12-26",
+   "topic": "network",
+   "title": "Trộm thẻ rồi tuồn qua WebRTC, CSP không chặn",
+   "body": "Hãng bán lẻ Supré (Úc) cho biết trang thanh toán bị cài mã trộm thẻ từ 10/11 đến 24/12, hơn 32.000 khách có thể bị ảnh hưởng. Theo các bài đưa tin, mã đi vào qua `SkyGlue`, một công cụ theo dõi website của bên thứ ba.\n\nĐiểm đáng học nằm ở đường tuồn dữ liệu. Chính sách `CSP` với chỉ thị `connect-src` kiểm soát các yêu cầu kiểu HTTP mà trang gửi đi. Mã này lại gửi dữ liệu qua kênh `WebRTC`, nằm ngoài phạm vi đó, nên cũng không hiện trong log yêu cầu thông thường. Nó còn chỉ chạy ở khoảng 30% lượt vào trang thanh toán để khó bị phát hiện.\n\nNên làm: hạn chế tối đa script bên thứ ba trên trang thanh toán, theo dõi nội dung script có bị đổi không, và kiểm thử trang trong trình duyệt thật thay vì chỉ đọc log.",
+   "source": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+   "questions": [
+    {
+     "q": "Dữ liệu thẻ bị tuồn ra qua kênh nào?",
+     "answers": [
+      "WebRTC",
+      "web rtc"
+     ],
+     "hint": "Công nghệ vốn dùng cho gọi video trên trình duyệt",
+     "explain": "WebRTC không bị connect-src quản nên lách được CSP."
+    },
+    {
+     "q": "Mã độc đi vào qua công cụ bên thứ ba tên gì?",
+     "answers": [
+      "SkyGlue",
+      "sky glue"
+     ],
+     "hint": "Một công cụ theo dõi website",
+     "explain": "Script bên thứ ba trên trang thanh toán có toàn quyền đọc những gì khách nhập."
+    }
+   ]
+  },
+  {
+   "id": "d20261226-04",
+   "date": "2026-12-26",
+   "topic": "malware",
+   "title": "BLINDINGCAN viết lại, nhắm khoá trình duyệt",
+   "body": "Nhóm Lazarus, được cho là liên quan Triều Tiên, dùng một bản cửa hậu `BLINDINGCAN` viết lại hoàn toàn trên một máy Windows ở Nhật hồi tháng 11/2026. Tập lệnh và định dạng phản hồi vẫn giữ như cũ.\n\nPhần mật mã đổi hẳn: trao đổi khoá dùng `X25519` thay cho RSA-2048, mã hoá dùng `ChaCha20` thay cho AES-128-CBC, nén dùng `LZMA` thay cho zlib. Vì vậy luật phát hiện viết theo mã của bản cũ có thể bỏ sót.\n\nNghiên cứu của Gen Digital còn thấy công cụ `ChromElevator` trong bộ nhớ, dùng để lấy khoá `App-Bound Encryption` của Chrome và Edge, tức khoá bảo vệ dữ liệu trình duyệt đã lưu. Hãng không xác nhận mật khẩu đã bị lấy đi.\n\nBài học: khi điều tra, nên quét bộ nhớ chứ không chỉ file trên đĩa, và ưu tiên phát hiện theo hành vi như tiến trình lạ đọc dữ liệu trình duyệt.",
+   "source": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+   "questions": [
+    {
+     "q": "Bản mới dùng thuật toán nào để mã hoá thay cho AES-128-CBC?",
+     "answers": [
+      "ChaCha20",
+      "cha cha 20",
+      "chacha 20"
+     ],
+     "hint": "Một mã dòng phổ biến trong TLS",
+     "explain": "ChaCha20 thay AES-128-CBC, còn X25519 thay RSA-2048 để trao đổi khoá."
+    },
+    {
+     "q": "Công cụ nào dùng để lấy khoá App-Bound Encryption?",
+     "answers": [
+      "ChromElevator",
+      "chrom elevator"
+     ],
+     "hint": "Tên ghép gợi tới trình duyệt và leo thang",
+     "explain": "Công cụ này được tìm thấy khi quét bộ nhớ máy bị nhiễm."
     }
    ]
   }

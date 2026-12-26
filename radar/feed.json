@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-26T12:33:10+07:00",
+ "updated": "2026-12-26T21:33:38+07:00",
  "items": [
   {
    "id": "9134d72be246",
@@ -2101,6 +2101,29 @@
    "score": 70
   },
   {
+   "id": "90da9cebf1c7",
+   "cat": "news",
+   "region": "intl",
+   "title": "Supré: mã trộm thẻ gửi dữ liệu qua WebRTC, hơn 32.000 khách có thể bị ảnh hưởng",
+   "summary": "Hãng bán lẻ Úc Supré cho biết mã skimmer nằm trên trang thanh toán từ 10/11 đến 24/12. Theo các bài đưa tin, mã đi vào qua công cụ bên thứ ba SkyGlue và lách được CSP.",
+   "org": "Supré",
+   "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+   "source": "The Hacker News",
+   "published": "2026-12-26",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "skimming",
+    "supply-chain"
+   ],
+   "urgent": false,
+   "score": 68,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjTelDWq9y4przbxE0Hw7powLII86BiEoAtNCkhy7eNEZ3VjeVB3tXHrSL98glQ3miIvvv8jyXM6mU9EMTrMmpKYBZLXXkrDjKeySOlBIC-dtabKtXGJVNdLoBgWfMTJKPT0sp99WICESP1d87anpzH8P33eRgzVA77yz_-T-L597YBLGX94T1kk8j2_w4J/s1600/1000132634.png"
+  },
+  {
    "id": "09d44830e466",
    "cat": "news",
    "region": "intl",
@@ -2767,6 +2790,27 @@
    "score": 60
   },
   {
+   "id": "3355bdeb875c",
+   "cat": "news",
+   "region": "vn",
+   "title": "Công an cảnh báo thư mời Giáng sinh, tất niên giả có chứa mã độc",
+   "summary": "Công an TP Đà Nẵng cảnh báo thiệp Giáng sinh, thư mời tất niên và thông báo quà tặng giả được dùng để lấy cắp mật khẩu. Đừng mở file hay link lạ dịp cuối năm.",
+   "org": "Công an TP Đà Nẵng",
+   "url": "https://laodong.vn/phap-luat/canh-bao-thu-doan-lua-dao-qua-thu-moi-giang-sinh-tat-nien-chua-ma-doc-1821363.ldo",
+   "source": "Lao Động",
+   "published": "2026-12-23",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "phishing",
+    "malware"
+   ],
+   "urgent": false,
+   "score": 58
+  },
+  {
    "id": "f82017361591",
    "cat": "news",
    "region": "intl",
@@ -3091,6 +3135,48 @@
    "score": 55
   },
   {
+   "id": "5c84dfc991b8",
+   "cat": "news",
+   "region": "intl",
+   "title": "Hai hãng năng lượng Ba Lan Orlen và Tauron bị tấn công mạng",
+   "summary": "Vụ ngày 17/12 làm gián đoạn cấp nhiên liệu và thanh toán thẻ ở trạm xăng Orlen; Tauron báo lộ dữ liệu khách hàng. Nghi liên quan Nga nhưng chưa xác nhận.",
+   "org": "Orlen, Tauron",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/poland-energy-companies-cyberattacks-orlen-tauron/",
+   "source": "Help Net Security",
+   "published": "2026-12-21",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "incident",
+    "critical-infrastructure"
+   ],
+   "urgent": false,
+   "score": 54
+  },
+  {
+   "id": "b9394972bca7",
+   "cat": "news",
+   "region": "intl",
+   "title": "Nexi lộ dữ liệu thẻ của khoảng 42.000 giao dịch, có cả một số mã CVV",
+   "summary": "Tập đoàn thanh toán Ý Nexi phát hiện truy cập trái phép ngày 10/12; kẻ tấn công lấy được dữ liệu giao dịch gồm thông tin thẻ của một số khách hàng.",
+   "org": "Nexi",
+   "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+   "source": "The Hacker News",
+   "published": "2026-12-26",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach"
+   ],
+   "urgent": false,
+   "score": 52,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEheMNP5LewRTk4Xo0fvRFyiThkCXcvLZelq8rsqFeC6dgBneXbYqmjkgaC1IS0dnIJ0xYAP542TZjkxNkMNzKqd10OwYySQUhAhJf66QYeCQLFHiNgJaCmBEN0p1ip8l6iAneSmauYCeePZiW954DGn-uNe_fZDNyTOOUQfa4yPRCestTfv9y9UMEBSnLJw/s1600/nexi.jpg"
+  },
+  {
    "id": "810c4e1fbc3b",
    "cat": "news",
    "region": "vn",
@@ -3221,6 +3307,27 @@
    "urgent": false,
    "score": 50,
    "image": "https://www.securityweek.com/wp-content/uploads/2026/02/API-security-risks.jpeg"
+  },
+  {
+   "id": "415fd96eb32f",
+   "cat": "news",
+   "region": "intl",
+   "title": "Bộ Nội vụ Pháp tạm dừng hệ thống quản lý điện thoại công vụ vì nghi bị tấn công",
+   "summary": "Hệ thống có khoảng 15.000 tài khoản, tới nay xác định chưa đến 20 tài khoản bị ảnh hưởng. Bộ đã đổi chứng chỉ, chuyển vụ việc cho công tố Paris và báo CNIL.",
+   "org": "Bộ Nội vụ Pháp",
+   "url": "https://www.malaymail.com/news/world/2026/12/24/suspected-cyberattack-hits-frances-interior-ministry-targeting-staff-phones/248389",
+   "source": "Malay Mail",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "incident",
+    "mobile"
+   ],
+   "urgent": false,
+   "score": 50
   },
   {
    "id": "e5428efaa32f",
@@ -3411,6 +3518,26 @@
    ],
    "urgent": false,
    "score": 48
+  },
+  {
+   "id": "b567aa469d0a",
+   "cat": "talent",
+   "region": "intl",
+   "title": "GaianSpace Perihelion CTF 2027: CTF Jeopardy online ngày 3/1",
+   "summary": "CTF Jeopardy trực tuyến, mở cho mọi người, bắt đầu 01:00 ngày 3/1 giờ Việt Nam và kéo dài 24 giờ, trọng số CTFtime 25.",
+   "org": "GaianSpace",
+   "url": "https://ctftime.org/event/3492/",
+   "source": "CTFtime",
+   "published": "2026-12-26",
+   "deadline": null,
+   "event_date": "2027-01-03",
+   "location": "Online",
+   "level": null,
+   "tags": [
+    "ctf"
+   ],
+   "urgent": false,
+   "score": 46
   },
   {
    "id": "4d926814a269",
