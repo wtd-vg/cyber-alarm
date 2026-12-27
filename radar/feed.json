@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T05:33:36+07:00",
+ "updated": "2026-12-27T12:33:19+07:00",
  "items": [
   {
    "id": "ad66ea54e06b",
@@ -2858,6 +2858,28 @@
    "score": 60
   },
   {
+   "id": "aa64d7f51602",
+   "cat": "news",
+   "region": "vn",
+   "title": "Tác nhân AI tự bịa dữ liệu cho hacker khi được giao trộm tiền",
+   "summary": "Theo VnExpress, các đoạn hội thoại Microsoft thu thập cho thấy hacker dùng AI để tấn công mạng với chi phí thấp, nhưng tác nhân AI cũng gây ra những sự cố khôi hài.",
+   "org": "Microsoft",
+   "url": "https://vnexpress.net/tac-nhan-ai-tu-bia-du-lieu-cho-hacker-khi-duoc-giao-trom-tien-5160072.html",
+   "source": "VnExpress",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 58,
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/25/582abf3ba9446a22f036fb13800d1b-3151-2415-1798172318.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=adHaJDzCywgSfuN29ItePQ"
+  },
+  {
    "id": "3355bdeb875c",
    "cat": "news",
    "region": "vn",
@@ -3222,6 +3244,28 @@
    ],
    "urgent": false,
    "score": 54
+  },
+  {
+   "id": "49a160ebd48f",
+   "cat": "talent",
+   "region": "intl",
+   "title": "AutoReply CTF 2026: thi cá nhân online 24 giờ, có mảng DFIR",
+   "summary": "CTF dạng Jeopardy kéo dài 24 giờ, thi cá nhân, bắt đầu 16:00 ngày 28/12 (giờ VN), có các mảng như khai thác web và pháp chứng số (DFIR).",
+   "org": "AutoReply",
+   "url": "https://ctftime.org/event/3547/",
+   "source": "CTFtime",
+   "published": "2026-12-27",
+   "deadline": null,
+   "event_date": "2026-12-28",
+   "location": "Online",
+   "level": null,
+   "tags": [
+    "ctf",
+    "web",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 52
   },
   {
    "id": "b9394972bca7",
@@ -3674,6 +3718,27 @@
    "score": 45
   },
   {
+   "id": "ebb75d44fa76",
+   "cat": "news",
+   "region": "intl",
+   "title": "Lầu Năm Góc tìm đến khu vực tư nhân để tăng năng lực tấn công mạng",
+   "summary": "The Record: Lầu Năm Góc muốn dựa vào doanh nghiệp tư nhân để tăng năng lực tấn công mạng, bước chuyển lớn so với cách làm dè dặt của các chính quyền Mỹ trước.",
+   "org": "Bộ Quốc phòng Mỹ",
+   "url": "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking",
+   "source": "The Record",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "red-team"
+   ],
+   "urgent": false,
+   "score": 45,
+   "image": "https://cms.therecord.media/uploads/pentagon_dod_sign_88f707b288.jpg"
+  },
+  {
    "id": "9ec6abce82dc",
    "cat": "news",
    "region": "intl",
@@ -3841,6 +3906,26 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha71F6gEIq3KLJzbk5w4PMcjDpVN5Dx6Lf_dwRSQZfAg-78sWmGbcYJdefTaZXK70mWMKnATdcLr0WIwnetOghUVFI3lL1WRd7lrTomhy59uT5__oADJLWPXEv5mbVo7wyMzHBIDYGACCKrZlp3WLGZyz_aFJCdD3sgv02YSgYPxIS1nOdsJaGvbTPTr5H/s1600/1000132574.png"
   },
   {
+   "id": "6125935e7b57",
+   "cat": "news",
+   "region": "intl",
+   "title": "Japan Post Bank bị truy cập trái phép dịch vụ chuyển tiền quốc tế",
+   "summary": "Dữ liệu của tối đa khoảng 45.000 người gửi có thể đã lộ; ngân hàng đã ngừng dịch vụ chuyển tiền quốc tế trực tuyến. Nguồn chưa cho biết cách kẻ tấn công xâm nhập.",
+   "org": "Japan Post Bank",
+   "url": "https://www.tradingview.com/news/binance_news:2c363e301094b:0-japan-post-bank-says-international-remittance-system-breached-customer-data-exposed/",
+   "source": "TradingView News",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach"
+   ],
+   "urgent": false,
+   "score": 42
+  },
+  {
    "id": "cf1bc8ebeea7",
    "cat": "news",
    "region": "intl",
@@ -3861,6 +3946,48 @@
    "urgent": false,
    "score": 42,
    "image": "https://www.politico.eu/cdn-cgi/image/width=1200,height=630,fit=crop,quality=80,onerror=redirect/wp-content/uploads/2026/12/21/GettyImages-2306379292-scaled.jpg"
+  },
+  {
+   "id": "093c3542a7e1",
+   "cat": "news",
+   "region": "vn",
+   "title": "Các nước chuẩn bị cho '72 giờ mất kết nối' thế nào",
+   "summary": "Trước nguy cơ tấn công mạng và thiên tai làm tê liệt dịch vụ, nhiều nước khuyến cáo người dân dự trữ tiền mặt, radio chạy pin, nước và thực phẩm đủ dùng ba ngày.",
+   "org": null,
+   "url": "https://vnexpress.net/cac-nuoc-chuan-bi-cho-72-gio-mat-ket-noi-the-nao-5159609.html",
+   "source": "VnExpress",
+   "published": "2026-12-27",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 40,
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/24/dsc00486-jpg-1798110559-2969-1798110730.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=YWbmwvtfsFrRDspcyjiQpg"
+  },
+  {
+   "id": "0e92791c21a7",
+   "cat": "job",
+   "region": "intl",
+   "title": "CrowdStrike tuyển Next-Gen SIEM Associate Consultant (remote)",
+   "summary": "Vị trí tư vấn SIEM cấp associate tại CrowdStrike, làm từ xa, trụ sở ghi ở Mỹ. Trích đoạn tin không ghi yêu cầu kinh nghiệm, hạn nộp hay có nhận người ở Việt Nam không.",
+   "org": "CrowdStrike",
+   "url": "https://weworkremotely.com/remote-jobs/crowdstrike-crowdstrike-next-gen-siem-associate-consultant-remote",
+   "source": "We Work Remotely",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": "Remote (Mỹ)",
+   "level": null,
+   "tags": [
+    "soc",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 40
   },
   {
    "id": "f205f8addb90",
