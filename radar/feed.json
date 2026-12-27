@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T21:33:56+07:00",
+ "updated": "2026-12-28T05:33:25+07:00",
  "items": [
   {
    "id": "ad66ea54e06b",
@@ -3029,6 +3029,27 @@
    "score": 58
   },
   {
+   "id": "ea66a19ef5fe",
+   "cat": "news",
+   "region": "vn",
+   "title": "Sinh viên Học viện Kỹ thuật Mật mã giành giải Nhất CTF Qiangwang lần 9",
+   "summary": "Đội CyberCh1ck đạt giải Nhất, đội KCSC cùng trường giải Nhì tại chung kết ở Nam Kinh (kết thúc 6/12), cuộc thi có gần 600 đội dự vòng loại.",
+   "org": "Học viện Kỹ thuật Mật mã",
+   "url": "https://vietnamnet.vn/en/vietnamese-teams-triumph-at-international-cybersecurity-competition-in-china-2583131.html",
+   "source": "VietNamNet",
+   "published": "2026-12-06",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ctf",
+    "vietnam"
+   ],
+   "urgent": false,
+   "score": 58
+  },
+  {
    "id": "81ab2af2103d",
    "cat": "news",
    "region": "intl",
@@ -3072,6 +3093,28 @@
    "urgent": false,
    "score": 55,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinwm3y8LfpqK5yBdVrADlCuclNW6CMaQg_ThVBlHm4eMBPbGTuIcS7RPZGAVA3dGkWgGnYVsfC-u8YnBgorEJaY8enRkAuddQ88W0bdneXefLTA_bXqtevEIM2ira0MwjSK89ksAFxOWJpRSzKWQ2fTJAWuVm7Tav0n2HTSNuX7eW0ZMyoREYJhjqZ8Wk/s1600/COINBASE.jpg"
+  },
+  {
+   "id": "a633888e876a",
+   "cat": "news",
+   "region": "intl",
+   "title": "Bank of India tạm dừng chuyển tiền trực tuyến vì nghi bị tấn công",
+   "summary": "Ngày 24/12 ngân hàng khoá chuyển tiền và thêm người thụ hưởng trên internet/mobile banking, cho biết thông tin đăng nhập của một số khách có thể đã bị lộ; chưa nói lộ bằng cách nào.",
+   "org": "Bank of India",
+   "url": "https://gbhackers.com/bank-of-india-cyberattack/",
+   "source": "GBHackers",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "incident",
+    "banking",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 55
   },
   {
    "id": "d5c63fa59e9f",
@@ -3289,6 +3332,28 @@
    "score": 55
   },
   {
+   "id": "7838044629c9",
+   "cat": "news",
+   "region": "intl",
+   "title": "Vodafone Anh lộ thông tin ngân hàng của một số khách hàng",
+   "summary": "Vodafone phát hiện truy cập trái phép ngày 22/12, dưới 25.000 khách bị ảnh hưởng. Một số người lộ số tài khoản và mã ngân hàng; hãng chưa nói kẻ tấn công vào bằng cách nào.",
+   "org": "Vodafone",
+   "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+   "source": "BleepingComputer",
+   "published": "2026-12-27",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach",
+    "phishing"
+   ],
+   "urgent": false,
+   "score": 54,
+   "image": "https://www.bleepstatic.com/content/hl-images/2025/06/05/Vodafone.jpg"
+  },
+  {
    "id": "5c84dfc991b8",
    "cat": "news",
    "region": "intl",
@@ -3330,6 +3395,28 @@
    ],
    "urgent": false,
    "score": 52
+  },
+  {
+   "id": "4668cf3b6457",
+   "cat": "news",
+   "region": "intl",
+   "title": "Nhà mạng Rogers (Canada) lộ dữ liệu khách Internet và truyền hình",
+   "summary": "Kẻ tấn công vào một hệ thống nội bộ nhân viên dùng để hỗ trợ khách: lộ tên, địa chỉ, email, số điện thoại, số tài khoản. Phát hiện ngày 20/12, chưa công bố số người bị ảnh hưởng.",
+   "org": "Rogers",
+   "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+   "source": "BleepingComputer",
+   "published": "2026-12-27",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach",
+    "phishing"
+   ],
+   "urgent": false,
+   "score": 52,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/27/rogers-header.jpg"
   },
   {
    "id": "b9394972bca7",
@@ -3415,6 +3502,28 @@
    ],
    "urgent": false,
    "score": 52
+  },
+  {
+   "id": "143b88276a29",
+   "cat": "news",
+   "region": "intl",
+   "title": "Lần đầu có va chạm thực tế cho SHA-512 rút gọn 37 và 38 bước",
+   "summary": "Hai nhà nghiên cứu Đại học Thanh Hoa tạo được cặp thông điệp va chạm trên SHA-512 rút gọn (trước đó tối đa 36 bước). SHA-512 đầy đủ 80 bước không bị phá.",
+   "org": "Đại học Thanh Hoa",
+   "url": "https://news.lavx.hu/article/tsinghua-researchers-report-first-practical-37-and-38-step-sha-512-collisions",
+   "source": "LavX News",
+   "published": "2026-12-27",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "crypto",
+    "ctf",
+    "research"
+   ],
+   "urgent": false,
+   "score": 50
   },
   {
    "id": "cde9df20e81e",
