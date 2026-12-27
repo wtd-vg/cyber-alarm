@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-26T21:40:00+07:00",
+ "updated": "2026-12-27T21:45:00+07:00",
  "lessons": [
   {
    "id": "d20261222-01",
@@ -550,6 +550,115 @@
      ],
      "hint": "Tên ghép gợi tới trình duyệt và leo thang",
      "explain": "Công cụ này được tìm thấy khi quét bộ nhớ máy bị nhiễm."
+    }
+   ]
+  },
+  {
+   "id": "d20261227-01",
+   "date": "2026-12-27",
+   "topic": "soc",
+   "title": "Demon Cookies: bật MFA vẫn mất phiên đăng nhập",
+   "body": "`Demon Cookies` là bộ công cụ phishing nhắm tài khoản Microsoft 365, kể cả tài khoản đã bật MFA. Mồi nhử là yêu cầu ký `Adobe Sign` và lời mời lịch giả.\n\nNó theo kiểu `AitM` (kẻ đứng giữa): trang giả chuyển tiếp qua lại với máy chủ đăng nhập thật của Microsoft. Nạn nhân gõ mật khẩu rồi duyệt MFA, kẻ tấn công lấy được `session cookie` hợp lệ và đăng nhập từ máy của chúng. MFA đã chạy đúng, nhưng thứ bị lấy là kết quả sau khi xác thực.\n\nBộ này không dùng luồng mã thiết bị, nên chặn `device code flow` là không đủ. Khi nghi bị chiếm: thu hồi phiên và refresh token, rà lại phương thức MFA, thiết bị và ứng dụng đã cấp quyền. Phòng từ đầu thì dùng `passkey`, loại xác thực chống phishing.",
+   "source": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+   "questions": [
+    {
+     "q": "Kiểu tấn công đứng giữa nạn nhân và trang đăng nhập thật viết tắt là gì?",
+     "answers": [
+      "AitM",
+      "adversary in the middle"
+     ],
+     "hint": "Bốn chữ cái, chữ cuối là middle",
+     "explain": "AitM chuyển tiếp trực tiếp nên MFA của nạn nhân được dùng cho phiên của kẻ tấn công."
+    },
+    {
+     "q": "Kẻ tấn công lấy được thứ gì để đăng nhập mà không cần qua MFA nữa?",
+     "answers": [
+      "session cookie",
+      "cookie phiên",
+      "cookie"
+     ],
+     "hint": "Thứ trình duyệt giữ để khỏi đăng nhập lại",
+     "explain": "Session cookie là bằng chứng đã xác thực xong, nên phải thu hồi phiên chứ không chỉ đổi mật khẩu."
+    }
+   ]
+  },
+  {
+   "id": "d20261227-02",
+   "date": "2026-12-27",
+   "topic": "linux",
+   "title": "MOTT.ADB: cổng gỡ lỗi để hở thành botnet",
+   "body": "CloudSEK mô tả `MOTT.ADB`, botnet nhắm điện thoại và TV box Android đang để hở `Android Debug Bridge` ra Internet ở cổng TCP `5555`. Hãng ghi nhận 2.720 địa chỉ IP ở 83 nước.\n\nADB vốn là công cụ gỡ lỗi cho lập trình viên. Ai kết nối được mà thiết bị không đòi xác thực thì chạy được lệnh trên máy. Botnet quét cổng này, cài một phần mềm nhỏ vào thư mục tạm ghi được, giữ cho nó chạy rồi kết nối về máy điều khiển. Có bản cho `ARM`, ARM64, MIPS và x86.\n\nMã có chức năng `DDoS`, nhưng CloudSEK chưa thấy bằng chứng botnet đã được dùng để tấn công.\n\nCách xử lý: tắt ADB qua mạng nếu không dùng, rà lại các khoá gỡ lỗi đã chấp nhận, cách ly máy nghi nhiễm, và theo dõi lưu lượng quét bất thường.",
+   "source": "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks",
+   "questions": [
+    {
+     "q": "MOTT.ADB quét cổng TCP nào để tìm thiết bị?",
+     "answers": [
+      "5555"
+     ],
+     "hint": "Bốn chữ số giống nhau",
+     "explain": "Cổng 5555 là cổng ADB qua mạng; để hở ra Internet là rất nguy hiểm."
+    },
+    {
+     "q": "Công cụ gỡ lỗi nào của Android bị lạm dụng ở đây?",
+     "answers": [
+      "Android Debug Bridge",
+      "ADB"
+     ],
+     "hint": "Tên có chữ Bridge",
+     "explain": "ADB cho chạy lệnh trên thiết bị, nên phải tắt hoặc bắt buộc xác thực."
+    }
+   ]
+  },
+  {
+   "id": "d20261227-03",
+   "date": "2026-12-27",
+   "topic": "network",
+   "title": "DNSSEC: chữ ký hợp lệ nhưng sai vùng",
+   "body": "`DNSSEC` ký số dữ liệu DNS để máy phân giải (resolver) biết câu trả lời không bị giả. Một lỗi ở `BIND`, `Knot Resolver` và `PowerDNS Recursor` khiến chúng chấp nhận địa chỉ giả cho tên không tồn tại, lại còn đánh dấu là đã xác thực.\n\nKẻ tấn công chỉ cần một tên miền có ký DNSSEC do chúng kiểm soát, tức một `vùng con`. Chữ ký từ vùng này được dùng để tạo câu trả lời nằm ở `vùng cha` phía trên. Chữ ký đúng về mật mã, nhưng người ký không có quyền nói về tên đó. Resolver lỗi đã không kiểm kỹ điểm này.\n\nBản vá phát hành từ tháng `7` năm 2026, ví dụ BIND `9.20.26` và Knot Resolver 6.4.1. Việc cần làm: kiểm tra phiên bản resolver đang chạy và nâng cấp.\n\nBài học: kiểm chữ ký thôi chưa đủ, còn phải kiểm người ký có đúng thẩm quyền.",
+   "source": "https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/",
+   "questions": [
+    {
+     "q": "Kẻ tấn công cần kiểm soát loại vùng nào để giả câu trả lời ở vùng phía trên?",
+     "answers": [
+      "vùng con",
+      "child zone"
+     ],
+     "hint": "Ngược với vùng cha",
+     "explain": "Chữ ký từ vùng con bị resolver lỗi chấp nhận cho tên ở vùng cha."
+    },
+    {
+     "q": "Cơ chế ký số dữ liệu DNS tên là gì?",
+     "answers": [
+      "DNSSEC"
+     ],
+     "hint": "DNS thêm ba chữ cái",
+     "explain": "DNSSEC bảo đảm nguồn gốc và toàn vẹn của dữ liệu DNS, không mã hoá nội dung."
+    }
+   ]
+  },
+  {
+   "id": "d20261227-04",
+   "date": "2026-12-27",
+   "topic": "pentest",
+   "title": "ARTEX: công cụ pentest AI bị dùng để tấn công thật",
+   "body": "Hệ thống y tế `Orlando Health` ở Florida xác nhận bị tấn công bằng `ARTEX` và phải đưa một số hệ thống ngoại tuyến từ tối 20/12. Phòng cấp cứu vẫn mở nhưng phải làm việc trên giấy. Họ chưa công bố kẻ tấn công vào bằng cách nào.\n\nARTEX là khung pentest mã nguồn mở công bố tháng 7/2026. Nhiều `agent` AI tự phối hợp do thám, khai thác lỗ hổng, leo thang đặc quyền và lấy dữ liệu, rất ít cần người điều khiển. Nó không có mô hình riêng mà nối với `LLM` bên ngoài.\n\nCông cụ kiểm thử hợp pháp vẫn là vũ khí khi vào tay kẻ xấu. Phòng thủ thì vẫn là việc cơ bản: vá lỗ hổng lộ ra Internet, phân đoạn mạng, giám sát hành vi quét và leo thang.\n\nLưu ý khi làm lab: đã có ảnh `Docker` mang tên ARTEX bị cài cửa hậu, đừng tải bừa.",
+   "source": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+   "questions": [
+    {
+     "q": "Công cụ pentest AI nào được dùng trong vụ Orlando Health?",
+     "answers": [
+      "ARTEX"
+     ],
+     "hint": "Năm chữ cái, bắt đầu bằng A",
+     "explain": "ARTEX tự động hoá nhiều bước tấn công bằng các agent AI."
+    },
+    {
+     "q": "Ảnh của nền tảng container nào mang tên ARTEX đã bị cài cửa hậu?",
+     "answers": [
+      "Docker"
+     ],
+     "hint": "Biểu tượng là con cá voi",
+     "explain": "Chỉ tải ảnh từ nguồn chính thức và kiểm tra trước khi chạy."
     }
    ]
   }

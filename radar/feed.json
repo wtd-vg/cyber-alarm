@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T12:33:19+07:00",
+ "updated": "2026-12-27T21:33:56+07:00",
  "items": [
   {
    "id": "ad66ea54e06b",
@@ -46,6 +46,28 @@
    ],
    "urgent": true,
    "score": 88
+  },
+  {
+   "id": "765dd1da5ce5",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên DFIR tại VNCERT/CC (Hà Nội, Đà Nẵng, TP.HCM)",
+   "summary": "Điều tra sự cố, thu thập và bảo toàn bằng chứng số từ máy chủ, máy trạm và hệ thống mạng theo quy trình ứng phó sự cố. Yêu cầu 2 năm kinh nghiệm. Hạn nộp 30/12/2026.",
+   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
+   "url": "https://www.topcv.vn/viec-lam/digital-forensics-incident-response-dfir/2344391.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-30",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "dfir",
+    "blue-team",
+    "forensics"
+   ],
+   "urgent": true,
+   "score": 78
   },
   {
    "id": "97523fa24044",
@@ -1233,28 +1255,6 @@
    "image": "https://ctftime.org/media/cache/86/cf/86cf7bada7f970396355bfc901ad66c1.png"
   },
   {
-   "id": "765dd1da5ce5",
-   "cat": "job",
-   "region": "vn",
-   "title": "Chuyên viên DFIR tại VNCERT/CC (Hà Nội, Đà Nẵng, TP.HCM)",
-   "summary": "Điều tra sự cố, thu thập và bảo toàn bằng chứng số từ máy chủ, máy trạm và hệ thống mạng theo quy trình ứng phó sự cố. Yêu cầu 2 năm kinh nghiệm. Hạn nộp 30/12/2026.",
-   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
-   "url": "https://www.topcv.vn/viec-lam/digital-forensics-incident-response-dfir/2344391.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2026-12-30",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "dfir",
-    "blue-team",
-    "forensics"
-   ],
-   "urgent": false,
-   "score": 78
-  },
-  {
    "id": "ae09608f5ff7",
    "cat": "news",
    "region": "intl",
@@ -1903,6 +1903,27 @@
    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/26/orlando-health.jpg"
   },
   {
+   "id": "75f9f3a17498",
+   "cat": "news",
+   "region": "intl",
+   "title": "Blackboard đưa nền tảng học trực tuyến xuống toàn cầu vì sự cố an ninh",
+   "summary": "Blackboard tắt LMS từ 26/12 để điều tra và khắc phục, một phần khách hàng bị ảnh hưởng, nhiều đại học đang mùa thi. Hãng chưa nói nguyên nhân hay có lộ dữ liệu không.",
+   "org": "Blackboard",
+   "url": "https://databreaches.net/2026/12/26/blackboard-takes-its-learning-platform-offline-worldwide-over-security-incident-cutting-off-universities/",
+   "source": "DataBreaches.net",
+   "published": "2026-12-26",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "incident",
+    "education"
+   ],
+   "urgent": false,
+   "score": 70
+  },
+  {
    "id": "97f72a19083b",
    "cat": "news",
    "region": "intl",
@@ -2174,7 +2195,7 @@
    "cat": "news",
    "region": "intl",
    "title": "Lỗi DNSSEC khiến BIND, Knot và PowerDNS xác thực cả câu trả lời giả",
-   "summary": "Chỉ cần một tên miền có ký DNSSEC của riêng mình, kẻ tấn công khiến resolver lỗi trả địa chỉ giả cho tên không tồn tại ở vùng cha và đánh dấu là đã xác thực.",
+   "summary": "Chỉ cần một tên miền có ký DNSSEC của riêng mình, kẻ tấn công khiến resolver lỗi trả địa chỉ giả cho tên không tồn tại ở vùng cha và đánh dấu là đã xác thực. Bản vá đã ra từ tháng 7/2026.",
    "org": null,
    "url": "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html",
    "source": "The Hacker News",
@@ -2504,6 +2525,28 @@
    ],
    "urgent": false,
    "score": 65
+  },
+  {
+   "id": "4e6c566bfdcc",
+   "cat": "news",
+   "region": "intl",
+   "title": "Wireshark 5.0.1 vá 17 lỗ hổng và 8 lỗi",
+   "summary": "Theo SANS ISC, bản 5.0.1 sửa 17 lỗ hổng bảo mật và 8 lỗi. Ai dùng Wireshark để phân tích gói tin trong lab nên cập nhật.",
+   "org": "Wireshark",
+   "url": "https://isc.sans.edu/diary/rss/33656",
+   "source": "SANS ISC",
+   "published": "2026-12-27",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "dfir",
+    "network"
+   ],
+   "urgent": false,
+   "score": 64
   },
   {
    "id": "0de9002ca432",
@@ -2856,6 +2899,27 @@
    ],
    "urgent": false,
    "score": 60
+  },
+  {
+   "id": "8397c5bc2378",
+   "cat": "news",
+   "region": "vn",
+   "title": "Link 'đề thi miễn phí' giả đang được dùng để chiếm tài khoản",
+   "summary": "Kẻ lừa đảo lập web, fanpage giả chia sẻ đề thi, đáp án trên nhóm Facebook và Zalo để dụ bấm link độc và chiếm tài khoản học sinh, sinh viên.",
+   "org": null,
+   "url": "https://tapchianninhmang.vn/muon-danh-chia-se-de-thi-mien-phi-de-danh-cap-tai-khoan",
+   "source": "Tạp chí An ninh mạng Việt Nam",
+   "published": "2026-12-26",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "phishing",
+    "lua-dao"
+   ],
+   "urgent": false,
+   "score": 58
   },
   {
    "id": "aa64d7f51602",
@@ -3548,6 +3612,27 @@
    "score": 50
   },
   {
+   "id": "b2d2fdabc193",
+   "cat": "news",
+   "region": "vn",
+   "title": "Công an cảnh báo lừa bán vé xe giá rẻ dịp Tết 2027",
+   "summary": "Đối tượng lập trang giả đại lý, nhà xe, đăng vé rẻ rồi giục chuyển tiền giữ chỗ và chặn liên lạc. Nên mua qua kênh chính thức và kiểm tra kỹ tên miền.",
+   "org": null,
+   "url": "https://baotintuc.vn/canh-giac-lua-dao-ban-phao-hoa-cong-an-ve-xe-re-dip-tet-2027-post1409249.html",
+   "source": "Báo Tin tức",
+   "published": "2026-12-27",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "phishing",
+    "lua-dao"
+   ],
+   "urgent": false,
+   "score": 48
+  },
+  {
    "id": "b56faa1c4822",
    "cat": "talent",
    "region": "intl",
@@ -3882,6 +3967,26 @@
    ],
    "urgent": false,
    "score": 45
+  },
+  {
+   "id": "81b25eb54cc8",
+   "cat": "news",
+   "region": "intl",
+   "title": "Zurich Life Japan bị truy cập trái phép, tối đa 1,5 triệu bản ghi có thể lộ",
+   "summary": "Cổng khách hàng và cổng đại lý bị xâm nhập ngày 22/12. Con số 1,5 triệu là số bản ghi tối đa, chưa phải số người; công ty chưa biết kẻ tấn công vào bằng cách nào.",
+   "org": "Zurich Life Japan",
+   "url": "https://ceoeconomy.com/article/zurich-life-japan-discloses-breach-exposing-up-to-1-5-million-customer",
+   "source": "CEO Economy",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach"
+   ],
+   "urgent": false,
+   "score": 44
   },
   {
    "id": "c160a64b505c",
