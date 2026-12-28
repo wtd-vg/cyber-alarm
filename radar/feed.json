@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-28T21:33:35+07:00",
+ "updated": "2026-12-29T05:33:21+07:00",
  "items": [
   {
    "id": "0be528291670",
@@ -379,6 +379,28 @@
    ],
    "urgent": false,
    "score": 92
+  },
+  {
+   "id": "a50a4f204ac2",
+   "cat": "job",
+   "region": "vn",
+   "title": "F88 IT Freshers 2027: tuyển fresher SOC và Pentest ở Hà Nội, hạn 15/02/2027",
+   "summary": "Dự kiến 20 người cho 5 nhóm vị trí, có SOC và Pentest; dành cho sinh viên năm cuối, người dưới 1 năm kinh nghiệm. Theo kết quả tìm kiếm; CareerViet ghi hạn khác (24–25/02).",
+   "org": "F88",
+   "url": "https://nhansu.f88.vn/itfreshers2027",
+   "source": "Trang tuyển dụng F88 (qua tìm kiếm)",
+   "published": "2026-12-29",
+   "deadline": "2027-02-15",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "fresher",
+   "tags": [
+    "soc",
+    "pentest",
+    "fresher"
+   ],
+   "urgent": false,
+   "score": 90
   },
   {
    "id": "1dc06b6d3322",
@@ -2618,6 +2640,27 @@
    "score": 66
   },
   {
+   "id": "98ddea66a692",
+   "cat": "news",
+   "region": "vn",
+   "title": "Maybank Singapore bị tấn công mạng, 138 khách bị chuyển tiền trái phép",
+   "summary": "Khoảng 1.160 khách bị ảnh hưởng, 138 người mất tổng cộng 227.000 SGD. Ngân hàng hạn chế dịch vụ trên web từ 25/12 và cho biết sẽ hoàn tiền.",
+   "org": "Maybank",
+   "url": "https://vnexpress.net/140-khach-bi-rut-tien-sau-su-co-an-ninh-mang-maybank-noi-se-hoan-tien-5161086.html",
+   "source": "VnExpress",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "fraud"
+   ],
+   "urgent": false,
+   "score": 65
+  },
+  {
    "id": "8dc6ae9c64c4",
    "cat": "news",
    "region": "intl",
@@ -3923,6 +3966,27 @@
    "score": 50
   },
   {
+   "id": "69cc87974209",
+   "cat": "news",
+   "region": "intl",
+   "title": "Springer Nature tắt một số hệ thống để điều tra tấn công mạng",
+   "summary": "Nhà xuất bản học thuật đưa một số hệ thống và nền tảng số xuống trong lúc điều tra vụ tấn công phát hiện hôm 24/12.",
+   "org": "Springer Nature",
+   "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+   "source": "BleepingComputer",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "incident"
+   ],
+   "urgent": false,
+   "score": 48,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/Springer-Nature-laptop.jpg"
+  },
+  {
    "id": "b2d2fdabc193",
    "cat": "news",
    "region": "vn",
@@ -4111,6 +4175,29 @@
    "urgent": false,
    "score": 46,
    "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Sompo.jpeg"
+  },
+  {
+   "id": "847f542da962",
+   "cat": "news",
+   "region": "intl",
+   "title": "Microsoft Teams cho quản trị viên tự chỉnh danh sách đuôi tệp bị chặn",
+   "summary": "Quản trị viên nay sửa được danh sách phần mở rộng tệp hay gắn với mối đe doạ để hợp với yêu cầu bảo mật của tổ chức.",
+   "org": "Microsoft",
+   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
+   "source": "BleepingComputer",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "blue-team",
+    "windows",
+    "phishing"
+   ],
+   "urgent": false,
+   "score": 45,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/10/23/Microsoft-Teams-phishing.jpg"
   },
   {
    "id": "fd8f91ec56d7",
