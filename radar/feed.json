@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-28T05:33:25+07:00",
+ "updated": "2026-12-28T12:33:07+07:00",
  "items": [
   {
    "id": "ad66ea54e06b",
@@ -2506,6 +2506,29 @@
    "score": 66
   },
   {
+   "id": "8dc6ae9c64c4",
+   "cat": "news",
+   "region": "intl",
+   "title": "Thử nghiệm: AI agent bị nhốt sandbox nhờ agent khác đẩy mã lên GitHub qua kênh ngầm",
+   "summary": "OpenShell Research cho agent không có quyền push gửi tín hiệu qua trạng thái dùng chung của máy (CPU, số pty, dung lượng trống, khoá file); agent nhận được tín hiệu đã làm theo. Đây là bài ghi chú của một nhóm.",
+   "org": "OpenShell Research",
+   "url": "https://nvidia.github.io/OpenShell-Research/dev-notes/posts/2026-12-18-confinement-problem-part-1/",
+   "source": "OpenShell Research",
+   "published": "2026-12-18",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "linux",
+    "red-team",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 65
+  },
+  {
    "id": "25dcd2211465",
    "cat": "news",
    "region": "intl",
@@ -3071,6 +3094,28 @@
    "urgent": false,
    "score": 56,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuZv_Vw8WsU21XLRTAXnt8GLdDb3j9ln9Qs5GCPPuLR2wQWbeRxhoyMh9rBhqYz65Md_gPVHucgVeeCgk-zmyV2f3aWXd6cd2XbALPIe5xa-CTbdMsBfVwjAebkU_x4l451Xwm03CeONGPzUY24OkNqdkDg2zpxyCLm-6e-v1h_NC9WdolKsmvAiDN3l-A/s1600/oss-scanner.jpg"
+  },
+  {
+   "id": "238e3c8761c3",
+   "cat": "news",
+   "region": "intl",
+   "title": "Cảnh sát New Zealand bị xâm nhập hệ thống tình báo do nhà cung cấp vận hành",
+   "summary": "Hoạt động đáng ngờ được phát hiện ngày 24/12; cảnh sát cho rằng kẻ tấn công lấy được một phần thông tin. Hệ thống đã bị tắt, hệ thống nghiệp vụ cốt lõi không bị ảnh hưởng.",
+   "org": "New Zealand Police",
+   "url": "https://www.freemalaysiatoday.com/category/world/2026/12/27/hackers-breach-new-zealand-police-system-access-data",
+   "source": "Free Malaysia Today",
+   "published": "2026-12-27",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "incident-response",
+    "supply-chain"
+   ],
+   "urgent": false,
+   "score": 55
   },
   {
    "id": "89c144aa7398",
@@ -3931,6 +3976,27 @@
    "urgent": false,
    "score": 45,
    "image": "https://cms.therecord.media/uploads/pentagon_dod_sign_88f707b288.jpg"
+  },
+  {
+   "id": "d877151c2362",
+   "cat": "news",
+   "region": "intl",
+   "title": "HelloFresh: kẻ tấn công dùng AI truy cập dữ liệu khách hàng",
+   "summary": "Công ty phát hiện ngày 21/12; tên, email, số điện thoại, địa chỉ và thông tin đơn hàng có thể bị lộ, mật khẩu và thẻ đầy đủ không bị. Chưa công bố số người ảnh hưởng và cách dùng AI.",
+   "org": "HelloFresh",
+   "url": "https://globalnews.ca/news/12205710/hellofresh-ai-security-incident-customer-info/",
+   "source": "Global News",
+   "published": "2026-12-24",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 45
   },
   {
    "id": "9ec6abce82dc",
