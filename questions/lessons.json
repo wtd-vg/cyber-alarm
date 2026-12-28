@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T21:45:00+07:00",
+ "updated": "2026-12-28T21:45:00+07:00",
  "lessons": [
   {
    "id": "d20261222-01",
@@ -659,6 +659,112 @@
      ],
      "hint": "Biểu tượng là con cá voi",
      "explain": "Chỉ tải ảnh từ nguồn chính thức và kiểm tra trước khi chạy."
+    }
+   ]
+  },
+  {
+   "id": "d20261228-01",
+   "date": "2026-12-28",
+   "topic": "linux",
+   "title": "Vim: chỉ mở file cũng có thể bị chạy lệnh",
+   "body": "Vim có tính năng `modeline`: vài dòng đặc biệt ngay trong file được phép chỉnh tuỳ chọn của trình soạn thảo khi bạn mở file đó. Vì nội dung file do người khác viết, Vim có thêm chế độ `modelinestrict` để giới hạn những gì modeline được đổi.\n\nLỗ hổng `CVE-2026-160591` cho thấy rào này bị hở: modeline vẫn đặt được mã phím và các tuỳ chọn `t_xx` (nhóm mô tả cách nói chuyện với terminal) dù đã bật `modelinestrict`. Một file văn bản soạn khéo nhờ đó chạy được lệnh hệ điều hành với quyền của người mở.\n\nBản chạy trong terminal trên hệ kiểu Unix bị ảnh hưởng, bản GUI thì không. Cách xử lý: cập nhật lên bản vá `9.2.1608` trở lên, kiểm tra bằng `vim --version`. Chưa cập nhật được thì tắt hẳn bằng `set nomodeline`.",
+   "source": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+   "questions": [
+    {
+     "q": "Tính năng nào cho phép vài dòng trong file chỉnh tuỳ chọn của Vim?",
+     "answers": [
+      "modeline"
+     ],
+     "hint": "Tên có chữ line",
+     "explain": "Vim đọc modeline khi mở file, nên nội dung file ảnh hưởng tới trình soạn thảo."
+    },
+    {
+     "q": "Bản vá nào sửa lỗi này? Gõ đủ số phiên bản.",
+     "answers": [
+      "9.2.1608"
+     ],
+     "hint": "Bắt đầu bằng 9.2",
+     "explain": "Từ patch này Vim từ chối việc gán mã phím từ modeline hoặc trong sandbox."
+    }
+   ]
+  },
+  {
+   "id": "d20261228-02",
+   "date": "2026-12-28",
+   "topic": "web",
+   "title": "Cacti: nginx quên kiểm tra file, mất luôn quyền admin",
+   "body": "`Cacti` là công cụ giám sát mạng viết bằng PHP. Một lỗ hổng mới cho người chưa đăng nhập tạo tài khoản quản trị vĩnh viễn, nhưng chỉ khi web server là `nginx` chuyển request PHP cho `PHP-FPM` mà không kiểm tra file script có thật hay không.\n\nĐây là kiểu lỗi nằm ở chỗ ghép hai phần mềm: nginx hiểu đường dẫn theo một cách, PHP lại có thể tự đoán script từ đường dẫn đó (tuỳ chọn `cgi.fix_pathinfo`), và lớp kiểm soát đăng nhập của ứng dụng bị đi vòng.\n\nBản 1.2.0 đến `1.2.31` nằm trong danh sách ảnh hưởng và lúc công bố chưa có bản vá. Mã khai thác thử đã công khai. Nên làm ngay: trong mọi khối PHP của nginx thêm `if (!-f $document_root$fastcgi_script_name) { return 404; }`, hoặc đặt `cgi.fix_pathinfo=0`, giới hạn ai vào được giao diện Cacti và rà danh sách user xem có admin lạ.",
+   "source": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+   "questions": [
+    {
+     "q": "Lỗ hổng chỉ khai thác được khi web server phía trước Cacti là gì?",
+     "answers": [
+      "nginx"
+     ],
+     "hint": "Một web server rất phổ biến, không phải Apache",
+     "explain": "Điều kiện là nginx chuyển request cho PHP-FPM mà không kiểm tra file tồn tại."
+    },
+    {
+     "q": "Khối kiểm tra file được thêm vào sẽ trả về mã lỗi HTTP nào khi script không có thật?",
+     "answers": [
+      "404"
+     ],
+     "hint": "Mã quen thuộc khi không tìm thấy trang",
+     "explain": "Chặn ở nginx thì request tới script không tồn tại không bao giờ đến được PHP."
+    }
+   ]
+  },
+  {
+   "id": "d20261228-03",
+   "date": "2026-12-28",
+   "topic": "pentest",
+   "title": "ActiveMQ: một yêu cầu nâng cấp WebSocket là đủ",
+   "body": "Apache `ActiveMQ` Classic là message broker, phần mềm chuyển tin nhắn giữa các ứng dụng. Lỗ hổng `CVE-2026-149118` cho kẻ chưa đăng nhập chạy mã trên broker.\n\nĐường vào là connector `WebSocket` (ws hoặc wss). Kẻ tấn công gửi một yêu cầu HTTP nâng cấp được dựng khéo, khiến broker nạp cấu hình do chính kẻ đó cung cấp. Cấu hình của broker có quyền quyết định broker tạo ra và chạy những gì, nên nạp cấu hình lạ đồng nghĩa với chạy mã bằng quyền của tiến trình broker.\n\nCác bản từ 5.14.0 đến 5.19.12 và 6.0.0 đến 6.4.0 bị ảnh hưởng. Cập nhật lên `5.19.13` hoặc `6.4.1`. Chưa cập nhật được thì tắt connector WebSocket không dùng hoặc chặn truy cập cổng `61614`.\n\nBài học khi pentest: file cấu hình mang từ bản cũ sang có thể vẫn bật những connector mà bản cài mới đã tắt.",
+   "source": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+   "questions": [
+    {
+     "q": "Loại connector nào phải được bật thì lỗ hổng mới khai thác được?",
+     "answers": [
+      "WebSocket",
+      "web socket",
+      "ws"
+     ],
+     "hint": "Giao thức hai chiều chạy trên HTTP",
+     "explain": "Yêu cầu nâng cấp gửi tới connector ws hoặc wss là điểm vào."
+    },
+    {
+     "q": "Cổng nào nên chặn nếu chưa cập nhật được?",
+     "answers": [
+      "61614"
+     ],
+     "hint": "Số có năm chữ số trong bài",
+     "explain": "Chặn cổng của connector WebSocket là đóng đường vào trong lúc chờ vá."
+    }
+   ]
+  },
+  {
+   "id": "d20261228-04",
+   "date": "2026-12-28",
+   "topic": "soc",
+   "title": "HaloPSA: khi nhà cung cấp tự rút phích",
+   "body": "`HaloPSA` là nền tảng quản lý ticket và khách hàng mà nhiều công ty dịch vụ IT (MSP) dùng. Một nhà nghiên cứu công bố chuỗi khai thác `Halo2Shell` kèm mã chạy được, không cần đăng nhập.\n\nTheo các bài đưa tin, chuỗi bắt đầu bằng một yêu cầu `POST` không xác thực tới `/api/Tickets`, dùng cờ nhập dữ liệu từ `Slack` để qua cổng chặn người ẩn danh. Từ đó tạo được khoá API quản trị, và khi thử nghiệm đã đạt quyền `SYSTEM` trên máy chủ.\n\nHãng đưa toàn bộ bản hosted xuống. Với bản tự cài, lúc đưa tin chưa có bản sửa, khuyến cáo là ngắt khỏi mạng, hoặc tạm áp luật `WAF` của hãng.\n\nViệc của SOC: tìm trong log các yêu cầu POST lạ tới `/api/Tickets` từ địa chỉ ngoài, rà khoá API và tài khoản quản trị mới tạo. MSP là mục tiêu đáng giá vì một máy chủ bị chiếm có thể kéo theo nhiều khách hàng.",
+   "source": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+   "questions": [
+    {
+     "q": "Chuỗi khai thác lợi dụng cờ nhập dữ liệu từ ứng dụng chat nào?",
+     "answers": [
+      "Slack"
+     ],
+     "hint": "Ứng dụng nhắn tin công việc",
+     "explain": "Cờ nhập từ Slack giúp yêu cầu ẩn danh lọt qua cổng kiểm soát."
+    },
+    {
+     "q": "Khi thử nghiệm, chuỗi này đạt được quyền cao nhất nào trên máy chủ?",
+     "answers": [
+      "SYSTEM"
+     ],
+     "hint": "Tài khoản hệ thống của Windows",
+     "explain": "Quyền SYSTEM nghĩa là kiểm soát hoàn toàn máy chủ."
     }
    ]
   }

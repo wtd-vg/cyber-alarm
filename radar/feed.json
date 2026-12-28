@@ -1,7 +1,28 @@
 {
  "version": 1,
- "updated": "2026-12-28T12:33:07+07:00",
+ "updated": "2026-12-28T21:33:35+07:00",
  "items": [
+  {
+   "id": "0be528291670",
+   "cat": "job",
+   "region": "vn",
+   "title": "Đánh giá an toàn thông tin (quét lỗ hổng, pentest) tại ETC (Hà Nội)",
+   "summary": "Quét lỗ hổng định kỳ cho web, mobile, API và máy chủ theo OWASP, hỗ trợ pentest mức cơ bản đến trung bình dưới hướng dẫn của senior. Yêu cầu từ 1 năm kinh nghiệm, biết Java, Python hoặc JavaScript. Hạn nộp 31/12/2026.",
+   "org": "Công ty Cổ phần Hệ thống Công nghệ ETC",
+   "url": "https://www.topcv.vn/viec-lam/danh-gia-an-toan-thong-tin/2201790.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2026-12-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "web"
+   ],
+   "urgent": true,
+   "score": 90
+  },
   {
    "id": "ad66ea54e06b",
    "cat": "job",
@@ -48,6 +69,29 @@
    "score": 88
   },
   {
+   "id": "91440513e62c",
+   "cat": "job",
+   "region": "vn",
+   "title": "Offensive Security Engineer tại 3AS (Hà Nội)",
+   "summary": "Pentest và red team cho web, mobile, API, mạng, cloud, viết báo cáo, review mã nguồn, tự động hoá bằng AI. Yêu cầu 1 năm kinh nghiệm. Đơn vị đăng là Công ty CP Đầu tư Công nghệ & Đổi mới Việt. Hạn nộp 31/12/2026.",
+   "org": "3AS (Công ty CP Đầu tư Công nghệ & Đổi mới Việt)",
+   "url": "https://www.topcv.vn/viec-lam/offensive-security-engineer/2362499.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "red-team",
+    "web",
+    "ai"
+   ],
+   "urgent": true,
+   "score": 88
+  },
+  {
    "id": "765dd1da5ce5",
    "cat": "job",
    "region": "vn",
@@ -68,6 +112,28 @@
    ],
    "urgent": true,
    "score": 78
+  },
+  {
+   "id": "38e3d766215e",
+   "cat": "job",
+   "region": "vn",
+   "title": "Application Security / Platform Security tại Softdreams (Hà Nội)",
+   "summary": "Phân loại kết quả SAST, DAST, quét secret, theo dõi vá lỗi, làm checklist bảo mật cho đội dev và phối hợp với đội pentest nội bộ. Yêu cầu tối thiểu 2 năm ở AppSec, DevSecOps hoặc IT Security; tin ghi tuyển nam. Hạn nộp 31/12/2026.",
+   "org": "Công ty CP Đầu tư Công nghệ và Thương mại Softdreams",
+   "url": "https://www.topcv.vn/viec-lam/application-security-platform-security/2232091.html",
+   "source": "TopCV",
+   "published": "2026-12-23",
+   "deadline": "2026-12-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "appsec",
+    "devsecops",
+    "web"
+   ],
+   "urgent": true,
+   "score": 76
   },
   {
    "id": "97523fa24044",
@@ -338,27 +404,6 @@
    "score": 90
   },
   {
-   "id": "0be528291670",
-   "cat": "job",
-   "region": "vn",
-   "title": "Đánh giá an toàn thông tin (quét lỗ hổng, pentest) tại ETC (Hà Nội)",
-   "summary": "Quét lỗ hổng định kỳ cho web, mobile, API và máy chủ theo OWASP, hỗ trợ pentest mức cơ bản đến trung bình dưới hướng dẫn của senior. Yêu cầu từ 1 năm kinh nghiệm, biết Java, Python hoặc JavaScript. Hạn nộp 31/12/2026.",
-   "org": "Công ty Cổ phần Hệ thống Công nghệ ETC",
-   "url": "https://www.topcv.vn/viec-lam/danh-gia-an-toan-thong-tin/2201790.html",
-   "source": "TopCV",
-   "published": "2026-12-17",
-   "deadline": "2026-12-31",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "pentest",
-    "web"
-   ],
-   "urgent": false,
-   "score": 90
-  },
-  {
    "id": "1725fdad3954",
    "cat": "news",
    "region": "vn",
@@ -620,29 +665,6 @@
     "soc",
     "blue-team",
     "red-team"
-   ],
-   "urgent": false,
-   "score": 88
-  },
-  {
-   "id": "91440513e62c",
-   "cat": "job",
-   "region": "vn",
-   "title": "Offensive Security Engineer tại 3AS (Hà Nội)",
-   "summary": "Pentest và red team cho web, mobile, API, mạng, cloud, viết báo cáo, review mã nguồn, tự động hoá bằng AI. Yêu cầu 1 năm kinh nghiệm. Đơn vị đăng là Công ty CP Đầu tư Công nghệ & Đổi mới Việt. Hạn nộp 31/12/2026.",
-   "org": "3AS (Công ty CP Đầu tư Công nghệ & Đổi mới Việt)",
-   "url": "https://www.topcv.vn/viec-lam/offensive-security-engineer/2362499.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2026-12-31",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "pentest",
-    "red-team",
-    "web",
-    "ai"
    ],
    "urgent": false,
    "score": 88
@@ -963,6 +985,28 @@
    "score": 82
   },
   {
+   "id": "1535b36aa7ac",
+   "cat": "news",
+   "region": "intl",
+   "title": "Vim: mở một file văn bản độc có thể bị chạy lệnh, đã vá ở 9.2.1608",
+   "summary": "CVE-2026-160591: modeline đặt được mã phím và tuỳ chọn t_xx dù đã bật modelinestrict. Vim chạy trong terminal trên hệ kiểu Unix bị ảnh hưởng, bản GUI thì không.",
+   "org": "Vim",
+   "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+   "source": "The Hacker News",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "linux",
+    "cve"
+   ],
+   "urgent": false,
+   "score": 80,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgBf4yl7tEDVuJ6kiXrXE9FJ6OxfF2g01HpacuiQSUe0NJAgMB2Ib8YxO5e0NJn2cve3nmYBE8t2CouITcoRYX6YTRT0Kk-Lp4vsbpRm1SnAm2jkaTxNN8ciEyB34r5BewXeL-_bJalUPGfH3zJez6BqMd1jLAGvHrg3zHJ_92C4uVtTphyphenhyphenijVXdfnbCl0/s1600/vim-linux.jpg"
+  },
+  {
    "id": "7c882282404a",
    "cat": "news",
    "region": "intl",
@@ -1255,6 +1299,28 @@
    "image": "https://ctftime.org/media/cache/86/cf/86cf7bada7f970396355bfc901ad66c1.png"
   },
   {
+   "id": "ebbd21dbb85f",
+   "cat": "news",
+   "region": "intl",
+   "title": "Cacti: người chưa đăng nhập tạo được tài khoản admin trên nginx, chưa có bản vá",
+   "summary": "Bản 1.2.0 đến 1.2.31 bị ảnh hưởng khi nginx chuyển request cho PHP-FPM mà không kiểm tra file có tồn tại. Mã khai thác thử đã công khai; hãy sửa cấu hình nginx và rà danh sách user.",
+   "org": "Cacti",
+   "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+   "source": "The Hacker News",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 76,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgRu1zZP86zhlG2dHeXK22_wWPaHSYJodepm9rMUsV3hpvjcg7yHKThV1zPjuAF2Z6oIavxrQLJpAgGnG_Xv9UDVVdt8Y8LIC55XHKrSi2i9l512JCcTcC4waFiU6H7P8kzcLkxrYGqBInq0PoaSkfVWv57S-MzyF4BXgufqwM1pAIhulBUhefJyb_hYnkp/s1600/1000133272.jpg"
+  },
+  {
    "id": "ae09608f5ff7",
    "cat": "news",
    "region": "intl",
@@ -1303,28 +1369,6 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4_uLFVbjp6P29XsMAVt0_R4fy1GGIyRG9a9A2hFbsKmWBT2NnxnsK8z_hpKmHVKEHUpy09oy04-sEbEl1Tp1ZhZ4GBCow-MRTiLsZUMuv4N__gfyuV7LkE1CzkHgOhvJqAtM64n65GGNxcxbVIlNJPhT-bv3OrrUGJ9U1x04ZqehnwFjHUPrhv9AJARY/s1600/adminer.jpg"
   },
   {
-   "id": "38e3d766215e",
-   "cat": "job",
-   "region": "vn",
-   "title": "Application Security / Platform Security tại Softdreams (Hà Nội)",
-   "summary": "Phân loại kết quả SAST, DAST, quét secret, theo dõi vá lỗi, làm checklist bảo mật cho đội dev và phối hợp với đội pentest nội bộ. Yêu cầu tối thiểu 2 năm ở AppSec, DevSecOps hoặc IT Security; tin ghi tuyển nam. Hạn nộp 31/12/2026.",
-   "org": "Công ty CP Đầu tư Công nghệ và Thương mại Softdreams",
-   "url": "https://www.topcv.vn/viec-lam/application-security-platform-security/2232091.html",
-   "source": "TopCV",
-   "published": "2026-12-23",
-   "deadline": "2026-12-31",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "appsec",
-    "devsecops",
-    "web"
-   ],
-   "urgent": false,
-   "score": 76
-  },
-  {
    "id": "def381b68415",
    "cat": "news",
    "region": "intl",
@@ -1369,6 +1413,29 @@
    ],
    "urgent": false,
    "score": 76
+  },
+  {
+   "id": "28c1c0e3862a",
+   "cat": "news",
+   "region": "intl",
+   "title": "Apache ActiveMQ Classic: chạy mã không cần đăng nhập qua WebSocket",
+   "summary": "CVE-2026-149118 ảnh hưởng broker bật kết nối ws hoặc wss. Cập nhật lên 5.19.13 hoặc 6.4.1, tắt connector không dùng.",
+   "org": "Apache",
+   "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+   "source": "The Hacker News",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "pentest",
+    "cve"
+   ],
+   "urgent": false,
+   "score": 75,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh8mer-0He-iARnEp2YtRHZN9ESmCxTyeaVte-p0r8NKElnDC0FqTJmHAgxKCadvtMOIfKMKMeR_Q3ST8YQoGHPGhiW06QMxSyV6tjVdm-Qk5teh0aBi1TVgX74bp0FXD0_Qop1qlCnK_-PmOZkEwVSZ62NLu215v2j-MKesia5B-zMJWkxwCGaeTADTB0/s1600/activemq.jpg"
   },
   {
    "id": "c7b689302b5e",
@@ -1454,6 +1521,28 @@
    ],
    "urgent": false,
    "score": 75
+  },
+  {
+   "id": "c71f07238352",
+   "cat": "news",
+   "region": "vn",
+   "title": "Bệnh viện Nguyễn Tri Phương bị mã độc trên máy chủ, đã khắc phục",
+   "summary": "Từ trưa 24/12 phát hiện dấu hiệu mã độc trên một số máy chủ, việc nhận bệnh nhân bị gián đoạn. Bệnh viện cho biết đã khắc phục, chưa ghi nhận mất hay bị đánh cắp dữ liệu.",
+   "org": "Bệnh viện Nguyễn Tri Phương",
+   "url": "https://dantri.com.vn/suc-khoe/benh-vien-nguyen-tri-phuong-cap-nhat-tinh-hinh-sau-su-co-an-ninh-mang-20261228005512945.htm",
+   "source": "Dân trí",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "soc",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 74
   },
   {
    "id": "6955798828bf",
@@ -1655,6 +1744,29 @@
    "urgent": false,
    "score": 73,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghmN49fukzWREvUnvYyMl2mIPJu_3KO8z61cKYbhelW8_l4NX3aoeg-Q60WKj0I_BDVbY0NBewfi3HY7LfT6EVNp2tKn1tsONBPzEdg_LgY6SH03jWns_m_6NwZ89O-zFd9EMzWUHKVpDw4Y2VQa3kCKo5RnTjjWSvwkY6wsorN2IyYI7CC6eyUCXFlLlM/s1600/ms365-deamon.jpg"
+  },
+  {
+   "id": "e0e651f89c24",
+   "cat": "news",
+   "region": "intl",
+   "title": "HaloPSA tắt toàn bộ bản hosted sau khi mã khai thác không cần đăng nhập bị công bố",
+   "summary": "Chuỗi Halo2Shell có thể dẫn tới chạy mã trên máy chủ. Bản tự cài chưa có bản sửa theo các bài đưa tin ngày 28/12; khuyến cáo ngắt khỏi mạng hoặc áp luật WAF của hãng.",
+   "org": "HaloPSA",
+   "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+   "source": "The Hacker News",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "soc",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 72,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha06vA6BBasZDCiERvA9os1_nkluJoICzjsEsB7EQMTJZf-jTEhC2h7IA-fozQxon21Jpn5tn4vWpJ6P7Tvm7kRqqZNEFiJTtW_tHDDE6W2ngTaqKKmyKPhVSUAqudsiGSBX2ju5yGmG1apLdtLLXQw4gZOshkN4WgKRCcgwZXprKHH5OXjvqjWa7B5cc/s1600/halo.jpg"
   },
   {
    "id": "a9693e80f52c",
@@ -2792,6 +2904,29 @@
    "score": 62
   },
   {
+   "id": "8f17d0048a6e",
+   "cat": "news",
+   "region": "intl",
+   "title": "pathbreak-audit: công cụ miễn phí tìm đường leo quyền admin trong AWS IAM",
+   "summary": "Công cụ mã nguồn mở đọc chính sách IAM, xếp hạng quyền nguy hiểm theo mức độ và gợi ý thay đổi theo nguyên tắc quyền tối thiểu.",
+   "org": null,
+   "url": "https://www.helpnetsecurity.com/2026/12/28/pathbreak-audit-aws-privilege-escalation/",
+   "source": "Help Net Security",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "pentest",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 60,
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/21082808/pathbreak-audit-1500.webp"
+  },
+  {
    "id": "163607e2c682",
    "cat": "news",
    "region": "intl",
@@ -3071,6 +3206,28 @@
    ],
    "urgent": false,
    "score": 58
+  },
+  {
+   "id": "b8ecf05da1d9",
+   "cat": "news",
+   "region": "intl",
+   "title": "Mistral AI: kẻ lạ truy cập một số sandbox Vibe hồi đầu tháng 11",
+   "summary": "Sandbox bị ảnh hưởng có thể chứa mã nguồn từ GitHub, file tải lên và lịch sử phiên làm việc của khách hàng.",
+   "org": "Mistral AI",
+   "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+   "source": "The Hacker News",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "cloud"
+   ],
+   "urgent": false,
+   "score": 56,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtW8O3HgmtWeY1ndp7d5OYijfB9pWGkghbf_AaklfBARbOzm1NX2FterhcEOM4aOqK_4j77UA5tEst36jpAsQH2uXOM4QrsXyOMTBa_7J875os3ieuK-sX6InddyJYPz_YsyT_MOibgAN6Yz-2BPqOfyYppwiBGniO8LMNtSAG46_PwnYvBmtv3Ij0WLQ/s1600/mistral.jpg"
   },
   {
    "id": "81ab2af2103d",
@@ -3869,6 +4026,27 @@
    ],
    "urgent": false,
    "score": 48
+  },
+  {
+   "id": "1b31355d5490",
+   "cat": "news",
+   "region": "intl",
+   "title": "Tấn công mạng làm gián đoạn dịch vụ điện tử của thành phố Krakow",
+   "summary": "Phần lớn dịch vụ điện tử của chính quyền thành phố lớn thứ hai Ba Lan bị gián đoạn, người dân khó xin giấy tờ, thanh toán và dùng giao thông công cộng.",
+   "org": "Krakow",
+   "url": "https://therecord.media/krakow-poland-cyberattack-outages",
+   "source": "The Record",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "incident"
+   ],
+   "urgent": false,
+   "score": 46,
+   "image": "https://cms.therecord.media/uploads/Krakow_Poland_ec19b40baf.jpg"
   },
   {
    "id": "b567aa469d0a",
