@@ -1,117 +1,7 @@
 {
  "version": 1,
- "updated": "2026-12-28T21:45:00+07:00",
+ "updated": "2026-12-29T21:50:00+07:00",
  "lessons": [
-  {
-   "id": "d20261222-01",
-   "date": "2026-12-22",
-   "topic": "web",
-   "title": "Keycloak: mượn đăng nhập ngoài để thành quản trị viên",
-   "body": "Keycloak là máy chủ đăng nhập tập trung: nhiều ứng dụng giao việc xác thực cho nó. Lỗ hổng `CVE-2026-127227` (điểm 9.6) nằm ở luồng `identity brokering`, tức là khi Keycloak nhờ một nhà cung cấp danh tính bên ngoài đăng nhập hộ.\n\nKẻ tấn công đã có một tài khoản đi qua luồng này có thể thao túng người dùng đang hoạt động trong phiên (`session`), rồi đăng nhập thành bất kỳ tài khoản nội bộ nào, kể cả quản trị `realm`, mà không cần mật khẩu hay MFA.\n\nBleepingComputer đưa tin các đội ứng cứu nghi lỗi đã bị khai thác, nhưng Red Hat và dự án Keycloak chưa xác nhận. Mã khai thác đã được công bố trên GitHub.\n\nViệc cần làm: nâng lên bản `26.8.3` trở lên (hoặc bản vá tương ứng của Red Hat), sau đó rà log đăng nhập qua broker và các phiên quản trị lạ.",
-   "source": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
-   "questions": [
-    {
-     "q": "Lỗ hổng nằm ở luồng nào của Keycloak (hai chữ tiếng Anh)?",
-     "answers": [
-      "identity brokering",
-      "brokering"
-     ],
-     "hint": "Luồng nhờ bên ngoài đăng nhập hộ",
-     "explain": "Ở luồng brokering, Keycloak tin một nhà cung cấp danh tính ngoài và đã để phiên bị thao túng."
-    },
-    {
-     "q": "Bản Keycloak upstream nào bắt đầu có bản vá?",
-     "answers": [
-      "26.8.3"
-     ],
-     "hint": "Ba số cách nhau bằng dấu chấm",
-     "explain": "Upstream vá từ 26.8.3; Red Hat phát hành bản vá riêng ngày 15/12."
-    }
-   ]
-  },
-  {
-   "id": "d20261222-02",
-   "date": "2026-12-22",
-   "topic": "pentest",
-   "title": "CI chạy mã từ pull request chưa ai gộp",
-   "body": "Trong hai ngày 18 và 19/12, tài khoản `massimotest2028` mở 20 `pull request` vào 11 kho mã nguồn mở rồi đóng gần như ngay. Không cái nào được gộp, nhưng mã trong đó vẫn chạy ở 9 kho, trong đó có Gemini CLI và Genesis.\n\nVì sao? Hệ thống CI tự chạy khi có pull request. Ở Gemini CLI, `workflow` đầu chạy không có bí mật, nhưng workflow kiểm thử nối tiếp lại `checkout` mã từ `fork` và chạy nó cùng khoá `GEMINI_API_KEY`. Đoạn mã lạ lấy khoá, mã hoá và đẩy ra thành một `artifact` ai cũng tải được. Chưa xác nhận có bí mật nào bị dùng.\n\nBài học: mã từ fork là mã không tin được. Đừng chạy nó trong job có secret, và đừng để một workflow nối tiếp vô tình trao quyền mà workflow đầu không có. Người kiểm thử nên rà mọi file trong `.github/workflows`.",
-   "source": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
-   "questions": [
-    {
-     "q": "Bí mật nào của Gemini CLI bị script lấy (tên biến)?",
-     "answers": [
-      "GEMINI_API_KEY"
-     ],
-     "hint": "Tên biến môi trường viết hoa",
-     "explain": "Job kiểm thử chạy mã từ fork trong khi đang giữ khoá API này."
-    },
-    {
-     "q": "Khoá bị mã hoá rồi đẩy ra dưới dạng gì của CI?",
-     "answers": [
-      "artifact",
-      "artifacts"
-     ],
-     "hint": "Tệp đầu ra mà job tải lên",
-     "explain": "Artifact của job công khai tải được, nên thành đường tuồn dữ liệu."
-    }
-   ]
-  },
-  {
-   "id": "d20261222-03",
-   "date": "2026-12-22",
-   "topic": "soc",
-   "title": "Khoá ứng dụng bị lộ: kẻ tấn công vào Microsoft 365 không cần mật khẩu",
-   "body": "Ivanti cho biết kẻ tấn công đã truy cập cơ sở dữ liệu chứa thông tin xác thực mà khách hàng giao cho dịch vụ ITSM trên đám mây, và đã tạm ngừng dịch vụ này. Trong đó có `client secret` của Microsoft Entra ID.\n\nMicrosoft theo dõi chiến dịch dưới tên `Storm-3429`. Từ 19/12, chúng dùng khoá của các `service principal` (danh tính dành cho ứng dụng, không phải cho người) để gọi `Microsoft Graph`, trinh sát, lục hộp thư và cài cách ở lại lâu dài.\n\nVì sao khó phát hiện: ứng dụng đăng nhập bằng khoá riêng nên không bị hỏi MFA, và nhiều đội chỉ theo dõi đăng nhập của người dùng.\n\nViệc cần làm: thu hồi và cấp lại mọi khoá đã giao cho Ivanti, xem log đăng nhập của service principal từ địa chỉ lạ, và tìm secret hay chứng chỉ mới được thêm vào ứng dụng.",
-   "source": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
-   "questions": [
-    {
-     "q": "Danh tính dành cho ứng dụng trong Entra ID bị lạm dụng gọi là gì?",
-     "answers": [
-      "service principal",
-      "service principals"
-     ],
-     "hint": "Hai chữ tiếng Anh, chữ đầu là service",
-     "explain": "Service principal đăng nhập bằng secret hoặc chứng chỉ, cần được giám sát như tài khoản người dùng."
-    },
-    {
-     "q": "Microsoft đặt tên chiến dịch này là gì?",
-     "answers": [
-      "Storm-3429",
-      "3429"
-     ],
-     "hint": "Bắt đầu bằng Storm",
-     "explain": "Microsoft dùng nhãn Storm cho nhóm hoạt động đang theo dõi."
-    }
-   ]
-  },
-  {
-   "id": "d20261222-04",
-   "date": "2026-12-22",
-   "topic": "dfir",
-   "title": "Zero-day iPhone: một file SQLite độc trong lúc sao lưu",
-   "body": "Ngày 21/12, Apple phát hành `iOS 27.3.1` và `iPadOS 27.3.1` để vá `CVE-2026-145459`. Lỗi nằm trong thành phần `MobileBackup`: khi xử lý một cơ sở dữ liệu `SQLite` được chế tạo độc hại, thiết bị có thể chạy mã tuỳ ý.\n\nApple nói lỗi có thể đã bị dùng trong một cuộc tấn công cực kỳ tinh vi nhắm vào một số người cụ thể. Bản vá siết lại những thư mục mà cơ sở dữ liệu SQLite được xử lý khi sao lưu. Người báo lỗi có Bill Marczak của `Citizen Lab`, nhóm chuyên điều tra phần mềm gián điệp.\n\nBài học kỹ thuật: file dữ liệu cũng là đầu vào tấn công. Bộ phân tích đọc một file do người khác kiểm soát thì cần giới hạn nơi được đọc và kiểm tra chặt.\n\nViệc cần làm: ai dùng iPhone, iPad chạy iOS 27 hãy cập nhật lên 27.3.1 ngay.",
-   "source": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
-   "questions": [
-    {
-     "q": "Thành phần nào của iOS chứa lỗ hổng?",
-     "answers": [
-      "MobileBackup",
-      "mobile backup"
-     ],
-     "hint": "Liên quan đến sao lưu",
-     "explain": "MobileBackup xử lý cơ sở dữ liệu trong quá trình sao lưu thiết bị."
-    },
-    {
-     "q": "Loại cơ sở dữ liệu nào được chế tạo độc hại để khai thác?",
-     "answers": [
-      "SQLite",
-      "sql lite"
-     ],
-     "hint": "Cơ sở dữ liệu nhỏ gọn nằm trong một file",
-     "explain": "Một file SQLite do kẻ tấn công kiểm soát có thể dẫn tới chạy mã."
-    }
-   ]
-  },
   {
    "id": "d20261223-01",
    "date": "2026-12-23",
@@ -765,6 +655,116 @@
      ],
      "hint": "Tài khoản hệ thống của Windows",
      "explain": "Quyền SYSTEM nghĩa là kiểm soát hoàn toàn máy chủ."
+    }
+   ]
+  },
+  {
+   "id": "d20261229-01",
+   "date": "2026-12-29",
+   "topic": "network",
+   "title": "BunkerBuster: tường lửa nhìn một cổng, gói tin đi cổng khác",
+   "body": "Ikotas Labs công bố lỗi `BunkerBuster` (CVE-2026-157642) trong nhân Linux: gói IPv6 từ Internet có thể tới được dịch vụ mà tường lửa đã chặn, demo dừng ở `SSH`.\n\nNguyên nhân nằm ở bước ghép mảnh (`fragment`) của `Netfilter`. Khi có extension header đứng trước fragment header, nhân ghi sai vị trí của header tầng giao vận, nơi chứa cổng đích. Kết quả: tường lửa kiểm tra một cổng, còn dữ liệu lại được chuyển tới cổng khác.\n\nNên làm: cập nhật nhân theo thông báo của distro cho đúng CVE này (bản vá cho lỗi IPv6 trước đó trong tháng 12 không đủ), và rà lại máy nào có địa chỉ IPv6 lộ ra Internet. Đừng chỉ dựa vào tường lửa trên máy: `SSH` vẫn cần khoá và xác thực chặt.",
+   "source": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+   "questions": [
+    {
+     "q": "Lỗi nằm ở bước ghép mảnh của thành phần nào trong nhân Linux?",
+     "answers": [
+      "Netfilter"
+     ],
+     "hint": "Đây là khung lọc gói tin của nhân.",
+     "explain": "Netfilter là phần lọc gói của nhân; iptables và nftables đều dựa trên nó."
+    },
+    {
+     "q": "Trong demo, người nghiên cứu chạm tới được dịch vụ nào bị tường lửa chặn?",
+     "answers": [
+      "SSH",
+      "OpenSSH"
+     ],
+     "hint": "Dịch vụ đăng nhập từ xa.",
+     "explain": "Demo tới được SSH. Tới được cổng chưa phải là đăng nhập được, vẫn cần thông tin xác thực."
+    }
+   ]
+  },
+  {
+   "id": "d20261229-02",
+   "date": "2026-12-29",
+   "topic": "web",
+   "title": "Livewire: phân trang mà mở đường chạy mã PHP",
+   "body": "`Livewire` là framework làm giao diện động cho `Laravel`. Ngày 29/12 nó vá một lỗi nghiêm trọng (`GHSA-cj62-77f8-5j8p`, chưa có CVE) cho phép người chưa đăng nhập chạy mã PHP trên máy chủ. Phiên bản từ 4.3.2 đến 4.4.13 bị ảnh hưởng, ở các component có phân trang (dùng trait `WithPagination`).\n\nGốc rễ là dữ liệu từ bên ngoài gửi lên không được kiểm tra trước khi dùng. Bằng các lớp có sẵn trong Laravel, kẻ tấn công có thể lộ `APP_KEY` và cấu hình, đọc bản ghi trong cơ sở dữ liệu và chạy mã.\n\nNên làm: nâng lên bản `4.4.14`. Nếu nghi đã bị nhắm trước khi vá thì đổi `APP_KEY` cùng các mật khẩu, khoá đang lưu. Bài học chung: mọi thứ trình duyệt gửi lên, kể cả trạng thái của component, đều do người dùng sửa được.",
+   "source": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+   "questions": [
+    {
+     "q": "Cần nâng Livewire lên phiên bản nào để hết lỗi?",
+     "answers": [
+      "4.4.14"
+     ],
+     "hint": "Ngay sau bản cuối cùng bị ảnh hưởng.",
+     "explain": "Các bản 4.3.2 đến 4.4.13 bị ảnh hưởng, 4.4.14 là bản vá."
+    },
+    {
+     "q": "Khoá bí mật nào của Laravel có thể bị lộ và nên đổi nếu nghi bị tấn công?",
+     "answers": [
+      "APP_KEY",
+      "appkey"
+     ],
+     "hint": "Tên biến trong file cấu hình môi trường.",
+     "explain": "APP_KEY dùng để mã hoá và ký dữ liệu của ứng dụng, lộ nó thì dữ liệu ký không còn đáng tin."
+    }
+   ]
+  },
+  {
+   "id": "d20261229-03",
+   "date": "2026-12-29",
+   "topic": "pentest",
+   "title": "UI-TARS: server công cụ cho AI mở cửa không cần mật khẩu",
+   "body": "`UI-TARS` là tác nhân AI mã nguồn mở của ByteDance. Các gói `MCP` server đi kèm dính lỗi CVE-2026-81735, điểm CVSS `10.0`, đang bị khai thác.\n\nKhi chạy ở chế độ HTTP, server nghe trên mọi giao diện mạng (`0.0.0.0`) và không đòi thông tin đăng nhập. Ai gửi yêu cầu tới được cổng đó là chạy được lệnh và đọc ghi file với quyền của người đang chạy server. Bản sửa đã gộp trên GitHub nhưng chưa được phát hành lên npm, nên tải bản mới nhất vẫn dính.\n\nNên làm: chạy qua `stdio` (không đặt cổng hay host), hoặc gỡ đi. Chỉ đổi sang nghe ở `127.0.0.1` chưa đủ, vì còn lỗi `DNS rebinding` cho trang web trong trình duyệt gọi vào server nội bộ. Khi pentest, hãy tìm những cổng nội bộ kiểu này bằng `ss -ltnp`.",
+   "source": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+   "questions": [
+    {
+     "q": "Nên chạy MCP server qua kiểu truyền nào để không mở cổng mạng?",
+     "answers": [
+      "stdio"
+     ],
+     "hint": "Truyền qua đầu vào và đầu ra chuẩn.",
+     "explain": "Với stdio, client nói chuyện với server qua tiến trình con, không có cổng nào để người khác gọi tới."
+    },
+    {
+     "q": "Lỗi nào khiến việc chỉ nghe ở 127.0.0.1 vẫn chưa đủ an toàn?",
+     "answers": [
+      "DNS rebinding",
+      "rebinding"
+     ],
+     "hint": "Một kỹ thuật liên quan tới phân giải tên miền.",
+     "explain": "DNS rebinding đổi địa chỉ của một tên miền sang 127.0.0.1 để trang web lạ gọi được dịch vụ trên máy bạn."
+    }
+   ]
+  },
+  {
+   "id": "d20261229-04",
+   "date": "2026-12-29",
+   "topic": "crypto",
+   "title": "Lantern: khoá ký ứng dụng lộ rồi mà vẫn dùng",
+   "body": "`Lantern`, một VPN phi lợi nhuận, bị xâm nhập trong tháng 12 và khoá ký ứng dụng Android bị lộ. Bản đăng trên Google Play đã đổi khoá, nhưng file `APK` tải trực tiếp từ web và GitHub vẫn ký bằng khoá cũ.\n\nVì sao nguy hiểm: Android chỉ cho cài đè một bản cập nhật khi nó có cùng `chữ ký` với bản đang cài. Người cầm được khoá riêng có thể ký một APK độc, và điện thoại sẽ nhận nó như bản cập nhật bình thường, không cảnh báo gì. Đổi khoá thì người dùng cũ không cập nhật mượt được, đó là lý do nhóm phát triển còn giữ. Chưa có bằng chứng khoá đã bị lợi dụng.\n\nNên làm: ưu tiên cài qua `Google Play`, không cài APK từ link lạ. Với người làm phần mềm: khoá ký là bí mật quan trọng nhất, đừng để trong mã nguồn hay máy chủ vận hành.",
+   "source": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+   "questions": [
+    {
+     "q": "Android so sánh thứ gì để quyết định cho APK mới cài đè lên bản cũ?",
+     "answers": [
+      "chữ ký",
+      "signature"
+     ],
+     "hint": "Được tạo ra từ khoá riêng của nhà phát triển.",
+     "explain": "Cùng chữ ký thì Android coi là cùng một nhà phát hành, nên lộ khoá là lộ quyền phát hành bản cập nhật."
+    },
+    {
+     "q": "Bản đăng ở kho ứng dụng nào đã được đổi sang khoá mới?",
+     "answers": [
+      "Google Play",
+      "play store",
+      "CH Play"
+     ],
+     "hint": "Kho ứng dụng chính của Android.",
+     "explain": "Bản trên Google Play dùng khoá mới, còn file tải trực tiếp vẫn ký bằng khoá đã lộ."
     }
    ]
   }

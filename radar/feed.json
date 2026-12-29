@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29T12:33:02+07:00",
+ "updated": "2026-12-29T21:33:34+07:00",
  "items": [
   {
    "id": "0be528291670",
@@ -942,7 +942,7 @@
    "cat": "news",
    "region": "intl",
    "title": "PaperCut NG/MF đang bị khai thác bằng chuỗi zero-day, bản vá hẹn ngày 28/12",
-   "summary": "Hãng cho biết máy chủ NG/MF mở ra Internet đang bị tấn công bằng chuỗi nhiều bước do AI tạo. Trước khi có bản vá 26.0.8 và 25.0.15, cần chặn truy cập từ Internet, quản trị từ xa qua VPN.",
+   "summary": "Cập nhật 29/12: PaperCut đã ra bản 26.0.8 và 25.0.15 vá 7 lỗ hổng, trong đó chuỗi tới 4 lỗi từng bị dùng để chạy mã trên máy chủ lộ ra Internet. Cập nhật ngay.",
    "org": "PaperCut",
    "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
    "source": "BleepingComputer",
@@ -1027,6 +1027,29 @@
    ],
    "urgent": false,
    "score": 82
+  },
+  {
+   "id": "bed8313f9c32",
+   "cat": "news",
+   "region": "intl",
+   "title": "BunkerBuster: lỗ hổng nhân Linux cho gói IPv6 lọt qua luật tường lửa",
+   "summary": "CVE-2026-157642 nằm ở bước ghép mảnh IPv6 của Netfilter, có thể giúp chạm tới dịch vụ bị chặn như SSH. Đã có bản vá, nên kiểm tra bản cập nhật của distro.",
+   "org": "Linux",
+   "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+   "source": "The Hacker News",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "linux",
+    "network",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 80,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhqR9xOVgMIxkqZHcG99QOTHYQ3VQDz2B0sVRa2M6uSFTWmzGpn6X7craZC0bCwAWT142EmDEIUY09jAVJKFhD63Pepv3OP5eHZjXlZ61xqRaMwGrjSdhVoEPvlveL84KcPWnuGhxpLIRHcM1yFgkjmgORAjnuBV5XxBQmtfgDyYml0KRryXnp0mYqjyok/s1600/linux-firew.jpg"
   },
   {
    "id": "1535b36aa7ac",
@@ -1232,6 +1255,28 @@
    "score": 80
   },
   {
+   "id": "eae6832c990f",
+   "cat": "news",
+   "region": "intl",
+   "title": "Laravel Livewire vá lỗi nghiêm trọng cho chạy mã PHP không cần đăng nhập",
+   "summary": "Bản 4.3.2 đến 4.4.13 bị ảnh hưởng qua component có phân trang (GHSA-cj62-77f8-5j8p, chưa có CVE). Nâng lên 4.4.14.",
+   "org": "Laravel",
+   "url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+   "source": "The Hacker News",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 78,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgck5k4l7XFQjJ7HTdL4C9dAvyDRSfeH67PHrOR_TVBEs5LmxDJjxdeGqKXkZA0i1Ln5VYJxpfEyTJY7I_UmwerfCBqGjU5Aijh3-nLMkDtvpt4nLbeldm3JvuJKtLzE91WesYU3RVn_EXlmHZjEu3Ml0vf3q4ZJ4HKh7SjkwS22mMNDZQQN_tGxwfVWPa_/s1600/php-code.jpg"
+  },
+  {
    "id": "352d4106f9cb",
    "cat": "news",
    "region": "intl",
@@ -1341,6 +1386,29 @@
    "urgent": false,
    "score": 78,
    "image": "https://ctftime.org/media/cache/86/cf/86cf7bada7f970396355bfc901ad66c1.png"
+  },
+  {
+   "id": "10b019e7896d",
+   "cat": "news",
+   "region": "intl",
+   "title": "Lỗi CVSS 10.0 ở MCP server của UI-TARS đang bị khai thác, npm chưa có bản vá",
+   "summary": "CVE-2026-81735: chạy ở chế độ HTTP thì server mở ra mọi giao diện mạng và không đòi xác thực, cho phép chạy lệnh từ xa. Ba gói npm vẫn dính.",
+   "org": "ByteDance",
+   "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+   "source": "The Hacker News",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "pentest",
+    "web"
+   ],
+   "urgent": false,
+   "score": 76,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWd0uL7sGy1-VZQHmPolv98vhTACJphpWo-LFw5O7iSR9pFzRuII_-EdHZ6FqUIP39U5DFSpYNal1v5kr6OGT29aT94KTkkCBPMDvsDWiObj4PnCExOWYdn0o85fxgfqZiQZsbwztY7j5AbWbyhH-UTUycpLfNdo4jc9X6e2dGREp0_BOKa35JFnvqJ84j/s1600/byte.jpg"
   },
   {
    "id": "ebbd21dbb85f",
@@ -1861,11 +1929,33 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjh4BX9q6Jz3hyxZIjIFXE-MRS7Q6RVLKRZcXECjjdgqyTbzWxtxlRWHXUYRoXCrxuyjeWHYDdzX26BQSa75vnjXBUrpTp0BfsN_PQu14r0v4DG-xEpDutPMglLcSMd_CQfnN9UDPSYp84KHLZQG_sqNGn__czMc6tEUSoPhuyHigNYVkL3v-AzksQi2vI/s1600/mailcow.jpg"
   },
   {
+   "id": "94b0dd7a8d64",
+   "cat": "news",
+   "region": "intl",
+   "title": "Citrix bị đột nhập dịch vụ quản lý thiết bị trên cloud, khuyên khách đổi toàn bộ khoá",
+   "summary": "Kẻ tấn công vào Citrix Endpoint Management ngày 24/12 qua lỗi Apache Axis và chép dữ liệu khách. Citrix khuyên mọi khách cloud đổi mật khẩu, token, chứng chỉ đã cấu hình.",
+   "org": "Citrix",
+   "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+   "source": "The Hacker News",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 72,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjzItkgrQdMSEi8Js9QP3v69889qLWwy-3pTdSvsnZcwPSPsSzQs11EUaBsDT0v-Ogdx_nSbYSarPjNqQxf7ZyEA5usfZeiNCPaCKSMh_9M7Om4gc3Be8_R5wWJo2MON8lcyTHcJxW9fNxtUmoafNyXY6GjxSLvUiKQb1qYRuOQ6275M-TO5rkuCBlRko/s1600/citrix-hacks.jpg"
+  },
+  {
    "id": "e0e651f89c24",
    "cat": "news",
    "region": "intl",
    "title": "HaloPSA tắt toàn bộ bản hosted sau khi mã khai thác không cần đăng nhập bị công bố",
-   "summary": "Chuỗi Halo2Shell có thể dẫn tới chạy mã trên máy chủ. Bản tự cài chưa có bản sửa theo các bài đưa tin ngày 28/12; khuyến cáo ngắt khỏi mạng hoặc áp luật WAF của hãng.",
+   "summary": "Cập nhật 29/12: Halo xác nhận lỗi Halo2Shell đã bị khai thác trên một số máy chủ tự cài chưa vá; các bản hosted đã được vá.",
    "org": "HaloPSA",
    "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
    "source": "The Hacker News",
@@ -2111,7 +2201,7 @@
    "cat": "news",
    "region": "intl",
    "title": "Ansible Galaxy ngừng từ 26/12, nhóm nghiên cứu nói bị tấn công bằng zero-day",
-   "summary": "Theo bài đăng của Brian Krebs dẫn Lava Labs, kẻ tấn công khai thác zero-day để lấy khoá AWS và tài khoản quản trị của Ansible Galaxy. Chưa rõ có collection nào bị sửa; Red Hat đang điều tra.",
+   "summary": "Cập nhật 29/12: StepSecurity cho biết mã độc tải lên ngày 7/12 nhắm token GitHub OAuth của người dùng. Ai từng đăng nhập Galaxy bằng GitHub nên thu hồi ứng dụng OAuth và đổi token Galaxy.",
    "org": "Red Hat",
    "url": "https://lavalabs.io/blog/ansible-galaxy-compromise",
    "source": "Lava Labs",
@@ -2624,6 +2714,28 @@
    "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/03_Opinion_Category_1505x922-2.jpg"
   },
   {
+   "id": "c9f91b395dcc",
+   "cat": "news",
+   "region": "intl",
+   "title": "Lantern VPN vẫn ký APK tải trực tiếp bằng khoá đã bị lộ",
+   "summary": "Khoá ký Android lộ trong vụ xâm nhập tháng 12 vẫn dùng cho bản tải từ web và GitHub; bản trên Google Play đã đổi khoá. Chưa có bằng chứng khoá bị lợi dụng.",
+   "org": "Lantern",
+   "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+   "source": "The Hacker News",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "crypto",
+    "android"
+   ],
+   "urgent": false,
+   "score": 66,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxdcNf5raE8fE6NEBNbUtPdpUXfeihYJwFnwnFrtWiyjtJC5LBveaBrhPFjw2y2q3wj3miQBQ6UIxCNCtuMleaFDm8kVQY-q_YOp7gRg8Iu0jBvUiODR9qDXMfFyXJVU0WOjWx4wb54b5V7xb3Xi3B7XJ5qRlgNLuNFkyD7XddJnry-WbXSaYljp4hg4A/s1600/green.png"
+  },
+  {
    "id": "0aa59a033b0e",
    "cat": "news",
    "region": "vn",
@@ -2844,6 +2956,29 @@
    "score": 65
   },
   {
+   "id": "9a1e48027e23",
+   "cat": "news",
+   "region": "intl",
+   "title": "Kẻ tấn công nhắm cổng LiteLLM để lấy khoá API của các nhà cung cấp AI",
+   "summary": "Lupovis mô tả hai chiến dịch vào LiteLLM bằng hai đường khác nhau, cùng đích là bảng chứa thông tin đăng nhập; một kẻ lấy được master key và tạo khoá ảo ngân sách 1 triệu USD.",
+   "org": "LiteLLM",
+   "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+   "source": "The Hacker News",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "cloud",
+    "web"
+   ],
+   "urgent": false,
+   "score": 64,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhet9U4XF9y-7neLhAkXNmHy_Jc-sHzZZTH95ruVsQ-xeLB6gZyg5Mq1tOWAVkMuJlEBn4WWljxeBTzbwkn_LquWjqqyrArRKapJJFZb5vcPRgyjg_Ct2rPUxfwSVQLIylUY5XKQTtkgg_dPz9fBJc0IHVt8fOqHHYYexvXLPyr_E0ITBJTeqIfSxajpRI_/s1600/llm-keys.jpg"
+  },
+  {
    "id": "4e6c566bfdcc",
    "cat": "news",
    "region": "intl",
@@ -2954,6 +3089,28 @@
    ],
    "urgent": false,
    "score": 64
+  },
+  {
+   "id": "73cd1085813d",
+   "cat": "news",
+   "region": "vn",
+   "title": "Hai sinh viên Áo chiếm quyền ăng-ten Starlink từ xa",
+   "summary": "Hai sinh viên phát hiện lỗ hổng ở ăng-ten thu tín hiệu vệ tinh Starlink của SpaceX, giành quyền kiểm soát mà không cần tiếp cận trực tiếp.",
+   "org": "SpaceX",
+   "url": "https://vnexpress.net/hai-sinh-vien-hack-thanh-cong-ang-ten-starlink-5161534.html",
+   "source": "VnExpress",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "iot",
+    "hardware"
+   ],
+   "urgent": false,
+   "score": 62,
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/29/csmstarlinkhackgeorgfelberjoha-4860-1653-1798538106.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=uJQ7Syp9VxCEbwPIXtx0WQ"
   },
   {
    "id": "13cf63949034",
@@ -3106,6 +3263,29 @@
    ],
    "urgent": false,
    "score": 62
+  },
+  {
+   "id": "605100386dbc",
+   "cat": "news",
+   "region": "intl",
+   "title": "Honeypot ghi nhận 51 yêu cầu ToolShell: dò quét hay tấn công thật?",
+   "summary": "Nhật ký khách mời trên SANS ISC của một thực tập sinh phân tích các yêu cầu nhắm lỗ hổng ToolShell vào honeypot. Đáng đọc để tập đọc log.",
+   "org": "SANS ISC",
+   "url": "https://isc.sans.edu/diary/rss/33658",
+   "source": "SANS ISC",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "blue-team",
+    "web"
+   ],
+   "urgent": false,
+   "score": 60,
+   "image": "https://isc.sans.edu/diaryimages/images/Trevor_Baumann_pic1.png"
   },
   {
    "id": "8f17d0048a6e",
@@ -3455,6 +3635,28 @@
    "urgent": false,
    "score": 56,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuZv_Vw8WsU21XLRTAXnt8GLdDb3j9ln9Qs5GCPPuLR2wQWbeRxhoyMh9rBhqYz65Md_gPVHucgVeeCgk-zmyV2f3aWXd6cd2XbALPIe5xa-CTbdMsBfVwjAebkU_x4l451Xwm03CeONGPzUY24OkNqdkDg2zpxyCLm-6e-v1h_NC9WdolKsmvAiDN3l-A/s1600/oss-scanner.jpg"
+  },
+  {
+   "id": "5c20871dabb9",
+   "cat": "news",
+   "region": "intl",
+   "title": "Rocket Terminal Emulator Web bị khai thác để mở kết nối vào mạng nội bộ",
+   "summary": "CVE-2026-155261 (vào KEV 28/12): thiếu xác thực, người ngoài dùng ứng dụng làm proxy TCP qua WebSocket tới các máy nội bộ. CISA đặt hạn vá 31/12.",
+   "org": "Rocket Software",
+   "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+   "source": "CISA KEV, The Hacker News",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "web"
+   ],
+   "urgent": false,
+   "score": 55,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjafgdqS3kdSM0LAuH29oY9hTpRX0JepDZHH612pRoqTiFCl5-MJvv7Z3LdiWEJj1AfjhLzplpfTc2cp45X8Afh3QRYH_8531vRKMZJnICr7ZRSbah-MQUMlMZksWVQQ7pDvyt0JTKpqnxk30YnKiaDHrk8QtjfD3bwag0oLppLcpchRvqOSFYzcDNAe1ZP/s1600/SONICWALL-cve.jpg"
   },
   {
    "id": "238e3c8761c3",
