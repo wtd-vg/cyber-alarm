@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29T05:33:21+07:00",
+ "updated": "2026-12-29T12:33:02+07:00",
  "items": [
   {
    "id": "0be528291670",
@@ -90,6 +90,28 @@
    ],
    "urgent": true,
    "score": 88
+  },
+  {
+   "id": "06a127208587",
+   "cat": "news",
+   "region": "intl",
+   "title": "SonicWall SMA1000: lỗi vượt xác thực đang bị khai thác, CISA hẹn vá trước 31/12",
+   "summary": "CVE-2026-152654 cho kẻ chưa đăng nhập, nếu vào được giao diện quản trị, đọc cấu hình và sửa thiết lập bảo mật; khi mở SSH có thể chiếm cả hệ điều hành. Đã vào KEV ngày 28/12.",
+   "org": "SonicWall",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654",
+   "source": "CISA KEV",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "vpn",
+    "soc"
+   ],
+   "urgent": true,
+   "score": 85
   },
   {
    "id": "765dd1da5ce5",
@@ -1567,6 +1589,30 @@
    "score": 74
   },
   {
+   "id": "79314947bbb5",
+   "cat": "news",
+   "region": "intl",
+   "title": "CryRaster: ba gói npm giấu RAT Windows trong logo SVG",
+   "summary": "SafeDep phát hiện mã cài đặt trojan điều khiển từ xa CryBound được chia ra ba gói npm, không gói nào tự kích hoạt riêng lẻ; một phần 64 MB giấu trong tệp logo SVG. Các gói đã bị gỡ.",
+   "org": null,
+   "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+   "source": "The Hacker News",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "reverse",
+    "supply-chain",
+    "windows"
+   ],
+   "urgent": false,
+   "score": 74,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjC95KY9wI6LrWqfzAPLD3F5NRr5a7u2vLJEAkKc6Dv8oFwypHHzSHjNgSXZ7R8tUY-HkQL-pRk5pyNlKBdGPfOZdSRUlAxQUP115Ppe_zAWclyhZuvsTUGtELkL3loW2WzDoFn60ZZgNS-laNDtBNI81iWmdLp03e6oHS8mKSco3TuGmm_eBoVYboun7Pl/s1600/npm-svg.jpg"
+  },
+  {
    "id": "6955798828bf",
    "cat": "news",
    "region": "intl",
@@ -1745,6 +1791,30 @@
    "score": 74
   },
   {
+   "id": "c86209dea419",
+   "cat": "news",
+   "region": "intl",
+   "title": "Unit 42: cách săn dấu vết kẻ tấn công lạm dụng công cụ điều khiển từ xa",
+   "summary": "Bài viết nói về việc công cụ hợp pháp như ScreenConnect, AnyDesk bị dùng để triển khai mã độc, và cách người phòng thủ săn tìm hành vi lạm dụng RMM. Đáng đọc nếu theo mảng SOC.",
+   "org": "Unit 42",
+   "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/",
+   "source": "Unit 42",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "blue-team",
+    "dfir",
+    "malware"
+   ],
+   "urgent": false,
+   "score": 73,
+   "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/05_Malware_Category_1920x900-3.jpg"
+  },
+  {
    "id": "4e3d83064b28",
    "cat": "news",
    "region": "intl",
@@ -1766,6 +1836,29 @@
    "urgent": false,
    "score": 73,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghmN49fukzWREvUnvYyMl2mIPJu_3KO8z61cKYbhelW8_l4NX3aoeg-Q60WKj0I_BDVbY0NBewfi3HY7LfT6EVNp2tKn1tsONBPzEdg_LgY6SH03jWns_m_6NwZ89O-zFd9EMzWUHKVpDw4Y2VQa3kCKo5RnTjjWSvwkY6wsorN2IyYI7CC6eyUCXFlLlM/s1600/ms365-deamon.jpg"
+  },
+  {
+   "id": "02f577df0603",
+   "cat": "news",
+   "region": "intl",
+   "title": "mailcow: lỗ hổng SOGo đang bị khai thác, có thể lộ mọi hộp thư trên máy chủ",
+   "summary": "Người chưa đăng nhập đọc được tệp trong container SOGo, và thông tin ở đó có thể mở mọi hộp thư. Bản mailcow trước 2026-12b có bật SOGo đều bị ảnh hưởng, cần cập nhật ngay.",
+   "org": "mailcow",
+   "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+   "source": "The Hacker News",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "web",
+    "linux",
+    "email"
+   ],
+   "urgent": false,
+   "score": 72,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjh4BX9q6Jz3hyxZIjIFXE-MRS7Q6RVLKRZcXECjjdgqyTbzWxtxlRWHXUYRoXCrxuyjeWHYDdzX26BQSa75vnjXBUrpTp0BfsN_PQu14r0v4DG-xEpDutPMglLcSMd_CQfnN9UDPSYp84KHLZQG_sqNGn__czMc6tEUSoPhuyHigNYVkL3v-AzksQi2vI/s1600/mailcow.jpg"
   },
   {
    "id": "e0e651f89c24",
@@ -1989,6 +2082,52 @@
    ],
    "urgent": false,
    "score": 72
+  },
+  {
+   "id": "9b7b9b9f1b1d",
+   "cat": "news",
+   "region": "intl",
+   "title": "9 bản thư viện adalflow trên PyPI bị cài mã trộm khoá API, khoá cloud và SSH",
+   "summary": "Ngày 24/12, các bản 1.1.5 đến 1.1.13 bị đẩy lên PyPI kèm mã đánh cắp khoá API dịch vụ AI, thông tin cloud và SSH, theo StepSecurity. Mã độc có thể còn lại sau khi gỡ gói.",
+   "org": null,
+   "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+   "source": "The Hacker News",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "supply-chain",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 70,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPfKh3PEynMWNKtqWSwcjWNu1YFrbb0kZbQxl5tAR9CRocBRTPbmMBof6XqfRALBtP0gM5DdrSsLPkOC5cHtzZxG2VCuHoBML_d8xTvn88TOqCmyP7WTLycqvB6TnI5Y3uSGPF1HF5XLLzFpBCoUxFLaZRxMRI6uHzYYLDJzbrAvoCnSkN_8C5CHtNrVAp/s1600/adalflow.jpg"
+  },
+  {
+   "id": "1db7011e3566",
+   "cat": "news",
+   "region": "intl",
+   "title": "Ansible Galaxy ngừng từ 26/12, nhóm nghiên cứu nói bị tấn công bằng zero-day",
+   "summary": "Theo bài đăng của Brian Krebs dẫn Lava Labs, kẻ tấn công khai thác zero-day để lấy khoá AWS và tài khoản quản trị của Ansible Galaxy. Chưa rõ có collection nào bị sửa; Red Hat đang điều tra.",
+   "org": "Red Hat",
+   "url": "https://lavalabs.io/blog/ansible-galaxy-compromise",
+   "source": "Lava Labs",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "supply-chain",
+    "cloud",
+    "linux"
+   ],
+   "urgent": false,
+   "score": 70,
+   "image": "https://www.datocms-assets.com/235501/1798470377-lava-blog-brand_gemini-3-nano-banana-pro-2026-12-28_15-06-06.png?w=1200&h=630&fit=crop&auto=format"
   },
   {
    "id": "e24ba72ff7ed",
@@ -2815,6 +2954,28 @@
    ],
    "urgent": false,
    "score": 64
+  },
+  {
+   "id": "13cf63949034",
+   "cat": "news",
+   "region": "intl",
+   "title": "Movable Type: lỗi chèn mã cho chạy Perl không cần đăng nhập, đã vào KEV",
+   "summary": "CVE-2026-139968 của Six Apart Movable Type cho kẻ tấn công từ xa, chưa xác thực, chạy mã Perl tuỳ ý. CISA đưa vào danh sách đang bị khai thác ngày 28/12, hạn vá 31/12.",
+   "org": "Six Apart",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-139968",
+   "source": "CISA KEV",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "web",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 62
   },
   {
    "id": "feec25f089da",
@@ -3747,6 +3908,27 @@
    ],
    "urgent": false,
    "score": 52
+  },
+  {
+   "id": "05f74d6fff75",
+   "cat": "news",
+   "region": "intl",
+   "title": "Nhật Bản: cổng ứng dụng công bị truy cập trái phép, dữ liệu 300.000 người có thể lộ",
+   "summary": "Cơ quan Số Nhật Bản công bố sự cố truy cập trái phép vào các hệ thống ứng dụng của chính phủ; dữ liệu của khoảng 300.000 người có thể đã bị lộ, một số dịch vụ trực tuyến tạm ngừng.",
+   "org": "Digital Agency (Nhật Bản)",
+   "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+   "source": "BleepingComputer",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach"
+   ],
+   "urgent": false,
+   "score": 50,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/japan.jpg"
   },
   {
    "id": "143b88276a29",
