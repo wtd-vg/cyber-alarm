@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29T21:33:34+07:00",
+ "updated": "2026-12-30T05:33:11+07:00",
  "items": [
   {
    "id": "0be528291670",
@@ -941,7 +941,7 @@
    "id": "13da42e35f02",
    "cat": "news",
    "region": "intl",
-   "title": "PaperCut NG/MF đang bị khai thác bằng chuỗi zero-day, bản vá hẹn ngày 28/12",
+   "title": "PaperCut đã vá 7 lỗ hổng NG/MF, chuỗi zero-day đang bị khai thác",
    "summary": "Cập nhật 29/12: PaperCut đã ra bản 26.0.8 và 25.0.15 vá 7 lỗ hổng, trong đó chuỗi tới 4 lỗi từng bị dùng để chạy mã trên máy chủ lộ ra Internet. Cập nhật ngay.",
    "org": "PaperCut",
    "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
@@ -1277,6 +1277,29 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgck5k4l7XFQjJ7HTdL4C9dAvyDRSfeH67PHrOR_TVBEs5LmxDJjxdeGqKXkZA0i1Ln5VYJxpfEyTJY7I_UmwerfCBqGjU5Aijh3-nLMkDtvpt4nLbeldm3JvuJKtLzE91WesYU3RVn_EXlmHZjEu3Ml0vf3q4ZJ4HKh7SjkwS22mMNDZQQN_tGxwfVWPa_/s1600/php-code.jpg"
   },
   {
+   "id": "42c3c152ce0f",
+   "cat": "news",
+   "region": "intl",
+   "title": "Lỗ hổng QEMU cho thoát máy ảo, nhà cung cấp netcup buộc khách tắt hẳn VPS",
+   "summary": "Người có quyền admin trong máy ảo có thể chạy mã trên máy chủ vật lý. Khách netcup phải tắt rồi bật lại VPS để nhận bản vá, khởi động lại từ bên trong máy không có tác dụng.",
+   "org": "netcup",
+   "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
+   "source": "The Hacker News",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "linux",
+    "cloud",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 78,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8SlUaWVYy1PjYvrQMuTLc7Czj9mgLuKrAMqcO8uTcQxlD7NHprK8DlL_bW0r8XPwG287Rn89zqmoDvviqM4iy9-VLfvhDeuc9Mi1vPtD90y9rnTxO3oHdJIfnlvJVQHbwa_rlbAMKQAbxsTz62M0ZL5Mn9LPs7yhc4lLSJdlNWm36nMsISZ2zgKrF3uo/s1600/servers.jpg"
+  },
+  {
    "id": "352d4106f9cb",
    "cat": "news",
    "region": "intl",
@@ -1411,6 +1434,29 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWd0uL7sGy1-VZQHmPolv98vhTACJphpWo-LFw5O7iSR9pFzRuII_-EdHZ6FqUIP39U5DFSpYNal1v5kr6OGT29aT94KTkkCBPMDvsDWiObj4PnCExOWYdn0o85fxgfqZiQZsbwztY7j5AbWbyhH-UTUycpLfNdo4jc9X6e2dGREp0_BOKa35JFnvqJ84j/s1600/byte.jpg"
   },
   {
+   "id": "248e80a20b90",
+   "cat": "news",
+   "region": "intl",
+   "title": "Google xác nhận bị lấy mã hai mô hình Gemini 4 từ môi trường thử nghiệm",
+   "summary": "Trong ngày 24–25/12, kẻ tấn công khai thác lỗ hổng liên quan tới thông tin đăng nhập của một nhân viên, vào môi trường thử nghiệm trên cloud và sao chép mã Gemini 4 Hydrogen và Carbon.",
+   "org": "Google",
+   "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+   "source": "The Hacker News",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "ai",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 76,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhE9QFtTmjKb5SuLFh7Q7spn_TsGsve0uD5MrPQfQNqhYyzHMxoQfCVGKJw8wm8v99RImL66TwSF2wvLsq1Ag4sKdQwO4bcC4SFz8GJ4tMxlDodX-K695o6XKPvcFXES97q6KGcY57tQoJigaKAplM8w9so7l4dr_-TWFweWD_hwA80S4m3mEbbUyUHdMq5/s1600/gemini-code.jpg"
+  },
+  {
    "id": "ebbd21dbb85f",
    "cat": "news",
    "region": "intl",
@@ -1525,6 +1571,29 @@
    ],
    "urgent": false,
    "score": 76
+  },
+  {
+   "id": "f19431b93484",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: chuỗi lỗi plugin GenericObject của GLPI cho chiếm máy chủ, đang bị khai thác",
+   "summary": "CVE-2026-52728 cho chèn mã PHP khi có quyền sửa loại đối tượng, đã thấy bị ghép với lỗi phân quyền khác để chạy mã không cần đăng nhập. CISA thêm cả CVE-2020-15175 của GLPI, hạn vá 01/01.",
+   "org": "GLPI",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52728",
+   "source": "CISA KEV",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "web",
+    "pentest",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 75
   },
   {
    "id": "28c1c0e3862a",
@@ -2269,8 +2338,8 @@
    "id": "75f9f3a17498",
    "cat": "news",
    "region": "intl",
-   "title": "Blackboard đưa nền tảng học trực tuyến xuống toàn cầu vì sự cố an ninh",
-   "summary": "Blackboard tắt LMS từ 26/12 để điều tra và khắc phục, một phần khách hàng bị ảnh hưởng, nhiều đại học đang mùa thi. Hãng chưa nói nguyên nhân hay có lộ dữ liệu không.",
+   "title": "Blackboard xác nhận bị xâm nhập, nguyên nhân khiến LMS ngừng toàn cầu",
+   "summary": "Blackboard tắt LMS từ 26/12, nhiều đại học đang mùa thi. Hãng nay xác nhận có xâm nhập và một số môi trường khách hàng bị ảnh hưởng (theo BleepingComputer).",
    "org": "Blackboard",
    "url": "https://databreaches.net/2026/12/26/blackboard-takes-its-learning-platform-offline-worldwide-over-security-incident-cutting-off-universities/",
    "source": "DataBreaches.net",
@@ -2734,6 +2803,28 @@
    "urgent": false,
    "score": 66,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxdcNf5raE8fE6NEBNbUtPdpUXfeihYJwFnwnFrtWiyjtJC5LBveaBrhPFjw2y2q3wj3miQBQ6UIxCNCtuMleaFDm8kVQY-q_YOp7gRg8Iu0jBvUiODR9qDXMfFyXJVU0WOjWx4wb54b5V7xb3Xi3B7XJ5qRlgNLuNFkyD7XddJnry-WbXSaYljp4hg4A/s1600/green.png"
+  },
+  {
+   "id": "6c6c8f265435",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: Nu.Validator bị khai thác để chạy lệnh qua schema độc",
+   "summary": "CVE-2026-161211 cho phép người chưa đăng nhập gửi schema độc tới dịch vụ kiểm tra web và chạy lệnh dưới quyền của dịch vụ. CISA thêm vào KEV ngày 29/12, hạn vá 01/01.",
+   "org": "Nu.Validator",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211",
+   "source": "CISA KEV",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "web",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 66
   },
   {
    "id": "0aa59a033b0e",
@@ -3443,6 +3534,29 @@
    "score": 60
   },
   {
+   "id": "12c34ec1728a",
+   "cat": "news",
+   "region": "intl",
+   "title": "Hãng tự động hoá Phoenix Contact ngắt hệ thống IT sau khi bị lấy dữ liệu",
+   "summary": "Công ty Đức đưa hệ thống IT xuống sau khi tin tặc lấy dữ liệu, có vẻ là bước chuẩn bị cho một đợt tấn công ransomware.",
+   "org": "Phoenix Contact",
+   "url": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/",
+   "source": "SecurityWeek",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ransomware",
+    "incident",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 58,
+   "image": "https://www.securityweek.com/wp-content/uploads/2023/01/Cybersecurity_News-SecurityWeek.jpg"
+  },
+  {
    "id": "8397c5bc2378",
    "cat": "news",
    "region": "vn",
@@ -3657,6 +3771,28 @@
    "urgent": false,
    "score": 55,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjafgdqS3kdSM0LAuH29oY9hTpRX0JepDZHH612pRoqTiFCl5-MJvv7Z3LdiWEJj1AfjhLzplpfTc2cp45X8Afh3QRYH_8531vRKMZJnICr7ZRSbah-MQUMlMZksWVQQ7pDvyt0JTKpqnxk30YnKiaDHrk8QtjfD3bwag0oLppLcpchRvqOSFYzcDNAe1ZP/s1600/SONICWALL-cve.jpg"
+  },
+  {
+   "id": "b7a693c690f2",
+   "cat": "news",
+   "region": "intl",
+   "title": "Bang Wyoming (Mỹ) ban bố tình trạng khẩn cấp vì loạt tấn công mạng",
+   "summary": "Wyoming công bố tình trạng khẩn cấp sau nhiều vụ tấn công mạng, vụ gần nhất ảnh hưởng tới hệ thống của chính quyền trong tháng 12.",
+   "org": "Bang Wyoming",
+   "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+   "source": "BleepingComputer",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "incident",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 55,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/29/wyoming.jpg"
   },
   {
    "id": "238e3c8761c3",
@@ -3981,6 +4117,28 @@
    ],
    "urgent": false,
    "score": 54
+  },
+  {
+   "id": "c8ea47fc7227",
+   "cat": "news",
+   "region": "intl",
+   "title": "Anthropic gỡ mô-đun thu dấu vân thiết bị cài ngầm trong Claude Desktop",
+   "summary": "Anthropic cho biết đã bỏ một thử nghiệm chống gian lận chạy trên dưới 10% tài khoản Free, Pro, Max, Ultra, và sẽ gỡ mã tương tự khỏi app Android và iOS.",
+   "org": "Anthropic",
+   "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
+   "source": "The Hacker News",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "privacy"
+   ],
+   "urgent": false,
+   "score": 52,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9nyTdbG-fq6iN5KJYG5VZmL4FCPyFjr8IciYaIbJXtyMvm75GKZdDnmhAh7hpwJCGgQye9VvOEPAQIQniiY8ITckTKISSJrhALWcckerUxpDhWfmYGTCc0PcDA5mWI5yJ9BMSnu3dQH2hM6k61Q02YPti5cJ7j7BCfSFJGWspFBKkDETuPxgUDB2FMBoS/s1600/claude-ai.jpg"
   },
   {
    "id": "49a160ebd48f",
