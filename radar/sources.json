@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-30T03:58:11+07:00",
+ "updated": "2026-12-30T09:16:14+07:00",
  "status": {
   "The Hacker News": 25,
   "SecurityWeek": 10,
   "The Record": 5,
   "Help Net Security": 9,
-  "Krebs on Security": 0,
-  "SANS ISC": 3,
+  "Krebs on Security": 1,
+  "SANS ISC": 2,
   "Unit 42": 1,
   "VnExpress Công nghệ": 2,
   "VietNamNet Công nghệ": 0,
-  "BleepingComputer (Google News)": 67,
+  "BleepingComputer (Google News)": 64,
   "Báo Việt Nam (Google News)": 100,
-  "We Work Remotely": 1,
+  "We Work Remotely": 2,
   "BleepingComputer (Mastodon)": 15,
   "Brian Krebs (Mastodon)": 1,
   "Kevin Beaumont (Mastodon)": 1,
@@ -193,6 +193,94 @@
  ],
  "items": [
   {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Hàng loạt ngân hàng toàn cầu gặp biến cố, lộ diện rủi ro thời số hóa - CafeBiz",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWkYtV1RBT09YM1R1MGNLcWYxZjRYQUNycnprbGhoSFhmQWw0eVhWNTBldlFZY0ZxZjByclIzZ0EwMFgyT2o2UkxkREVEUEd5LW5TRTFPVjRISmtYa2tuckotVV9NTGFpdFJHcUVtV3FzQmItY3JhS0ZYTnhpTEFxb3dwOWRYN1hNbkFjTnFpbDVnNERXRkdZZkN6XzZzVHlENFlVZTg3emY4Q3dYa0E?oc=5",
+   "published": "2026-12-30T08:48+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "We Work Remotely",
+   "title": "Robinhood: Senior Security Engineer, Insider Trust",
+   "url": "https://weworkremotely.com/remote-jobs/robinhood-senior-security-engineer-insider-trust?utm_source=rss&utm_medium=feed&utm_campaign=remote-devops-sysadmin-jobs",
+   "published": "2026-12-30T08:00+07:00",
+   "text": "Headquarters: US, Remote Join us in building the future of finance. Our mission is to democratize finance for all. An estimated $124 trillion of assets will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading. We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, f",
+   "image": "https://we-work-remotely.imgix.net/logos/0170/6217/logo.gif?ixlib=rails-4.0.0&w=50&h=50&dpr=2&fit=fill&auto=compress"
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "AI khiến các công ty tài chính dễ bị tấn công mạng và tác động với người dùng - VnEconomy",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSGdoQjhuYWFwZFNDUjJkeVlFRE84MEl3WnNEU09LbW5DODM5YS04YTJKcEszWjVIVDZJX0VpTUlxZmlrSXYzZWFjZWVpeXpjNVdHdFIxRHdEMFpOalh1X3hRTU1yaXNSZlRuRXAxenpLTXFVenQwM2s1LVpTLXhUaU5CejlGek5HNHRaanNSNXp5Z2FkR0EzYUZMS1BoTldDdV81Vg?oc=5",
+   "published": "2026-12-30T07:33+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Văn phòng Chính phủ Slovakia bị tấn công mạng - BÁO SÀI GÒN GIẢI PHÓNG",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNX1lzX1BCSkgzWW85VnN4OHl3cnd5eFEtTHh6SkYtcXBGRExPUlVHNlpycHVhUXozUllUTFR4ZDlOZ1lhU3lxTjdmZHJKSDA1Zk45VXdkejRRTmFPeUJsaWpxY29laFY3c0Y2Q3d0VFRURVN5M0NRZlRtdmJLOFhEbENTS2QwQjVfUVBWUkNR?oc=5",
+   "published": "2026-12-30T07:11+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "ransomware .[DecrypterFiles@aol.com].mhHoUBhO (LockBit 3.0 Black) - Ransomware Help & Tech Support - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQb2xVMm9mMnZubmNIZ3QzcjdwQ3BfTWh3R255WHg3U2FYdnNyMkNuQ19OQTFlWm5mVldUdFNqZ2tqZzNjQVZQdDZYM0U2TTBKTC1YY1ZBR1RiRVVkRFVKckF6cmxnYkh6c1FoMzRqUEtWcXQ5dW1GYlE3T1QtNmVRUW5HeGxuS2lnV2o1WnVYT3ZMQURremVoZ1hsLVZ2NUVYMmV5Zk1LN0F5Zw?oc=5",
+   "published": "2026-12-30T07:01+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Krebs on Security",
+   "title": "Happy 17th Birthday to KrebsOnSecurity.com",
+   "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+   "published": "2026-12-30T06:17+07:00",
+   "text": "KrebsOnSecurity celebrates its 17th anniversary today! Congratulations on making it through a rather tumultuous year that ceaselessly tested us on nearly everything we've learned about security. Despite featuring far fewer stories than ever before, somehow this blog attracted a record number of eyeballs in 2026. So thank you for your readership -- long-timers, newcomers and drive-by critics alike.",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Chứng khoán Hàn Quốc năm 2026: AI dẫn sóng nửa đầu năm, an ninh mạng bứt lên cuối năm - 디지털투데이",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxORFlsRmR2VW1kUVUzSnFYX2s4OXk0aDlKSUluMVlIdjF3VXhWb2V4TGJMTERfZlFOOE5TV1d4OGgtMzVDMWZyUkVpM29JYjFLLVJTMTZNeHRsVGs5S0RlTjloTXFtU3R4aFhIa2w2T2JoQjdDZjNKS1AyaWljeEdnalBQZUh2SmNpa29jSUhlRVFCUElYUmNXdWEtRll5THlObWpfajFiYUlldks0NDhrcjlnVGVMYVVaVkQ0T0ZVV1lFcC1FM2RHbWdTVlU?oc=5",
+   "published": "2026-12-30T05:30+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Ba ngân hàng Hà Lan tạm hạn chế dịch vụ trực tuyến vì lo ngại an ninh mạng - 디지털투데이",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZ00ybWVyQl9FUWN3WVRFNXAtNE9JVHdRa0d4Ykc1Qm11MG9OSDNDQVZhX2RWY2VXTlQ4XzhyYTQzbWNtNDF2Q2NIYzBqNy1OSDZsRmZjX0JuRFRSYXJmOWxrVnF6cDNiZHR1NHExZVFRMlRnbDlnRzBuR292QXZpRFRoWTJhRU9RRlVvX0xNa0R6djZUb1dxZF9UdlNxTWpVVzVWbldicw?oc=5",
+   "published": "2026-12-30T05:24+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Nghị định 329/2026/NĐ-CP quy định những lực lượng nào bảo vệ an ninh mạng? - Công an tỉnh Tây Ninh",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBQbVVKajNNSXVYSE5qYWY3NDhseVBNMXhDOGFDbFpsUHdaQlJjZW5xVUs1bTlfSkw3eTkyVWJnUWoxU0NrcTlsREtVZm5QV2p4OXNNMzZDaF9zbUMtU3JxZDNRQ0Y1WWEza01Z?oc=5",
+   "published": "2026-12-30T04:46+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "The Record",
+   "title": "Wyoming latest state to declare state of emergency after series of cyber intrusions",
+   "url": "https://therecord.media/wyoming-state-government-cyberattacks",
+   "published": "2026-12-30T04:19+07:00",
+   "text": "The director of Wyoming's Department of Enterprise Technology Service said the state had “experienced a series of separate, similarly styled cyberattacks targeting state websites and infrastructure.”",
+   "image": "http://cms.therecord.media/uploads/pete_alexopoulos_ce5kz0_Ztw_PI_unsplash_786c3fce27.jpg"
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Looking to Purchase NVIDIA GeForce GT 640 OEM GDDR 5 - Internal Hardware - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVnNfZDFEdHJ6NUZjZVR3N0NvTmlWUlQzWXJoeGhma1MtSzlETVVXRGlDRXMtQTg4VUJXTWd2TVdPYzgtdGFKY3pBTER1SE42UWNvenR2QVFJZUxkTU1PVVh2U2plX2JieHMzRXVuT0Q3RmRVUWh5Q24xNTVuNXFIRlJSZ3cyY1oxUzhIUGRBVGJUbzVNTlV5RmtpM3A5aDExYmNZVA?oc=5",
+   "published": "2026-12-30T04:02+07:00",
+   "text": "",
+   "image": null
+  },
+  {
    "source": "BleepingComputer (Mastodon)",
    "title": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against ",
    "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
@@ -226,9 +314,25 @@
   },
   {
    "source": "BleepingComputer (Google News)",
+   "title": "Pavansai - Bleeping Computer - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1iVmJ1UTZ4NDh6V2R3aEFnUmFxTm9TY21mcTRMMFgzdW45QWRGdUM3R3dldVp5OURkb08ya3dBMVZzVUUxRnQwY3lrR1ZRbEJ5cEF3dGNvNm1qN2ZLOHpxUzB6TTRNeVBMbDlR?oc=5",
+   "published": "2026-12-30T03:20+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
    "title": "Greetings - Introductions - BleepingComputer",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9fYnFvRWpSblIya3BlLTgtT3NOTGw4c0Z4QUh3OVNRVldjaU5xU0QwVC1Wa1dXTllIeU5tc3RqNks1ZmNIQ1pNMFRxdWNQbjRzYVZ5ZHNsdUxtOW9yR1B3ZXFZUUd3MjEwRnlB?oc=5",
    "published": "2026-12-30T03:18+07:00",
+   "text": "",
+   "image": null
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Suspected BrzCrypt (.flex) - information.html - 15,829 irreplaceable family phot - Ransomware Help & Tech Support - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNX3g1VGc0eU5GQk12ZWc4TVhYV0ZhQmg3bzY5cUFfaWVDVFNNdGtzRFJLYXFrblowMWxVWk50QmdTakRWellFa1hBOXo2V0gzYUVmWWZGYTJiQXlxYkkxb2VsUExpUEZQQTN1WlJueUtjemVGdk5vS05RcTdqY0VXTlUtQ2JuMFpna0VWbHlwRWk2dXQyVW5DckptTGZuYUlNVzdfaEtRZVctWkFYY1lOcFNELW1VeEl4N1Z5N0tR?oc=5",
+   "published": "2026-12-30T03:06+07:00",
    "text": "",
    "image": null
   },
@@ -241,17 +345,17 @@
    "image": "http://cms.therecord.media/uploads/Play_Station_64b83dc0e7.jpg"
   },
   {
-   "source": "BleepingComputer (Google News)",
-   "title": "Hackers exploit critical RCE flaw in ByteDance AI agent - BleepingComputer",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdVdmajBpRTdFbVk3MkxJZjlDU2kwMWdNeG9RSDZ6QzRmRXp0RDl2ZUtwaFM0Q2NKQ09IX2lsd2NfYXVDNHpQRnpOSFhhX05EM3UzeURpWWk1SlVVSEZ2RjRoNUNZV2d5M3FaZVZsbmViaTBfWS1tS2JUMWt6U21SU3dsSGl5a0VHSFp4Qm03Qy10VDUwUnNjSWV6bXJleWtTeG9rNG1B?oc=5",
-   "published": "2026-12-30T02:17+07:00",
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Cảnh giác với thủ đoạn mua bán, chế tạo trái phép súng, vũ khí, vật liệu nổ, công cụ hỗ trợ trên không gian mạng - Cổng thông tin điện tử tỉnh An Giang",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOSktHeFZyMVlMdjFCQkFPc0dHQVM5NWdWVXFTb2g1YTFVdkU3cUoxd0VlTVE1NHZOVHBoWEotYjA4NkVEQ1RCZ1paTFJCc2xyVkh6MVp4VHVzY3RnZTZmYkh4dVduRC1WUGZhTHlaMzBjMHdyODdieWtKZFR6cGZiTk4wUllCbExkdE05V2dFcl9HMHZmVG9sT3J5TWplVFdkdy1EdzdaWlIwdGlLX0VBU0VOaVZSal8zUzk1UmpZRUhVTUxyTng2UW1HRlFVSmJpN3ljag?oc=5",
+   "published": "2026-12-30T02:23+07:00",
    "text": "",
    "image": null
   },
   {
    "source": "BleepingComputer (Google News)",
-   "title": "Latest ByteDance news - BleepingComputer",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9JYk45amVUTlFqc2xZUHVMS2hJVy1WME5CUnd4UmJ1dmhuTWEtWnFOS3NualhMWUhtWjRjblhNMTZ6bWNDVTNFUnRnUEhVeXRDQVpuZERnT3VHWkU?oc=5",
+   "title": "Hackers exploit critical RCE flaw in ByteDance AI agent - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdVdmajBpRTdFbVk3MkxJZjlDU2kwMWdNeG9RSDZ6QzRmRXp0RDl2ZUtwaFM0Q2NKQ09IX2lsd2NfYXVDNHpQRnpOSFhhX05EM3UzeURpWWk1SlVVSEZ2RjRoNUNZV2d5M3FaZVZsbmViaTBfWS1tS2JUMWt6U21SU3dsSGl5a0VHSFp4Qm03Qy10VDUwUnNjSWV6bXJleWtTeG9rNG1B?oc=5",
    "published": "2026-12-30T02:17+07:00",
    "text": "",
    "image": null
@@ -267,6 +371,14 @@
    "also": [
     "bleepingcomputer.com (Bluesky)"
    ]
+  },
+  {
+   "source": "BleepingComputer (Google News)",
+   "title": "Get AI training built around your work for just $14.97 - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPblVFLXkwT1Myb0VRdkhtZFVTaDVyV1BpNExOUU5Ma3lIOW13c25HLTZvdC0tNmZENzNTSng5NFVxdFBsdXQ2QklMdWRvSzlZWmIzamJwcF9SbWcxVTZiX2pFeWxvUjBqbkhBLVpnek1CekpFWlhvemxCQlduXzZlRWNCeC1jMFZUTFBKWGZZYWh0X2VyUUMxck5yZkZsYkHSAaQBQVVfeXFMT3ZUUlcyclhHRTBxM2hIbENYMi1JT2lFZzNyTzZWb1k0cTRXUWVBaXZjb0NPRXlOUXV1aVQxM1pyVFRma0RsVWNJbGYxeHdxWlhrSFJTbmNIZnZvQ1U5eWJOZXRKa2U0T2Q3WlI2TnE0WU5vdV9Ddll1dDU1YUU4T090NnVBeHVyTVpTNXBWTDFmVjhvR1VkZVlCSUxVLXpVYjBHcEg?oc=5",
+   "published": "2026-12-30T02:06+07:00",
+   "text": "",
+   "image": null
   },
   {
    "source": "We Work Remotely",
@@ -330,14 +442,6 @@
   },
   {
    "source": "BleepingComputer (Google News)",
-   "title": "Latest Wyoming news - BleepingComputer",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9IQ3ZRdHhvekk3aXlTRWNWcmZoZmVjSFo4czl2LWtUYlM2dzMwLXFLWlg4VThpZHVyYm5yYktTeGlZQ0hEQlYwdUhORDFua0xjNFdMNHVld3o?oc=5",
-   "published": "2026-12-29T23:32+07:00",
-   "text": "",
-   "image": null
-  },
-  {
-   "source": "BleepingComputer (Google News)",
    "title": "mtbdclio - Bleeping Computer - BleepingComputer",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBiS0VMQVVBU1JQTEZpam9ZQ3IyajdNeWNVV29PUS00eUdmVm9nZ1pLM1IzRHRVLTZobHh6SmpkQ2c2aS1mR1BTWFIzWFV2SDFiMTJJZTBpamd6OEtucS1MOVB5ay1TeTV6Rk9n?oc=5",
    "published": "2026-12-29T23:12+07:00",
@@ -367,14 +471,6 @@
    "published": "2026-12-29T23:07+07:00",
    "text": "Customers of the German hosting provider netcup must switch their virtual servers off and back on to apply a fix for a high-severity flaw in QEMU, the virtualization software running underneath them. The flaw can allow an attacker with admin rights inside a virtual machine to run code on the host machine itself. A reboot from inside the server does not count, and the provider says it will",
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8SlUaWVYy1PjYvrQMuTLc7Czj9mgLuKrAMqcO8uTcQxlD7NHprK8DlL_bW0r8XPwG287Rn89zqmoDvviqM4iy9-VLfvhDeuc9Mi1vPtD90y9rnTxO3oHdJIfnlvJVQHbwa_rlbAMKQAbxsTz62M0ZL5Mn9LPs7yhc4lLSJdlNWm36nMsISZ2zgKrF3uo/s1600/servers.jpg"
-  },
-  {
-   "source": "Báo Việt Nam (Google News)",
-   "title": "Hàng loạt ngân hàng toàn cầu gặp biến cố, lộ diện rủi ro thời số hóa - CafeF",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORjgtTkxTb2VGUWpta01JdXZpYi1mYjVMcmdacWFMbVNYRUxnQWhrYmcySTQ2dEJIVzdRa3FJZnhDOUFxOFU0bk5XclAwRUtPdWgwNng3eDNHZ1VQTjRNRWIyRXg3NW80cU9Ybnc5d1BINWRJb0FYZk5sNXdURnkxOHRLZExPQ01ySmNabjVILWZqa1pLTEc1aDR6TGV5d180eGprbzVMYmh3Umc?oc=5",
-   "published": "2026-12-29T23:05+07:00",
-   "text": "",
-   "image": null
   },
   {
    "source": "BleepingComputer (Google News)",
@@ -469,14 +565,6 @@
    "image": "http://cms.therecord.media/uploads/ave_calvar_8_8xu_Jp8_M_unsplash_a03b8ab318.jpg"
   },
   {
-   "source": "The Record",
-   "title": "Yale New Haven Health to pay $7 million for cybersecurity failings leading to 2025 breach",
-   "url": "https://therecord.media/yale-new-haven-health-to-pay-7-million-for-breach",
-   "published": "2026-12-29T20:27+07:00",
-   "text": "The attorneys general of New York, Connecticut and Massachusetts alleged that a hacker gained access to the academic health system — and data for about 5.83 million patients — after a firewall engineer temporarily turned off multifactor identification protocols that protected its virtual private network in October 2024.",
-   "image": "http://cms.therecord.media/uploads/Yale_New_Haven_Hospital_1_a8b733c22b.jpg"
-  },
-  {
    "source": "SecurityWeek",
    "title": "CISO Conversations: James Blake, CISO of CISOs",
    "url": "https://www.securityweek.com/ciso-conversations-james-blake-ciso-of-cisos/",
@@ -491,14 +579,6 @@
    "published": "2026-12-29T20:00+07:00",
    "text": "A zero-day flaw let an attacker run code during collection imports and expose API tokens, GitHub tokens, and admin credentials in public logs. The post Red Hat Investigating Ansible Galaxy Hack appeared first on SecurityWeek .",
    "image": "https://www.securityweek.com/wp-content/uploads/2025/10/Red-Hat.jpeg"
-  },
-  {
-   "source": "Báo Việt Nam (Google News)",
-   "title": "Tăng cường an ninh mạng, ngân hàng toàn cầu chuyển ngân sách công nghệ - IDNFinancials",
-   "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQLXpLQjlIc1ozbGk0bWY0ZzdnZEFzTEw5bTM5SjhhWDY1cGtMS09vek4yUmpuVDdEWm0tdi0zN0ZMY1U4ZXhhZlhhSjBkS2swV1VjellPS3dJTTNwdTRYZ1U4SEFrQnByYmFhU3JQU3dJeENHTVlZQm03V3kyMTJjeW40TmpRZXEybFpiaTJvc0J3cGR3SUZULVo3SGg1TjRQeGxxbTFwSlFTSWVvWkhEaVp4OEduRXRDX0dyNlpzLWJOMUdnRnlud05NU3VXRG5JRlV4WWNnZGw2ZnhQS0V4Yk85ZTFraFZDcWttYnpVZUlWWHgtTm5hVjJSdmFycEFRSldFZ2NjLW1nZGxqWEZoMm1SWVlWYmRVZTZySmx3?oc=5",
-   "published": "2026-12-29T20:00+07:00",
-   "text": "",
-   "image": null
   },
   {
    "source": "The Hacker News",
@@ -561,20 +641,20 @@
    "image": null
   },
   {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Đưa chữ ký số vào mọi giao dịch thường ngày - https://tapchianninhmang.vn/",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBjT09NWlNZUDV0MDltMzdKanpXQy1hQnczR2VkSk4zWkVmZVh4dXJXLWRLZVNhWkdjSXk1bXNkSkU3Vm1TM0k3cVJyX080eFYzT2RISjg3bURvaF84Z2RZNjQ5WEN1aXZySG9fQ1BkSm9DQmtjX0dvTG5tZw?oc=5",
+   "published": "2026-12-29T19:16+07:00",
+   "text": "",
+   "image": null
+  },
+  {
    "source": "The Hacker News",
    "title": "A Defensive Framework to Mitigate Agentic Attacks",
    "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
    "published": "2026-12-29T19:15+07:00",
    "text": "The intrusion attack no longer needs a person Attackers now hand the whole intrusion to software. Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again, day and night, with a planner assigning each one its next job. To understand the agentic attacks, imagine an orchestra of Agents each with their expertise and",
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9mvw6WcdzeNbYb_77FodHlv_ZEZy9fmHjhb2dYkaQQll49EZ-JAUO55BgRl3_q331NaVKzBE8UCxUAWshvXVzQNz_2z0CFHo92-QjW8OojwC3SD6UvVWZLm2fjztN6i5GdZTTbDqMj9FTlvNxvMeI1H3V14Q-u5quNmIRsM4U6pB1cGvd6ExVjE8qGEs/s1600/ctm360.jpg"
-  },
-  {
-   "source": "Báo Việt Nam (Google News)",
-   "title": "Đưa chữ ký số vào mọi giao dịch thường ngày - https://tapchianninhmang.vn/",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBjT09NWlNZUDV0MDltMzdKanpXQy1hQnczR2VkSk4zWkVmZVh4dXJXLWRLZVNhWkdjSXk1bXNkSkU3Vm1TM0k3cVJyX080eFYzT2RISjg3bURvaF84Z2RZNjQ5WEN1aXZySG9fQ1BkSm9DQmtjX0dvTG5tZw?oc=5",
-   "published": "2026-12-29T19:11+07:00",
-   "text": "",
-   "image": null
   },
   {
    "source": "BleepingComputer (Google News)",
@@ -642,7 +722,7 @@
   },
   {
    "source": "Báo Việt Nam (Google News)",
-   "title": "Lớn lên trong kỷ nguyên số: Làm sao để teen vừa tự do khám phá, vừa được bảo vệ? - Tuổi Trẻ",
+   "title": "Lớn lên trong kỷ nguyên số: Làm sao để teen vừa tự do khám phá, vừa được bảo vệ? - Báo Tuổi Trẻ",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQREloUFByWlJVR29SWnI2Mm1mMjhlcWpJeThIcl9rOUhpOFhDYVdnek0yZU5BQnJ1NVFoM183MFlyNnQyX1JlMnZsMUtWY3BkLUdwNGlZR1p3RkpYUE1vcTRQUUZDelpNc3A2RWU2NGItU2N4a3NOaGxQREdGVWJWZWRFcVNWNjhTOF95QjQ0cV9VUENHRmdsR2xXdW9ZU0hoSmdIWjlCQnZramlJdGdNakhCR2kwZVJNZlBF?oc=5",
    "published": "2026-12-29T18:00+07:00",
    "text": "",
@@ -706,14 +786,6 @@
   },
   {
    "source": "Báo Việt Nam (Google News)",
-   "title": "Nghị định 329/2026/NĐ-CP quy định những lực lượng nào bảo vệ an ninh mạng? - Công an tỉnh Tây Ninh",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBQbVVKajNNSXVYSE5qYWY3NDhseVBNMXhDOGFDbFpsUHdaQlJjZW5xVUs1bTlfSkw3eTkyVWJnUWoxU0NrcTlsREtVZm5QV2p4OXNNMzZDaF9zbUMtU3JxZDNRQ0Y1WWEza01Z?oc=5",
-   "published": "2026-12-29T16:45+07:00",
-   "text": "",
-   "image": null
-  },
-  {
-   "source": "Báo Việt Nam (Google News)",
    "title": "Châu Á - Thái Bình Dương sẽ siết quản lý rủi ro AI trong năm 2027 - Laodong.vn",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWU1ZZ0g4N2ZneTU2LWstX0c0ZXFsaVVsV2J6TEtQMDdBaUNnVVZrZHNGMVlMT1NZbTBZTWNLQk9rY29INFR3M251U0gxajNqWW03Q2JsTng1Si1EdVBtQlhoaWVXcFl4TGx0T2hKeHdxWnY4VHhqYTI5WllWaUtNRlVmSFMwbjNDU25JOXZmRjRLS3lOMl9ZcFl4U29zUGVuc1dIQlhWYw?oc=5",
    "published": "2026-12-29T16:36+07:00",
@@ -722,7 +794,7 @@
   },
   {
    "source": "Báo Việt Nam (Google News)",
-   "title": "Giám đốc công ty an ninh mạng Nga bị cáo buộc giúp Ukraine thu thập tin tình báo - Tuổi Trẻ",
+   "title": "Giám đốc công ty an ninh mạng Nga bị cáo buộc giúp Ukraine thu thập tin tình báo - Báo Tuổi Trẻ",
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPd3MwRV9DMV95ODgxRTBpcnh0SmF3QUxhLVZQcUxmLU1tcVVZY2tXRUl2Y2NQMldoQ3AzSE4xMHB2ZkVPWkdpUVFlanoxNkVHX0V4UURqYW91ZWFxakE1ZzBvMTdUeG5pRkF6TlRrTzJLZHJYYWk1cE9nYzdDczVkQVczTlB5c1EzUWkyam52Zlkwa0dweTRxRGtjb3VfR010UFF6SkxYUHZEUk9ITzh3SThzNVBXSmRQMDkzRjlHMA?oc=5",
    "published": "2026-12-29T16:32+07:00",
    "text": "",
@@ -811,7 +883,7 @@
    "post": "https://cyberplace.social/@GossiTheDog/117868681075990447",
    "published": "2026-12-29T15:35+07:00",
    "text": "Vodafone had a cyber incident just before Xmas. Looks like a good response, they went public with it, contained the systems involved and directly contacted the customers impacted.",
-   "image": null
+   "image": "https://www.thetimes.com/imageserver/image/ec14ae04-0e25-4984-994b-534a2d76234a.jpg?strip=all&format=webp&crop=3801px%2C2138px%2C0px%2C654px&resize=1200"
   },
   {
    "source": "Báo Việt Nam (Google News)",
@@ -838,6 +910,14 @@
    "image": null
   },
   {
+   "source": "Báo Việt Nam (Google News)",
+   "title": "Bộ Công an Trung Quốc cảnh báo tin tặc dùng AI xâm nhập hệ thống thanh toán doanh nghiệp, đánh cắp tiền - VnReview",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNRUYyZ2E0VEpiR19zdDJQaXZfTHZkSE1KYlM2a0d6Q1Bpc2U5OTVicEs1bDQ5V3d4NjMydEg4aTdnWlV4eEZwbzd5dHJZVkxZLWcyRF8zemtIbFRLRkRmRUlwMGNaV2ZSeHZXaFhxRXlEbFVUMlhPMHJ6R3Fqemp2NDYzY1d3MzFINWZybGY0S3JibGs2YjFfcXh2Z1dVVU93bVBUdEh4RFduVEk5bzdHdGZBYS1nOF9SNkc0Zk9rSEJTNUxxRmxTNU9WR3o3T3dIbnp3?oc=5",
+   "published": "2026-12-29T15:16+07:00",
+   "text": "",
+   "image": null
+  },
+  {
    "source": "BleepingComputer (Mastodon)",
    "title": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API k",
    "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
@@ -859,8 +939,8 @@
   },
   {
    "source": "BleepingComputer (Google News)",
-   "title": "News in the Security category - BleepingComputer",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNHVVOEt1TXJfVmFjNWlzMEJMdE4yaFJDMUlfWkFldXVrLU9qb1oxcHk2NEhELTNpbUowUmZpOENfSUV6akk0bmx0S3RrYTNpSWxSb1lFakxzLXM2V1dveWFZZUFNaEN0eW1sdTBjX21QcDVNZ2MtcVkxU2hxOVFCRHdJRDJINWRFbVlVcThNTGk0ZUctaDZsNEMyWHQ?oc=5",
+   "title": "Latest Citrix Endpoint Management news - BleepingComputer",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5QMFkxT2xnS3Y1Q2U0d3B2Q1lxWDhXREduU0ZFb29hZ0daaklQNTFMdFlrWFlWMGtQaGFwd0F2em85RkkySkRfdFNnVDNhb193R1MwRlZZUW5OZ3Y4LV8ycXdhdW0wanBuRnhucjRoM3dxZw?oc=5",
    "published": "2026-12-29T15:14+07:00",
    "text": "",
    "image": null
@@ -1099,14 +1179,6 @@
   },
   {
    "source": "Báo Việt Nam (Google News)",
-   "title": "Tấn công mạng nhằm vào các đơn vị trực thuộc MSIT tăng gấp đôi - 디지털투데이",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQMU1pWVFva2ZuWlhzOGk4R1E5MkxVODd2Z3JUbTlCSmVFRVhQZDZIcEhJRGRSTnFJVUhoc01oNWlId2FvTGdzMG8wakladkRGaWM4UHh6Uy1YTWQxQ1E4QldYRkp4RGJ3a0JvT2toZnlMb1JLdXg1Z29jTUVLcS1xSHFuVS13b2NvOE1maGJ2TVVUQmJxUTRaZnhDSVhYZzBTakdoWnRrMlVPZkJqdVdZSHgwM1ZQb2JQblhqeWxTaHRQV3g1cHdxM1pPNzQ?oc=5",
-   "published": "2026-12-29T11:26+07:00",
-   "text": "",
-   "image": null
-  },
-  {
-   "source": "Báo Việt Nam (Google News)",
    "title": "Khi những rủi ro từ AI trở thành động lực tăng trưởng của doanh nghiệp an ninh mạng châu Âu - Báo Tin tức và Dân tộc - TTXVN",
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNOV9PbFpMMldEakQtYndTb1VicUlpUUJ3Tnl6MS1DaWswVEhDdHpTbDZqenV4UmY0TzdfME5IT1lldkQ1Q2I0aGFYN2pfWmNqVHM5MWtoWG5fblNuUEpqLUctLTQzNEh3Q2Z6Q0d3OFcwWmtPaG9xVmJlS0VFNkZsUFFMR3MtS25xWUM0SlNsOGRKaXpNQTk1NW5kZEVCTGJ6WkY2d3FPUmxTNzJkVllPVUhvSkxHaGY2ck0wcDRkams3NUJIOHJaWQ?oc=5",
    "published": "2026-12-29T11:24+07:00",
@@ -1142,14 +1214,6 @@
    "title": "← Ransomware Help & Tech Support - BleepingComputer",
    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9tTmFjRTdySFJYVXU3VC1MT0dxbzdNY0RremV3aE54X1JicHl6ZEtpRWd4V0xJX2huZzFKWVVjWnhFZ0hCWVIxQ1dwNFU4ekZnNWcwUTlLN05OUGZSUHlic2gtVzJXZ0FjRzhRRno0clNyelJJ?oc=5",
    "published": "2026-12-29T11:04+07:00",
-   "text": "",
-   "image": null
-  },
-  {
-   "source": "Báo Việt Nam (Google News)",
-   "title": "Vì sao bệnh viện trở thành 'miếng mồi' của tin tặc? - Vietnam.vn",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5zN2dZWnJLNWVFbEFxRW5UZFNIRnFUTEdEN292d3YzZ0ZTNWw3Y1VraXVmQjRaWnA2NF9LYkZvSUJPbFhyV3QydDVOZHFrVzdzWTM5bGd3TGd6MmVYZmpzV1dYZUJodHBMTDB4dEJ6b1VmZUg3bGdzOFFCWQ?oc=5",
-   "published": "2026-12-29T10:52+07:00",
    "text": "",
    "image": null
   },
@@ -1338,22 +1402,6 @@
    "image": null
   },
   {
-   "source": "Báo Việt Nam (Google News)",
-   "title": "Bloomberg: Maybank Singapore gặp sự cố an ninh mạng, cam kết hoàn tiền cho khách hàng bị ảnh hưởng - Báo Pháp Luật Việt Nam",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOSWEwcG9sRG9OMHlSckE1UXZkc1hKSzlkQzVtT1J3WFNodWF2dUt6ckFfNEVubGtFTE8tVEpFajlZZWc4ZGt1dk85cXFMbHRubEdpZFdON09VejN4WmtQY3ZhYnJTNVVkQkgzYWFYYUJTRXVDMUVvNTdjN2xNdEdDOGhYanRFeTVfamQ0S09qbF95ek44YWNuOGJFTWNfcFRmemtPMC16bGhIVV90c2xSVUZvZkVmWnRtaWxLMTEwNHNSdnRMRW1LSXUtcW5xc3M?oc=5",
-   "published": "2026-12-29T06:29+07:00",
-   "text": "",
-   "image": null
-  },
-  {
-   "source": "Báo Việt Nam (Google News)",
-   "title": "Nhiều ngân hàng Bỉ tạm ngắt dịch vụ trực tuyến trước làn sóng tấn công mạng - Vietnam+ (VietnamPlus)",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdWVLMl83UXZsRWU4dGowTkcxM29XMHlIMlhtX1N0bm5nZUNiNzJCY05aY0JNS3BJbDNncFJLR3hUVEdGMmRscm9mV0hsRHFrazQ3QmJiZXVSemthelpMOXQ4MTdkQ0RoN0hQWkEzdzROVEVJUTVSN3QyczVxT3AtWm9wSXc0dEJCbWIweHhSUU52ZGE0TkVrTXJMNkRtTkZZQ1hhV0VzRU9NcHRuVU1iYkw1OE56ZG9UQ3c?oc=5",
-   "published": "2026-12-29T06:10+07:00",
-   "text": "",
-   "image": null
-  },
-  {
    "source": "BleepingComputer (Google News)",
    "title": "Japan suspends some online services after My Number Portal breach - BleepingComputer",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOcmY3SW5hVnJMQVYteGFMa09xVzB3NEJYa0xxRjFjcm4ySGx4LU16RnNXM1RQSVBrQ1dDck1vX3FDY3NYY2RuZTcxdE0wR2ludUNlU01RZDNqczM4RnFfamI0djBxbHRQSzgyeXh1V3lBY1U0Q2JGU1pmaUVnR1BMLWZHN1Z5ampaQl95MjhuU3M2SHBQZlVTRGZIa29ZMHBXS0ZqbVAwMmJ4OTZTUEZOY0k2bw?oc=5",
@@ -1372,14 +1420,6 @@
    "also": [
     "bleepingcomputer.com (Bluesky)"
    ]
-  },
-  {
-   "source": "Báo Việt Nam (Google News)",
-   "title": "Tài chính Hàn Quốc tăng tốc AI, siết an ninh mạng giữa tranh cãi di dời cơ quan - 디지털투데이",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQY052NnpSaFpCRGpUMHhjWVlHbWtzZ1M1Uk15ZllUeFNreXdQRzNITG5xb1UwSlpnYkRYUGdsNHZBbHJaVHR6S3RQZUoxOXpWOTFIOW1EMENrVl90UUQyNW5rdnNjQmlOa2VRcnhMSG5ZQ0FHUU1DWWJqZmtVYUU2MlRLXzYwR19JR0tCQXZrZ2F4VHp5SGZnbUhfaFJpWS01YkktSEl0WGgxNGFnNXVYQWZxTG5xU29HeFA1TnEtb05PT1I4OHFDWDNBaFBJdw?oc=5",
-   "published": "2026-12-29T05:30+07:00",
-   "text": "",
-   "image": null
   },
   {
    "source": "BleepingComputer (Google News)",
@@ -1602,7 +1642,7 @@
    "post": "https://infosec.exchange/@BleepingComputer/117864176870542201",
    "published": "2026-12-28T20:30+07:00",
    "text": "Microsoft Teams now lets administrators modify the list of file extensions commonly associated with security threats to meet their company's security requirements.",
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/10/23/Microsoft-Teams-phishing.jpg",
+   "image": null,
    "also": [
     "bleepingcomputer.com (Bluesky)"
    ]
@@ -1638,7 +1678,7 @@
    "post": "https://infosec.exchange/@BleepingComputer/117863916334630146",
    "published": "2026-12-28T19:23+07:00",
    "text": "Academic publishing giant Springer Nature has taken some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve.",
-   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/Springer-Nature-laptop.jpg",
+   "image": null,
    "also": [
     "bleepingcomputer.com (Bluesky)"
    ]
@@ -1796,54 +1836,6 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgBf4yl7tEDVuJ6kiXrXE9FJ6OxfF2g01HpacuiQSUe0NJAgMB2Ib8YxO5e0NJn2cve3nmYBE8t2CouITcoRYX6YTRT0Kk-Lp4vsbpRm1SnAm2jkaTxNN8ciEyB34r5BewXeL-_bJalUPGfH3zJez6BqMd1jLAGvHrg3zHJ_92C4uVtTphyphenhyphenijVXdfnbCl0/s1600/vim-linux.jpg"
   },
   {
-   "source": "BleepingComputer (Google News)",
-   "title": "Help getting windows 10 -n to install windows media feature pack - Windows 10 Support - BleepingComputer",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNTHZNV0lINmhDeGl5ckpSWVlHR3FvZW9BWVBXWnZiRWotcGxoRllrLXpDNXZ5MEREblpvRXZMOVNXZldsckNfUm91TzdTblFJQVptcERGQXFJcV8zYlptN1pzVng4dWFWNW53STQtRlk3Wk9TTG4tRjRoZTh5ejQyQmd3OHpFZ3M0ZUllYktrcGFvRzFoR25aTnVabGtKSEF2V3Rnc2dXQV9uVmpwaGRkbEpyQQ?oc=5",
-   "published": "2026-12-28T06:43+07:00",
-   "text": "",
-   "image": null
-  },
-  {
-   "source": "BleepingComputer (Google News)",
-   "title": "Intermittent Video-Related Crashes - BleepingComputer",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSDVLUUQ3cnNCQm1xR2VSb25VemhHbUdRQXdnLXJibDZPaW1vYUpISnpwTnJHdk56Nmtjc0lsMkJlWFpzd1JsV3d5Z1hERzBOYVIxTS10YVpwa095QXBEWHB4cHRqS1NxMnhWcHFVSFRIeWVBcVVtSmxwR3libnE3WG5hcGJHNkQ1RnRIbQ?oc=5",
-   "published": "2026-12-28T06:43+07:00",
-   "text": "",
-   "image": null
-  },
-  {
-   "source": "BleepingComputer (Google News)",
-   "title": "WendyHarking - Bleeping Computer - BleepingComputer",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE54NHk4TTJhOUgybXBDZnk0QVRKallUcjBCazBSN3lMeUJxdDFzaVpJUktGb29oZF9SQVVaMmFsTWtMZjhiRXcwOWR3U0JmanI4ZnFybnR3cUdpWWxUblh6bFpoeEJFdUhTNlBsVGd0NzA?oc=5",
-   "published": "2026-12-28T06:11+07:00",
-   "text": "",
-   "image": null
-  },
-  {
-   "source": "BleepingComputer (Google News)",
-   "title": "Fake \"virus alert\" pop-ups and remote-access scams: what to tell older relatives - General Security - BleepingComputer",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOU1NjbUJMbDdQVUgwQUVCV1lXYVQ2eGVObjZnWXlkS2ZJOU9iLWw5X0h0UzJBN1RvMjBHcHRXcGdSYzg0N2ZpeFVTOFdCMnBvZmRoSVVhdWpUdUcwWXo2TjI2VW9PaGpNSkNjN18zUi15RmZ2b3hVNTdjeDZQUVhqQXg4QmxNd1dSNDdzaFBnaTAyY2haSVowaXlZUU4tNG11T3ZHakxfcy10Q091cDdkNFNOYXhiMUJpaWFUUldZNHFGUlp0SWc?oc=5",
-   "published": "2026-12-28T06:09+07:00",
-   "text": "",
-   "image": null
-  },
-  {
-   "source": "BleepingComputer (Google News)",
-   "title": "A~Z Two Vowels Only - Page 711 - Forum Games - BleepingComputer",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQYnBNVkVaTzN5eGFSeHpPdUlsYzdpYk9odmFBXzMyMlNReUhBeUtoT0FBRlF2ckVLRF82OVoxeE5icjI4ZzlwYU93Ukl5QUd5YmpheXlXdkFpWnpOSkRYcXQ5Q3lndmFXRjM0bkJWR1JfczVoZUNWQ0lyM0VRR3NxRFhB?oc=5",
-   "published": "2026-12-28T05:54+07:00",
-   "text": "",
-   "image": null
-  },
-  {
-   "source": "BleepingComputer (Google News)",
-   "title": "A-Z words that end in -er - Page 151 - Forum Games - BleepingComputer",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxONmFHOHlQNUp1SkNZUnhHN1lFbjU4Ty1qOE05T1AzS1gzSy1BeXJVVjJFUkMyTDFzTFNxYXI1YVhJOVNMVnBjdndMd1c4a0Q1S0IwbXhfZkFDM1JEazFUXzdGZldlVEhVa3c2MDJPRVpHbUdhaXc3U2JheGRPSGJFRXZUM0VZai00UXc?oc=5",
-   "published": "2026-12-28T05:54+07:00",
-   "text": "",
-   "image": null
-  },
-  {
    "source": "The DFIR Report (Mastodon)",
    "title": "\"The HTA file when executed downloads a file named \"textboxNameNamespace.jpg\", which is actually an IcedID DLL file responsible for the first stage.\" Read the f",
    "url": "https://thedfirreport.com/2021/07/19/icedid-and-cobalt-strike-vs-antivirus",
@@ -1875,14 +1867,6 @@
    "also": [
     "bleepingcomputer.com (Bluesky)"
    ]
-  },
-  {
-   "source": "SANS ISC",
-   "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
-   "url": "https://isc.sans.edu/diary/rss/33656",
-   "published": "2026-12-27T16:37+07:00",
-   "text": "Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs.",
-   "image": "https://isc.sans.edu/images/logos/isc/large.png"
   }
  ]
 }
