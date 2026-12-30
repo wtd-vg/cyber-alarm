@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30T05:33:11+07:00",
+ "updated": "2026-12-30T12:35:53+07:00",
  "items": [
   {
    "id": "0be528291670",
@@ -1573,6 +1573,28 @@
    "score": 76
   },
   {
+   "id": "00f96adf4335",
+   "cat": "news",
+   "region": "intl",
+   "title": "Apache Software Foundation bị đột nhập qua bản demo Syncope công khai",
+   "summary": "Bản demo Syncope cho khách quyền admin đã giúp kẻ lạ vào hệ thống nội bộ, bản sao lưu và thông tin đăng nhập. Đường đi: connector mặc định cho admin chạy lệnh (CVE-2026-149407).",
+   "org": "Apache Software Foundation",
+   "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+   "source": "The Hacker News",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "pentest",
+    "soc",
+    "web"
+   ],
+   "urgent": false,
+   "score": 75
+  },
+  {
    "id": "f19431b93484",
    "cat": "news",
    "region": "intl",
@@ -1922,6 +1944,28 @@
    "level": "junior",
    "tags": [
     "soc",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 74
+  },
+  {
+   "id": "69f115acb15e",
+   "cat": "news",
+   "region": "intl",
+   "title": "Dirty Wrap: lỗi kTLS trong nhân Linux cho user thường leo lên root",
+   "summary": "CVE-2026-145930 sửa bản sao trong bộ nhớ đệm của file chỉ đọc như /bin/su, file trên đĩa không đổi. Cần cập nhật nhân; tạm thời có thể chặn mô-đun tls.",
+   "org": null,
+   "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
+   "source": "The Hacker News",
+   "published": "2026-12-16",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "linux",
+    "pentest",
     "blue-team"
    ],
    "urgent": false,
@@ -3182,6 +3226,27 @@
    "score": 64
   },
   {
+   "id": "292a2e0c5fcc",
+   "cat": "news",
+   "region": "intl",
+   "title": "Ba ngân hàng Hà Lan tạm hạn chế dịch vụ online vì mối đe doạ mạng",
+   "summary": "Ayvens Bank, NIBC và BNG đưa một số hệ thống ngoại tuyến ngày 28–29/12, lý do là hoạt động mạng tăng và sự cố bảo mật. Tính đến 29/12 chưa xác nhận bị xâm nhập.",
+   "org": null,
+   "url": "https://www.marketscreener.com/news/three-dutch-banks-limit-service-due-to-cybersecurity-threats-ce7959d8db8ef72c",
+   "source": "MarketScreener (Reuters)",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 62
+  },
+  {
    "id": "73cd1085813d",
    "cat": "news",
    "region": "vn",
@@ -3749,6 +3814,27 @@
    "urgent": false,
    "score": 56,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuZv_Vw8WsU21XLRTAXnt8GLdDb3j9ln9Qs5GCPPuLR2wQWbeRxhoyMh9rBhqYz65Md_gPVHucgVeeCgk-zmyV2f3aWXd6cd2XbALPIe5xa-CTbdMsBfVwjAebkU_x4l451Xwm03CeONGPzUY24OkNqdkDg2zpxyCLm-6e-v1h_NC9WdolKsmvAiDN3l-A/s1600/oss-scanner.jpg"
+  },
+  {
+   "id": "a527e2c9818d",
+   "cat": "news",
+   "region": "intl",
+   "title": "Văn phòng Chính phủ Slovakia bị tấn công mạng, tạm ngừng một số dịch vụ",
+   "summary": "Thông báo ngày 29/12: một số dịch vụ bị tạm ngừng để phòng ngừa, dịch vụ thiết yếu cho người dân không ảnh hưởng. Chưa rõ thủ phạm và phạm vi.",
+   "org": "Văn phòng Chính phủ Slovakia",
+   "url": "https://www.yahoo.com/news/articles/slovak-government-office-hit-cyberattack-194424355.html",
+   "source": "Yahoo News",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 55
   },
   {
    "id": "5c20871dabb9",
@@ -4717,6 +4803,47 @@
    "urgent": false,
    "score": 46,
    "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Sompo.jpeg"
+  },
+  {
+   "id": "b898d64c90d9",
+   "cat": "news",
+   "region": "vn",
+   "title": "Nga bắt giám đốc công ty an ninh mạng với cáo buộc giúp tình báo Ukraine",
+   "summary": "FSB cáo buộc một giám đốc công ty an ninh mạng ở Moscow giúp SBU truy cập hệ thống để thu thập tin tình báo. Thông báo không nêu tên người và công ty; cáo buộc chưa được xác minh độc lập.",
+   "org": "FSB",
+   "url": "https://news.laodong.vn/the-gioi/nga-bat-giu-giam-doc-cong-ty-an-ninh-mang-lien-quan-tinh-bao-ukraina-1824663.ldo",
+   "source": "Lao Động",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc"
+   ],
+   "urgent": false,
+   "score": 45
+  },
+  {
+   "id": "2957d8fcdab7",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: thiết bị giám sát CAREL boss dùng mật khẩu đoán được, đang bị khai thác",
+   "summary": "CVE-2026-149358: tài khoản đặc quyền có sẵn dùng thông tin đăng nhập đoán được, cho chiếm quyền quản trị qua web hệ giám sát làm lạnh và HVAC. CISA thêm vào KEV ngày 29/12.",
+   "org": "CAREL",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149358",
+   "source": "CISA KEV",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "ics"
+   ],
+   "urgent": false,
+   "score": 45
   },
   {
    "id": "847f542da962",
