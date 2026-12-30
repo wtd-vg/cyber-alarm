@@ -1,7 +1,29 @@
 {
  "version": 1,
- "updated": "2026-12-30T21:34:00+07:00",
+ "updated": "2026-12-31T05:34:05+07:00",
  "items": [
+  {
+   "id": "bf70054835a4",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: VMware vCenter có lỗi chèn lệnh qua sendmail đang bị khai thác",
+   "summary": "CVE-2026-149566 cho kẻ đã có quyền quản trị và đường mạng tới vCenter chạy lệnh tuỳ ý. CISA thêm vào KEV ngày 30/12, hẹn vá trước 02/01.",
+   "org": "Broadcom",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566",
+   "source": "CISA KEV",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "vmware",
+    "linux"
+   ],
+   "urgent": true,
+   "score": 90
+  },
   {
    "id": "0be528291670",
    "cat": "job",
@@ -22,51 +44,6 @@
    ],
    "urgent": true,
    "score": 90
-  },
-  {
-   "id": "ad66ea54e06b",
-   "cat": "job",
-   "region": "vn",
-   "title": "Cyber Threat Intelligence Analyst tại VNCERT/CC (Hà Nội)",
-   "summary": "Thu thập và phân tích IoC, theo dõi các chiến dịch APT, ransomware, mã độc mới và hỗ trợ SOC, DFIR. Yêu cầu dưới 1 năm kinh nghiệm, biết MITRE ATT&CK và công cụ OSINT. Hạn nộp 30/12/2026.",
-   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
-   "url": "https://www.topcv.vn/viec-lam/cyber-threat-intelligence-analyst/2344424.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2026-12-30",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "cti",
-    "soc",
-    "blue-team",
-    "osint"
-   ],
-   "urgent": true,
-   "score": 90
-  },
-  {
-   "id": "99c9131d6e8a",
-   "cat": "job",
-   "region": "vn",
-   "title": "SOC Analyst Tier 1 tại VNCERT/CC (Hà Nội, Đà Nẵng, TP.HCM)",
-   "summary": "Giám sát cảnh báo SIEM 24/7, phân tích log Windows, Linux, firewall, EDR và threat hunting theo kế hoạch. Yêu cầu 1 năm kinh nghiệm SOC tier 1 hoặc tương tự. Hạn nộp 30/12/2026.",
-   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
-   "url": "https://www.topcv.vn/viec-lam/soc-analyst-tier-1/2344403.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2026-12-30",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "soc",
-    "blue-team",
-    "siem"
-   ],
-   "urgent": true,
-   "score": 88
   },
   {
    "id": "91440513e62c",
@@ -90,50 +67,6 @@
    ],
    "urgent": true,
    "score": 88
-  },
-  {
-   "id": "06a127208587",
-   "cat": "news",
-   "region": "intl",
-   "title": "SonicWall SMA1000: lỗi vượt xác thực đang bị khai thác, CISA hẹn vá trước 31/12",
-   "summary": "CVE-2026-152654 cho kẻ chưa đăng nhập, nếu vào được giao diện quản trị, đọc cấu hình và sửa thiết lập bảo mật; khi mở SSH có thể chiếm cả hệ điều hành. Đã vào KEV ngày 28/12.",
-   "org": "SonicWall",
-   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654",
-   "source": "CISA KEV",
-   "published": "2026-12-28",
-   "deadline": null,
-   "event_date": null,
-   "location": null,
-   "level": null,
-   "tags": [
-    "kev",
-    "vpn",
-    "soc"
-   ],
-   "urgent": true,
-   "score": 85
-  },
-  {
-   "id": "765dd1da5ce5",
-   "cat": "job",
-   "region": "vn",
-   "title": "Chuyên viên DFIR tại VNCERT/CC (Hà Nội, Đà Nẵng, TP.HCM)",
-   "summary": "Điều tra sự cố, thu thập và bảo toàn bằng chứng số từ máy chủ, máy trạm và hệ thống mạng theo quy trình ứng phó sự cố. Yêu cầu 2 năm kinh nghiệm. Hạn nộp 30/12/2026.",
-   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
-   "url": "https://www.topcv.vn/viec-lam/digital-forensics-incident-response-dfir/2344391.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2026-12-30",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "dfir",
-    "blue-team",
-    "forensics"
-   ],
-   "urgent": true,
-   "score": 78
   },
   {
    "id": "38e3d766215e",
@@ -515,6 +448,29 @@
    "score": 90
   },
   {
+   "id": "ad66ea54e06b",
+   "cat": "job",
+   "region": "vn",
+   "title": "Cyber Threat Intelligence Analyst tại VNCERT/CC (Hà Nội)",
+   "summary": "Thu thập và phân tích IoC, theo dõi các chiến dịch APT, ransomware, mã độc mới và hỗ trợ SOC, DFIR. Yêu cầu dưới 1 năm kinh nghiệm, biết MITRE ATT&CK và công cụ OSINT. Hạn nộp 30/12/2026.",
+   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
+   "url": "https://www.topcv.vn/viec-lam/cyber-threat-intelligence-analyst/2344424.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-30",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "cti",
+    "soc",
+    "blue-team",
+    "osint"
+   ],
+   "urgent": false,
+   "score": 90
+  },
+  {
    "id": "b7081fa88bd0",
    "cat": "job",
    "region": "vn",
@@ -579,6 +535,29 @@
    ],
    "urgent": false,
    "score": 90
+  },
+  {
+   "id": "18926e278d9c",
+   "cat": "news",
+   "region": "intl",
+   "title": "Lỗi glibc 26 năm tuổi cho người dùng thường lên root trên nhiều bản Linux",
+   "summary": "CVE-2026-136270 nằm ở biến môi trường OUTPUT_CHARSET không bị lọc khi chạy chương trình setuid, ảnh hưởng glibc 2.2 đến 2.44. Cập nhật glibc rồi khởi động lại máy.",
+   "org": "GNU",
+   "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+   "source": "BleepingComputer",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "linux",
+    "pentest",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 88,
+   "image": "https://www.bleepstatic.com/content/hl-images/2025/10/31/Linux.jpg"
   },
   {
    "id": "01c2bc0412fc",
@@ -647,6 +626,28 @@
    "urgent": false,
    "score": 88,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
+  },
+  {
+   "id": "99c9131d6e8a",
+   "cat": "job",
+   "region": "vn",
+   "title": "SOC Analyst Tier 1 tại VNCERT/CC (Hà Nội, Đà Nẵng, TP.HCM)",
+   "summary": "Giám sát cảnh báo SIEM 24/7, phân tích log Windows, Linux, firewall, EDR và threat hunting theo kế hoạch. Yêu cầu 1 năm kinh nghiệm SOC tier 1 hoặc tương tự. Hạn nộp 30/12/2026.",
+   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
+   "url": "https://www.topcv.vn/viec-lam/soc-analyst-tier-1/2344403.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-30",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "siem"
+   ],
+   "urgent": false,
+   "score": 88
   },
   {
    "id": "11276fd7bf85",
@@ -849,6 +850,28 @@
    "score": 86
   },
   {
+   "id": "06a127208587",
+   "cat": "news",
+   "region": "intl",
+   "title": "SonicWall SMA1000: lỗi vượt xác thực đang bị khai thác, CISA hẹn vá trước 31/12",
+   "summary": "CVE-2026-152654 cho kẻ chưa đăng nhập, nếu vào được giao diện quản trị, đọc cấu hình và sửa thiết lập bảo mật; khi mở SSH có thể chiếm cả hệ điều hành. Đã vào KEV ngày 28/12.",
+   "org": "SonicWall",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654",
+   "source": "CISA KEV",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "vpn",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 85
+  },
+  {
    "id": "9134d72be246",
    "cat": "job",
    "region": "vn",
@@ -868,6 +891,29 @@
    ],
    "urgent": false,
    "score": 85
+  },
+  {
+   "id": "88041659ff8a",
+   "cat": "news",
+   "region": "intl",
+   "title": "Citrix NetScaler bị khai thác hàng loạt: 94 phiên trái phép trong 8 giây",
+   "summary": "SOCRadar ghi nhận đợt quét ngày 24/12 nhắm 9.337 thiết bị NetScaler ở 69 nước qua CVE-2026-19490, lỗi vượt xác thực đã có bản vá. Ai chưa vá nên cập nhật và kiểm tra phiên lạ.",
+   "org": "Citrix",
+   "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+   "source": "The Hacker News",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "pentest",
+    "soc",
+    "web"
+   ],
+   "urgent": false,
+   "score": 84,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYXEdywW0acKlyCGyiV7fuvLm3tPOBeQ5Qbs6iMzCRHE3Hfa008lspnDIXdzIvYsKV1jHSabL3Fdo5Dn-CNGTGvMNX22ea0Gn8RXgKgPp7KrotH121r-oblCHHbJOdU9H4pOWxHMPzGAEJ5pCVWXObJTZFC2t87uhHmqiBI1v7K64WpDP0epZipHQt-Kd9/s1600/citrix-breach.jpg"
   },
   {
    "id": "380b317eaf55",
@@ -936,6 +982,30 @@
    ],
    "urgent": false,
    "score": 84
+  },
+  {
+   "id": "e891e2ec50d3",
+   "cat": "news",
+   "region": "intl",
+   "title": "Giả nhân viên IT, kẻ tấn công đưa 43,8 GB dữ liệu lên Azure trong khoảng 80 phút",
+   "summary": "Unit 42 ghi nhận chiến dịch gọi điện, nhắn tin giả hỗ trợ kỹ thuật để cài công cụ điều khiển từ xa và mã độc SynkLoader, rồi dùng AzCopy đẩy tài liệu, hộp thư, bản sao lưu ra ngoài.",
+   "org": "Unit 42",
+   "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+   "source": "BleepingComputer",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "dfir",
+    "soc",
+    "phishing",
+    "malware"
+   ],
+   "urgent": false,
+   "score": 82,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/30/Remote_Support_Workspace.jpg"
   },
   {
    "id": "13da42e35f02",
@@ -1050,6 +1120,28 @@
    "urgent": false,
    "score": 80,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgUsteJ-gfCiPIIZ0VZEJYCOQ8z7XBM1pPGCzV_Fh0v0JilfTa8G9pmiwwB5CDQ8goAICyJcBiGYoYI3jjvhey0aaqWxFAGrIbXV__zgiNXXruBa5gBgajRYxLR5x2E8JLMhDZ_CHjyLJXScv96MTz0SsiRyUikf2eMmjwhsfGXZkOWRypb8S6Em9yAZ0AQ/s1600/1000134067.png"
+  },
+  {
+   "id": "958fdcaf1573",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: PaperCut NG/MF bị lấy token xác thực mà không cần đăng nhập",
+   "summary": "CVE-2026-94182 nằm ở XML-RPC của Release Station, cho kẻ từ xa lấy token hợp lệ. CISA thêm vào KEV ngày 30/12 cùng 3 lỗi PaperCut khác. Cập nhật ngay.",
+   "org": "PaperCut",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-94182",
+   "source": "CISA KEV",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "web",
+    "windows"
+   ],
+   "urgent": false,
+   "score": 80
   },
   {
    "id": "bed8313f9c32",
@@ -1408,6 +1500,28 @@
    "tags": [
     "pentest",
     "iot"
+   ],
+   "urgent": false,
+   "score": 78
+  },
+  {
+   "id": "765dd1da5ce5",
+   "cat": "job",
+   "region": "vn",
+   "title": "Chuyên viên DFIR tại VNCERT/CC (Hà Nội, Đà Nẵng, TP.HCM)",
+   "summary": "Điều tra sự cố, thu thập và bảo toàn bằng chứng số từ máy chủ, máy trạm và hệ thống mạng theo quy trình ứng phó sự cố. Yêu cầu 2 năm kinh nghiệm. Hạn nộp 30/12/2026.",
+   "org": "Trung tâm Ứng cứu khẩn cấp không gian mạng Việt Nam (VNCERT/CC)",
+   "url": "https://www.topcv.vn/viec-lam/digital-forensics-incident-response-dfir/2344391.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-30",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "dfir",
+    "blue-team",
+    "forensics"
    ],
    "urgent": false,
    "score": 78
@@ -1912,7 +2026,7 @@
    "cat": "news",
    "region": "intl",
    "title": "Trellix HX: ba lỗ hổng nghiêm trọng đang bị khai thác, có lỗi CVSS 10.0",
-   "summary": "Các cơ quan an ninh mạng châu Âu cảnh báo cả ba lỗi trên thiết bị Trellix HX đang bị khai thác, gồm lỗi vượt xác thực qua header Host (CVE-2026-107101). Hãy cập nhật bản vá.",
+   "summary": "Các cơ quan an ninh mạng châu Âu cảnh báo cả ba lỗi trên thiết bị Trellix HX đang bị khai thác, gồm lỗi vượt xác thực qua header Host (CVE-2026-107101). Hãy cập nhật bản vá. Ngày 30/12 CISA đưa cả ba vào KEV, hạn vá 02/01.",
    "org": "Trellix",
    "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
    "source": "SecurityWeek",
@@ -2690,6 +2804,28 @@
    "score": 70
   },
   {
+   "id": "74686739578c",
+   "cat": "news",
+   "region": "intl",
+   "title": "Hacker dùng AI tự động đột nhập hàng chục hệ thống ở Uzbekistan",
+   "summary": "Theo một nghiên cứu mới, kẻ tấn công dùng AI tự hành để quét hạ tầng Internet của Uzbekistan và được cho là đã vào được hàng chục hệ thống trong khoảng 16 giờ.",
+   "org": null,
+   "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
+   "source": "The Record",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "red-team",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 68
+  },
+  {
    "id": "d7eb5f95518c",
    "cat": "news",
    "region": "intl",
@@ -3315,6 +3451,29 @@
    "score": 62
   },
   {
+   "id": "d134f9abde12",
+   "cat": "news",
+   "region": "intl",
+   "title": "UniFi vá 10 lỗ hổng trong UniFi OS, có lỗi nghiêm trọng vượt xác thực",
+   "summary": "Bản cập nhật cho router, gateway và tường lửa UniFi sửa các lỗi có thể làm lộ thông tin nhạy cảm hoặc bỏ qua xác thực, trong đó CVE-2026-162355 có điểm CVSS 9.6.",
+   "org": "Ubiquiti",
+   "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+   "source": "The Hacker News",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "pentest",
+    "web",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 62,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEixcawg2yWest-jrgYCUn3mLlVOfeXLFNH3xgwKgmzIbjBZkzcjrGKi-MbjcO4XgfvDLB_Y1Ut3mw4PKi_LltQyBK_3CS9Nuht9Mgb0peKYRHGXrK8r5CC09jH-uFYX7Nj_4qm48EWi5g7iOd-Mbb2V-dACHlgmEcO6qaQd2fbOng8mNe9c3Pd_1ZPAawIs/s1600/unifi.jpg"
+  },
+  {
    "id": "73cd1085813d",
    "cat": "news",
    "region": "vn",
@@ -3882,6 +4041,26 @@
    "urgent": false,
    "score": 56,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuZv_Vw8WsU21XLRTAXnt8GLdDb3j9ln9Qs5GCPPuLR2wQWbeRxhoyMh9rBhqYz65Md_gPVHucgVeeCgk-zmyV2f3aWXd6cd2XbALPIe5xa-CTbdMsBfVwjAebkU_x4l451Xwm03CeONGPzUY24OkNqdkDg2zpxyCLm-6e-v1h_NC9WdolKsmvAiDN3l-A/s1600/oss-scanner.jpg"
+  },
+  {
+   "id": "11bc0e57f996",
+   "cat": "news",
+   "region": "intl",
+   "title": "Tổ chức phòng chống HIV ở Singapore bị đòi tiền chuộc sau vụ xâm nhập",
+   "summary": "Một tổ chức phi lợi nhuận cho biết nhận yêu cầu tiền chuộc từ kẻ tự nhận đã đột nhập hệ thống đăng ký xét nghiệm. Đây là vụ mới nhất trong chuỗi sự cố ở Singapore.",
+   "org": null,
+   "url": "https://therecord.media/singapore-cyberattacks-hiv-ai",
+   "source": "The Record",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ransomware"
+   ],
+   "urgent": false,
+   "score": 55
   },
   {
    "id": "a527e2c9818d",
