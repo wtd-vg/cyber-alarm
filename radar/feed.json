@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30T12:35:53+07:00",
+ "updated": "2026-12-30T21:34:00+07:00",
  "items": [
   {
    "id": "0be528291670",
@@ -1029,6 +1029,29 @@
    "score": 82
   },
   {
+   "id": "488180969009",
+   "cat": "news",
+   "region": "intl",
+   "title": "Mã độc P7 trên iPhone giấu địa chỉ máy chủ điều khiển trong logo thương hiệu",
+   "summary": "Theo iVerify, P7 lấy cắp mật khẩu, dữ liệu ví tiền mã hoá và tin nhắn WeChat trên hàng nghìn iPhone ở hơn 90 nước; danh sách C2 giấu trong điểm ảnh của ảnh PNG logo.",
+   "org": "iVerify",
+   "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+   "source": "The Hacker News",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "reverse",
+    "ios"
+   ],
+   "urgent": false,
+   "score": 80,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgUsteJ-gfCiPIIZ0VZEJYCOQ8z7XBM1pPGCzV_Fh0v0JilfTa8G9pmiwwB5CDQ8goAICyJcBiGYoYI3jjvhey0aaqWxFAGrIbXV__zgiNXXruBa5gBgajRYxLR5x2E8JLMhDZ_CHjyLJXScv96MTz0SsiRyUikf2eMmjwhsfGXZkOWRypb8S6Em9yAZ0AQ/s1600/1000134067.png"
+  },
+  {
    "id": "bed8313f9c32",
    "cat": "news",
    "region": "intl",
@@ -1409,6 +1432,29 @@
    "urgent": false,
    "score": 78,
    "image": "https://ctftime.org/media/cache/86/cf/86cf7bada7f970396355bfc901ad66c1.png"
+  },
+  {
+   "id": "1f9dbd873b93",
+   "cat": "news",
+   "region": "intl",
+   "title": "RPG Stealer: mã độc macOS giả bản cập nhật Chrome để lấy mật khẩu và phiên đăng nhập",
+   "summary": "Jamf Threat Labs cho biết mã độc được ký Developer ID (đã bị thu hồi), nhắm dữ liệu trình duyệt, ví tiền mã hoá và thông tin đăng nhập công cụ lập trình AI.",
+   "org": "Jamf",
+   "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+   "source": "The Hacker News",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "macos",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 76,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgIMvNFeFYpTESKFed9mq736kzf_AsSvjVlPg3SkWI_fzVcGjirEIrABDmHguQ1pfiKnW2RN_ZhXB8QfHkMmbghZ0GIzYEFYfIka3pfAIhIG5e8hnRAXpUbZxfo_Nu2XDFEYYJwDZrU3no1HUwGroklmJnlMcd7l_8sBbPHXFBvqIWnjfwyTLSbeSuk2sT/s1600/chrome-macos.jpg"
   },
   {
    "id": "10b019e7896d",
@@ -2642,6 +2688,28 @@
    ],
    "urgent": false,
    "score": 70
+  },
+  {
+   "id": "d7eb5f95518c",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: lỗi GLPI cũ từ 2020 đang bị khai thác, có thể làm lộ log và phiên quản trị",
+   "summary": "CVE-2020-15175: người chưa đăng nhập gửi yêu cầu tới pluginimage.send.php khiến file .htaccess bảo vệ thư mục files bị xoá. Đã vá ở GLPI 9.5.2.",
+   "org": "GLPI",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2020-15175",
+   "source": "CISA KEV",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "web",
+    "pentest"
+   ],
+   "urgent": false,
+   "score": 68
   },
   {
    "id": "90da9cebf1c7",
@@ -4592,6 +4660,27 @@
    ],
    "urgent": false,
    "score": 50
+  },
+  {
+   "id": "aa264fc7169e",
+   "cat": "news",
+   "region": "intl",
+   "title": "Oscar Health: ba sự cố làm lộ dữ liệu của 8,1 triệu người",
+   "summary": "Theo SecurityWeek, thông tin liên lạc, số an sinh xã hội và thông tin bảo hiểm y tế bị lấy trong ba sự cố riêng biệt.",
+   "org": "Oscar Health",
+   "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+   "source": "SecurityWeek",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "breach"
+   ],
+   "urgent": false,
+   "score": 48,
+   "image": "https://www.securityweek.com/wp-content/uploads/2025/07/data-breach-healthcare-medical.jpg"
   },
   {
    "id": "69cc87974209",

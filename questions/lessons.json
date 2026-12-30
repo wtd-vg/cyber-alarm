@@ -1,118 +1,7 @@
 {
  "version": 1,
- "updated": "2026-12-29T21:50:00+07:00",
+ "updated": "2026-12-30T21:45:00+07:00",
  "lessons": [
-  {
-   "id": "d20261223-01",
-   "date": "2026-12-23",
-   "topic": "cloud",
-   "title": "Xoá khoá khỏi Jenkins chưa phải là thu hồi khoá",
-   "body": "Kẻ tấn công vào Scylla Cloud qua một lỗi `SSRF` ở công cụ theo dõi build mở ra Internet. Từ đó chúng lấy được token quản trị `Jenkins` rồi giải mã các thông tin đăng nhập lưu trên máy chủ build: mật khẩu cơ sở dữ liệu, khoá cloud, cấu hình chạy thật.\n\nNgày 19/12 chúng quay lại. Theo công ty ứng cứu `NebuSec`, chúng dùng những thông tin đăng nhập mà ScyllaDB đã xoá khỏi Jenkins. Xoá ở đó chỉ xoá một bản sao. Dịch vụ cấp ra chúng vẫn chấp nhận, nên bản bị đánh cắp vẫn dùng được.\n\nBài học: khi nghi lộ, phải `thu hồi` và xoay khoá ngay tại nơi cấp, không chỉ dọn chỗ lưu. Sau đó kiểm tra nhật ký xem khoá cũ còn được dùng không.",
-   "source": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html",
-   "questions": [
-    {
-     "q": "Lỗi kiểu nào ở công cụ theo dõi build mở đường cho kẻ tấn công lần đầu?",
-     "answers": [
-      "SSRF",
-      "server side request forgery"
-     ],
-     "hint": "Lỗi khiến máy chủ gửi yêu cầu thay kẻ tấn công.",
-     "explain": "SSRF ép máy chủ gọi tới nơi kẻ tấn công muốn, ở đây dẫn tới token quản trị Jenkins."
-    },
-    {
-     "q": "Ngoài xoá bản lưu, phải làm gì với khoá tại nơi cấp ra nó?",
-     "answers": [
-      "thu hồi",
-      "revoke"
-     ],
-     "hint": "Làm cho khoá không còn được chấp nhận.",
-     "explain": "Chỉ khi nơi cấp huỷ hiệu lực thì bản sao bị đánh cắp mới vô dụng."
-    }
-   ]
-  },
-  {
-   "id": "d20261223-02",
-   "date": "2026-12-23",
-   "topic": "soc",
-   "title": "NemesIIS: vá xong vẫn phải đi săn web shell",
-   "body": "`NemesIIS` (CVE-2026-142748) là lỗi chạy mã từ xa trên `IIS` chạy ASP.NET, đang bị khai thác rộng. Vá là bắt buộc nhưng chưa đủ: web shell đã cài vẫn nằm lại sau khi vá, có loại còn chạy trong bộ nhớ nên kiểm tra file không thấy.\n\nDấu hiệu đáng săn: tiến trình `w3wp.exe` (tiến trình chạy web của IIS) sinh ra `cmd`, `powershell` hay `certutil`. Kiểm tra file `.aspx`, `.ashx` mới xuất hiện trong thư mục web và xem `web.config` có ánh xạ lạ không.\n\nCuối cùng, đổi `MachineKey`. Nếu khoá này đã bị lấy, kẻ tấn công có thể ký giả `ViewState` và chạy mã lại dù máy đã vá.",
-   "source": "https://www.kaseya.com/blog/nemes-iis-cve-2026-142748-active-exploitation-of-iis-servers-running-asp-net/",
-   "questions": [
-    {
-     "q": "Tiến trình nào của IIS mà sinh ra cmd hay powershell thì đáng ngờ?",
-     "answers": [
-      "w3wp.exe",
-      "w3wp"
-     ],
-     "hint": "Tiến trình chạy ứng dụng web của IIS.",
-     "explain": "Ứng dụng web bình thường hiếm khi mở shell, nên tiến trình con như vậy gợi ý có web shell."
-    },
-    {
-     "q": "Phải đổi khoá nào để kẻ tấn công không ký giả được ViewState?",
-     "answers": [
-      "MachineKey",
-      "machine key"
-     ],
-     "hint": "Khoá của ứng dụng ASP.NET.",
-     "explain": "Có MachineKey thì tạo được ViewState hợp lệ và chạy mã lại kể cả sau khi vá."
-    }
-   ]
-  },
-  {
-   "id": "d20261223-03",
-   "date": "2026-12-23",
-   "topic": "network",
-   "title": "Wireshark 5.0: biết gói tin là của tiến trình nào",
-   "body": "Trước đây file bắt gói cho thấy máy đang nói chuyện với ai, nhưng khó biết chương trình nào gửi. `Wireshark` 5.0 ghi thêm tiến trình cục bộ gửi hoặc nhận mỗi gói.\n\nMức mặc định lưu `PID`, tên tiến trình và giờ khởi động. Mức đầy đủ (`--process-info=full`) thêm đường dẫn file chạy, dòng lệnh, PID cha và người dùng. Thông tin chỉ lưu được trong định dạng `pcapng`, không phải `pcap` cũ.\n\nGiới hạn: chỉ biết tiến trình trên chính máy bắt gói, và file cũ không lưu thì không khôi phục được. Vì file có thể lộ máy đang chạy gì, trước khi gửi cho người khác hãy xoá bằng `editcap --discard-process-info`.",
-   "source": "https://computingforgeeks.com/wireshark-process-aware-capture/",
-   "questions": [
-    {
-     "q": "Định dạng file bắt gói nào lưu được thông tin tiến trình?",
-     "answers": [
-      "pcapng",
-      "pcap ng"
-     ],
-     "hint": "Định dạng mới hơn pcap.",
-     "explain": "pcapng có chỗ cho dữ liệu kèm theo từng gói, còn pcap cũ thì không."
-    },
-    {
-     "q": "Công cụ nào dùng để xoá thông tin tiến trình trước khi chia sẻ file?",
-     "answers": [
-      "editcap"
-     ],
-     "hint": "Công cụ chỉnh file bắt gói đi kèm Wireshark.",
-     "explain": "editcap với tuỳ chọn --discard-process-info tạo bản không còn thông tin tiến trình."
-    }
-   ]
-  },
-  {
-   "id": "d20261223-04",
-   "date": "2026-12-23",
-   "topic": "crypto",
-   "title": "Thu bây giờ, giải mã sau: vì sao WhatsApp dùng mã hoá lai",
-   "body": "Meta đang thêm lớp bảo vệ `hậu lượng tử` cho chat 1-1 của WhatsApp trên di động và web.\n\nMối lo: kẻ tấn công ghi lại lưu lượng mã hoá hôm nay, cất đó, chờ máy tính lượng tử đủ mạnh rồi giải mã. Kiểu này gọi là `harvest now, decrypt later`. Dữ liệu cần giữ bí mật nhiều năm chịu rủi ro nhất.\n\nCách làm là `lai`: ghép mã hoá cổ điển đang dùng với thuật toán hậu lượng tử. Meta nói dùng `ML-KEM`, chuẩn NIST, cho việc thiết lập khoá. Chỉ cần một trong hai thành phần còn an toàn thì tin nhắn vẫn được bảo vệ. Nhờ vậy nếu thuật toán mới hoá ra có lỗi, lớp cũ vẫn còn đó.",
-   "source": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
-   "questions": [
-    {
-     "q": "Thuật toán hậu lượng tử nào được dùng để thiết lập khoá?",
-     "answers": [
-      "ML-KEM",
-      "mlkem"
-     ],
-     "hint": "Một chuẩn của NIST, viết tắt có chữ KEM.",
-     "explain": "ML-KEM là cơ chế đóng gói khoá hậu lượng tử đã được NIST chuẩn hoá."
-    },
-    {
-     "q": "Ghép mã hoá cổ điển với hậu lượng tử gọi là mã hoá kiểu gì?",
-     "answers": [
-      "lai",
-      "hybrid"
-     ],
-     "hint": "Giống xe chạy cả xăng lẫn điện.",
-     "explain": "Mã hoá lai an toàn chừng nào còn ít nhất một thành phần chưa bị phá."
-    }
-   ]
-  },
   {
    "id": "d20261224-01",
    "date": "2026-12-24",
@@ -765,6 +654,118 @@
      ],
      "hint": "Kho ứng dụng chính của Android.",
      "explain": "Bản trên Google Play dùng khoá mới, còn file tải trực tiếp vẫn ký bằng khoá đã lộ."
+    }
+   ]
+  },
+  {
+   "id": "d20261230-01",
+   "date": "2026-12-30",
+   "topic": "malware",
+   "title": "P7: địa chỉ C2 nằm trong điểm ảnh của một cái logo",
+   "body": "Công ty iVerify mô tả mã độc `P7` đánh cắp dữ liệu trên iPhone: mật khẩu, ví tiền mã hoá, tin nhắn WeChat. Hàng nghìn máy ở hơn 90 nước bị nhiễm qua một trang video giả kích hoạt bộ khai thác iOS.\n\nĐiểm đáng học là cách nó tìm máy chủ điều khiển (C2). Bản mới không ghi cứng địa chỉ. Nó tải ảnh PNG logo (Nike, Facebook, Telegram) từ kho lưu trữ đám mây công khai rồi đọc danh sách máy chủ giấu ở bit `LSB`, tức bit ít quan trọng nhất của điểm ảnh. Đổi bit này thì mắt người không thấy khác. Kỹ thuật giấu tin kiểu này gọi là `steganography`.\n\nHệ quả: chủ mã độc chỉ cần thay ảnh là đổi được máy chủ, nên chặn IP hiện tại là chưa đủ. Người phòng thủ nên chặn cả tên kho chứa ảnh và rà log `DNS` để tìm dấu vết cũ.",
+   "source": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+   "questions": [
+    {
+     "q": "Danh sách máy chủ được giấu ở bit nào của điểm ảnh (viết tắt)?",
+     "answers": [
+      "LSB",
+      "least significant bit"
+     ],
+     "hint": "Ba chữ cái",
+     "explain": "LSB là bit ít quan trọng nhất, sửa nó gần như không làm ảnh đổi màu."
+    },
+    {
+     "q": "Kỹ thuật giấu thông tin bên trong ảnh bình thường gọi là gì (tiếng Anh)?",
+     "answers": [
+      "steganography"
+     ],
+     "hint": "Bắt đầu bằng stega",
+     "explain": "Steganography che giấu sự tồn tại của dữ liệu, khác mã hoá chỉ che nội dung."
+    }
+   ]
+  },
+  {
+   "id": "d20261230-02",
+   "date": "2026-12-30",
+   "topic": "pentest",
+   "title": "Apache bị vào qua chính bản demo của mình",
+   "body": "Apache Software Foundation cho biết kẻ tấn công đã vào một số hệ thống nội bộ, bản sao lưu và thông tin đăng nhập lưu trong đó. Cửa vào là bản demo công khai của `Syncope`, phần mềm quản lý danh tính của chính họ. Sự việc được phát hiện ngày 8/12.\n\nBản demo phát sẵn tài khoản quản trị cho khách dùng thử, nên kẻ tấn công không cần trộm mật khẩu. Sau đó chúng lợi dụng lỗi `CVE-2026-149407` ở gói kết nối `CMD`: một connector mặc định cho phép quản trị viên chạy lệnh trên máy chủ. Quyền quản trị ứng dụng thành quyền chạy lệnh hệ điều hành.\n\nSyncope đã vá ngày 21/12. Người dùng cần nâng lên `4.1.5` hoặc `4.2.0`, gỡ gói CMD và khởi động lại các tiến trình Core.\n\nBài học khi pentest: môi trường demo, test hay staging thường bị bỏ quên nhưng lại nối vào mạng thật. Hãy đưa chúng vào phạm vi rà soát.",
+   "source": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+   "questions": [
+    {
+     "q": "Bản demo của phần mềm nào là cửa vào của kẻ tấn công?",
+     "answers": [
+      "Syncope",
+      "Apache Syncope"
+     ],
+     "hint": null,
+     "explain": "Syncope là phần mềm quản lý danh tính, bản demo công khai của nó bị lạm dụng."
+    },
+    {
+     "q": "Gói kết nối nào cho phép quản trị viên chạy lệnh trên máy chủ?",
+     "answers": [
+      "CMD",
+      "cmd bundle",
+      "gói CMD"
+     ],
+     "hint": "Ba chữ cái",
+     "explain": "Connector CMD biến quyền quản trị ứng dụng thành quyền chạy lệnh hệ điều hành."
+    }
+   ]
+  },
+  {
+   "id": "d20261230-03",
+   "date": "2026-12-30",
+   "topic": "web",
+   "title": "GLPI: xoá một file là cả thư mục hết được bảo vệ",
+   "body": "CISA vừa đưa hai lỗ hổng của GLPI, phần mềm quản lý tài sản và hỗ trợ CNTT, vào danh sách đang bị khai thác.\n\nLỗi thứ nhất là `CVE-2020-15175`. Máy chủ web chặn người ngoài đọc thư mục `files` bằng một file `.htaccess`. Người chưa đăng nhập gửi tham số chế sẵn tới `pluginimage.send.php` thì file bảo vệ này bị xoá. Khi đó log, phiên đăng nhập có thể bị đọc trực tiếp, kể cả phiên của quản trị viên. Lỗi đã vá từ bản 9.5.2 nhưng nhiều nơi chưa cập nhật.\n\nLỗi thứ hai ở plugin `GenericObject`: người có quyền sửa loại đối tượng chèn được mã `PHP` vào file ngôn ngữ do plugin sinh ra. CISA ghi nhận nó được ghép với một lỗi phân quyền khác để chạy mã không cần đăng nhập.\n\nNên làm: nâng GLPI, nâng plugin lên 2.14.16, và tìm trong log các yêu cầu lạ tới `pluginimage.send.php`.",
+   "source": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+   "questions": [
+    {
+     "q": "File nào bảo vệ thư mục files và bị kẻ tấn công làm xoá mất?",
+     "answers": [
+      ".htaccess",
+      "htaccess"
+     ],
+     "hint": "Tên bắt đầu bằng dấu chấm",
+     "explain": ".htaccess chứa luật truy cập của Apache; mất nó thì thư mục bị mở ra."
+    },
+    {
+     "q": "Plugin nào của GLPI bị chèn mã PHP vào file ngôn ngữ?",
+     "answers": [
+      "GenericObject",
+      "generic object"
+     ],
+     "hint": null,
+     "explain": "GenericObject đưa tên loại đối tượng vào file mã mà không lọc đúng cách."
+    }
+   ]
+  },
+  {
+   "id": "d20261230-04",
+   "date": "2026-12-30",
+   "topic": "dfir",
+   "title": "RPG Stealer: cập nhật Chrome giả trên Mac và dấu vết để lại",
+   "body": "Jamf Threat Labs phát hiện `RPG Stealer`, mã độc macOS giả làm trình cập nhật Chrome. Nó lấy mật khẩu trình duyệt, keychain, ví tiền mã hoá, thông tin đăng nhập công cụ lập trình AI, và điều khiển ngầm trình duyệt để dùng các phiên đã đăng nhập.\n\nMột đường lây được mô tả là kiểu `ClickFix`: trang web dụ người dùng tự dán lệnh `curl` vào Terminal, nhờ vậy lách được `Gatekeeper`. Mã độc còn hiện cửa sổ giả xin mật khẩu máy và xin quyền Full Disk Access.\n\nKhi điều tra, để ý cơ chế tồn tại lâu dài: nó cài một `LaunchAgent` tên `com.apple.systemservices.launcher`, giả làm dịch vụ của Apple. Chữ ký Developer ID của nó đã bị Apple thu hồi.\n\nPhòng tránh: không dán lệnh từ trang web vào Terminal, chỉ cập nhật Chrome bằng chức năng có sẵn trong trình duyệt.",
+   "source": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+   "questions": [
+    {
+     "q": "Kiểu lừa người dùng tự dán lệnh vào Terminal gọi là gì?",
+     "answers": [
+      "ClickFix",
+      "click fix"
+     ],
+     "hint": null,
+     "explain": "ClickFix khiến chính nạn nhân chạy lệnh, nên nhiều lớp chặn file tải về bị bỏ qua."
+    },
+    {
+     "q": "Mã độc duy trì sự tồn tại bằng loại thành phần nào của macOS?",
+     "answers": [
+      "LaunchAgent",
+      "launch agent"
+     ],
+     "hint": "Hai từ viết liền",
+     "explain": "LaunchAgent được macOS tự chạy khi người dùng đăng nhập, là nơi cần rà khi điều tra."
     }
    ]
   }
