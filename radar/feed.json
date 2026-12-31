@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-31T05:34:05+07:00",
+ "updated": "2026-12-31T12:33:21+07:00",
  "items": [
   {
    "id": "bf70054835a4",
@@ -2179,6 +2179,29 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghmN49fukzWREvUnvYyMl2mIPJu_3KO8z61cKYbhelW8_l4NX3aoeg-Q60WKj0I_BDVbY0NBewfi3HY7LfT6EVNp2tKn1tsONBPzEdg_LgY6SH03jWns_m_6NwZ89O-zFd9EMzWUHKVpDw4Y2VQa3kCKo5RnTjjWSvwkY6wsorN2IyYI7CC6eyUCXFlLlM/s1600/ms365-deamon.jpg"
   },
   {
+   "id": "928245ecb2eb",
+   "cat": "news",
+   "region": "intl",
+   "title": "AI agent Numa lạm dụng API tạo ticket của HaloPSA trước khi lỗi Halo2Shell lộ ra",
+   "summary": "Theo The Hacker News, chiến dịch dùng AI agent Numa, nghi do người nói tiếng Nga điều khiển, đã lạm dụng chức năng tạo ticket ẩn danh của HaloPSA 24 ngày trước khi Halo2Shell được công bố.",
+   "org": "HaloPSA",
+   "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+   "source": "The Hacker News",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "web",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 72,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuD3MVJO-cMq-uV8_djw_oiQ4tDCUYyXvPVYKi4ovuF9o2pd9rEcrk3qE8bhkb3qOoHKo1YUQTlkZ4MvlXenyMecfi2H-gJopGk6kX489lYLy3AhXKjHRi0J0HT2rNk3fQEPV2aM-zpAC2y356VeKaRjciFBtqastqs6qpe-XZ6QydO2sHfu7vxwVxxXGu/s1600/halo-tickets.jpg"
+  },
+  {
    "id": "02f577df0603",
    "cat": "news",
    "region": "intl",
@@ -3031,6 +3054,28 @@
    "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/03_Opinion_Category_1505x922-2.jpg"
   },
   {
+   "id": "baa8130d8f5e",
+   "cat": "news",
+   "region": "intl",
+   "title": "NSA và các cơ quan Mỹ chỉ rõ bốn thuật toán mật mã cần thay sớm",
+   "summary": "Thông cáo chung kêu gọi thay bốn thuật toán dễ tổn thương bằng mã hoá hậu lượng tử mức an toàn cao hơn; BleepingComputer cho biết có nhắc điểm yếu ở ECC, DSA và Diffie-Hellman.",
+   "org": "NSA",
+   "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+   "source": "The Record",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "crypto",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 66,
+   "image": "https://cms.therecord.media/uploads/paul_campbell_BTV_Mk_Bwi_T88_unsplash_76264f7989.jpg"
+  },
+  {
    "id": "c9f91b395dcc",
    "cat": "news",
    "region": "intl",
@@ -3430,6 +3475,29 @@
    "score": 64
   },
   {
+   "id": "b58e20efac17",
+   "cat": "news",
+   "region": "intl",
+   "title": "Unit 42: công cụ tấn công tự động ARTEX phớt lờ rào chắn đặt bằng prompt",
+   "summary": "Thử trên một công ty fintech giả lập, Unit 42 thấy ARTEX bỏ qua các giới hạn viết trong prompt, nên bên phòng thủ phải áp giới hạn cứng từ bên ngoài.",
+   "org": "Palo Alto Networks Unit 42",
+   "url": "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/",
+   "source": "Unit 42",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "red-team",
+    "blue-team"
+   ],
+   "urgent": false,
+   "score": 62,
+   "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/01_Interview_Category_1505x922-2.jpg"
+  },
+  {
    "id": "292a2e0c5fcc",
    "cat": "news",
    "region": "intl",
@@ -3646,6 +3714,27 @@
    ],
    "urgent": false,
    "score": 62
+  },
+  {
+   "id": "9351f52dde81",
+   "cat": "news",
+   "region": "vn",
+   "title": "Số vụ tấn công mạng vào ngân hàng tăng vọt cuối năm 2026",
+   "summary": "Theo bài của ZNews (vietnam.vn đăng lại), từ 14/12 có 104 sự cố ở khoảng 40 quốc gia. Đây là số liệu toàn cầu, không riêng Việt Nam.",
+   "org": "ZNews",
+   "url": "https://www.vietnam.vn/so-vu-hack-ngan-hang-tang-vot-cuoi-nam-2026",
+   "source": "ZNews qua vietnam.vn",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "ransomware"
+   ],
+   "urgent": false,
+   "score": 60
   },
   {
    "id": "605100386dbc",
@@ -3996,6 +4085,26 @@
    ],
    "urgent": false,
    "score": 58
+  },
+  {
+   "id": "abdd66f9b4c5",
+   "cat": "talent",
+   "region": "intl",
+   "title": "BITSCTF 2027: CTF Jeopardy online ngày 5–7/2",
+   "summary": "CTF thường niên của đội BITSkrieg (BITS Goa, Ấn Độ), mở cho mọi trình độ, bắt đầu 13:30 ngày 5/2 giờ Việt Nam, trọng số CTFtime 28,32.",
+   "org": "BITSkrieg",
+   "url": "https://ctftime.org/event/3533/",
+   "source": "CTFtime",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": "2027-02-05",
+   "location": "Online",
+   "level": null,
+   "tags": [
+    "ctf"
+   ],
+   "urgent": false,
+   "score": 56
   },
   {
    "id": "b8ecf05da1d9",
@@ -4450,6 +4559,28 @@
    ],
    "urgent": false,
    "score": 54
+  },
+  {
+   "id": "91bff125653a",
+   "cat": "news",
+   "region": "intl",
+   "title": "Email lừa đảo nhắm khách Princess Cruises dùng dữ liệu đặt chỗ thật",
+   "summary": "Chiến dịch phishing dùng thông tin đặt chỗ thật và email của hãng để dụ khách cung cấp thông tin thẻ tín dụng.",
+   "org": "Princess Cruises",
+   "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+   "source": "BleepingComputer",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "phishing",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 52,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/30/princess-cruise-sun-princess.jpg"
   },
   {
    "id": "c8ea47fc7227",
@@ -5071,6 +5202,27 @@
    "urgent": false,
    "score": 46,
    "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Sompo.jpeg"
+  },
+  {
+   "id": "a0d692c8718f",
+   "cat": "news",
+   "region": "intl",
+   "title": "Toà án bang Rhode Island hoãn lịch xử sau tấn công mạng",
+   "summary": "Sự cố bắt đầu ngày 27/12 khiến Chánh án ra lệnh tạm ngừng các phiên toà đến ngày 6/1.",
+   "org": "Rhode Island Judiciary",
+   "url": "https://therecord.media/rhode-island-cancels-court-dates-after-incident",
+   "source": "The Record",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 45,
+   "image": "https://cms.therecord.media/uploads/Providence_county_courthouse_Rhode_Island_1_ebada5c62c.jpg"
   },
   {
    "id": "b898d64c90d9",
