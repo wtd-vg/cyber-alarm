@@ -1,7 +1,29 @@
 {
  "version": 1,
- "updated": "2026-12-31T12:33:21+07:00",
+ "updated": "2026-12-31T21:34:04+07:00",
  "items": [
+  {
+   "id": "498ea7d44201",
+   "cat": "job",
+   "region": "vn",
+   "title": "Cyber Security Intern tại Noventiq Việt Nam (Hà Nội)",
+   "summary": "Thực tập mảng red team: nghiên cứu vượt EDR, viết công cụ red team và phân tích malware. Cần Python tốt, biết C/C++ cơ bản. Hạn nộp 01/01/2027.",
+   "org": "Noventiq Vietnam",
+   "url": "https://vn.joboko.com/viec-lam-cyber-security-intern-hn-xvi6796583",
+   "source": "JobOKO",
+   "published": "2026-12-15",
+   "deadline": "2027-01-01",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "intern",
+   "tags": [
+    "pentest",
+    "red-team",
+    "malware"
+   ],
+   "urgent": true,
+   "score": 94
+  },
   {
    "id": "bf70054835a4",
    "cat": "news",
@@ -69,6 +91,48 @@
    "score": 88
   },
   {
+   "id": "77c96160e3b7",
+   "cat": "job",
+   "region": "vn",
+   "title": "Nhân viên Red Team tại VNPAY (Hà Nội)",
+   "summary": "Giả lập tấn công chuyên sâu vào hệ thống, ứng dụng, hỗ trợ SOC tạo cảnh báo và điều tra sự cố. Yêu cầu từ 2 năm ở Red Team hoặc tương đương, có kinh nghiệm khai thác lỗ hổng. Hạn nộp 01/01/2027.",
+   "org": "VNPAY",
+   "url": "https://www.topcv.vn/brand/thanhtoanvietnam/tuyen-dung/nhan-vien-an-ninh-tan-cong-redteam-j2371004.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-01",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "red-team",
+    "pentest"
+   ],
+   "urgent": true,
+   "score": 86
+  },
+  {
+   "id": "d162f500d141",
+   "cat": "job",
+   "region": "vn",
+   "title": "Kỹ sư bảo mật (pentest camera, IoT) tại GEIC (Hà Nội)",
+   "summary": "Pentest phần cứng camera và nền tảng phần mềm, triển khai mã hoá dữ liệu, bảo mật đường truyền và IAM. Yêu cầu tối thiểu 2 năm ATTT, có kinh nghiệm pentest phần mềm và thiết bị. Hạn nộp 02/01/2027.",
+   "org": "Công ty Cổ phần Thiết bị Công nghiệp GEIC",
+   "url": "https://www.topcv.vn/viec-lam/ky-su-bao-mat/2371861.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2027-01-02",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "iot"
+   ],
+   "urgent": true,
+   "score": 78
+  },
+  {
    "id": "38e3d766215e",
    "cat": "job",
    "region": "vn",
@@ -132,28 +196,6 @@
     "malware",
     "reverse",
     "blue-team"
-   ],
-   "urgent": false,
-   "score": 94
-  },
-  {
-   "id": "498ea7d44201",
-   "cat": "job",
-   "region": "vn",
-   "title": "Cyber Security Intern tại Noventiq Việt Nam (Hà Nội)",
-   "summary": "Thực tập mảng red team: nghiên cứu vượt EDR, viết công cụ red team và phân tích malware. Cần Python tốt, biết C/C++ cơ bản. Hạn nộp 01/01/2027.",
-   "org": "Noventiq Vietnam",
-   "url": "https://vn.joboko.com/viec-lam-cyber-security-intern-hn-xvi6796583",
-   "source": "JobOKO",
-   "published": "2026-12-15",
-   "deadline": "2027-01-01",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "intern",
-   "tags": [
-    "pentest",
-    "red-team",
-    "malware"
    ],
    "urgent": false,
    "score": 94
@@ -806,27 +848,6 @@
    "score": 86
   },
   {
-   "id": "77c96160e3b7",
-   "cat": "job",
-   "region": "vn",
-   "title": "Nhân viên Red Team tại VNPAY (Hà Nội)",
-   "summary": "Giả lập tấn công chuyên sâu vào hệ thống, ứng dụng, hỗ trợ SOC tạo cảnh báo và điều tra sự cố. Yêu cầu từ 2 năm ở Red Team hoặc tương đương, có kinh nghiệm khai thác lỗ hổng. Hạn nộp 01/01/2027.",
-   "org": "VNPAY",
-   "url": "https://www.topcv.vn/brand/thanhtoanvietnam/tuyen-dung/nhan-vien-an-ninh-tan-cong-redteam-j2371004.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2027-01-01",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "red-team",
-    "pentest"
-   ],
-   "urgent": false,
-   "score": 86
-  },
-  {
    "id": "3da0b34c8060",
    "cat": "news",
    "region": "intl",
@@ -1006,6 +1027,29 @@
    "urgent": false,
    "score": 82,
    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/30/Remote_Support_Workspace.jpg"
+  },
+  {
+   "id": "30e1f8a30c25",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: ba lỗi Trellix HX Console đang bị khai thác, có thể xâu chuỗi",
+   "summary": "CVE-2026-13403 (SSRF dẫn tới chạy lệnh), CVE-2026-107101 (vượt xác thực qua header Host) và CVE-2026-107105 (tải tệp lên) đều không cần đăng nhập. CISA hẹn vá trước 02/01.",
+   "org": "Trellix",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-13403",
+   "source": "CISA KEV",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "soc",
+    "dfir",
+    "web"
+   ],
+   "urgent": false,
+   "score": 82
   },
   {
    "id": "13da42e35f02",
@@ -1370,6 +1414,29 @@
    "score": 80
   },
   {
+   "id": "c925fe82a2ab",
+   "cat": "news",
+   "region": "intl",
+   "title": "GitHub vá gấp lỗi có thể chiếm quyền một số workflow Actions",
+   "summary": "GitHub cho biết đã xử lý ngay một vấn đề có thể cho kẻ xấu xâm phạm một số workflow Actions, việc vá làm Actions gián đoạn tạm thời. Hãng chưa công bố chi tiết lỗi.",
+   "org": "GitHub",
+   "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+   "source": "The Hacker News",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "ci-cd",
+    "supply-chain"
+   ],
+   "urgent": false,
+   "score": 78,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhR84uk7_7F9BI0Fzr16wLLGmmOUPgYYXLMRaYYb6ECnOxQtLhmvx37-61pcXj-ZsWiEgD4OrvNCDgKtVOeiyGujk1ixvq0645vU-CyRGaYb0i3La3EHpPh-VNp2FhEH6S21utGDlcxI0-Ct3rmwC7xOpFj25A_TphjTvvmD1zMi1aZwRkkhQ4E6cpsn9dG/s1600/github-actions-flaw.jpg"
+  },
+  {
    "id": "eae6832c990f",
    "cat": "news",
    "region": "intl",
@@ -1479,27 +1546,6 @@
     "reverse",
     "android",
     "pentest"
-   ],
-   "urgent": false,
-   "score": 78
-  },
-  {
-   "id": "d162f500d141",
-   "cat": "job",
-   "region": "vn",
-   "title": "Kỹ sư bảo mật (pentest camera, IoT) tại GEIC (Hà Nội)",
-   "summary": "Pentest phần cứng camera và nền tảng phần mềm, triển khai mã hoá dữ liệu, bảo mật đường truyền và IAM. Yêu cầu tối thiểu 2 năm ATTT, có kinh nghiệm pentest phần mềm và thiết bị. Hạn nộp 02/01/2027.",
-   "org": "Công ty Cổ phần Thiết bị Công nghiệp GEIC",
-   "url": "https://www.topcv.vn/viec-lam/ky-su-bao-mat/2371861.html",
-   "source": "TopCV",
-   "published": "2026-12-17",
-   "deadline": "2027-01-02",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "pentest",
-    "iot"
    ],
    "urgent": false,
    "score": 78
@@ -3076,6 +3122,28 @@
    "image": "https://cms.therecord.media/uploads/paul_campbell_BTV_Mk_Bwi_T88_unsplash_76264f7989.jpg"
   },
   {
+   "id": "a3339de2e844",
+   "cat": "news",
+   "region": "vn",
+   "title": "Bộ Công an lập Trung tâm An ninh mạng khu vực miền Trung tại Đà Nẵng",
+   "summary": "Công bố ngày 31/12, trung tâm thuộc Cục An ninh mạng, làm phục hồi dữ liệu điện tử, phòng vệ không gian mạng, ứng cứu sự cố và huấn luyện, diễn tập.",
+   "org": "Cục An ninh mạng",
+   "url": "https://cand.vn/bo-cong-an-lap-trung-tam-an-ninh-mang-khu-vuc-mien-trung-post832012.html",
+   "source": "Báo Công an nhân dân",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "dfir",
+    "viet-nam"
+   ],
+   "urgent": false,
+   "score": 66
+  },
+  {
    "id": "c9f91b395dcc",
    "cat": "news",
    "region": "intl",
@@ -3273,6 +3341,29 @@
    ],
    "urgent": false,
    "score": 66
+  },
+  {
+   "id": "f4e48ab6d466",
+   "cat": "news",
+   "region": "intl",
+   "title": "Zoho bị chiếm hai tài khoản nhân viên, lộ thông tin khách hàng",
+   "summary": "Kẻ tấn công lừa lấy tài khoản công việc của hai nhân viên rồi chép dữ liệu từ hệ thống hồ sơ khách hàng. Theo Zoho, mật khẩu, token, số thẻ và dữ liệu khách lưu trong ứng dụng không bị lấy.",
+   "org": "Zoho",
+   "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+   "source": "The Hacker News",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "phishing",
+    "social-engineering",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 65,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjy4zWAON7zNgrhrq5x8BCtWyn1F4KkS7M5O-VPOW7tG1J5JR1VcTWCAILOic8K3LUNi5wvJL5LBtsPqd9W-T3UOGZvitEV2M803rKrLLeu2WDLEfEF-ziDWsSTeiMEyesVb3R2mpiPF2gU35D0l-Xcuw5PZYPAhGnqDkEW96SpAI2eAsZQlr0LGgCFyqI/s1600/zoho-breach.png"
   },
   {
    "id": "98ddea66a692",
@@ -3496,6 +3587,30 @@
    "urgent": false,
    "score": 62,
    "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/01_Interview_Category_1505x922-2.jpg"
+  },
+  {
+   "id": "306c3076618f",
+   "cat": "news",
+   "region": "intl",
+   "title": "Chicane: proxy mã nguồn mở đánh lừa AI agent tấn công web",
+   "summary": "Công cụ của Manifold Security đứng trước ứng dụng web, trả cho agent tấn công thông tin đăng nhập giả, API mồi và xác nhận giả; người dùng thường vẫn vào ứng dụng thật.",
+   "org": "Manifold Security",
+   "url": "https://www.helpnetsecurity.com/2026/12/31/chicane-open-source-deception-proxy-ai-attackers/",
+   "source": "Help Net Security",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "blue-team",
+    "soc",
+    "web",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 62,
+   "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/21095122/chicane-1500.webp"
   },
   {
    "id": "292a2e0c5fcc",
@@ -3915,6 +4030,29 @@
    "score": 60
   },
   {
+   "id": "b0f0f1532c1e",
+   "cat": "news",
+   "region": "intl",
+   "title": "Android 12 trở lên được bật trao đổi khoá hậu lượng tử cho TLS",
+   "summary": "Google đang triển khai X25519MLKEM768, ghép X25519 với ML-KEM-768, làm cơ chế trao đổi khoá TLS 1.3 ưu tiên trên các máy Android 12 trở lên được hỗ trợ.",
+   "org": "Google",
+   "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+   "source": "The Hacker News",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "crypto",
+    "android",
+    "tls"
+   ],
+   "urgent": false,
+   "score": 58,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4kBDc1L0uVWQcckRU5kBguwkkiYcZHGaSCRpElmkmdkR9wgzD6qlUCFQywVDQEdlSbVqZCtrNrU_56KmizjvaPNDdcYMEyj8mrPWDcGX8FFi3UglUdw-KV67l33U6pnZz3F_YaiQGCoFNyfw_ymU4lA0sAE6_SGGXOofoq64aVHcZlGMUKrs11rDhzcGJ/s1600/android-google.jpg"
+  },
+  {
    "id": "12c34ec1728a",
    "cat": "news",
    "region": "intl",
@@ -4170,6 +4308,27 @@
    ],
    "urgent": false,
    "score": 55
+  },
+  {
+   "id": "e18599940cbb",
+   "cat": "news",
+   "region": "intl",
+   "title": "Anthropic chặn được vụ tấn công tương tự vụ lấy mã Gemini của Google",
+   "summary": "Theo Reuters, Anthropic phát hiện và chặn các nỗ lực đột nhập; chưa có bằng chứng mã nguồn hay dữ liệu khách hàng bị ảnh hưởng.",
+   "org": "Anthropic",
+   "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+   "source": "The Hacker News",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai"
+   ],
+   "urgent": false,
+   "score": 55,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzs3XHq0IhYwcT0H6_jH-BB8VhjiBQk84lWMgaCLjsN17LEw2HJq_nsZ7OZO2yjLehV5Ivn3b7lEYb8NenP80p5U8IzGYl1VAfwRU1MiuVgPwAEW4IKYSXwan5cJMaDOyDau2FIZ9fuy8eGE1QJz8QAISWvbK1FCCmN02GC9s9r4ymSR5QrXyFmvbTWD1l/s1600/claude-ai-attack.jpg"
   },
   {
    "id": "a527e2c9818d",

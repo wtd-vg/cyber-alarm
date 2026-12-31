@@ -1,116 +1,7 @@
 {
  "version": 1,
- "updated": "2026-12-30T21:45:00+07:00",
+ "updated": "2026-12-31T21:50:00+07:00",
  "lessons": [
-  {
-   "id": "d20261224-01",
-   "date": "2026-12-24",
-   "topic": "network",
-   "title": "Ký SMB bị hổng: lặp nonce là giả mạo được",
-   "body": "Ký gói tin SMB là để kẻ đứng giữa không sửa được dữ liệu chia sẻ file trên đường truyền. Microsoft vừa cảnh báo lỗi `CVE-2026-126983` ở cơ chế ký `AES-GMAC`, hiện chưa có bản vá.\n\nVì sao hổng: GMAC chỉ an toàn khi mỗi thông điệp dùng một giá trị `nonce` không lặp lại. Khi một kết nối được gắn lại vào phiên, số thứ tự thông điệp đếm lại từ đầu, nonce có thể bị dùng lại, và từ đó chữ ký giả trở nên khả thi. Kẻ tấn công cần chặn được lưu lượng SMB của nạn nhân nhưng không cần tài khoản trên máy chủ. Hắn có thể đọc, sửa, xoá file mà người đang đăng nhập được quyền.\n\nTạm thời nên làm gì: bật mã hoá SMB, hoặc đổi thuật toán ký sang `AES-CMAC`, hoặc tắt SMB Multichannel. Chặn cổng `445` từ các mạng không tin cậy giúp kẻ tấn công khó chen vào hơn, nhưng không sửa được lỗi.",
-   "source": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-   "questions": [
-    {
-     "q": "GMAC chỉ an toàn khi giá trị nào không bị lặp lại giữa các thông điệp?",
-     "answers": [
-      "nonce"
-     ],
-     "hint": "Một số chỉ dùng một lần",
-     "explain": "Lặp nonce trong GMAC làm lộ thông tin để giả mạo chữ ký."
-    },
-    {
-     "q": "Có thể đổi sang thuật toán ký nào để giảm rủi ro?",
-     "answers": [
-      "AES-CMAC",
-      "CMAC"
-     ],
-     "hint": "Cũng dựa trên AES",
-     "explain": "AES-CMAC không phụ thuộc nonce như GMAC nên tránh được lỗi này."
-    }
-   ]
-  },
-  {
-   "id": "d20261224-02",
-   "date": "2026-12-24",
-   "topic": "pentest",
-   "title": "CatDV: chức năng quan trọng mà quên hỏi đăng nhập",
-   "body": "Quantum CatDV Server là phần mềm quản lý kho media. Hai lỗ hổng của nó vừa vào danh mục `KEV`, tức là đã bị khai thác thật.\n\n`CVE-2026-156441` (CVSS 9.1) là lỗi thiếu xác thực: người chưa đăng nhập vẫn tạo được tài khoản, kể cả tài khoản quản trị, rồi đăng nhập như thường. Trong vụ được ghi nhận, kẻ tấn công dùng tiếp chức năng báo cáo để ghi file lên máy chủ. `CVE-2026-156442` là lỗi `SQL injection`, nhưng cần tài khoản quyền cao.\n\nVì sao đáng học: khi pentest, đừng chỉ thử trang đăng nhập. Hãy gọi thẳng từng API tạo người dùng, đổi quyền khi không có phiên, xem máy chủ có từ chối không. Kiểm tra quyền phải nằm ở phía máy chủ, trên từng chức năng.\n\nXử lý: nâng lên bản `10.8.1`. Tài khoản quản trị do kẻ tấn công tạo vẫn còn sau khi vá, nên phải rà soát và xoá tay.",
-   "source": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
-   "questions": [
-    {
-     "q": "Lỗi CVE-2026-156442 thuộc loại tấn công nào?",
-     "answers": [
-      "SQL injection",
-      "SQLi",
-      "chèn SQL"
-     ],
-     "hint": "Chèn câu lệnh vào cơ sở dữ liệu",
-     "explain": "Đây là lỗi chèn SQL, đòi hỏi tài khoản đã đăng nhập có quyền cao."
-    },
-    {
-     "q": "Cần nâng CatDV Server lên phiên bản nào để vá?",
-     "answers": [
-      "10.8.1"
-     ],
-     "hint": "Một số phiên bản gồm ba phần",
-     "explain": "Bản 10.8.1 vá lỗi, nhưng vẫn phải xoá tài khoản lạ đã tạo từ trước."
-    }
-   ]
-  },
-  {
-   "id": "d20261224-03",
-   "date": "2026-12-24",
-   "topic": "web",
-   "title": "Trộm thẻ qua script của bên thứ ba",
-   "body": "Trang thanh toán của DigiCert bị cài `skimmer`, tức mã JavaScript lén chép dữ liệu thẻ. Kẻ tấn công không cần đột nhập thẳng vào DigiCert: mã độc đi vào qua OneLink, dịch vụ dịch trang của TransPerfect. Barnes & Noble cũng bị sửa script do nhà cung cấp `Clarip` lưu trữ.\n\nSansec đặt tên chiến dịch là `QuickFetch`. Trên trang dùng cổng thanh toán như Stripe, skimmer giấu ô nhập thẻ thật và hiện một bản giả, rồi lấy số thẻ, ngày hết hạn, `CVV`, tên, địa chỉ, email.\n\nVì sao nguy hiểm: script nhúng từ bên ngoài chạy với toàn quyền của trang, đọc và sửa được mọi thứ người dùng nhìn thấy. Nhà cung cấp bị chiếm là trang của bạn bị chiếm theo.\n\nPhòng thủ: rà soát mọi script trên trang thanh toán và gỡ cái không xác minh được. Dùng `Content-Security-Policy` để giới hạn nguồn và nơi gửi dữ liệu, và `SRI` để trình duyệt từ chối file đã bị đổi nội dung.",
-   "source": "https://sansec.io/research/quickfetch-supply-chain-attacks",
-   "questions": [
-    {
-     "q": "Mã JavaScript lén chép dữ liệu thẻ trên trang thanh toán gọi là gì?",
-     "answers": [
-      "skimmer"
-     ],
-     "hint": "Tên tiếng Anh, giống thiết bị gắn ở máy ATM",
-     "explain": "Skimmer chạy ngay trong trình duyệt và gửi dữ liệu thẻ ra ngoài."
-    },
-    {
-     "q": "Sansec đặt tên chiến dịch này là gì?",
-     "answers": [
-      "QuickFetch",
-      "Quick Fetch"
-     ],
-     "hint": "Một từ ghép tiếng Anh",
-     "explain": "QuickFetch nhắm trang thanh toán qua script của bên thứ ba."
-    }
-   ]
-  },
-  {
-   "id": "d20261224-04",
-   "date": "2026-12-24",
-   "topic": "malware",
-   "title": "File mô hình AI cũng có thể chạy mã: chuyện pickle",
-   "body": "JFrog phát hiện hơn 40 kho trên `Hugging Face` chứa file được chế sẵn để thử tấn công hệ thống nạp mô hình AI. Có payload `pickle` độc, file `SafeTensors` cố tình sai định dạng, và đoạn dò lỗi `SSRF`.\n\nVì sao pickle nguy hiểm: đây là định dạng tuần tự hoá của Python. Lúc giải tuần tự, nó được phép gọi hàm, nên chỉ cần nạp một file mô hình lạ là mã của kẻ tấn công chạy trên máy bạn. Một số biến thể thu thập biến môi trường và thông tin cloud rồi gửi về `webhook.site`.\n\nMột kho còn đổi qua đổi lại giữa file sạch và file độc, có vẻ để thử kẽ hở giữa lúc quét và lúc nạp. Vì vậy quét một lần là chưa đủ.\n\nNên làm: không giải tuần tự file pickle không tin cậy, ưu tiên `SafeTensors`, kiểm tra nội dung thật thay vì tin phần đuôi tên file, và ghim đúng phiên bản file đã kiểm tra.",
-   "source": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
-   "questions": [
-    {
-     "q": "Định dạng tuần tự hoá nào của Python có thể chạy mã khi nạp?",
-     "answers": [
-      "pickle"
-     ],
-     "hint": "Tên trùng với một loại dưa muối",
-     "explain": "Giải tuần tự pickle cho phép gọi hàm tuỳ ý."
-    },
-    {
-     "q": "Các payload gửi dữ liệu thu được về dịch vụ nào?",
-     "answers": [
-      "webhook.site",
-      "webhook site"
-     ],
-     "hint": "Một dịch vụ nhận request để xem thử",
-     "explain": "webhook.site bị lợi dụng làm nơi nhận biến môi trường và thông tin cloud."
-    }
-   ]
-  },
   {
    "id": "d20261225-01",
    "date": "2026-12-25",
@@ -766,6 +657,119 @@
      ],
      "hint": "Hai từ viết liền",
      "explain": "LaunchAgent được macOS tự chạy khi người dùng đăng nhập, là nơi cần rà khi điều tra."
+    }
+   ]
+  },
+  {
+   "id": "d20261231-01",
+   "date": "2026-12-31",
+   "topic": "linux",
+   "title": "glibc: một biến môi trường bị bỏ quên suốt 26 năm",
+   "body": "Trước khi chạy chương trình `setuid` (chạy bằng quyền của chủ file, thường là root), `glibc` xoá bớt các biến môi trường nguy hiểm, vì người gọi có thể tự đặt chúng. Lỗi `CVE-2026-136270` xảy ra do biến `OUTPUT_CHARSET` không nằm trong danh sách bị xoá.\n\nTheo cách khai thác được mô tả, kẻ tấn công đặt bảng mã `UTF-7` kèm hậu tố đặc biệt, khiến byte do mình kiểm soát lọt vào thông báo lỗi của tiến trình đặc quyền. Kết quả là người dùng thường lên được root. Lỗi ảnh hưởng glibc 2.2 đến 2.44.\n\nĐây không phải lỗi khai thác từ xa: kẻ tấn công phải chạy được chương trình trên máy. Việc cần làm: cập nhật `glibc` từ bản phân phối, rồi khởi động lại, vì tiến trình đang chạy vẫn giữ thư viện cũ.",
+   "source": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+   "questions": [
+    {
+     "q": "Biến môi trường nào không được lọc khi chạy chương trình setuid?",
+     "answers": [
+      "OUTPUT_CHARSET"
+     ],
+     "hint": null,
+     "explain": "Biến này do người gọi đặt, nên tiến trình đặc quyền không được tin nó."
+    },
+    {
+     "q": "Sau khi cập nhật glibc cần làm gì để tiến trình thôi dùng thư viện cũ?",
+     "answers": [
+      "khởi động lại",
+      "reboot",
+      "restart",
+      "khởi động lại máy"
+     ],
+     "hint": "Ba từ tiếng Việt",
+     "explain": "Thư viện cũ vẫn nằm trong bộ nhớ của tiến trình đang chạy cho đến khi chúng khởi động lại."
+    }
+   ]
+  },
+  {
+   "id": "d20261231-02",
+   "date": "2026-12-31",
+   "topic": "pentest",
+   "title": "Trellix HX: công cụ phòng thủ cũng có thể là cửa vào",
+   "body": "CISA vừa đưa ba lỗi của `Trellix HX Console` vào danh sách đang bị khai thác (`KEV`), và nói chúng có thể xâu chuỗi với nhau. Cả ba đều không cần đăng nhập.\n\n`CVE-2026-13403` là lỗi `SSRF` ở chức năng tạo PDF: kẻ tấn công truyền tham số `code`, khiến máy chủ tự gửi yêu cầu và cho chạy lệnh tuỳ ý. `CVE-2026-107101` là vượt xác thực do không kiểm tra đúng header `Host`, một giá trị mà phía gửi tự đặt được. `CVE-2026-107105` cho tải tệp tuỳ ý vào thư mục cập nhật nội dung bảo mật.\n\nBài học: đừng tin dữ liệu trong yêu cầu HTTP, kể cả header. Giao diện quản trị của công cụ bảo mật không nên mở ra Internet. Cần vá ngay theo hướng dẫn của hãng.",
+   "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-13403",
+   "questions": [
+    {
+     "q": "Lỗi ở chức năng tạo PDF thuộc loại nào (viết tắt 4 chữ cái)?",
+     "answers": [
+      "SSRF",
+      "server side request forgery"
+     ],
+     "hint": null,
+     "explain": "SSRF khiến máy chủ gửi yêu cầu thay kẻ tấn công, từ vị trí bên trong."
+    },
+    {
+     "q": "Kiểm tra sai header nào dẫn tới vượt xác thực?",
+     "answers": [
+      "Host",
+      "host header"
+     ],
+     "hint": null,
+     "explain": "Header Host do client gửi lên nên không thể dùng làm căn cứ tin cậy."
+    }
+   ]
+  },
+  {
+   "id": "d20261231-03",
+   "date": "2026-12-31",
+   "topic": "cloud",
+   "title": "Ansible Galaxy: kho dùng chung bị cài mã trộm token",
+   "body": "`Ansible Galaxy` là kho công khai nơi các nhóm vận hành tải mã tự động hoá `Ansible` do người khác chia sẻ. Công ty `StepSecurity` cho biết kẻ tấn công đã xâm nhập kho này và tải lên các bộ collection được dựng để chạy ngay trên máy chủ Galaxy và đánh cắp thông tin đăng nhập.\n\nLần tải lên cuối truy vấn cơ sở dữ liệu của Galaxy để lấy token `OAuth` của GitHub, loại khoá truy cập được tạo khi ai đó đăng nhập Galaxy bằng GitHub. Token này cho phép gọi GitHub thay người dùng mà không cần mật khẩu.\n\nNếu bạn từng đăng nhập Galaxy bằng GitHub: thu hồi ứng dụng OAuth trong cài đặt GitHub và đổi token Galaxy. Bài học: kho gói dùng chung cũng là một mắt xích của chuỗi cung ứng phần mềm.",
+   "source": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+   "questions": [
+    {
+     "q": "Kẻ tấn công nhắm token loại nào của GitHub?",
+     "answers": [
+      "OAuth",
+      "oauth token"
+     ],
+     "hint": null,
+     "explain": "Token OAuth thay mặt người dùng, nên lộ token cũng nguy như lộ phiên đăng nhập."
+    },
+    {
+     "q": "Công ty bảo mật nào công bố thông tin này?",
+     "answers": [
+      "StepSecurity",
+      "step security"
+     ],
+     "hint": null,
+     "explain": "StepSecurity là bên mô tả các collection độc được tải lên kho."
+    }
+   ]
+  },
+  {
+   "id": "d20261231-04",
+   "date": "2026-12-31",
+   "topic": "crypto",
+   "title": "NIST cho P-256 và Ed25519 vào danh sách sắp bị cấm",
+   "body": "Viện tiêu chuẩn Mỹ `NIST` đã đánh dấu `deprecated` (khuyến nghị ngừng dùng) cho `P-256` và `Ed25519`, hai thuật toán rất phổ biến cho chữ ký và trao đổi khoá. Sau ngày 31/12/2027, chúng sẽ không được dùng để tạo chữ ký số mới hay thiết lập khoá mới. Mốc này sớm hơn 8 năm so với kế hoạch công bố ngày 27/10.\n\nCả hai đều dựa trên đường cong elliptic (`ECC`). Một máy tính lượng tử đủ mạnh chạy thuật toán `Shor` giải được bài toán logarithm rời rạc đứng sau chúng. Hướng thay thế là mật mã hậu lượng tử, ví dụ `ML-KEM` để trao đổi khoá và `ML-DSA` để ký.\n\nViệc nên làm: lập danh sách nơi hệ thống đang dùng các thuật toán này (TLS, SSH, ký mã, token) để có lộ trình chuyển đổi.",
+   "source": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+   "questions": [
+    {
+     "q": "Ngoài P-256, thuật toán nào nữa bị đánh dấu deprecated?",
+     "answers": [
+      "Ed25519",
+      "ed 25519"
+     ],
+     "hint": null,
+     "explain": "Ed25519 cũng dựa trên đường cong elliptic nên chung số phận."
+    },
+    {
+     "q": "Thuật toán lượng tử nào phá được bài toán đứng sau ECC?",
+     "answers": [
+      "Shor",
+      "thuật toán Shor"
+     ],
+     "hint": null,
+     "explain": "Shor giải hiệu quả cả phân tích thừa số lẫn logarithm rời rạc."
     }
    ]
   }
