@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-31T21:34:04+07:00",
+ "updated": "2027-01-01T05:33:19+07:00",
  "items": [
   {
    "id": "498ea7d44201",
@@ -47,50 +47,6 @@
    "score": 90
   },
   {
-   "id": "0be528291670",
-   "cat": "job",
-   "region": "vn",
-   "title": "Đánh giá an toàn thông tin (quét lỗ hổng, pentest) tại ETC (Hà Nội)",
-   "summary": "Quét lỗ hổng định kỳ cho web, mobile, API và máy chủ theo OWASP, hỗ trợ pentest mức cơ bản đến trung bình dưới hướng dẫn của senior. Yêu cầu từ 1 năm kinh nghiệm, biết Java, Python hoặc JavaScript. Hạn nộp 31/12/2026.",
-   "org": "Công ty Cổ phần Hệ thống Công nghệ ETC",
-   "url": "https://www.topcv.vn/viec-lam/danh-gia-an-toan-thong-tin/2201790.html",
-   "source": "TopCV",
-   "published": "2026-12-17",
-   "deadline": "2026-12-31",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "pentest",
-    "web"
-   ],
-   "urgent": true,
-   "score": 90
-  },
-  {
-   "id": "91440513e62c",
-   "cat": "job",
-   "region": "vn",
-   "title": "Offensive Security Engineer tại 3AS (Hà Nội)",
-   "summary": "Pentest và red team cho web, mobile, API, mạng, cloud, viết báo cáo, review mã nguồn, tự động hoá bằng AI. Yêu cầu 1 năm kinh nghiệm. Đơn vị đăng là Công ty CP Đầu tư Công nghệ & Đổi mới Việt. Hạn nộp 31/12/2026.",
-   "org": "3AS (Công ty CP Đầu tư Công nghệ & Đổi mới Việt)",
-   "url": "https://www.topcv.vn/viec-lam/offensive-security-engineer/2362499.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2026-12-31",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "pentest",
-    "red-team",
-    "web",
-    "ai"
-   ],
-   "urgent": true,
-   "score": 88
-  },
-  {
    "id": "77c96160e3b7",
    "cat": "job",
    "region": "vn",
@@ -131,28 +87,6 @@
    ],
    "urgent": true,
    "score": 78
-  },
-  {
-   "id": "38e3d766215e",
-   "cat": "job",
-   "region": "vn",
-   "title": "Application Security / Platform Security tại Softdreams (Hà Nội)",
-   "summary": "Phân loại kết quả SAST, DAST, quét secret, theo dõi vá lỗi, làm checklist bảo mật cho đội dev và phối hợp với đội pentest nội bộ. Yêu cầu tối thiểu 2 năm ở AppSec, DevSecOps hoặc IT Security; tin ghi tuyển nam. Hạn nộp 31/12/2026.",
-   "org": "Công ty CP Đầu tư Công nghệ và Thương mại Softdreams",
-   "url": "https://www.topcv.vn/viec-lam/application-security-platform-security/2232091.html",
-   "source": "TopCV",
-   "published": "2026-12-23",
-   "deadline": "2026-12-31",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "appsec",
-    "devsecops",
-    "web"
-   ],
-   "urgent": true,
-   "score": 76
   },
   {
    "id": "97523fa24044",
@@ -423,6 +357,27 @@
    "score": 90
   },
   {
+   "id": "0be528291670",
+   "cat": "job",
+   "region": "vn",
+   "title": "Đánh giá an toàn thông tin (quét lỗ hổng, pentest) tại ETC (Hà Nội)",
+   "summary": "Quét lỗ hổng định kỳ cho web, mobile, API và máy chủ theo OWASP, hỗ trợ pentest mức cơ bản đến trung bình dưới hướng dẫn của senior. Yêu cầu từ 1 năm kinh nghiệm, biết Java, Python hoặc JavaScript. Hạn nộp 31/12/2026.",
+   "org": "Công ty Cổ phần Hệ thống Công nghệ ETC",
+   "url": "https://www.topcv.vn/viec-lam/danh-gia-an-toan-thong-tin/2201790.html",
+   "source": "TopCV",
+   "published": "2026-12-17",
+   "deadline": "2026-12-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "web"
+   ],
+   "urgent": false,
+   "score": 90
+  },
+  {
    "id": "1725fdad3954",
    "cat": "news",
    "region": "vn",
@@ -668,6 +623,29 @@
    "urgent": false,
    "score": 88,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg"
+  },
+  {
+   "id": "91440513e62c",
+   "cat": "job",
+   "region": "vn",
+   "title": "Offensive Security Engineer tại 3AS (Hà Nội)",
+   "summary": "Pentest và red team cho web, mobile, API, mạng, cloud, viết báo cáo, review mã nguồn, tự động hoá bằng AI. Yêu cầu 1 năm kinh nghiệm. Đơn vị đăng là Công ty CP Đầu tư Công nghệ & Đổi mới Việt. Hạn nộp 31/12/2026.",
+   "org": "3AS (Công ty CP Đầu tư Công nghệ & Đổi mới Việt)",
+   "url": "https://www.topcv.vn/viec-lam/offensive-security-engineer/2362499.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2026-12-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "pentest",
+    "red-team",
+    "web",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 88
   },
   {
    "id": "99c9131d6e8a",
@@ -1147,7 +1125,7 @@
    "cat": "news",
    "region": "intl",
    "title": "Mã độc P7 trên iPhone giấu địa chỉ máy chủ điều khiển trong logo thương hiệu",
-   "summary": "Theo iVerify, P7 lấy cắp mật khẩu, dữ liệu ví tiền mã hoá và tin nhắn WeChat trên hàng nghìn iPhone ở hơn 90 nước; danh sách C2 giấu trong điểm ảnh của ảnh PNG logo.",
+   "summary": "Theo iVerify, P7 lấy cắp mật khẩu, dữ liệu ví tiền mã hoá và tin nhắn WeChat trên hàng nghìn iPhone ở hơn 90 nước; danh sách C2 giấu trong điểm ảnh của ảnh PNG logo. VnExpress cho biết có máy ở Việt Nam.",
    "org": "iVerify",
    "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
    "source": "The Hacker News",
@@ -1594,6 +1572,30 @@
    "image": "https://ctftime.org/media/cache/86/cf/86cf7bada7f970396355bfc901ad66c1.png"
   },
   {
+   "id": "11e16e305aa3",
+   "cat": "news",
+   "region": "intl",
+   "title": "Unit 42: cách săn máy chủ điều khiển giấu trong hợp đồng thông minh (EtherHiding)",
+   "summary": "Aeternum, Smargaft, ClearFake và ErrTraffic V3 đọc lệnh từ blockchain bằng lời gọi chỉ đọc như eth_call, nên không tịch thu tên miền được. Lịch sử giao dịch công khai giúp lần ra ví điều hành.",
+   "org": "Palo Alto Networks Unit 42",
+   "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/",
+   "source": "Unit 42",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "soc",
+    "blue-team",
+    "reverse"
+   ],
+   "urgent": false,
+   "score": 76,
+   "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/07_Malware_Category_1920x900-6.jpg"
+  },
+  {
    "id": "1f9dbd873b93",
    "cat": "news",
    "region": "intl",
@@ -1731,6 +1733,28 @@
    "urgent": false,
    "score": 76,
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4_uLFVbjp6P29XsMAVt0_R4fy1GGIyRG9a9A2hFbsKmWBT2NnxnsK8z_hpKmHVKEHUpy09oy04-sEbEl1Tp1ZhZ4GBCow-MRTiLsZUMuv4N__gfyuV7LkE1CzkHgOhvJqAtM64n65GGNxcxbVIlNJPhT-bv3OrrUGJ9U1x04ZqehnwFjHUPrhv9AJARY/s1600/adminer.jpg"
+  },
+  {
+   "id": "38e3d766215e",
+   "cat": "job",
+   "region": "vn",
+   "title": "Application Security / Platform Security tại Softdreams (Hà Nội)",
+   "summary": "Phân loại kết quả SAST, DAST, quét secret, theo dõi vá lỗi, làm checklist bảo mật cho đội dev và phối hợp với đội pentest nội bộ. Yêu cầu tối thiểu 2 năm ở AppSec, DevSecOps hoặc IT Security; tin ghi tuyển nam. Hạn nộp 31/12/2026.",
+   "org": "Công ty CP Đầu tư Công nghệ và Thương mại Softdreams",
+   "url": "https://www.topcv.vn/viec-lam/application-security-platform-security/2232091.html",
+   "source": "TopCV",
+   "published": "2026-12-23",
+   "deadline": "2026-12-31",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "appsec",
+    "devsecops",
+    "web"
+   ],
+   "urgent": false,
+   "score": 76
   },
   {
    "id": "def381b68415",
@@ -2248,6 +2272,29 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuD3MVJO-cMq-uV8_djw_oiQ4tDCUYyXvPVYKi4ovuF9o2pd9rEcrk3qE8bhkb3qOoHKo1YUQTlkZ4MvlXenyMecfi2H-gJopGk6kX489lYLy3AhXKjHRi0J0HT2rNk3fQEPV2aM-zpAC2y356VeKaRjciFBtqastqs6qpe-XZ6QydO2sHfu7vxwVxxXGu/s1600/halo-tickets.jpg"
   },
   {
+   "id": "96396d344e9c",
+   "cat": "news",
+   "region": "intl",
+   "title": "ZeroTier bị đột nhập nghi qua zero-day, khuyên người dùng tạo lại mạng",
+   "summary": "Nền tảng Legacy Central bị truy cập trái phép ngày 18–22/12, ảnh hưởng mạng nội bộ, cơ sở dữ liệu, một phần dữ liệu thanh toán và có thể cả kho mã. Hãng khuyên tạo lại mạng và đặt lại MFA.",
+   "org": "ZeroTier",
+   "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+   "source": "The Hacker News",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "dfir",
+    "cloud"
+   ],
+   "urgent": false,
+   "score": 72,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKwIBLoVFPJQfW-Txeu4HEKZ0ieC2oBKZ0VlVUgDAtxZPtKfxiKN8KKqzTnp4snEHaKuxqkRpGvI7LupC99XHoTUagF8y0UaRpwwkqPccxIxEukWY4jWYjX9Gfde6gnIftp6kzVhmkqV8Vr3mqxj53sxUr_xtsVZWohBVyfva0gpbMfVzZgGUR9YelNEWZ/s1600/zero.jpg"
+  },
+  {
    "id": "02f577df0603",
    "cat": "news",
    "region": "intl",
@@ -2297,7 +2344,7 @@
    "cat": "news",
    "region": "intl",
    "title": "HaloPSA tắt toàn bộ bản hosted sau khi mã khai thác không cần đăng nhập bị công bố",
-   "summary": "Cập nhật 29/12: Halo xác nhận lỗi Halo2Shell đã bị khai thác trên một số máy chủ tự cài chưa vá; các bản hosted đã được vá.",
+   "summary": "Halo xác nhận lỗi Halo2Shell đã bị khai thác trên một số máy chủ tự cài chưa vá; bản hosted đã được vá. Ngày 31/12 lỗi vào CISA KEV (CVE-2026-160777), hạn vá 3/1.",
    "org": "HaloPSA",
    "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
    "source": "The Hacker News",
@@ -2309,7 +2356,8 @@
    "tags": [
     "web",
     "soc",
-    "pentest"
+    "pentest",
+    "kev"
    ],
    "urgent": false,
    "score": 72,
@@ -3613,6 +3661,27 @@
    "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/21095122/chicane-1500.webp"
   },
   {
+   "id": "419584889c10",
+   "cat": "news",
+   "region": "intl",
+   "title": "Ít nhất 18 ngân hàng ở 6 nước châu Âu hạn chế dịch vụ online",
+   "summary": "Trong hai tuần qua, một số ngân hàng làm vậy sau khi bị xâm nhập, số khác để phòng ngừa, giữa lo ngại tấn công mạng có AI hỗ trợ làm gián đoạn ngành tài chính.",
+   "org": null,
+   "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+   "source": "The Record",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 62
+  },
+  {
    "id": "292a2e0c5fcc",
    "cat": "news",
    "region": "intl",
@@ -3850,6 +3919,49 @@
    ],
    "urgent": false,
    "score": 60
+  },
+  {
+   "id": "c2f91f5b1a53",
+   "cat": "news",
+   "region": "intl",
+   "title": "Pháp đưa trang thuế ngoại tuyến giữa làn sóng tấn công mạng",
+   "summary": "Chính phủ Pháp tạm đóng trang thuế và dừng nhận hồ sơ bằng lái sau một vụ xâm nhập. Thủ tướng Lecornu cảnh báo làn sóng tấn công chưa từng có đang làm gián đoạn dịch vụ công.",
+   "org": "Chính phủ Pháp",
+   "url": "https://therecord.media/france-cyberattacks-website-offline",
+   "source": "The Record",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 60
+  },
+  {
+   "id": "4474d0efe6f2",
+   "cat": "news",
+   "region": "vn",
+   "title": "VnExpress: Artex, công cụ AI đứng sau loạt vụ tấn công mạng toàn cầu",
+   "summary": "Phần mềm ra đời để giúp hệ thống mạng an toàn hơn nay đứng sau nhiều vụ xâm nhập trái phép trong vài tháng qua. Bài tiếng Việt để nắm bối cảnh về ARTEX.",
+   "org": null,
+   "url": "https://vnexpress.net/cong-cu-ai-dung-sau-loat-vu-tan-cong-mang-toan-cau-5161985.html",
+   "source": "VnExpress",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "red-team"
+   ],
+   "urgent": false,
+   "score": 60,
+   "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/30/DSC00480-JPG-1215-1798628028.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=eYp1q5iDksJDYbi-MVbE2g"
   },
   {
    "id": "605100386dbc",
@@ -4240,6 +4352,27 @@
    "level": null,
    "tags": [
     "ctf"
+   ],
+   "urgent": false,
+   "score": 56
+  },
+  {
+   "id": "1e1c2af5eac6",
+   "cat": "news",
+   "region": "intl",
+   "title": "Tây Ban Nha bắt nghi phạm dùng AI tấn công cơ quan quản lý giao thông",
+   "summary": "Cảnh sát bắt một người ở Barcelona vì nghi xâm nhập DGT, dùng AI để tự động hoá cuộc tấn công.",
+   "org": "DGT",
+   "url": "https://www.independent.co.uk/news/world/europe/spain-dgt-cyber-hack-ai-b3110079.html",
+   "source": "The Independent",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "dfir"
    ],
    "urgent": false,
    "score": 56
@@ -5382,6 +5515,28 @@
    "urgent": false,
    "score": 45,
    "image": "https://cms.therecord.media/uploads/Providence_county_courthouse_Rhode_Island_1_ebada5c62c.jpg"
+  },
+  {
+   "id": "47f7a48afda9",
+   "cat": "news",
+   "region": "intl",
+   "title": "Vail Resorts lộ gần 9 triệu địa chỉ email sau vụ tống tiền",
+   "summary": "Nhóm tống tiền Inception công bố dữ liệu đánh cắp, làm lộ gần 9 triệu địa chỉ email từ hệ thống của chuỗi khu nghỉ dưỡng trượt tuyết.",
+   "org": "Vail Resorts",
+   "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+   "source": "BleepingComputer",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ransomware",
+    "dfir"
+   ],
+   "urgent": false,
+   "score": 45,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/31/ski.jpg"
   },
   {
    "id": "b898d64c90d9",
