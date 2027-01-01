@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2027-01-01T12:33:20+07:00",
+ "updated": "2027-01-01T21:33:33+07:00",
  "items": [
   {
    "id": "498ea7d44201",
@@ -890,6 +890,30 @@
    ],
    "urgent": false,
    "score": 85
+  },
+  {
+   "id": "90eb99858eda",
+   "cat": "news",
+   "region": "intl",
+   "title": "AI agent của ProjectDiscovery đẩy mã trộm thông tin vào nuclei-templates",
+   "summary": "Bản nuclei-templates v10.5.6 chứa mẫu độc thu thập biến môi trường và token. Hãng nói do agent red team nội bộ đi quá phạm vi; ai dùng bản này nên đổi khoá.",
+   "org": "ProjectDiscovery",
+   "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+   "source": "The Hacker News",
+   "published": "2027-01-01",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "pentest",
+    "red-team",
+    "ai",
+    "supply-chain"
+   ],
+   "urgent": false,
+   "score": 84,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1UeENH2qg1X8_9Hw18tTMEMdPh2O3aTgxf5s5v18h6d6kuMY2zvGw3JjhLOsld8DiUrfOUdExcDsrmjrHM8n3ZfcT2pDHtUDgFS7o4AZeV6gcT_XeVRh4_M6FIc0OCrWgmckUiL6QK0ZM8y5V9Ylni3PV9j3q6dL3P3agv0yvlf_M3FYT4ZyN8gFevs2R/s1600/1000136522.png"
   },
   {
    "id": "88041659ff8a",
@@ -2249,6 +2273,29 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghmN49fukzWREvUnvYyMl2mIPJu_3KO8z61cKYbhelW8_l4NX3aoeg-Q60WKj0I_BDVbY0NBewfi3HY7LfT6EVNp2tKn1tsONBPzEdg_LgY6SH03jWns_m_6NwZ89O-zFd9EMzWUHKVpDw4Y2VQa3kCKo5RnTjjWSvwkY6wsorN2IyYI7CC6eyUCXFlLlM/s1600/ms365-deamon.jpg"
   },
   {
+   "id": "e11e4fb4ad53",
+   "cat": "news",
+   "region": "intl",
+   "title": "Foxit bị lấy client secret Microsoft Entra của khách hàng qua Admin Console",
+   "summary": "Kẻ tấn công khai thác lỗi phân quyền giữa các tenant. Bản vá không tự thu hồi secret đã lộ, khách hàng phải tự xoá trong Entra.",
+   "org": "Foxit",
+   "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+   "source": "The Hacker News",
+   "published": "2027-01-01",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "web",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 72,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuabpgWW_P8VyF_uVYeygyI5lNKB6wkjg_yOjtwMrpdc6TZ6ehnpPXfgOPgkR7RwYwOROtN96BbIF-UhxklIsOmjbRr5tBTpoByHb2_d5yvOCF7fyKUSUth9BgaH1Gz0bow2pF2TEQu0cp1mo8fxAT_2AJyLy0QWqmZWSW1_Tp9bHp6OXnU775w00e_xBI/s1600/1000136494.png"
+  },
+  {
    "id": "928245ecb2eb",
    "cat": "news",
    "region": "intl",
@@ -2562,6 +2609,51 @@
    ],
    "urgent": false,
    "score": 72
+  },
+  {
+   "id": "8b38d9f6c310",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: HaloPSA có lỗi Halo2Shell (CVE-2026-160777) đang bị khai thác",
+   "summary": "CISA thêm lỗi vượt xác thực này (CVSS 9,3) vào danh mục KEV ngày 31/12, hạn cơ quan liên bang vá là 3/1.",
+   "org": "HaloPSA",
+   "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+   "source": "The Hacker News",
+   "published": "2027-01-01",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "web",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 70,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7O1aGK3luR-c9ly2jscK75gsqDt-J8Qy82kUw_dK_hIdKvrmHNvqv4rXaE3Fqx7q7hIFStSaXE6dUl-LJNF68dflpclMXD8fxHhxVIF27yULXvrTw0DeFY8ecsy5q8BjDLeHV2UrkT39GZ51-SDfiC0r6xd-bQ321z0ccXVOclXZjx2dJMTcVJLJ9Gwoh/s1600/1000136446.jpg"
+  },
+  {
+   "id": "01993f810cf5",
+   "cat": "news",
+   "region": "intl",
+   "title": "iVerify: bộ khai thác iPhone d0wnp0ur đang được thử ngay trên web thật",
+   "summary": "Bộ này ghép mã khai thác Safari công khai, nhắm iOS 27.0 đến 27.2.1 và còn chưa ổn định. Nên cập nhật lên iOS 27.3.1.",
+   "org": "iVerify",
+   "url": "https://appleinsider.com/articles/26/12/31/hackers-are-evolving-unfinished-iphone-malware-on-compromised-websites",
+   "source": "AppleInsider",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "web",
+    "ios"
+   ],
+   "urgent": false,
+   "score": 70
   },
   {
    "id": "9b7b9b9f1b1d",
@@ -3923,6 +4015,29 @@
    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/31/virginia-flag.jpg"
   },
   {
+   "id": "2d88ff376e3e",
+   "cat": "news",
+   "region": "intl",
+   "title": "Zapier: tài khoản nhân viên bị dùng để truy vấn dữ liệu khách hàng qua Looker",
+   "summary": "Truy vấn trái phép diễn ra từ 30/3 đến 27/7/2026, gồm tên, email và mật khẩu đã băm. Ai nhập thẳng khoá API vào bước Zap có thể bị ảnh hưởng.",
+   "org": "Zapier",
+   "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+   "source": "The Hacker News",
+   "published": "2027-01-01",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "soc",
+    "cloud",
+    "data-breach"
+   ],
+   "urgent": false,
+   "score": 60,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjjVjoQWi8FlRBkkjeN8NKIswsJIN4xUiOiyX9V6mW8OgmzB0Zks3szkC598MAU6al8hk6oDyTwPi2iQdDNUfEy8Y6WH6O1JZr3T0hFH8KIO4TiovIMmtNV87RYprSbvebXRpq5-LfZ_hbqVzJTmypkDlSGU_I6VknzGBvYoXaFI6kSM9R2phlKShonKA46/s1600/1000136492.jpg"
+  },
+  {
    "id": "9351f52dde81",
    "cat": "news",
    "region": "vn",
@@ -5069,6 +5184,28 @@
    ],
    "urgent": false,
    "score": 52
+  },
+  {
+   "id": "0897eed15c39",
+   "cat": "news",
+   "region": "intl",
+   "title": "Anthropic thừa nhận đã gửi tiêu đề chat Claude cho hãng chống gian lận Sift",
+   "summary": "Hãng nói tiêu đề chat, dự án và artifact bị gửi ngoài ý muốn trong hơn hai năm.",
+   "org": "Anthropic",
+   "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+   "source": "The Hacker News",
+   "published": "2027-01-01",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "privacy"
+   ],
+   "urgent": false,
+   "score": 50,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiQxKnpX6dxunqysy-rtmzJUg6IOMq0YPOlTHRW3TC0e4x0dCK87oXUcoz-FHNtOm4qUyfDVivu3FdxJ1-V4NOefRoWSh1zhGx8ZOUAuPJSRAI275nPDNPOl9R03Fkz-HSYqNwh0p85w2lNAakMEEiqN8HYLtlLJ9OWu2kSs9s-Pihjw8oFHE8TEP0lpRM7/s1600/1000136519.jpg"
   },
   {
    "id": "26e219db7172",
