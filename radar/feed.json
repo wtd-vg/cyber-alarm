@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2027-01-01T05:33:19+07:00",
+ "updated": "2027-01-01T12:33:20+07:00",
  "items": [
   {
    "id": "498ea7d44201",
@@ -3900,6 +3900,29 @@
    "score": 62
   },
   {
+   "id": "5ba4841b1365",
+   "cat": "news",
+   "region": "intl",
+   "title": "Bang Virginia (Mỹ) ban bố tình trạng khẩn cấp vì tấn công mạng leo thang",
+   "summary": "Thống đốc Virginia công bố tình trạng khẩn cấp ngày 31/12 do các cuộc tấn công mạng nhắm vào cơ quan bang, được cho là có AI tiếp sức, và huy động Vệ binh Quốc gia hỗ trợ.",
+   "org": "Bang Virginia",
+   "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+   "source": "BleepingComputer",
+   "published": "2027-01-01",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ai",
+    "government",
+    "incident-response"
+   ],
+   "urgent": false,
+   "score": 60,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/31/virginia-flag.jpg"
+  },
+  {
    "id": "9351f52dde81",
    "cat": "news",
    "region": "vn",
@@ -4897,6 +4920,28 @@
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9nyTdbG-fq6iN5KJYG5VZmL4FCPyFjr8IciYaIbJXtyMvm75GKZdDnmhAh7hpwJCGgQye9VvOEPAQIQniiY8ITckTKISSJrhALWcckerUxpDhWfmYGTCc0PcDA5mWI5yJ9BMSnu3dQH2hM6k61Q02YPti5cJ7j7BCfSFJGWspFBKkDETuPxgUDB2FMBoS/s1600/claude-ai.jpg"
   },
   {
+   "id": "5e803166a54f",
+   "cat": "news",
+   "region": "intl",
+   "title": "IHH Singapore hạn chế dịch vụ online ở 4 bệnh viện sau khi phát hiện truy cập trái phép",
+   "summary": "Tập đoàn y tế tư nhân lớn nhất Singapore phát hiện một số website bị truy cập trái phép, liên quan thông tin gửi qua biểu mẫu liên hệ. Đặt hẹn online bị gián đoạn, khám chữa bệnh vẫn bình thường.",
+   "org": "IHH Healthcare",
+   "url": "https://www.malaymail.com/news/singapore/2026/12/29/singapores-largest-private-healthcare-group-hit-by-data-breach-four-hospital-websites-down/248852",
+   "source": "Malay Mail",
+   "published": "2026-12-29",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach",
+    "web",
+    "healthcare"
+   ],
+   "urgent": false,
+   "score": 52
+  },
+  {
    "id": "49a160ebd48f",
    "cat": "talent",
    "region": "intl",
@@ -5024,6 +5069,27 @@
    ],
    "urgent": false,
    "score": 52
+  },
+  {
+   "id": "26e219db7172",
+   "cat": "news",
+   "region": "intl",
+   "title": "Baylor Scott & White Health báo lộ dữ liệu của gần 8,8 triệu người",
+   "summary": "Theo báo cáo gửi Tổng chưởng lý Texas, 8.775.696 người bị ảnh hưởng. Dữ liệu có thể gồm tên, thông tin nhân khẩu và số An sinh Xã hội; hệ thống bệnh án điện tử không bị ảnh hưởng.",
+   "org": "Baylor Scott & White Health",
+   "url": "https://www.cbsnews.com/texas/news/baylor-scott-white-data-breach-12-30-2026/",
+   "source": "CBS News",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach",
+    "healthcare"
+   ],
+   "urgent": false,
+   "score": 50
   },
   {
    "id": "05f74d6fff75",
@@ -5411,6 +5477,28 @@
    "score": 48
   },
   {
+   "id": "d16b2ade6a70",
+   "cat": "news",
+   "region": "intl",
+   "title": "Liên đoàn Bóng đá Tây Ban Nha bị tấn công mạng ngay trước kỳ chuyển nhượng mùa đông",
+   "summary": "Liên đoàn cho biết cuộc tấn công ảnh hưởng tới nền tảng số dùng để đăng ký cầu thủ và cấp giấy phép thi đấu.",
+   "org": "RFEF",
+   "url": "https://therecord.media/spain-football-rfef-cyberattack",
+   "source": "The Record",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cyberattack",
+    "sport"
+   ],
+   "urgent": false,
+   "score": 46,
+   "image": "https://cms.therecord.media/uploads/Spain_WC_557cb184e2.jpg"
+  },
+  {
    "id": "1b31355d5490",
    "cat": "news",
    "region": "intl",
@@ -5537,6 +5625,29 @@
    "urgent": false,
    "score": 45,
    "image": "https://www.bleepstatic.com/content/hl-images/2026/12/31/ski.jpg"
+  },
+  {
+   "id": "d5f6fd2bba18",
+   "cat": "news",
+   "region": "intl",
+   "title": "Hãng thời trang Brunello Cucinelli xác nhận bị lấy dữ liệu và đòi tiền chuộc",
+   "summary": "Công ty nhận yêu cầu đòi tiền ngày 30/12 và đang điều tra liệu có liên quan vụ một nhóm ransomware tuyên bố lấy dữ liệu của bốn hãng xa xỉ Ý hồi đầu tháng.",
+   "org": "Brunello Cucinelli",
+   "url": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
+   "source": "The Record",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ransomware",
+    "data-breach",
+    "extortion"
+   ],
+   "urgent": false,
+   "score": 45,
+   "image": "https://cms.therecord.media/uploads/brunello_cucinelli_0641ef1e89.jpg"
   },
   {
    "id": "b898d64c90d9",
