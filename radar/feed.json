@@ -1,72 +1,7 @@
 {
  "version": 1,
- "updated": "2027-01-01T21:33:33+07:00",
+ "updated": "2027-01-02T05:33:19+07:00",
  "items": [
-  {
-   "id": "498ea7d44201",
-   "cat": "job",
-   "region": "vn",
-   "title": "Cyber Security Intern tại Noventiq Việt Nam (Hà Nội)",
-   "summary": "Thực tập mảng red team: nghiên cứu vượt EDR, viết công cụ red team và phân tích malware. Cần Python tốt, biết C/C++ cơ bản. Hạn nộp 01/01/2027.",
-   "org": "Noventiq Vietnam",
-   "url": "https://vn.joboko.com/viec-lam-cyber-security-intern-hn-xvi6796583",
-   "source": "JobOKO",
-   "published": "2026-12-15",
-   "deadline": "2027-01-01",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "intern",
-   "tags": [
-    "pentest",
-    "red-team",
-    "malware"
-   ],
-   "urgent": true,
-   "score": 94
-  },
-  {
-   "id": "bf70054835a4",
-   "cat": "news",
-   "region": "intl",
-   "title": "KEV: VMware vCenter có lỗi chèn lệnh qua sendmail đang bị khai thác",
-   "summary": "CVE-2026-149566 cho kẻ đã có quyền quản trị và đường mạng tới vCenter chạy lệnh tuỳ ý. CISA thêm vào KEV ngày 30/12, hẹn vá trước 02/01.",
-   "org": "Broadcom",
-   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566",
-   "source": "CISA KEV",
-   "published": "2026-12-30",
-   "deadline": null,
-   "event_date": null,
-   "location": null,
-   "level": null,
-   "tags": [
-    "kev",
-    "vmware",
-    "linux"
-   ],
-   "urgent": true,
-   "score": 90
-  },
-  {
-   "id": "77c96160e3b7",
-   "cat": "job",
-   "region": "vn",
-   "title": "Nhân viên Red Team tại VNPAY (Hà Nội)",
-   "summary": "Giả lập tấn công chuyên sâu vào hệ thống, ứng dụng, hỗ trợ SOC tạo cảnh báo và điều tra sự cố. Yêu cầu từ 2 năm ở Red Team hoặc tương đương, có kinh nghiệm khai thác lỗ hổng. Hạn nộp 01/01/2027.",
-   "org": "VNPAY",
-   "url": "https://www.topcv.vn/brand/thanhtoanvietnam/tuyen-dung/nhan-vien-an-ninh-tan-cong-redteam-j2371004.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2027-01-01",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "red-team",
-    "pentest"
-   ],
-   "urgent": true,
-   "score": 86
-  },
   {
    "id": "d162f500d141",
    "cat": "job",
@@ -130,6 +65,28 @@
     "malware",
     "reverse",
     "blue-team"
+   ],
+   "urgent": false,
+   "score": 94
+  },
+  {
+   "id": "498ea7d44201",
+   "cat": "job",
+   "region": "vn",
+   "title": "Cyber Security Intern tại Noventiq Việt Nam (Hà Nội)",
+   "summary": "Thực tập mảng red team: nghiên cứu vượt EDR, viết công cụ red team và phân tích malware. Cần Python tốt, biết C/C++ cơ bản. Hạn nộp 01/01/2027.",
+   "org": "Noventiq Vietnam",
+   "url": "https://vn.joboko.com/viec-lam-cyber-security-intern-hn-xvi6796583",
+   "source": "JobOKO",
+   "published": "2026-12-15",
+   "deadline": "2027-01-01",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "intern",
+   "tags": [
+    "pentest",
+    "red-team",
+    "malware"
    ],
    "urgent": false,
    "score": 94
@@ -310,6 +267,28 @@
    ],
    "urgent": false,
    "score": 92
+  },
+  {
+   "id": "bf70054835a4",
+   "cat": "news",
+   "region": "intl",
+   "title": "KEV: VMware vCenter có lỗi chèn lệnh qua sendmail đang bị khai thác",
+   "summary": "CVE-2026-149566 cho kẻ đã có quyền quản trị và đường mạng tới vCenter chạy lệnh tuỳ ý. CISA thêm vào KEV ngày 30/12, hẹn vá trước 02/01.",
+   "org": "Broadcom",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566",
+   "source": "CISA KEV",
+   "published": "2026-12-30",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "kev",
+    "vmware",
+    "linux"
+   ],
+   "urgent": false,
+   "score": 90
   },
   {
    "id": "a50a4f204ac2",
@@ -821,6 +800,27 @@
     "pentest",
     "web",
     "red-team"
+   ],
+   "urgent": false,
+   "score": 86
+  },
+  {
+   "id": "77c96160e3b7",
+   "cat": "job",
+   "region": "vn",
+   "title": "Nhân viên Red Team tại VNPAY (Hà Nội)",
+   "summary": "Giả lập tấn công chuyên sâu vào hệ thống, ứng dụng, hỗ trợ SOC tạo cảnh báo và điều tra sự cố. Yêu cầu từ 2 năm ở Red Team hoặc tương đương, có kinh nghiệm khai thác lỗ hổng. Hạn nộp 01/01/2027.",
+   "org": "VNPAY",
+   "url": "https://www.topcv.vn/brand/thanhtoanvietnam/tuyen-dung/nhan-vien-an-ninh-tan-cong-redteam-j2371004.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-01",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "red-team",
+    "pentest"
    ],
    "urgent": false,
    "score": 86
@@ -3328,6 +3328,27 @@
    "score": 66
   },
   {
+   "id": "2dbe5444e0b3",
+   "cat": "news",
+   "region": "intl",
+   "title": "OpenSSH 10.7 sửa lượng lỗi lớn chưa từng có, nhiều báo cáo đến từ công cụ quét AI",
+   "summary": "Bản phát hành ngày 28/12 nhiều thay đổi hơn cả năm 2025. Dự án cho biết đa số lỗi bảo mật khó khai thác trong thực tế, trừ ba vấn đề đáng chú ý, và sẽ ra bản vá thường xuyên hơn.",
+   "org": "OpenSSH",
+   "url": "https://www.openssh.org/releasenotes.html",
+   "source": "OpenSSH",
+   "published": "2026-12-28",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "linux",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 66
+  },
+  {
    "id": "0aa59a033b0e",
    "cat": "news",
    "region": "vn",
@@ -3704,6 +3725,30 @@
    ],
    "urgent": false,
    "score": 64
+  },
+  {
+   "id": "676a9f069fc4",
+   "cat": "news",
+   "region": "intl",
+   "title": "d0wnp0ur: bộ khai thác mới đang nhắm Safari trên iOS 27 để lấy cookie đăng nhập",
+   "summary": "Bộ khai thác được cài trên web bị xâm nhập, nhắm iOS 27.0 đến 27.2.1 qua lỗi WebKit CVE-2026-132519. iVerify khuyên cập nhật lên iOS 27.3.1 trở lên; chưa thấy cookie bị lấy từ máy thật.",
+   "org": "iVerify",
+   "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+   "source": "BleepingComputer",
+   "published": "2027-01-01",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "web",
+    "phishing",
+    "reverse"
+   ],
+   "urgent": false,
+   "score": 62,
+   "image": "https://www.bleepstatic.com/content/hl-images/2026/12/31/apple-raining.jpg"
   },
   {
    "id": "b58e20efac17",
@@ -4278,6 +4323,30 @@
    ],
    "urgent": false,
    "score": 60
+  },
+  {
+   "id": "24307db3be0a",
+   "cat": "news",
+   "region": "intl",
+   "title": "SANS ISC: thêm một trang giả mạo hãng phần mềm hợp pháp để phát tán mã độc",
+   "summary": "Nhật ký ngày 1/1 của SANS Internet Storm Center ghi nhận một website mạo danh công ty phần mềm thật để phát tán mã độc. Nên chỉ tải phần mềm từ trang chính thức.",
+   "org": "SANS ISC",
+   "url": "https://isc.sans.edu/diary/rss/33666",
+   "source": "SANS ISC",
+   "published": "2027-01-01",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "malware",
+    "phishing",
+    "windows",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 58,
+   "image": "https://isc.sans.edu/diaryimages/images/2027-01-01-ISC-diary-image-01.png"
   },
   {
    "id": "b0f0f1532c1e",
@@ -4948,6 +5017,28 @@
    "score": 55
   },
   {
+   "id": "f15a10d970e7",
+   "cat": "news",
+   "region": "intl",
+   "title": "Datadog: khoá API của đối tác bị truy cập trái phép",
+   "summary": "Datadog phát hiện ngày 29/12 có người truy cập hệ thống chứa khoá API và khoá ứng dụng của mạng đối tác. Hãng đã thu hồi khoá bị ảnh hưởng và chặn địa chỉ IP liên quan.",
+   "org": "Datadog",
+   "url": "https://itdaily.com/news/security/datadog-hack-partners-api-keys/",
+   "source": "ITdaily",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "soc",
+    "data-breach"
+   ],
+   "urgent": false,
+   "score": 54
+  },
+  {
    "id": "7838044629c9",
    "cat": "news",
    "region": "intl",
@@ -4989,6 +5080,28 @@
    ],
    "urgent": false,
    "score": 54
+  },
+  {
+   "id": "88b3a2e5412b",
+   "cat": "news",
+   "region": "intl",
+   "title": "Plaud: dữ liệu ghi âm và bản chép lời của một số khách hàng bị truy cập trái phép",
+   "summary": "Kẻ xâm nhập vào được một phần kho lưu trữ AWS của hãng ghi chú AI Plaud, gồm ghi âm, bản chép lời và tóm tắt AI. Hãng chưa công bố số người bị ảnh hưởng.",
+   "org": "Plaud",
+   "url": "https://www.asiaone.com/world/plaud-data-leak-cybersecurity-incident",
+   "source": "AsiaOne",
+   "published": "2027-01-01",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "cloud",
+    "data-breach",
+    "ai"
+   ],
+   "urgent": false,
+   "score": 52
   },
   {
    "id": "91bff125653a",
@@ -6078,6 +6191,26 @@
    ],
    "urgent": false,
    "score": 44
+  },
+  {
+   "id": "e84f859cd80c",
+   "cat": "news",
+   "region": "intl",
+   "title": "Blue Light Card (Anh) tắt web và app sau khi bị truy cập trái phép",
+   "summary": "Dịch vụ ưu đãi cho nhân viên y tế và cứu hộ, có hơn 4,5 triệu thành viên, đã ngừng web và app từ 31/12. Hãng chưa xác nhận dữ liệu có bị lấy hay không.",
+   "org": "Blue Light Card",
+   "url": "https://uk.news.yahoo.com/blue-light-card-explains-why-180308027.html",
+   "source": "Yahoo News UK",
+   "published": "2027-01-01",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "data-breach"
+   ],
+   "urgent": false,
+   "score": 42
   },
   {
    "id": "c160a64b505c",
