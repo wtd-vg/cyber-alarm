@@ -1,7 +1,29 @@
 {
  "version": 1,
- "updated": "2027-01-02T05:33:19+07:00",
+ "updated": "2027-01-02T12:34:01+07:00",
  "items": [
+  {
+   "id": "9314ae76520a",
+   "cat": "job",
+   "region": "vn",
+   "title": "Phân tích bảo mật (Purple Team) tại VNCERT/CC (Hà Nội)",
+   "summary": "Xây dựng kịch bản, tập luật phát hiện sự cố, viết cấu hình thu thập log và parser. Yêu cầu trên 6 tháng kinh nghiệm purple team hoặc giám sát an ninh mạng, hiểu MITRE ATT&CK. Hạn nộp 04/01/2027.",
+   "org": "VNCERT/CC",
+   "url": "https://www.topcv.vn/viec-lam/phan-tich-bao-mat-purple-team/2095939.html",
+   "source": "TopCV",
+   "published": "2026-12-15",
+   "deadline": "2027-01-04",
+   "event_date": null,
+   "location": "Hà Nội",
+   "level": "junior",
+   "tags": [
+    "soc",
+    "blue-team",
+    "red-team"
+   ],
+   "urgent": true,
+   "score": 88
+  },
   {
    "id": "d162f500d141",
    "cat": "job",
@@ -687,28 +709,6 @@
     "pentest",
     "linux",
     "windows"
-   ],
-   "urgent": false,
-   "score": 88
-  },
-  {
-   "id": "9314ae76520a",
-   "cat": "job",
-   "region": "vn",
-   "title": "Phân tích bảo mật (Purple Team) tại VNCERT/CC (Hà Nội)",
-   "summary": "Xây dựng kịch bản, tập luật phát hiện sự cố, viết cấu hình thu thập log và parser. Yêu cầu trên 6 tháng kinh nghiệm purple team hoặc giám sát an ninh mạng, hiểu MITRE ATT&CK. Hạn nộp 04/01/2027.",
-   "org": "VNCERT/CC",
-   "url": "https://www.topcv.vn/viec-lam/phan-tich-bao-mat-purple-team/2095939.html",
-   "source": "TopCV",
-   "published": "2026-12-15",
-   "deadline": "2027-01-04",
-   "event_date": null,
-   "location": "Hà Nội",
-   "level": "junior",
-   "tags": [
-    "soc",
-    "blue-team",
-    "red-team"
    ],
    "urgent": false,
    "score": 88
@@ -2432,6 +2432,29 @@
    "urgent": false,
    "score": 72,
    "image": "https://www.bleepstatic.com/content/hl-images/2025/09/24/Kali.jpg"
+  },
+  {
+   "id": "d9f3be402c08",
+   "cat": "news",
+   "region": "intl",
+   "title": "OMPLocker: ransomware do AI agent vận hành phần lớn, vào bằng mật khẩu mặc định",
+   "summary": "SOCRadar đánh giá (tin cậy vừa) AI agent dưới sự giám sát của người đã làm phần lớn việc tấn công một nhà cung cấp GovTech Ấn Độ. Lối vào là Apache Superset tiền sản xuất còn mật khẩu mặc định.",
+   "org": "SOCRadar",
+   "url": "https://socradar.io/research/omplocker-ai-agents-ransomware-indian-govtech-supplier/",
+   "source": "SOCRadar",
+   "published": "2026-12-25",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "ransomware",
+    "ai",
+    "dfir",
+    "soc"
+   ],
+   "urgent": false,
+   "score": 72
   },
   {
    "id": "148d684ced81",
@@ -5104,6 +5127,28 @@
    "score": 52
   },
   {
+   "id": "e14ed6c1667f",
+   "cat": "news",
+   "region": "intl",
+   "title": "Bittensor mất khoảng 229.000 TAO vì không vá lỗi trong thư viện RISC Zero",
+   "summary": "Quỹ Bittensor cho biết kẻ tấn công lợi dụng lỗi của RISC Zero để qua mặt bằng chứng sở hữu ví. Bản sửa đã có trước vụ tấn công nhưng chưa được áp dụng. Báo chí ước tính thiệt hại khoảng 36–39 triệu USD.",
+   "org": "Bittensor",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-31-bittensor-developers-failed-to-apply-security-fix-before-229000-tao-theft-foundation-says-458084",
+   "source": "The Block",
+   "published": "2026-12-31",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "crypto",
+    "supply-chain",
+    "web3"
+   ],
+   "urgent": false,
+   "score": 52
+  },
+  {
    "id": "91bff125653a",
    "cat": "news",
    "region": "intl",
@@ -5832,6 +5877,27 @@
    "urgent": false,
    "score": 46,
    "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Sompo.jpeg"
+  },
+  {
+   "id": "4277096fe03d",
+   "cat": "news",
+   "region": "vn",
+   "title": "Cảnh báo lừa bán vé máy bay Tết giá rẻ: mã đặt chỗ chưa chắc là vé thật",
+   "summary": "Kẻ gian dùng website, fanpage giả hãng bay rồi gửi mã đặt chỗ giả hoặc chưa xuất vé. Nên kiểm tra số vé điện tử trên web hoặc app chính thức của hãng trước khi tin.",
+   "org": null,
+   "url": "https://baoxaydung.vn/canh-giac-cac-chieu-lua-dao-khi-mua-ve-may-bay-dip-tet-2027-192270101084715046.htm",
+   "source": "Báo Xây dựng",
+   "published": "2027-01-01",
+   "deadline": null,
+   "event_date": null,
+   "location": null,
+   "level": null,
+   "tags": [
+    "phishing",
+    "lua-dao"
+   ],
+   "urgent": false,
+   "score": 45
   },
   {
    "id": "a0d692c8718f",
